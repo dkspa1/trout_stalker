@@ -6,7 +6,7 @@
 ## Pro: parked until it can launch as a complete product
 Decision (Dec 1): launch a solid free tool first and don't mention Pro anywhere on the site. Pro launches later as a finished set of NEW features, announced to the email list. Never ship any of these free and then take them away. Free alerts stay unlimited permanently.
 
-- [ ] Map view of all stocked waters (Pro)
+- [ ] Zoomable street/satellite map with boat launches and access points (Pro). A basic statewide pin map is FREE (decided Dec 1).
 - [ ] Distance: "near me" sorting, radius filter, and "alert me when anything within X miles is stocked" (Pro)
 - [ ] Advanced metrics: fish per acre, density rankings, size mix (Pro)
 - [ ] Alerts filtered by species and size (e.g., only brook trout, or only fish 12" and up)
@@ -20,5 +20,6 @@ Decision (Dec 1): launch a solid free tool first and don't mention Pro anywhere 
   - Homepage: "New this week" strip, plus a table of every water stocked this year (one row per water, running totals, filters by species, county and water type, plus search).
   - Keep all hand-written wording (headlines, blurbs, FAQ, footer) in one file, `site/copy.yml`, so Daniel can edit it on github.com. Lake names and numbers come from the data.
 - [ ] Buttondown account (Daniel), then signup and alert emails (Claude).
+- [ ] Free pin map (decided Dec 1): a drawn Maine outline with a pin for every lake/pond stocked in the last two seasons, a species filter and click-for-details. Recency is shown by shade only (ink = last 30 days, gray = earlier this fall/winter, pale = spring only), never by hue, because hues are reserved for species. The selected pin gets a white ring with a dark outline.
 - [ ] Buy the domain (Daniel). Recommended: stockingreports.com, plus thestockingreport.com as a redirect. whatsstocked.com was the earlier pick. Update `site/config.json` if the choice changes.
 - [ ] Optimize for AI assistants (later): FAQ blocks on water pages, an expanded llms.txt, a public data/API page, citations-friendly summaries.
