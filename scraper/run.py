@@ -71,6 +71,17 @@ def main() -> int:
         "hosts": [c.summary() for c in copies],
     }
 
+    # Keep a text sample of the first two pages so layout changes are easy to diagnose.
+    sample = next((c for c in copies if c.ok), None)
+    if sample:
+        import io
+        import pdfplumber
+
+        (DATA / "debug").mkdir(exist_ok=True)
+        with pdfplumber.open(io.BytesIO(sample.content)) as pdf:
+            text = "\n\n=== PAGE BREAK ===\n\n".join((p.extract_text() or "") for p in pdf.pages[:2])
+        (DATA / "debug" / "first_pages.txt").write_text(text)
+
     if best is None:
         log["result"] = "FAILED: no hostname returned a readable report"
         write_json(FETCH_LOG, log)
