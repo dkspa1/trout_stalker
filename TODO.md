@@ -19,6 +19,8 @@ Decision (Dec 1): launch a solid free tool first and don't mention Pro anywhere 
 - [x] Website built (Dec 1): `site/build_site.py`, templates, styles; report, 817 water pages, county/town/species pages, pin map, 404. Builds on every run; stays private until repo variable `SITE_LIVE=true`.
 - [ ] Launch: Enforce HTTPS (repo Settings → Pages), test thestockingreport.com redirect, then set `SITE_LIVE=true` and run "Publish website" (Daniel's go-ahead). Then submit the sitemap in Google Search Console.
 - [ ] Buttondown account (Daniel, later; must be done before spring ads), then signup and alert emails (Claude).
+  - Signup cap: `subscriber_cap` in site/config.json (start ~1,000). Each build reads the subscriber count from the Buttondown API (key stored by Daniel as a GitHub secret); at the cap, forms switch to "Alerts are full right now. Leave your email for the waitlist" (waitlist tag, no alerts sent). Daniel raises the number to reopen.
+  - Add the tip line to the bottom of alert emails.
 - [ ] Web push notifications (free, no per-message cost): "Allow notifications" on lake pages; works on Android; iPhone only after "Add to Home Screen". A free extra next to email. Not Messenger/WhatsApp (Meta now charges per message for re-engagement and needs ad-permission approval).
 - [ ] Facebook/Instagram ads, spring 2027 (only after email alerts work):
   - Run late March to May (searches peak in April), small October push.
