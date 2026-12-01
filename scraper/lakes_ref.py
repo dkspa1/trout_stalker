@@ -35,6 +35,10 @@ GAZ_URLS = [
     f"https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{y}_Gazetteer/{y}_Gaz_cousubs_national.zip"
     for y in (2025, 2024, 2023, 2022)
 ]
+TOWN_POLY_URLS = [
+    "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Maine_Towns_Dissolved/FeatureServer/0/query",
+    "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/METWP_dissolved/FeatureServer/0/query",
+]
 UA = {"User-Agent": "trout_stalker (github.com/dkspa1/trout_stalker)"}
 
 
@@ -137,6 +141,36 @@ def gazetteer_maine() -> list[dict]:
     return []
 
 
+def town_polygons() -> dict | None:
+    """Boundaries of every organized town and unorganized township (simplified)."""
+    for url in TOWN_POLY_URLS:
+        try:
+            feats, offset = [], 0
+            while True:
+                r = requests.get(
+                    url,
+                    params={
+                        "where": "1=1", "outFields": "*", "f": "geojson", "outSR": 4326,
+                        "geometryPrecision": 5, "maxAllowableOffset": 0.0003,
+                        "resultOffset": offset, "resultRecordCount": 500,
+                    },
+                    headers=UA, timeout=180,
+                )
+                r.raise_for_status()
+                d = r.json()
+                batch = d.get("features", [])
+                feats += batch
+                if len(batch) < 500:
+                    break
+                offset += 500
+            if feats:
+                print(f"town polygons: {url} -> {len(feats)}")
+                return {"type": "FeatureCollection", "source": url, "features": feats}
+        except Exception as e:
+            print(f"town polygons {url}: {e}")
+    return None
+
+
 def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
     with path.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
@@ -202,6 +236,12 @@ def main() -> int:
             [k for k in ("GEOID", "NAME", "INTPTLAT", "INTPTLONG", "ALAND_SQMI") if k in towns[0]],
         )
     report["towns"] = len(towns)
+
+    polys_geo = town_polygons()
+    if polys_geo:
+        (REF / "towns.geojson").write_text(json.dumps(polys_geo, separators=(",", ":")))
+        report["town_polygons"] = len(polys_geo["features"])
+        report["town_polygon_fields"] = sorted(polys_geo["features"][0].get("properties", {}).keys())
 
     # Raw samples, to make field formats easy to check.
     (REF / "samples.json").write_text(
