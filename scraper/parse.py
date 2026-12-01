@@ -75,6 +75,34 @@ def _split_species(tokens: list[str]) -> tuple[list[str], str] | None:
     return None
 
 
+def _town_column_x(lines: list[list[dict]]) -> float | None:
+    """Where the City/Town column starts on this page.
+
+    Headers are centered over their columns, so the header's own position is
+    off by ~20pt. Town names are left-aligned, so the most common word start
+    between the WATER header and the City/Town header is the column edge.
+    (Water-name words also land in that range, but scattered; the town edge
+    dominates the count.)
+    """
+    hdr = next((ln for ln in lines if ln and ln[0]["text"] == "DATE"), None)
+    if not hdr:
+        return None
+    try:
+        water_x1 = next(w["x1"] for w in hdr if w["text"] == "WATER")
+        town_hdr_x0 = next(w["x0"] for w in hdr if w["text"] == "City/Town")
+    except StopIteration:
+        return None
+    counts: dict[float, int] = {}
+    for ln in lines:
+        if not ln or not DATE_RE.match(ln[0]["text"]):
+            continue
+        for w in ln[1:]:
+            if water_x1 < w["x0"] <= town_hdr_x0 + 1:
+                x = round(w["x0"], 1)
+                counts[x] = counts.get(x, 0) + 1
+    return max(counts, key=counts.get) if counts else None
+
+
 def parse_pdf(content: bytes) -> tuple[list[Row], list[str]]:
     rows: list[Row] = []
     unparsed: list[str] = []
@@ -83,12 +111,13 @@ def parse_pdf(content: bytes) -> tuple[list[Row], list[str]]:
 
     with pdfplumber.open(io.BytesIO(content)) as pdf:
         for page in pdf.pages:
-            for ln in _lines(page):
+            lines = _lines(page)
+            town_x = _town_column_x(lines) or town_x
+            for ln in lines:
                 texts = [w["text"] for w in ln]
                 line = " ".join(texts)
 
                 if texts and texts[0] == "DATE" and "City/Town" in texts:
-                    town_x = next(w["x0"] for w in ln if w["text"] == "City/Town")
                     continue
                 if END_COUNTY_RE.match(line):
                     continue
@@ -110,8 +139,8 @@ def parse_pdf(content: bytes) -> tuple[list[Row], list[str]]:
                     unparsed.append(f"[{county}] {line}")
                     continue
                 place_words = middle[: len(split[0])]
-                water = [w["text"] for w in place_words if w["x0"] < town_x - 2]
-                town = [w["text"] for w in place_words if w["x0"] >= town_x - 2]
+                water = [w["text"] for w in place_words if w["x0"] < town_x - 1]
+                town = [w["text"] for w in place_words if w["x0"] >= town_x - 1]
                 if not water or not town:
                     unparsed.append(f"[{county}] {line}")
                     continue
