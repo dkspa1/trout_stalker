@@ -345,7 +345,7 @@ def main() -> int:
     shapes, labels, proj = map_shapes(lakes_xy)
     cur = win[1]
     cats = [["Stocked in the last 30 days", "#16201B", "#FFFFFF"],
-            [f"Earlier this {'spring' if cur[0] == 'spring' else 'fall/winter'}", "#7D8781", "#FFFFFF"],
+            [f"Earlier this {'spring/summer' if cur[0] == 'spring' else 'fall/winter'}", "#7D8781", "#FFFFFF"],
             [f"{seasons.label(win[0])} only", "#E4E2DB", "#8F9892"]]
     pins = []
     for w in waters:

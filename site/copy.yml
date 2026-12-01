@@ -19,7 +19,7 @@ state:
   table_heading: "Every stocked water"
   alerts_heading: "Get an email when your waters are stocked"
   alerts_text: "Find a water in the table and tap Alert me. It's free and unlimited."
-  seasons_note: "Spring runs March to August. Fall/Winter runs September to February."
+  seasons_note: "Spring/Summer runs March to August. Fall/Winter runs September to February."
   counties_heading: "Browse by county"
   how_heading: "How it works"
   how_steps:
