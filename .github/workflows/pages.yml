@@ -42,12 +42,6 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build site
         run: python site/build_site.py
-      - name: Keep a downloadable copy of the build (private)
-        uses: actions/upload-artifact@v4
-        with:
-          name: site-build
-          path: site/build
-          retention-days: 7
       - uses: actions/configure-pages@v5
       - name: Publish the full site
         if: vars.SITE_LIVE == 'true'
@@ -61,3 +55,10 @@ jobs:
           path: site/placeholder
       - id: deployment
         uses: actions/deploy-pages@v4
+      # After publishing, so it never gets mixed up with the Pages upload.
+      - name: Keep a downloadable copy of the build (private)
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-build
+          path: site/build
+          retention-days: 7
