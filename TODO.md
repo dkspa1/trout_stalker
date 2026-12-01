@@ -12,5 +12,7 @@
 
 ## Next
 - [ ] Website on GitHub Pages: homepage plus a page for each water.
+  - Homepage: "New this week" strip, plus a table of every water stocked this year (one row per water, running totals, filters by species, county and water type, plus search).
+  - Keep all hand-written wording (headlines, blurbs, FAQ, footer) in one file, `site/copy.yml`, so Daniel can edit it on github.com. Lake names and numbers come from the data.
 - [ ] Buttondown account (Daniel), then signup and alert emails (Claude).
 - [ ] Pick a name and buy the domain.
