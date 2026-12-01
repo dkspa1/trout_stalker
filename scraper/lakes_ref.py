@@ -35,6 +35,9 @@ GAZ_URLS = [
     f"https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{y}_Gazetteer/{y}_Gaz_cousubs_national.zip"
     for y in (2025, 2024, 2023, 2022)
 ]
+COUNTY_POLY_URLS = [
+    "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Maine_County_Boundary_Polygons/FeatureServer/0/query",
+]
 TOWN_POLY_URLS = [
     "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Maine_Towns_Dissolved/FeatureServer/0/query",
     "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/METWP_dissolved/FeatureServer/0/query",
@@ -141,6 +144,22 @@ def gazetteer_maine() -> list[dict]:
     return []
 
 
+def county_polygons() -> dict | None:
+    """Maine's 16 county boundaries (simplified), for the map."""
+    for url in COUNTY_POLY_URLS:
+        try:
+            r = requests.get(url, params={"where": "1=1", "outFields": "*", "f": "geojson", "outSR": 4326,
+                                          "geometryPrecision": 4, "maxAllowableOffset": 0.003}, headers=UA, timeout=180)
+            r.raise_for_status()
+            d = r.json()
+            if d.get("features"):
+                print(f"county polygons: {url} -> {len(d['features'])}")
+                return {"type": "FeatureCollection", "source": url, "features": d["features"]}
+        except Exception as e:
+            print(f"county polygons {url}: {e}")
+    return None
+
+
 def town_polygons() -> dict | None:
     """Boundaries of every organized town and unorganized township (simplified)."""
     for url in TOWN_POLY_URLS:
@@ -236,6 +255,12 @@ def main() -> int:
             [k for k in ("GEOID", "NAME", "INTPTLAT", "INTPTLONG", "ALAND_SQMI") if k in towns[0]],
         )
     report["towns"] = len(towns)
+
+    cty = county_polygons()
+    if cty:
+        (REF / "counties.geojson").write_text(json.dumps(cty, separators=(",", ":")))
+        report["county_polygons"] = len(cty["features"])
+        report["county_polygon_fields"] = sorted(cty["features"][0].get("properties", {}).keys())
 
     polys_geo = town_polygons()
     if polys_geo:
