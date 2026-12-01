@@ -20,9 +20,11 @@ import math
 import re
 import sys
 from collections import defaultdict
+from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 
+import seasons
 from geo import bbox, km, km_to_polygon
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -223,17 +225,26 @@ def main() -> int:
                 by_key[name_key(tokens(n))].append((lk, rank))
     all_keys = list(by_key)
 
+    # Totals over the rolling window of the last two seasons (see seasons.py).
+    # Every water ever stocked keeps a row; waters with nothing in the window
+    # show zeros and their last stocking date.
+    win = seasons.window()
+    prev_s, cur_s = win
     events = load_csv(DATA / "stocking_events.csv")
     agg: dict[tuple, dict] = {}
     for e in events:
         k = (e["water"], e["town"], e["county"])
-        a = agg.setdefault(k, {"fish": 0, "fish_10in_plus": 0, "stockings": 0, "first": e["date"], "last": e["date"], "species": set()})
+        a = agg.setdefault(k, {"fish": 0, "fish_10in_plus": 0, "stockings": 0, "fish_prev": 0, "fish_cur": 0,
+                               "last": e["date"], "species": set()})
+        a["last"] = max(a["last"], e["date"])
+        s_ = seasons.season_of(date.fromisoformat(e["date"]))
+        if s_ not in win:
+            continue
         q = int(e["qty"])
         a["fish"] += q
         a["fish_10in_plus"] += q if float(e["size_in"]) >= 10 else 0
         a["stockings"] += 1
-        a["first"] = min(a["first"], e["date"])
-        a["last"] = max(a["last"], e["date"])
+        a["fish_prev" if s_ == prev_s else "fish_cur"] += q
         a["species"].add(e["species"].title())
 
     def score(cands, tkind, tref):
@@ -363,9 +374,11 @@ def main() -> int:
 
         ac = fnum(row["acres"])
         row.update(
-            stockings_ytd=a["stockings"], fish_ytd=a["fish"], fish_10in_plus_ytd=a["fish_10in_plus"],
-            fish_per_acre_ytd=round(a["fish"] / ac, 1) if ac else "",
-            species=", ".join(sorted(a["species"])), first_stocked=a["first"], last_stocked=a["last"],
+            window=f"{seasons.label(prev_s)} + {seasons.label(cur_s)}",
+            stockings=a["stockings"], fish=a["fish"], fish_10in_plus=a["fish_10in_plus"],
+            fish_per_acre=round(a["fish"] / ac, 1) if ac else "",
+            fish_last_season=a["fish_prev"], fish_this_season=a["fish_cur"],
+            species=", ".join(sorted(a["species"])), last_stocked=a["last"],
         )
         out.append(row)
 

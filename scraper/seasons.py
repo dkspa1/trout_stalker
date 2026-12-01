@@ -1,0 +1,40 @@
+"""Stocking seasons.
+
+Maine stocks in two waves, so totals are kept by season, not calendar year:
+  Spring        March 1 - August 31        (ice-out through early summer)
+  Fall/Winter   September 1 - end of February (fall yearlings for ice season,
+                                              plus mid-winter stockings)
+
+The site's default view is a rolling window of the last two seasons: the
+current one plus the one before. In December 2026 that is Spring 2026 +
+Fall/Winter 2026-27; in May 2027 it becomes Fall/Winter 2026-27 + Spring 2027.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+SPRING_MONTHS = range(3, 9)  # Mar..Aug
+
+
+def season_of(d: date) -> tuple[str, int]:
+    """('spring', 2026) or ('fallwinter', 2026) where 2026 is the year the season starts."""
+    if d.month in SPRING_MONTHS:
+        return ("spring", d.year)
+    return ("fallwinter", d.year if d.month >= 9 else d.year - 1)
+
+
+def label(season: tuple[str, int]) -> str:
+    kind, y = season
+    return f"Spring {y}" if kind == "spring" else f"Fall/Winter {y}–{str(y + 1)[-2:]}"
+
+
+def previous(season: tuple[str, int]) -> tuple[str, int]:
+    kind, y = season
+    return ("fallwinter", y - 1) if kind == "spring" else ("spring", y)
+
+
+def window(today: date | None = None) -> list[tuple[str, int]]:
+    """The last two seasons, oldest first."""
+    cur = season_of(today or date.today())
+    return [previous(cur), cur]

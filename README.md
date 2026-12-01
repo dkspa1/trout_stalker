@@ -27,8 +27,19 @@ The results are committed back into `data/`. If a run fails (Maine's site is unr
 | `max_depth_ft` | Deepest DEP depth sounding (blank if the lake has none; can understate) |
 | `elevation_ft`, `lat`, `lon` | Location |
 | `match`, `confidence` | How the match was made: high, medium or low |
-| `fish_ytd`, `fish_10in_plus_ytd`, `fish_per_acre_ytd` | Stocking totals this year |
-| `species`, `first_stocked`, `last_stocked` | Stocking summary |
+| `window` | The seasons the totals cover (see below) |
+| `stockings`, `fish`, `fish_10in_plus`, `fish_per_acre` | Totals over the last two seasons |
+| `fish_last_season`, `fish_this_season` | The same total split by season |
+| `species`, `last_stocked` | Species stocked in the window; last stocking ever |
+
+### Seasons
+
+Totals run over a rolling window of the **last two stocking seasons** (`scraper/seasons.py`), not the calendar year:
+
+- **Spring:** March 1 to August 31
+- **Fall/Winter:** September 1 to the end of February
+
+In December 2026 the window is Spring 2026 + Fall/Winter 2026–27. In May 2027 it becomes Fall/Winter 2026–27 + Spring 2027. The state's report resets every January, but the window still works because `data/stocking_events.csv` keeps every stocking.
 
 `data/waters_review.csv` lists low-confidence matches and unmatched ponds for a person to check.
 
