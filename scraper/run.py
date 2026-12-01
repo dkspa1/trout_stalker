@@ -16,6 +16,7 @@ parse looks broken). Nothing downstream is updated in that case.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -35,6 +36,8 @@ NEW = DATA / "new_stockings.json"
 FETCH_LOG = DATA / "fetch_log.json"
 UNPARSED = DATA / "unparsed_lines.txt"
 RAW = DATA / "raw"
+VERSIONS = DATA / "report_versions.csv"
+VERSION_FIELDS = ["run_date", "first_seen_utc", "host", "pages", "rows", "new_stockings", "latest_stocking_date", "sha256"]
 
 ROW_FIELDS = ["county", "water", "town", "species", "date", "qty", "size_in"]
 EVENT_FIELDS = ROW_FIELDS + ["first_seen_utc", "report_run_date"]
@@ -174,6 +177,22 @@ def main() -> int:
             "stockings": sorted(alerts, key=lambda d: (d["date"], d["county"], d["water"])),
         },
     )
+
+    # Log each distinct version of the report the first time we see it, to
+    # measure how often the state really updates it.
+    sha = hashlib.sha256(best.content).hexdigest()
+    seen = {r["sha256"] for r in csv.DictReader(VERSIONS.open())} if VERSIONS.exists() else set()
+    if sha not in seen:
+        new_file = not VERSIONS.exists()
+        with VERSIONS.open("a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=VERSION_FIELDS)
+            if new_file:
+                w.writeheader()
+            w.writerow({
+                "run_date": best.run_date.isoformat(), "first_seen_utc": checked, "host": best.host,
+                "pages": best.pages, "rows": len(rows), "new_stockings": len(new_rows),
+                "latest_stocking_date": max(r.date for r in rows), "sha256": sha,
+            })
 
     state.update(
         {
