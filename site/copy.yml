@@ -47,6 +47,7 @@ water:
 map:
   intro: "Every lake and pond stocked in the last two seasons. Darker pins were stocked more recently. Click a pin for details, or a county name to highlight it."
   rivers_note: "Lakes and ponds only. Rivers and streams are in the list view."
+  county_note: "County lines are approximate, drawn from town boundaries. Lake locations come from the Maine Department of Environmental Protection. Not for navigation."
 
 listing:
   county_intro: "Every lake, pond and stream stocked in {county} County in the last two seasons."
