@@ -15,16 +15,14 @@ from pathlib import Path
 import requests
 
 NAMES = [
-    # Stocked-centric, state-neutral
-    "stocked", "getstocked", "juststocked", "freshlystocked", "whatsstocked", "stockedtoday",
-    "stockedwaters", "stockedponds", "stockedlakes", "stockeddaily", "stockedalert", "stockedalerts",
-    "troutstocked", "stockedtrout", "stockedfish", "pondstocked", "lakestocked", "newlystocked",
-    "stockednow", "stockedreport", "stockingreport", "stockingalerts", "stockingalert", "stockwatchfish",
-    "stockedmap", "wherestocked", "gostocked", "stockedup", "thestocked", "stockedfishing",
-    # Maine-flavored
-    "stockedmaine", "stockedme", "mainestocked", "mainestockings", "mainetroutstocking",
-    # Stalk puns
-    "troutstalker", "stockstalker", "stockingstalker", "stalkthestock",
+    # Literal "stocking report" names
+    "stockingreport", "stockingreports", "thestockingreport", "fishstockingreport", "troutstockingreport",
+    "fishstockingreports", "troutstockingreports", "stockingreporter", "stockingreportdaily", "dailystockingreport",
+    "mainestockingreport", "mainefishstocking", "mainefishstockingreport", "mainetroutstockingreport",
+    "fishstocking", "troutstocking", "fishstockings", "troutstockings", "stockinglist", "stockingschedule",
+    "troutstockingschedule", "fishstockingschedule", "stockingupdates", "stockingtracker", "troutstockingtracker",
+    "stockingwatch", "stockingdata", "stockinglog", "stockedwatersreport", "stockingmap",
+    "whatsstocked", "whatstocked",
 ]
 TLDS = ["com", "fish", "app", "co"]
 UA = {"User-Agent": "trout_stalker domain research"}
@@ -51,16 +49,11 @@ def check(domain: str) -> str:
 
 
 def main() -> int:
-    out = Path(__file__).resolve().parent.parent / "data" / "research" / "domains.csv"
+    out = Path(__file__).resolve().parent.parent / "data" / "research" / "domains_literal.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     for n in NAMES:
         for t in TLDS:
-            if t != "com" and n not in {
-                "stocked", "getstocked", "juststocked", "freshlystocked", "whatsstocked", "troutstocked",
-                "stockedtrout", "stockedmaine", "troutstalker", "stockstalker", "stockedwaters", "stockedalerts",
-            }:
-                continue  # check other TLDs only for the strongest names
             d = f"{n}.{t}"
             status = check(d)
             rows.append({"domain": d, "status": status})
