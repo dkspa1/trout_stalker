@@ -1,0 +1,48 @@
+name: Refresh lake reference data
+
+on:
+  schedule:
+    - cron: "41 9 * * 1" # weekly, Monday ~4:41am Eastern
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "scraper/lakes_ref.py"
+      - ".github/workflows/lakes.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  lakes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download lake and town reference data
+        run: python scraper/lakes_ref.py
+      - name: Match stocked waters to lakes
+        if: hashFiles('scraper/match_waters.py') != ''
+        run: python scraper/match_waters.py
+      - name: Save results to the repo
+        if: always()
+        run: |
+          git config user.name "trout-stalker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Lake reference data: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
