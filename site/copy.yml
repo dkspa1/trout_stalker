@@ -10,7 +10,7 @@ site:
 
 home:
   heading: "Fish stocking reports, searchable and updated daily"
-  intro: "Find where trout and salmon were just stocked. We read the state's official stocking report every day and turn it into something you can search, sort and map."
+  intro: "Find where trout and salmon were stocked. We read the state's official stocking report every day and turn it into something you can search, sort and map."
   state_card_cta: "Open the Maine report"
 
 state:
@@ -18,7 +18,7 @@ state:
   new_heading: "New this week"
   table_heading: "Every stocked water"
   alerts_heading: "Get an email when your waters are stocked"
-  alerts_text: "Find a water in the table and tap Alert me. It's free, and you can watch as many waters as you like."
+  alerts_text: "Find a water in the table and tap Alert me. It's free and unlimited."
   seasons_note: "Spring runs March to August. Fall/Winter runs September to February."
   counties_heading: "Browse by county"
   how_heading: "How it works"
