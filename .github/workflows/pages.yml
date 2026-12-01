@@ -1,0 +1,35 @@
+name: Publish website
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "site/placeholder/**"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      # Pre-launch: publish the "coming soon" page (noindex). At launch this
+      # switches to the built site.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/placeholder
+      - id: deployment
+        uses: actions/deploy-pages@v4
