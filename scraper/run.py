@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -51,10 +52,19 @@ def write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, default=str) + "\n")
 
 
+def town_key(town: str) -> str:
+    """Stable version of a town name. The state's PDF truncates long names and
+    the truncation shifts between versions ("RICHARDSONTOWN TW" became
+    "RICHARDSONTOWN TWP"), which must not look like a new stocking."""
+    t = re.sub(r"\s+(TWP?|T|PLT?|PLANTATION|TOWNSHIP)$", "", town.strip().upper())
+    return t[:14]
+
+
 def event_key(d: dict) -> tuple:
     # Same water/town/species/date/size = same stocking, even if the state
-    # later corrects the fish count. Corrections must not trigger re-alerts.
-    return (d["water"], d["town"], d["species"], d["date"], float(d["size_in"]))
+    # later corrects the fish count or the town spelling. Corrections must
+    # not trigger re-alerts.
+    return (d["water"].strip().upper(), town_key(d["town"]), d["species"], d["date"], float(d["size_in"]))
 
 
 def main() -> int:
