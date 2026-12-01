@@ -5,5 +5,14 @@
   "lakes_written": 6790,
   "lakes_with_acres": 5913,
   "lakes_with_max_depth": 1600,
-  "towns": 529
+  "towns": 529,
+  "town_polygons": 924,
+  "town_polygon_fields": [
+    "GlobalID",
+    "OBJECTID",
+    "Shape__Area",
+    "Shape__Length",
+    "TOWN",
+    "TOWN_UCASE"
+  ]
 }
