@@ -1,0 +1,52 @@
+{
+  "checked_utc": "2026-12-01T15:58:18Z",
+  "chosen_host": null,
+  "hosts": [
+    {
+      "host": "www1.maine.gov",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "run_date": null,
+      "pages": 47,
+      "bytes": 246269
+    },
+    {
+      "host": "www11.maine.gov",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "run_date": null,
+      "pages": 47,
+      "bytes": 246269
+    },
+    {
+      "host": "www3.maine.gov",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "run_date": null,
+      "pages": 47,
+      "bytes": 246269
+    },
+    {
+      "host": "www.maine.gov",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "run_date": null,
+      "pages": 47,
+      "bytes": 246269
+    },
+    {
+      "host": "maine.gov",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "run_date": null,
+      "pages": 47,
+      "bytes": 246269
+    }
+  ],
+  "result": "FAILED: no hostname returned a readable report"
+}
