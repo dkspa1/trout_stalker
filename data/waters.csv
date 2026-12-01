@@ -1,0 +1,901 @@
+water,town,county,water_kind,midas,dep_name,acres,max_depth_ft,elevation_ft,lat,lon,match,confidence,stockings_ytd,fish_ytd,fish_10in_plus_ytd,fish_per_acre_ytd,species,first_stocked,last_stocked
+ANDROSCOGGIN R,LISBON,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,2,500,500,,Brook Trout,2026-04-21,2026-05-09
+ANDROSCOGGIN R (LITTLE),AUBURN,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,9,24200,1400,,"Brook Trout, Brown Trout, Rainbow Trout",2026-04-22,2026-10-16
+ANDROSCOGGIN R (LITTLE),MECHANIC FALLS,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,9,13500,900,,"Brook Trout, Brown Trout, Rainbow Trout",2026-04-22,2026-10-16
+ANDROSCOGGIN R (LITTLE),MINOT,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,10,24715,1665,,"Brook Trout, Brown Trout, L.L. Salmon, Rainbow Trout",2026-04-22,2026-11-16
+AUBURN L,AUBURN,Androscoggin,lake/pond,3748,Auburn Lake,2277.3,,260,44.14479,-70.25331,name,high,2,2150,0,0.9,"L.L. Salmon, Lake Trout",2026-04-27,2026-05-15
+BARTLETT P,LIVERMORE,Androscoggin,lake/pond,3820,Bartlett Pond,27.5,,494,44.40118,-70.20521,name,high,4,1250,350,45.5,Brook Trout,2026-04-21,2026-11-23
+BASIN B,AUBURN,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,1,300,300,,Brook Trout,2026-04-21,2026-04-21
+BEAVER PARK P #2,LISBON,Androscoggin,lake/pond,3810,Beaver Park Pond 2,5.0,,165,44.02986,-70.13044,name,high,1,100,100,20.0,Brook Trout,2026-04-21,2026-04-21
+BEAVER PARK P #3,LISBON,Androscoggin,lake/pond,3811,Beaver Park Pond 3,1.4,,175,44.02836,-70.12717,name,high,2,300,100,214.3,Brook Trout,2026-04-21,2026-10-08
+BRETTUNS P,LIVERMORE,Androscoggin,lake/pond,3608,Brettuns Pond,166.5,,400,44.39265,-70.25027,name,high,5,1450,650,8.7,"Brook Trout, Brown Trout",2026-04-21,2026-11-20
+CRYSTAL (BEALS) P,TURNER,Androscoggin,lake/pond,3626,Crystal Pond,48.1,,328,44.2825,-70.26833,name,high,1,250,250,5.2,Brook Trout,2026-10-14,2026-10-14
+LITTLE R,LISBON,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,3,800,800,,"Brook Trout, Brown Trout",2026-04-21,2026-05-14
+LONG P,LIVERMORE,Androscoggin,lake/pond,3816,Long Pond,209.1,,473,44.43159,-70.20707,name,high,2,500,500,2.4,"Brook Trout, Brown Trout",2026-10-07,2026-10-14
+LOON (SPEAR) P,SABATTUS,Androscoggin,lake/pond,3806,Loon Pond,60.2,,348,44.10365,-70.05188,name,high,2,400,150,6.6,Brook Trout,2026-10-30,2026-10-30
+MEADOW B,DURHAM,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,1,200,200,,Brook Trout,2026-04-21,2026-04-21
+NEWELL B,DURHAM,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,2,300,300,,Brook Trout,2026-04-27,2026-05-12
+NEZINSCOT R,TURNER,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,3,1425,1425,,"Brook Trout, Brown Trout",2026-04-23,2026-10-07
+PETTINGILL PARK P,AUBURN,Androscoggin,lake/pond,3749,Pettingill Park Pond,0.9,,175,44.10691,-70.23454,name,high,1,200,200,222.2,Brook Trout,2026-05-15,2026-05-15
+PLEASANT P,TURNER,Androscoggin,lake/pond,3822,Pleasant Pond,191.2,,381,44.31892,-70.22548,name,high,3,550,550,2.9,"Brook Trout, L.L. Salmon",2026-04-23,2026-10-27
+RANGE P (LOWER),POLAND,Androscoggin,lake/pond,3760,Lower Range Pond,269.5,,305,44.04372,-70.36915,name,high,3,830,830,3.1,"Brook Trout, Brown Trout",2026-02-12,2026-10-20
+RANGE P (MIDDLE),POLAND,Androscoggin,lake/pond,3762,Middle Range Pond,738.5,,307,44.03992,-70.38057,name,high,4,1340,1340,1.8,"Brook Trout, Brown Trout, Rainbow Trout",2026-10-08,2026-11-04
+RANGE P (UPPER),POLAND,Androscoggin,lake/pond,3688,Upper Range Pond,356.9,,306,44.00529,-70.39888,name+closest-of-2,medium,4,860,860,2.4,"Brook Trout, Brown Trout, Rainbow Trout",2026-10-08,2026-11-04
+ROUND P,LIVERMORE,Androscoggin,lake/pond,3818,Round Pond,161.6,,474,44.43263,-70.21888,name,high,5,1200,600,7.4,"Brook Trout, Brown Trout",2026-04-21,2026-11-23
+ROYAL R,AUBURN,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,2,400,400,,Brook Trout,2026-04-14,2026-05-04
+STETSON B,LEWISTON,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,2,450,450,,"Brook Trout, Brown Trout",2026-04-21,2026-05-14
+THOMPSON L,POLAND,Androscoggin,lake/pond,3444,Thompson Lake,4418.6,,325,44.01894,-70.47888,name,high,1,750,0,0.2,L.L. Salmon,2026-04-27,2026-04-27
+TRIPP P,POLAND,Androscoggin,lake/pond,3758,Tripp Pond,735.3,,306,44.05167,-70.43333,name,high,2,450,450,0.6,Brown Trout,2026-11-05,2026-11-24
+WILSON P (LITTLE),TURNER,Androscoggin,lake/pond,3784,Little Wilson Pond,111.9,,294,44.20436,-70.28793,name,high,3,400,150,3.6,"Brook Trout, Brown Trout",2026-10-02,2026-10-22
+WORTHLEY P,POLAND,Androscoggin,lake/pond,3764,Worthley Pond,54.2,,308,44.01875,-70.34478,name,high,5,1215,465,22.4,"Brook Trout, Brown Trout",2026-04-14,2026-10-29
+ARNOLD BROOK L,PRESQUE ISLE,Aroostook,lake/pond,409,Arnold Brook Lake,362.8,12,456,46.65124,-68.02828,name,high,3,1900,1900,5.2,Brook Trout,2026-04-30,2026-11-16
+BLACK P,SAINT JOHN PLT,Aroostook,lake/pond,1622,Black Pond,22.4,6,1135,47.16847,-68.72602,name,high,1,400,0,17.9,Brook Trout,2026-11-03,2026-11-03
+CARRY L,LITTLETON,Aroostook,lake/pond,1050,Carry Lake,29.4,60,425,46.22,-67.86583,name,high,1,1500,0,51.0,Brook Trout,2026-09-24,2026-09-24
+CHURCH ON THE HILL P,HOULTON,Aroostook,lake/pond,9501,Church On The Hill Pond - Z72,0.4,,,46.11995,-67.81523,name,high,1,150,150,375.0,Brook Trout,2026-05-22,2026-05-22
+CONROY L,MONTICELLO,Aroostook,lake/pond,1018,Conroy Lake,25.5,108,451,46.28932,-67.87597,name,high,3,1025,1025,40.2,"Brook Trout, Splake",2026-04-29,2026-11-16
+CORBIN P,GRAND ISLE,Aroostook,lake/pond,1805,Corbin Pond - Z78,0.8,,825,47.26941,-68.17099,name,high,1,200,200,250.0,Brook Trout,2026-05-14,2026-05-14
+CROSS L,T16 R5 WELS,Aroostook,lake/pond,1674,Cross Lake,2470.0,46,578,47.11476,-68.32491,name,high,2,915,915,0.4,L.L. Salmon,2026-10-30,2026-11-23
+DAIGLE P,NEW CANADA,Aroostook,lake/pond,,,,,,,,UNMATCHED,,1,500,0,,Brook Trout,2026-10-07,2026-10-07
+DEEP L #1,LITTLETON,Aroostook,lake/pond,1052,Deep Lake,6.1,52,445,46.21179,-67.86497,word-overlap(0.50),low,1,600,0,98.4,Brook Trout,2026-10-07,2026-10-07
+DEERING L,WESTON,Aroostook,lake/pond,507,Deering Lake,506.4,49,465,45.76462,-67.85026,name,high,3,1095,795,2.2,"Brook Trout, L.L. Salmon",2026-04-28,2026-11-23
+DICKWOOD L,EAGLE LAKE,Aroostook,lake/pond,5816,Dickwood Lake,90.4,8,912,47.08528,-68.67492,name,high,1,1800,0,19.9,Brook Trout,2026-10-21,2026-10-21
+DREWS (MEDUXNEKEAG) L,LINNEUS,Aroostook,lake/pond,1736,Meduxnekeag Lake,1144.2,49,484,46.09559,-68.0305,alt-name,high,2,1100,1100,1.0,"Brown Trout, Splake",2026-10-06,2026-10-26
+DUREPO L,LIMESTONE,Aroostook,lake/pond,9768,Durepo Lake,59.2,,615,46.94628,-67.84812,name,high,4,2325,525,39.3,Brook Trout,2026-09-21,2026-11-16
+ECHO L,PRESQUE ISLE,Aroostook,lake/pond,1776,Echo Lake,84.0,9,519,46.6189,-68.00693,name,high,1,6000,0,71.4,Brook Trout,2026-09-23,2026-09-23
+FAULKNER L,WESTON,Aroostook,lake/pond,1064,Faulkner Lake,80.5,12,551,45.77118,-67.88976,name,high,1,200,200,2.5,Brook Trout,2026-10-14,2026-10-14
+FISH RIVER,FORT KENT,Aroostook,river/stream,,,,,,,,n/a (flowing water),,2,1750,1750,,"Brook Trout, L.L. Salmon",2026-09-22,2026-09-22
+FOX P,T17 R12 WELS,Aroostook,lake/pond,1472,Fox Pond,18.6,7,1268,47.16487,-69.28622,name,high,1,180,0,9.7,Brook Trout,2026-10-21,2026-10-21
+GLAZIER L,T18 R10 WELS,Aroostook,lake/pond,9789,Glazier Lake,778.4,118,559,47.22953,-69.00721,name,high,1,1037,0,1.3,Lake Trout,2026-05-26,2026-05-26
+GRAND L (EAST),ORIENT,Aroostook,lake/pond,1070,East Grand Lake,16805.1,127,434,45.73539,-67.8044,name,high,3,3575,475,0.2,"Brook Trout, L.L. Salmon",2026-05-19,2026-10-06
+GRAND L (EAST),WESTON,Aroostook,lake/pond,1070,East Grand Lake,16805.1,127,434,45.73539,-67.8044,name,high,3,3545,475,0.2,"Brook Trout, L.L. Salmon",2026-05-15,2026-10-20
+HALE P,MORO PLT,Aroostook,lake/pond,3652,Hale Pond,42.1,39,925,46.13737,-68.39964,name,high,1,700,0,16.6,Brook Trout,2026-09-30,2026-09-30
+HANNINGTON P,REED PLT,Aroostook,lake/pond,9619,Hannington Pond,1.9,,345,45.64669,-68.07423,name,high,1,300,300,157.9,Brook Trout,2026-04-28,2026-04-28
+HANSON BROOK L,MAPLETON,Aroostook,lake/pond,9767,Hanson Brook Lake,120.3,32,500,46.70625,-68.0607,name,high,1,2500,0,20.8,Brook Trout,2026-09-23,2026-09-23
+HODGDON DEADWATER,HODGDON,Aroostook,lake/pond,9503,Hodgdon Deadwater,,,420,46.04344,-67.87059,name,high,1,250,250,,Brown Trout,2026-10-06,2026-10-06
+ISLAND P,T14 R8 WELS,Aroostook,lake/pond,1586,Island Pond,49.4,18,792,46.88898,-68.73262,name,high,1,450,0,9.1,Brook Trout,2026-10-15,2026-10-15
+LIMESTONE STREAM,LIMESTONE,Aroostook,river/stream,,,,,,,,n/a (flowing water),,1,200,200,,Brook Trout,2026-07-02,2026-07-02
+LOGAN L,HOULTON,Aroostook,lake/pond,9777,Logan Lake,12.4,26,405,46.1852,-67.84914,name,high,1,250,250,20.2,Brook Trout,2026-04-29,2026-04-29
+LONG L,T17 R4 WELS,Aroostook,lake/pond,,,,,,,,UNMATCHED (town not found),,1,2800,0,,L.L. Salmon,2026-06-02,2026-06-02
+MADAWASKA L,T16 R4 WELS,Aroostook,lake/pond,1802,Madawaska Lake,1568.9,56,577,47.02538,-68.21792,name+only-one-in-county,medium,1,1650,1650,1.1,Brook Trout,2026-11-09,2026-11-09
+MANTLE L,PRESQUE ISLE,Aroostook,lake/pond,411,Mantle Lake,3.5,,540,46.67124,-68.00122,name,high,1,500,500,142.9,Brook Trout,2026-05-28,2026-05-28
+MATTAWAMKEAG L,T4 R3 WELS,Aroostook,lake/pond,1686,Mattawamkeag Lake,4068.8,47,430,45.97972,-68.16722,name,high,1,800,800,0.2,L.L. Salmon,2026-10-07,2026-10-07
+MATTAWAMKEAG R,HAYNESVILLE,Aroostook,river/stream,,,,,,,,n/a (flowing water),,1,1890,0,,Brook Trout,2026-05-14,2026-05-14
+MATTAWAMKEAG R (EAST BRANCH),FORKSTOWN TWP,Aroostook,river/stream,,,,,,,,n/a (flowing water),,1,1100,1100,,Brook Trout,2026-05-12,2026-05-12
+MATTAWAMKEAG R (EAST BRANCH),OAKFIELD,Aroostook,river/stream,,,,,,,,n/a (flowing water),,1,600,600,,Brook Trout,2026-05-06,2026-05-06
+MCNALLY P (UPPER),T11 R10 WELS,Aroostook,lake/pond,1930,Upper McNally Pond,112.7,16,1116,46.62861,-69.00963,name,high,1,1000,1000,8.9,Brook Trout,2026-05-18,2026-05-18
+MEDUXNEKEAG R (NORTH BRANCH),MONTICELLO,Aroostook,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-05-13,2026-05-13
+MEDUXNEKEAG R (NORTH BRANCH),TC R2 WELS,Aroostook,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-05-13,2026-05-13
+MICHAUD P,FORT KENT,Aroostook,lake/pond,1651,Michaud Pond ,1.1,,,47.23424,-68.65659,name,high,1,200,200,181.8,Brook Trout,2026-05-14,2026-05-14
+MOLUNKUS L,MOLUNKUS TWP,Aroostook,lake/pond,3038,Molunkus Lake,1108.4,38,355,45.66789,-68.31139,name,high,2,1200,1200,1.1,"Brook Trout, L.L. Salmon",2026-10-07,2026-10-07
+MONSON P,FORT FAIRFIELD,Aroostook,lake/pond,1820,Monson Pond,149.9,15,558,46.69586,-67.80357,name,high,2,2025,2025,13.5,Brook Trout,2026-04-29,2026-11-16
+MUD P,LINNEUS,Aroostook,lake/pond,1734,Mud Pond,21.7,39,658,46.03913,-68.00609,name,high,3,875,875,40.3,Brook Trout,2026-04-21,2026-11-13
+NICKERSON L,NEW LIMERICK,Aroostook,lake/pond,1036,Nickerson Lake,243.2,107,379,46.09992,-67.9257,name,high,4,2325,2325,9.6,"Brook Trout, Brown Trout",2026-04-21,2026-10-06
+NUMBER NINE L,T9 R3 WELS,Aroostook,lake/pond,1756,Number Nine Lake,99.3,9,1083,46.41642,-68.04749,name,high,1,500,0,5.0,Brook Trout,2026-10-30,2026-10-30
+PLEASANT L,ISLAND FALLS,Aroostook,lake/pond,1728,Pleasant Lake,1816.7,63,536,46.02499,-68.16256,name,high,8,5475,2425,3.0,"Brook Trout, L.L. Salmon",2026-04-28,2026-11-19
+RIDEOUT P,T19 R12 WELS,Aroostook,lake/pond,1474,Rideout Pond,4.9,69,970,47.29605,-69.29184,name,high,1,45,0,9.2,Brook Trout,2026-10-21,2026-10-21
+ROCK CRUSHER P,ISLAND FALLS,Aroostook,lake/pond,8514,Rock Crusher Pond,11.5,,455,46.03411,-68.29088,name,high,2,570,570,49.6,Brook Trout,2026-06-01,2026-10-16
+ROCKABEMA L,MORO PLT,Aroostook,lake/pond,3636,Rockabema Lake,393.2,40,668,46.18225,-68.37829,name,high,1,800,800,2.0,Brook Trout,2026-05-04,2026-05-04
+ROWE L,T11 R8 WELS,Aroostook,lake/pond,1964,Rowe Lake,370.4,40,959,46.62397,-68.81055,name,high,1,250,250,0.7,Brook Trout,2026-11-03,2026-11-03
+SAINT FROID L,WINTERVILLE PLT,Aroostook,lake/pond,1610,St Froid Lake,2339.0,114,581,46.96019,-68.61675,name,high,1,1037,0,0.4,Lake Trout,2026-05-26,2026-05-26
+SCOPAN L,SQUAPAN TWP,Aroostook,lake/pond,1654,Scopan Lake,4989.9,58,601,46.5352,-68.22782,name+only-one-in-county,medium,1,550,550,0.1,Splake,2026-10-26,2026-10-26
+SCOPAN L,T11 R4 WELS,Aroostook,lake/pond,1654,Scopan Lake,4989.9,58,601,46.56587,-68.3225,name,high,3,2500,2300,0.5,"Brook Trout, L.L. Salmon, Splake",2026-05-28,2026-10-26
+SCOPAN STREAM,MASARDIS,Aroostook,river/stream,,,,,,,,n/a (flowing water),,1,350,350,,L.L. Salmon,2026-09-22,2026-09-22
+SLY BROOK L (THIRD),NEW CANADA,Aroostook,lake/pond,1646,Third Sly Brook Lake,137.8,51,638,47.11414,-68.50461,name,high,1,150,0,1.1,L.L. Salmon,2026-06-10,2026-06-10
+SPAULDING L,OAKFIELD,Aroostook,lake/pond,1750,Spaulding Lake,116.2,38,577,46.10655,-68.10372,name,high,4,1345,465,11.6,Brook Trout,2026-05-14,2026-11-13
+STEWART P,HODGDON,Aroostook,lake/pond,1039,Stewart Pond,0.7,,0,46.04856,-67.88073,name,high,1,250,250,357.1,Brook Trout,2026-04-21,2026-04-21
+STILES P,DYER BROOK,Aroostook,lake/pond,9422,Stiles Pond,,,590,46.06976,-68.19063,name,high,2,400,250,,Brook Trout,2026-04-21,2026-09-21
+TIMONEY L,OAKFIELD,Aroostook,lake/pond,1748,Timoney Lake,55.4,42,615,46.12029,-68.08129,name,high,1,3000,0,54.2,Brook Trout,2026-09-24,2026-09-24
+TOGUE P,T15 R9 WELS,Aroostook,lake/pond,1530,Togue Pond,360.1,88,1194,46.93414,-68.89307,name+closest-of-2,medium,1,250,0,0.7,L.L. Salmon,2026-06-11,2026-06-11
+TRAFTON L,LIMESTONE,Aroostook,lake/pond,9779,Trafton Lake,100.6,,580,46.8853,-67.83842,name,high,2,2275,25,22.6,Brook Trout,2026-09-21,2026-11-16
+UGH L,T12 R14 WELS,Aroostook,lake/pond,1884,Ugh Lake,70.9,7,1300,46.73933,-69.55592,name,high,1,900,0,12.7,Brook Trout,2026-10-21,2026-10-21
+UMCOLCUS L,T7 R5 WELS,Aroostook,lake/pond,3080,Umcolcus Lake,723.2,17,882,46.28813,-68.43589,name,high,1,500,500,0.7,Brook Trout,2026-11-02,2026-11-02
+ADAMS P,BRIDGTON,Cumberland,lake/pond,3396,Adams Pond,43.4,,625,43.995,-70.71167,name,high,1,400,0,9.2,Brook Trout,2026-04-27,2026-04-27
+ALDEN'S P,GORHAM,Cumberland,lake/pond,515,Aldens Pond,0.9,,190,43.68253,-70.45357,name,high,1,200,200,222.2,Brook Trout,2026-04-29,2026-04-29
+BARKER P,SEBAGO,Cumberland,lake/pond,3136,Barker Pond,260.0,44,494,43.89436,-70.75546,name,high,1,150,150,0.6,Brown Trout,2026-10-21,2026-10-21
+BEAVER P,WESTBROOK,Cumberland,lake/pond,517,Beaver Pond,4.5,,75,43.6735,-70.36417,name,high,1,200,200,44.4,Brook Trout,2026-04-14,2026-04-14
+BRANDY B,NEW GLOUCESTER,Cumberland,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brook Trout,2026-04-02,2026-04-02
+CHAFFIN P,WINDHAM,Cumberland,lake/pond,3718,Chaffin Pond,13.3,,290,43.84848,-70.44335,name,high,4,815,315,61.3,Brook Trout,2026-04-14,2026-11-04
+CHANDLER B,NORTH YARMOUTH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,2,250,100,,"Brook Trout, Brown Trout",2026-04-14,2026-05-12
+CHANDLER B,POWNAL,Cumberland,river/stream,,,,,,,,n/a (flowing water),,2,700,400,,"Brook Trout, Brown Trout",2026-04-14,2026-05-12
+CHANDLER B (EAST BRANCH),POWNAL,Cumberland,river/stream,,,,,,,,n/a (flowing water),,1,500,500,,Brook Trout,2026-04-14,2026-04-14
+COFFEE P,CASCO,Cumberland,lake/pond,3390,Coffee Pond,105.5,,467,43.97679,-70.49841,name,high,1,300,300,2.8,Brook Trout,2026-11-24,2026-11-24
+COFFIN P,BRUNSWICK,Cumberland,lake/pond,541,Coffin Pond,3.5,13,45,43.89741,-69.95752,name+closest-of-2,low,3,400,400,114.3,Brook Trout,2026-04-27,2026-05-15
+COLD RAIN P,NAPLES,Cumberland,lake/pond,3376,Cold Rain Pond,36.2,,505,43.93061,-70.65758,name,high,3,900,400,24.9,Brook Trout,2026-05-20,2026-10-09
+COLLYER B,GRAY,Cumberland,river/stream,,,,,,,,n/a (flowing water),,3,2000,1200,,"Brook Trout, Brown Trout",2026-04-25,2026-05-07
+CRESCENT L,RAYMOND,Cumberland,lake/pond,3696,Crescent Lake,703.2,,278,43.97548,-70.45753,name+closest-of-2,low,1,200,200,0.3,L.L. Salmon,2026-11-06,2026-11-06
+CRYSTAL (ANONYMOUS) P,HARRISON,Cumberland,lake/pond,3452,Crystal Lake,446.3,,310,44.1261,-70.67237,name-pond/lake-swapped,low,2,325,250,0.7,"Brook Trout, L.L. Salmon",2026-04-27,2026-10-06
+CRYSTAL L (DRY P),GRAY,Cumberland,lake/pond,3708,Crystal Lake,185.0,,309,43.92939,-70.35812,name,high,5,825,825,4.5,"Brook Trout, Brown Trout, Rainbow Trout",2026-10-06,2026-11-30
+HIGHLAND L,BRIDGTON,Cumberland,lake/pond,3454,Highland Lake,1334.2,50,425,44.07986,-70.73835,name,high,1,600,600,0.4,Brown Trout,2026-10-23,2026-10-23
+HINKLEY P (LOWER),SOUTH PORTLAND,Cumberland,lake/pond,5639,Lower Hinkley Pond,2.3,,35,43.62709,-70.25528,name,high,2,250,50,108.7,Brook Trout,2026-10-29,2026-10-29
+HINKLEY P (UPPER),SOUTH PORTLAND,Cumberland,lake/pond,5637,Upper Hinkley Pond,2.3,,50,43.62487,-70.25721,name,high,2,250,50,108.7,Brook Trout,2026-10-29,2026-10-29
+ISLAND P,HARRISON,Cumberland,lake/pond,3448,Island Pond,115.2,46,448,44.1605,-70.64272,name,high,1,300,300,2.6,Brook Trout,2026-05-21,2026-05-21
+JORDAN R,RAYMOND,Cumberland,river/stream,,,,,,,,n/a (flowing water),,5,1300,1300,,Brook Trout,2026-04-04,2026-05-20
+LILY P,NEW GLOUCESTER,Cumberland,lake/pond,3702,Lily Pond,24.1,,295,43.9827,-70.31673,name,high,2,300,300,12.4,Rainbow Trout,2026-04-23,2026-04-23
+LITTLE R,GORHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,4,2100,700,,"Brook Trout, Brown Trout",2026-04-17,2026-05-04
+LITTLE R (NORTH BRANCH),GORHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,3,500,100,,"Brook Trout, Brown Trout",2026-04-17,2026-05-04
+LONG L,BRIDGTON,Cumberland,lake/pond,5780,Long Lake,5294.9,,268,44.03717,-70.65542,name,high,1,500,500,0.1,L.L. Salmon,2026-11-06,2026-11-06
+LONG L,HARRISON,Cumberland,lake/pond,5780,Long Lake,5294.9,,268,44.03717,-70.65542,name,high,2,2000,2000,0.4,"Brown Trout, L.L. Salmon",2026-11-05,2026-11-06
+LONG L,NAPLES,Cumberland,lake/pond,5780,Long Lake,5294.9,,268,44.03717,-70.65542,name,high,1,500,500,0.1,L.L. Salmon,2026-11-06,2026-11-06
+MILL B,WESTBROOK,Cumberland,river/stream,,,,,,,,n/a (flowing water),,3,550,300,,"Brook Trout, Brown Trout",2026-04-14,2026-05-05
+MOOSE P,BRIDGTON,Cumberland,lake/pond,3134,Moose Pond,1696.6,70,418,44.0417,-70.79599,name,high,1,650,0,0.4,L.L. Salmon,2026-04-27,2026-04-27
+MUDDY R,NAPLES,Cumberland,river/stream,,,,,,,,n/a (flowing water),,3,750,750,,Brook Trout,2026-04-21,2026-06-10
+NONESUCH R,SCARBOROUGH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,1,450,0,,Brown Trout,2026-05-01,2026-05-01
+NORTHWEST R,SEBAGO,Cumberland,river/stream,,,,,,,,n/a (flowing water),,2,200,200,,Brook Trout,2026-04-21,2026-05-21
+NUBBLE P,RAYMOND,Cumberland,lake/pond,3692,Nubble Pond,21.3,,335,43.95358,-70.47582,name,high,2,125,125,5.9,Brook Trout,2026-05-21,2026-10-09
+OTTER P #2,STANDISH,Cumberland,lake/pond,3404,Otter Pond 2,11.7,,242,43.76141,-70.50844,name,high,4,940,140,80.3,Brook Trout,2026-04-16,2026-10-29
+OTTER P #4,STANDISH,Cumberland,lake/pond,9689,Otter Pond 4,6.5,,241,43.76334,-70.50537,name,high,5,595,195,91.5,Brook Trout,2026-01-29,2026-10-29
+PANTHER P,RAYMOND,Cumberland,lake/pond,3694,Panther Pond,1417.3,,277,43.92818,-70.46476,name,high,1,450,450,0.3,L.L. Salmon,2026-11-06,2026-11-06
+PARKER P,CASCO,Cumberland,lake/pond,3388,Parker Pond,166.8,,426,43.99458,-70.51591,name,high,1,200,200,1.2,Brook Trout,2026-10-14,2026-10-14
+PEABODY P,SEBAGO,Cumberland,lake/pond,3374,Peabody Pond,740.0,,480,43.94489,-70.68783,name,high,1,350,0,0.5,L.L. Salmon,2026-04-27,2026-04-27
+PETTINGILL P,WINDHAM,Cumberland,lake/pond,3716,Pettingill Pond,42.9,,295,43.85485,-70.44637,name,high,1,80,80,1.9,Brown Trout,2026-10-23,2026-10-23
+PINELAND P,NEW GLOUCESTER,Cumberland,lake/pond,3713,Pineland Pond,0.6,,315,43.90224,-70.25321,name,high,2,350,150,583.3,Brook Trout,2026-04-16,2026-05-02
+PISCATAQUA R,CUMBERLAND,Cumberland,river/stream,,,,,,,,n/a (flowing water),,2,400,150,,"Brook Trout, Brown Trout",2026-04-14,2026-05-01
+PISCATAQUA R,FALMOUTH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,2,1050,150,,"Brook Trout, Brown Trout",2026-04-14,2026-05-01
+PLEASANT R,WINDHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,5,2450,1200,,"Brook Trout, Brown Trout",2026-04-14,2026-10-15
+PRESUMPSCOT R,WESTBROOK,Cumberland,river/stream,,,,,,,,n/a (flowing water),,1,400,0,,Brown Trout,2026-05-01,2026-05-01
+PRESUMPSCOT R,WINDHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,20,4990,3090,,"Brook Trout, Brown Trout, L.L. Salmon",2026-04-02,2026-11-24
+ROYAL R,NEW GLOUCESTER,Cumberland,river/stream,,,,,,,,n/a (flowing water),,4,850,700,,"Brook Trout, Brown Trout",2026-04-14,2026-05-14
+ROYAL R,NORTH YARMOUTH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,1,300,0,,Brown Trout,2026-05-12,2026-05-12
+ROYAL R,YARMOUTH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,4,1175,575,,"Brook Trout, Brown Trout",2026-04-14,2026-10-22
+SABBATHDAY L,NEW GLOUCESTER,Cumberland,lake/pond,3700,Sabbathday Lake,342.3,,299,43.97799,-70.35426,name,high,4,1265,1265,3.7,"Brook Trout, Brown Trout",2026-04-14,2026-11-04
+SACO R,BALDWIN,Cumberland,river/stream,,,,,,,,n/a (flowing water),,1,300,300,,Brown Trout,2026-10-13,2026-10-13
+SACO R,STANDISH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,3,700,700,,"Brook Trout, Brown Trout",2026-04-28,2026-10-13
+SEBAGO L,RAYMOND,Cumberland,lake/pond,5786,Sebago Lake,30536.1,314,267,43.86447,-70.57209,name,high,1,1500,0,0.0,L.L. Salmon,2026-04-27,2026-04-27
+SEBAGO L (LITTLE),WINDHAM,Cumberland,lake/pond,3714,Little Sebago Lake,2008.9,52,285,43.87212,-70.41867,name,high,3,1750,1750,0.9,"Brown Trout, Rainbow Trout",2026-10-23,2026-11-30
+SONGO R,CASCO,Cumberland,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brook Trout,2026-04-04,2026-04-04
+STEVENS B,BRIDGTON,Cumberland,river/stream,,,,,,,,n/a (flowing water),,3,1850,800,,"Brook Trout, Brown Trout",2026-04-21,2026-05-18
+STEVENS B,NEW GLOUCESTER,Cumberland,river/stream,,,,,,,,n/a (flowing water),,3,500,500,,Brook Trout,2026-04-09,2026-05-15
+THOMAS P,CASCO,Cumberland,lake/pond,3392,Thomas Pond,532.8,,279,43.92058,-70.50654,name,high,2,315,315,0.6,Brook Trout,2026-10-06,2026-10-29
+TRICKEY P,NAPLES,Cumberland,lake/pond,3382,Tricky Pond,315.3,,369,43.94036,-70.60763,name,high,5,1800,1700,5.7,"Brook Trout, L.L. Salmon, Splake",2026-04-14,2026-11-24
+WILDLIFE PARK P,GRAY,Cumberland,lake/pond,,,,,,,,UNMATCHED,,1,25,25,,Brook Trout,2026-10-28,2026-10-28
+WILLETT B,BRIDGTON,Cumberland,river/stream,,,,,,,,n/a (flowing water),,1,400,0,,Brown Trout,2026-04-29,2026-04-29
+WOOD P,BRIDGTON,Cumberland,lake/pond,3456,Woods Pond,462.3,,454,44.0334,-70.73598,name,high,1,650,650,1.4,Brown Trout,2026-10-23,2026-10-23
+BARNARD P,EUSTIS,Franklin,lake/pond,2352,Barnard Pond,19.7,,1407,45.21645,-70.54863,name,high,1,1250,0,63.5,Brook Trout,2026-10-13,2026-10-13
+BEAL (TROUT) P,MADRID,Franklin,lake/pond,2320,Beal Pond,29.9,17,1330,44.90318,-70.40954,name,high,1,1600,0,53.5,Brook Trout,2026-10-01,2026-10-01
+BEAVER P,TOWNSHIP D,Franklin,lake/pond,3588,Beaver Pond,20.4,19,1971,44.81242,-70.68808,name,high,2,2125,225,104.2,Brook Trout,2026-09-30,2026-09-30
+BLANCHARD P,ALDER STREAM TWP,Franklin,lake/pond,5056,Blanchard Pond,6.6,,1350,45.27073,-70.59755,name,high,1,350,0,53.0,Brook Trout,2026-10-28,2026-10-28
+BOUNDARY P,BEATTIE TWP,Franklin,lake/pond,5070,Boundary Pond,66.2,,1983,45.56478,-70.67825,name,high,1,700,700,10.6,Brook Trout,2026-05-28,2026-05-28
+BUG EYE P,CHAIN OF PONDS TWP,Franklin,lake/pond,9921,Bugeye Pond,8.6,10,1289,45.30946,-70.61012,name,medium,1,200,0,23.3,Brook Trout,2026-05-08,2026-05-08
+CARIBOU BOG,CHAIN OF PONDS TWP,Franklin,lake/pond,9919,Caribou Bog,6.8,6,1330,45.37386,-70.72873,name,high,1,150,0,22.1,Brook Trout,2026-05-08,2026-05-08
+CARRABASSETT R,CARRABASSET VALLEY,Franklin,river/stream,,,,,,,,n/a (flowing water),,1,250,0,,Brook Trout,2026-04-15,2026-04-15
+CARRABASSETT R,KINGFIELD,Franklin,river/stream,,,,,,,,n/a (flowing water),,7,1400,750,,"Brook Trout, Rainbow Trout",2026-04-15,2026-10-14
+CHAIN OF PONDS,CHAIN OF PONDS TWP,Franklin,lake/pond,5064,Natanis Pond,704.9,106,1276,45.34908,-70.68248,name,medium,2,2225,725,3.2,Brook Trout,2026-05-08,2026-10-08
+CLEARWATER P,INDUSTRY,Franklin,lake/pond,5190,Clearwater Lake,795.6,129,561,44.72901,-70.08804,name,high,5,2830,1530,3.6,"Brook Trout, L.L. Salmon",2026-04-27,2026-11-06
+CROWELL P,NEW SHARON,Franklin,lake/pond,5200,Crowell Pond,200.7,10,325,44.59029,-70.03978,name,high,2,1275,1275,6.4,Brook Trout,2026-10-09,2026-11-10
+DEAD R (NORTH BRANCH),ALDER STREAM TWP,Franklin,river/stream,,,,,,,,n/a (flowing water),,2,1500,750,,Brook Trout,2026-05-08,2026-05-26
+DEAD R (SOUTH BRANCH),COPLIN PLT,Franklin,river/stream,,,,,,,,n/a (flowing water),,2,400,200,,Brook Trout,2026-04-15,2026-05-18
+DEAD R (SOUTH BRANCH),DALLAS PLT,Franklin,river/stream,,,,,,,,n/a (flowing water),,3,1200,800,,Brook Trout,2026-04-15,2026-09-30
+DEAD R (SOUTH BRANCH),LANG TWP,Franklin,river/stream,,,,,,,,n/a (flowing water),,2,400,200,,Brook Trout,2026-04-15,2026-05-18
+DODGE P,RANGELEY,Franklin,lake/pond,3528,Dodge Pond,213.5,,1523,44.98039,-70.70516,name,high,1,750,0,3.5,Brook Trout,2026-05-06,2026-05-06
+DUTTON (SHILOH) P,KINGFIELD,Franklin,lake/pond,9905,Dutton Pond,18.6,39,1298,45.01257,-70.20744,name,high,1,1200,0,64.5,Brook Trout,2026-10-26,2026-10-26
+EDDY P,SANDY RIVER PLT,Franklin,lake/pond,3546,Eddy Pond,13.5,22,2620,44.91866,-70.52544,name,high,1,400,0,29.6,Brook Trout,2026-10-28,2026-10-28
+EGYPT P,CHESTERVILLE,Franklin,lake/pond,5218,Egypt Pond,70.6,50,487,44.51899,-70.04917,name,high,1,300,0,4.2,Brook Trout,2026-04-27,2026-04-27
+FLAGSTAFF L,EUSTIS,Franklin,lake/pond,38,Flagstaff Lake,17367.4,48,1146,45.20082,-70.30665,name,high,2,1150,150,0.1,L.L. Salmon,2026-05-26,2026-10-08
+GREENBUSH P,JIM POND TWP,Franklin,lake/pond,2346,Greenbush Pond,24.3,,1185,45.24911,-70.52104,name,high,1,75,75,3.1,Brook Trout,2026-10-08,2026-10-08
+GRINDSTONE P,KINGFIELD,Franklin,lake/pond,32,Grindstone Pond,7.8,30,1301,45.00305,-70.20459,name,high,2,700,200,89.7,Brook Trout,2026-05-28,2026-10-14
+GULL P,DALLAS PLT,Franklin,lake/pond,3532,Gull Pond,282.6,,1590,44.98911,-70.62774,name,high,1,900,0,3.2,Brook Trout,2026-05-29,2026-05-29
+HALEY B,RANGELEY,Franklin,river/stream,,,,,,,,n/a (flowing water),,2,300,0,,Brook Trout,2026-05-06,2026-05-18
+HALEY P,RANGELEY,Franklin,lake/pond,3534,Haley Pond,164.3,,1524,44.96917,-70.63389,name,high,2,1120,520,6.8,Brook Trout,2026-05-06,2026-11-10
+HARVEY P,MADRID,Franklin,lake/pond,3570,Harvey Pond,9.8,8,984,44.85516,-70.50269,name,high,2,350,150,35.7,Brook Trout,2026-05-06,2026-09-28
+HILLS P,PERKINS TWP,Franklin,lake/pond,3686,Hiills Pond,22.6,31,1191,44.66843,-70.35117,name,high,2,2500,300,110.6,Brook Trout,2026-05-20,2026-09-29
+HURRICANE P,KIBBY TWP,Franklin,lake/pond,5046,Hurricane Pond,19.7,11,2054,45.36196,-70.50371,name,high,1,1000,0,50.8,Brook Trout,2026-10-19,2026-10-19
+INDIAN P (BIG),LOWELLTOWN TWP,Franklin,lake/pond,5076,Oqim Pond,84.9,14,1437,45.54334,-70.60827,word-overlap(1.00),low,1,1950,0,23.0,Brook Trout,2026-10-19,2026-10-19
+JIM P (BIG),JIM POND TWP,Franklin,lake/pond,5054,Jim Pond,348.8,,1230,45.26455,-70.50572,name,high,1,550,0,1.6,Brook Trout,2026-05-29,2026-05-29
+JIM P (LITTLE),JIM POND TWP,Franklin,lake/pond,5090,Little Jim Pond,77.0,,1732,45.28544,-70.45816,name,high,1,1000,0,13.0,Brook Trout,2026-10-08,2026-10-08
+LEDGE P,SANDY RIVER PLT,Franklin,lake/pond,3554,Ledge Pond,4.1,24,2930,44.91343,-70.53794,name,high,1,250,0,61.0,Brook Trout,2026-10-28,2026-10-28
+LONG COVE P,PHILLIPS,Franklin,lake/pond,2338,Long Cove Pond,10.1,7,765,44.86664,-70.3858,name,high,1,100,0,9.9,Brook Trout,2026-04-22,2026-04-22
+LONG P,TOWNSHIP E,Franklin,lake/pond,3582,Long Pond,271.3,,2328,44.84325,-70.67396,name+closest-of-2,medium,1,3000,0,11.1,Brook Trout,2026-10-28,2026-10-28
+LOON L,DALLAS PLT,Franklin,lake/pond,2384,Loon Lake,171.2,50,1713,45.02556,-70.64583,name,high,3,3950,350,23.1,"Brook Trout, L.L. Salmon",2026-05-12,2026-09-24
+LUFKIN P,PHILLIPS,Franklin,lake/pond,2330,Lufkin Pond,44.4,28,913,44.84022,-70.46313,name,high,2,375,375,8.4,"Brown Trout, Splake",2026-10-15,2026-10-21
+MIDWAY P,SANDY RIVER PLT,Franklin,lake/pond,3544,Midway Pond,7.4,29,2705,44.93122,-70.54184,name,high,1,350,0,47.3,Brook Trout,2026-10-28,2026-10-28
+MOUNT BLUE P,AVON,Franklin,lake/pond,2344,Mount Blue Pond,142.5,38,1173,44.765,-70.33556,name,high,2,1000,1000,7.0,"Brown Trout, Splake",2026-10-13,2026-10-21
+MOXIE P,TOWNSHIP D,Franklin,lake/pond,3585,Moxie Pond,,19,2328,44.84544,-70.68578,name,high,1,200,0,,Brook Trout,2026-10-28,2026-10-28
+MT BLUE HIGH SCHOOL P,FARMINGTON,Franklin,lake/pond,,,,,,,,UNMATCHED,,1,50,50,,Brook Trout,2026-06-02,2026-06-02
+MUD POND,TOWNSHIP 6 NORTH OF,Franklin,lake/pond,2340,Mud Pond,8.3,9,1140,44.84462,-70.48757,name,high,1,450,0,54.2,Brook Trout,2026-05-26,2026-05-26
+MUDDY B,INDUSTRY,Franklin,river/stream,,,,,,,,n/a (flowing water),,4,200,150,,Brook Trout,2026-04-21,2026-06-18
+NORCROSS P,CHESTERVILLE,Franklin,lake/pond,5214,Norcross Pond,112.7,24,361,44.514,-70.09128,name,high,3,925,925,8.2,"Brook Trout, Brown Trout",2026-10-07,2026-11-10
+OTTER P,CHAIN OF PONDS TWP,Franklin,lake/pond,3338,Otter Pond,25.3,,1375,45.36683,-70.75166,name,high,1,135,0,5.3,Brook Trout,2026-05-12,2026-05-12
+PINNACLE P,KINGFIELD,Franklin,lake/pond,30,Pinnacle Pond,3.6,42,595,44.9657,-70.17242,name,high,1,150,0,41.7,Brook Trout,2026-04-22,2026-04-22
+PORTER L,STRONG,Franklin,lake/pond,12,Porter Lake,524.0,,637,44.81168,-70.1504,name,high,4,2975,1875,5.7,"Brook Trout, L.L. Salmon",2026-04-27,2026-11-06
+QUIMBY P,RANGELEY,Franklin,lake/pond,3526,Quimby Pond,157.3,,1682,44.98878,-70.74196,name,high,1,180,0,1.1,Brook Trout,2026-05-12,2026-05-12
+RANGELEY GUIDES P,RANGELEY,Franklin,lake/pond,3306,Rangeley Fish Game Pd,0.5,,1560,44.96168,-70.77707,word-overlap(0.50),low,3,250,175,500.0,Brook Trout,2026-05-06,2026-06-25
+RANGELEY L,RANGELEY,Franklin,lake/pond,3300,Rangeley Lake,6301.8,148,1518,44.9456,-70.69904,name,high,2,1900,0,0.3,"Brook Trout, L.L. Salmon",2026-05-18,2026-05-18
+ROCK P,SANDY RIVER PLT,Franklin,lake/pond,3542,Rock Pond,4.9,15,2720,44.93619,-70.53791,name,high,1,500,0,102.0,Brook Trout,2026-10-28,2026-10-28
+ROUND P,RANGELEY,Franklin,lake/pond,3524,Round Pond,134.5,,1545,44.99808,-70.71802,name+closest-of-2,medium,1,400,0,3.0,Brook Trout,2026-05-06,2026-05-06
+ROUND P,TOWNSHIP E,Franklin,lake/pond,3584,Round Pond,43.0,8,2379,44.83372,-70.67201,name,high,1,1600,0,37.2,Brook Trout,2026-10-28,2026-10-28
+SADDLEBACK L,DALLAS PLT,Franklin,lake/pond,3536,Saddleback Lake,335.5,14,1747,44.97028,-70.56065,name,high,1,1000,1000,3.0,Brook Trout,2026-05-26,2026-05-26
+SANDY R,FARMINGTON,Franklin,river/stream,,,,,,,,n/a (flowing water),,7,5325,2350,,"Brook Trout, Brown Trout",2026-04-23,2026-10-14
+SANDY R,MADRID,Franklin,river/stream,,,,,,,,n/a (flowing water),,4,505,50,,Brook Trout,2026-04-15,2026-10-14
+SANDY R,NEW SHARON,Franklin,river/stream,,,,,,,,n/a (flowing water),,6,1540,350,,"Brook Trout, Brown Trout",2026-04-23,2026-10-14
+SANDY R,PHILLIPS,Franklin,river/stream,,,,,,,,n/a (flowing water),,4,825,50,,Brook Trout,2026-04-15,2026-10-14
+SANDY R,STRONG,Franklin,river/stream,,,,,,,,n/a (flowing water),,4,875,100,,Brook Trout,2026-04-23,2026-10-14
+SANDY RIVER P (MIDDLE),SANDY RIVER PLT,Franklin,lake/pond,3566,Middle Sandy River Pond,102.7,58,1702,44.89734,-70.55528,name,high,2,900,300,8.8,Brook Trout,2026-05-06,2026-10-20
+SOUTH (PINE TREE) P,SANDY RIVER PLT,Franklin,lake/pond,3560,South Pond,15.7,29,2174,44.86784,-70.55739,name,high,1,600,0,38.2,Brook Trout,2026-10-28,2026-10-28
+SPENCER P,TOWNSHIP D,Franklin,lake/pond,3586,Spencer Pond,15.0,30,2160,44.82185,-70.68823,name,high,1,800,0,53.3,Brook Trout,2026-10-28,2026-10-28
+STETSON P,PHILLIPS,Franklin,lake/pond,2332,Stetson Pond,15.0,36,1140,44.84845,-70.47722,name,high,1,800,0,53.3,Brook Trout,2026-10-28,2026-10-28
+SWIFT RIVER P,TOWNSHIP E,Franklin,lake/pond,3576,Swift River Pond,9.7,21,2216,44.84126,-70.59245,name,high,1,450,0,46.4,Brook Trout,2026-10-28,2026-10-28
+TEA P,JIM POND TWP,Franklin,lake/pond,2350,Tea Pond,90.2,,1312,45.23287,-70.52609,name,high,2,1100,1000,12.2,"Brook Trout, L.L. Salmon",2026-05-28,2026-05-28
+TEA P (LITTLE),JIM POND TWP,Franklin,lake/pond,2348,Little Tea Pond,2.5,,1450,45.23863,-70.53981,name,high,1,300,0,120.0,Brook Trout,2026-06-16,2026-06-16
+TEMPLE STREAM,FARMINGTON,Franklin,river/stream,,,,,,,,n/a (flowing water),,3,517,200,,Brook Trout,2026-04-23,2026-05-27
+TEMPLE STREAM,TEMPLE,Franklin,river/stream,,,,,,,,n/a (flowing water),,3,834,300,,Brook Trout,2026-04-23,2026-05-27
+THE HORNS P,WYMAN TWP,Franklin,lake/pond,8601,The Horns Pond,3.3,23,3130,45.14468,-70.33151,name,high,1,300,0,90.9,Brook Trout,2026-06-23,2026-06-23
+TOOTHAKER P,PHILLIPS,Franklin,lake/pond,2336,Toothaker Pond,22.7,20,794,44.86877,-70.39656,name,high,4,750,250,33.0,Brook Trout,2026-04-22,2026-10-20
+TUMBLEDOWN P,TOWNSHIP 6 NORTH OF,Franklin,lake/pond,3512,Tumbledown Pond,8.0,22,2660,44.74982,-70.54244,name,high,1,450,0,56.2,Brook Trout,2026-10-28,2026-10-28
+VARNUM P,WILTON,Franklin,lake/pond,3680,Varnum Pond,330.5,75,756,44.6527,-70.24481,name,high,2,1100,0,3.3,"Brook Trout, L.L. Salmon",2026-05-18,2026-05-18
+VILES P (LITTLE),JIM POND TWP,Franklin,lake/pond,8687,Little Viles Pond,2.9,,1395,45.28216,-70.54093,name,high,1,400,0,137.9,Brook Trout,2026-06-16,2026-06-16
+WEBB L,WELD,Franklin,lake/pond,3672,Webb Lake,2193.9,42,678,44.69476,-70.44609,name,high,5,2750,2750,1.3,"Brook Trout, Brown Trout, L.L. Salmon",2026-10-01,2026-11-20
+WEBB R,CARTHAGE,Franklin,river/stream,,,,,,,,n/a (flowing water),,3,1400,1100,,Brook Trout,2026-05-15,2026-05-26
+WILSON P,WILTON,Franklin,lake/pond,3682,Wilson Pond,568.4,88,570,44.59625,-70.24803,name,high,3,2800,1500,4.9,"Brook Trout, L.L. Salmon",2026-05-20,2026-10-07
+WILSON STREAM,WILTON,Franklin,river/stream,,,,,,,,n/a (flowing water),,3,1150,700,,Brook Trout,2026-04-21,2026-06-02
+ANDERSON P,T10 SD,Hancock,lake/pond,4426,Anderson Pond,12.3,,213,44.64755,-68.05932,name,high,1,250,0,20.3,Brook Trout,2026-10-27,2026-10-27
+BEECH HILL P,OTIS,Hancock,lake/pond,4352,Beech Hill Pond,1422.0,104,199,44.68997,-68.46014,name,high,1,350,0,0.2,L.L. Salmon,2026-05-07,2026-05-07
+BIRCH HARBOR P,WINTER HARBOR,Hancock,lake/pond,4468,Birch Harbor Pond,18.8,36,95,44.39167,-68.06278,name,high,1,175,0,9.3,Brook Trout,2026-10-21,2026-10-21
+BRANCH L,ELLSWORTH,Hancock,lake/pond,4328,Branch Lake,2941.6,124,238,44.59488,-68.55945,name,high,1,800,0,0.3,L.L. Salmon,2026-05-08,2026-05-08
+BRANCH P (UPPER MIDDLE),AURORA,Hancock,lake/pond,4492,Upper Middle Branch Pd,440.0,55,340,44.89762,-68.22501,name,high,1,25,25,0.1,L.L. Salmon,2026-10-08,2026-10-08
+BREAKNECK P (LOWER),BAR HARBOR,Hancock,lake/pond,9655,Lower Breakneck Pond,,21,250,44.38981,-68.25647,name,high,1,125,0,,Brook Trout,2026-11-04,2026-11-04
+BREAKNECK P (UPPER),BAR HARBOR,Hancock,lake/pond,9657,Upper Breakneck Pond,29.8,12,250,44.38615,-68.25564,name,high,1,125,0,4.2,Brook Trout,2026-11-04,2026-11-04
+BUBBLE P,BAR HARBOR,Hancock,lake/pond,4452,Bubble Pond,33.0,39,331,44.345,-68.23909,name,high,3,825,50,25.0,Brook Trout,2026-05-15,2026-10-22
+BURNT LAND L,T35 MD,Hancock,lake/pond,4792,Burnt Land Lake,82.2,40,344,45.02019,-68.03621,name,high,1,450,450,5.5,Splake,2026-05-19,2026-05-19
+CRAIG P,ORLAND,Hancock,lake/pond,4332,Craig Pond,228.8,67,215,44.58318,-68.66739,name,high,3,1250,100,5.5,"Brook Trout, L.L. Salmon",2026-05-08,2026-11-04
+CRYSTAL P,T40 MD,Hancock,lake/pond,4778,Crystal Pond,20.9,29,371,45.03092,-68.19184,name,high,1,650,0,31.1,Brook Trout,2026-10-16,2026-10-16
+DONNELL P,T9 SD,Hancock,lake/pond,4412,Donnell Pond,1138.4,119,120,44.59727,-68.15092,name+only-one-in-county,medium,1,450,0,0.4,L.L. Salmon,2026-05-07,2026-05-07
+DUCK L,OQITON TWP,Hancock,lake/pond,4746,Duck Lake,1153.8,88,518,45.15222,-68.09833,name,high,2,2400,0,2.1,"Brook Trout, L.L. Salmon",2026-05-27,2026-10-06
+DUCKTAIL P,AMHERST,Hancock,lake/pond,4552,Ducktail Pond,24.1,,504,44.85928,-68.39458,name,high,1,260,0,10.8,Brook Trout,2026-10-27,2026-10-27
+EAGLE L,BAR HARBOR,Hancock,lake/pond,4606,Eagle Lake,465.9,110,277,44.36278,-68.25056,name,high,2,3050,0,6.5,"Brook Trout, L.L. Salmon",2026-05-11,2026-10-21
+ECHO L,MOUNT DESERT,Hancock,lake/pond,4624,Echo Lake,236.2,61,84,44.32889,-68.3375,name,high,2,850,0,3.6,"Brook Trout, L.L. Salmon",2026-05-11,2026-10-21
+FLANDERS P,SULLIVAN,Hancock,lake/pond,4388,Flanders Pond,534.8,,122,44.54606,-68.13459,name,high,2,1350,1350,2.5,"Brown Trout, Rainbow Trout",2026-10-22,2026-10-28
+FOX P,T10 SD,Hancock,lake/pond,4438,Fox Pond,72.6,29,201,44.6259,-68.11222,name,high,2,925,125,12.7,"Brook Trout, Brown Trout",2026-10-28,2026-10-28
+GREAT P,GREAT POND,Hancock,lake/pond,4604,Great Pond,647.0,34,288,44.96214,-68.30085,name,high,1,375,375,0.6,Brown Trout,2026-10-28,2026-10-28
+GREEN L,ELLSWORTH,Hancock,lake/pond,4294,Green Lake,3132.7,170,160,44.64786,-68.49527,name,high,2,1850,0,0.6,"L.L. Salmon, Lake Trout",2026-05-08,2026-05-12
+HADLOCK P (LOWER),MOUNT DESERT,Hancock,lake/pond,4610,Lower Hadlock Pond,37.1,40,189,44.3104,-68.28941,name,high,3,700,100,18.9,Brook Trout,2026-10-22,2026-11-20
+HADLOCK P (UPPER),MOUNT DESERT,Hancock,lake/pond,4612,Upper Hadlock Pond,37.9,37,229,44.32156,-68.28735,name,high,2,675,75,17.8,Brook Trout,2026-10-22,2026-10-22
+HALFMOON P,BAR HARBOR,Hancock,lake/pond,463,Halfmoon Pond,1.0,20,250,44.39067,-68.25155,name,high,1,100,0,100.0,Brook Trout,2026-11-04,2026-11-04
+HANCOCK P,BUCKSPORT,Hancock,lake/pond,4318,Hancock Pond,62.0,25,100,44.62538,-68.70405,name,high,1,100,100,1.6,Brown Trout,2026-10-26,2026-10-26
+HEART P,ORLAND,Hancock,lake/pond,4338,Heart Pond,73.1,66,175,44.56809,-68.6622,name,high,1,225,225,3.1,Splake,2026-04-18,2026-04-18
+HOPKINS P,MARIAVILLE,Hancock,lake/pond,4538,Hopkins Pond,429.0,65,368,44.79,-68.45199,name,high,2,650,600,1.5,"Brook Trout, L.L. Salmon",2026-05-07,2026-10-26
+JACOB BUCK P,BUCKSPORT,Hancock,lake/pond,4322,Jacob Buck Pond,182.1,52,205,44.64599,-68.74464,name,high,3,475,475,2.6,"Brook Trout, L.L. Salmon, Splake",2026-05-20,2026-10-29
+JONES P,GOULDSBORO,Hancock,lake/pond,4466,Jones Pond,473.2,48,51,44.45573,-68.08051,name,high,2,1250,1250,2.6,"Brown Trout, Rainbow Trout",2026-10-15,2026-10-20
+JORDAN P,MOUNT DESERT,Hancock,lake/pond,4608,Jordan Pond,186.4,150,273,44.33269,-68.25522,name,high,1,25,0,0.1,L.L. Salmon,2026-05-11,2026-05-11
+KING P,GREAT POND,Hancock,lake/pond,4600,King Pond,146.7,21,365,44.94027,-68.25971,name,high,1,200,200,1.4,Brown Trout,2026-10-28,2026-10-28
+LAKE WOOD,BAR HARBOR,Hancock,lake/pond,435,Lake Wood,16.8,11,145,44.40784,-68.2685,name,high,1,600,0,35.7,Brook Trout,2026-11-04,2026-11-04
+LEAD MTN P (LO & MD),T28 MD,Hancock,lake/pond,,,,,,,,UNMATCHED,,1,300,300,,Brown Trout,2026-10-27,2026-10-27
+LEAD MTN P (UPPER),T28 MD,Hancock,lake/pond,4482,Upper Lead Mtn Pond,977.0,40,354,44.85222,-68.14028,name,high,2,625,625,0.6,"Brown Trout, L.L. Salmon",2026-10-27,2026-10-29
+LILY P,DEER ISLE,Hancock,lake/pond,5550,Lily Pond,31.6,21,87,44.22999,-68.66762,name,high,2,650,50,20.6,"Brook Trout, Brown Trout",2026-10-15,2026-10-20
+LITTLE P,FRANKLIN,Hancock,lake/pond,4402,Little Pond,35.2,,238,44.57628,-68.17006,name,high,1,350,0,9.9,Brook Trout,2026-10-27,2026-10-27
+LONG (GREAT) P,MOUNT DESERT,Hancock,lake/pond,447,Long Pond,33.8,5,10,44.29939,-68.25699,name+closest-of-2,low,1,500,500,14.8,Brook Trout,2026-10-27,2026-10-27
+LONG (GREAT) P,SOUTHWEST HARBOR,Hancock,lake/pond,4622,Long Pond,936.8,112,61,44.3272,-68.36167,name,high,1,225,0,0.2,L.L. Salmon,2026-05-11,2026-05-11
+LONG P,GREAT POND,Hancock,lake/pond,4598,Long Pond,265.2,36,390,44.91823,-68.26814,name,high,1,550,0,2.1,Brook Trout,2026-05-20,2026-05-20
+LONG P,SULLIVAN,Hancock,lake/pond,4390,Long Pond,58.6,56,243,44.53387,-68.17007,name,high,1,400,0,6.8,Brook Trout,2026-10-27,2026-10-27
+LONG P,T10 SD,Hancock,lake/pond,4430,Long Pond,218.3,28,178,44.60009,-68.0177,name,high,1,400,400,1.8,Brook Trout,2026-10-28,2026-10-28
+LONG P (LITTLE),T10 SD,Hancock,lake/pond,4424,Little Long Pond,59.8,,235,44.63796,-68.07755,name,high,1,250,0,4.2,Brook Trout,2026-10-27,2026-10-27
+LOON P,T40 MD,Hancock,lake/pond,453,Loon Pond,10.8,36,363,45.03764,-68.19902,name,high,2,305,25,28.2,Brook Trout,2026-10-16,2026-11-20
+LOVEJOY P,T34 MD,Hancock,lake/pond,4506,Lovejoy Pond,28.8,22,385,44.95661,-68.12653,name,high,2,875,75,30.4,Brook Trout,2026-10-19,2026-10-19
+MOLASSES P,EASTBROOK,Hancock,lake/pond,4448,Molasses Pond,1279.6,47,210,44.67804,-68.21611,name,high,2,350,350,0.3,"Brown Trout, L.L. Salmon",2026-10-08,2026-10-22
+NICATOUS L,T40 MD,Hancock,lake/pond,4766,Nicatous Lake,5211.6,42,351,45.08623,-68.14393,name,high,3,2710,2710,0.5,"L.L. Salmon, Splake",2026-05-27,2026-11-06
+ORLAND R,ORLAND,Hancock,river/stream,,,,,,,,n/a (flowing water),,2,550,150,,Brook Trout,2026-05-15,2026-10-22
+OXHEAD P (MIDDLE),T40 MD,Hancock,lake/pond,4770,Middle Oxhead Pond,42.9,8,359,45.08551,-68.23567,name,high,3,375,375,8.7,Brook Trout,2026-10-13,2026-11-13
+OXHEAD P (UPPER),T40 MD,Hancock,lake/pond,5808,Upper Oxhead Pond,72.6,10,451,45.08224,-68.25437,name,high,1,450,0,6.2,Brook Trout,2026-10-01,2026-10-01
+PARTRIDGE P,AMHERST,Hancock,lake/pond,4556,Partridge Pond,28.5,22,581,44.8605,-68.40384,name,high,1,550,0,19.3,Brook Trout,2026-10-27,2026-10-27
+PATTEN P (LOWER),SURRY,Hancock,lake/pond,4344,Lower Patten Pond,849.1,87,135,44.54291,-68.5435,name,high,2,350,150,0.4,"Brown Trout, L.L. Salmon",2026-05-08,2026-10-22
+PHILLIPS (LUCERNE) L,DEDHAM,Hancock,lake/pond,4300,Phillips Lake,858.7,98,228,44.6932,-68.60335,name,high,2,1000,700,1.2,"Brook Trout, L.L. Salmon",2026-05-08,2026-10-26
+PICKEREL P,T32 MD,Hancock,lake/pond,4587,Pickerel Pond,11.7,24,253,44.97328,-68.45465,name,high,3,1350,1350,115.4,Brook Trout,2026-05-18,2026-11-12
+QUARRY P,SULLIVAN,Hancock,lake/pond,8421,Quarry Pond,2.9,,150,44.54503,-68.23231,name+closest-of-2,low,1,150,0,51.7,Brook Trout,2026-10-21,2026-10-21
+RAINBOW P,T10 SD,Hancock,lake/pond,4436,Rainbow Pond,16.4,15,334,44.60366,-68.09898,name,high,1,600,0,36.6,Brook Trout,2026-10-27,2026-10-27
+ROUND P,MOUNT DESERT,Hancock,lake/pond,4620,Round Pond,36.3,19,73,44.35362,-68.37786,name,high,1,100,100,2.8,Brook Trout,2026-10-27,2026-10-27
+SALMON P,T10 SD,Hancock,lake/pond,4422,Salmon Pond,6.4,35,295,44.63289,-68.08491,name,high,1,300,0,46.9,Brook Trout,2026-10-27,2026-10-27
+SEAL COVE P,TREMONT,Hancock,lake/pond,4630,Seal Cove Pond,254.7,44,40,44.30221,-68.39703,name,high,1,200,200,0.8,Brown Trout,2026-10-15,2026-10-15
+SELMORE (KILLMAN) P,OQITON TWP,Hancock,lake/pond,4738,Selmore Pond,19.4,25,495,45.19649,-68.04625,name,high,1,300,0,15.5,Brook Trout,2026-10-06,2026-10-06
+SIDE PISTOL L,T3 ND,Hancock,lake/pond,4752,Side Pistol Lake,123.3,26,428,45.18553,-68.16802,name+only-one-in-county,medium,1,400,0,3.2,Brook Trout,2026-05-27,2026-05-27
+SIMMONS P,HANCOCK,Hancock,lake/pond,4374,Simmons Pond,12.9,27,185,44.55805,-68.38784,name,high,1,250,0,19.4,Brook Trout,2026-11-04,2026-11-04
+SPRING L,T3 ND,Hancock,lake/pond,4758,Spring Lake,452.7,50,333,45.21231,-68.21096,name+only-one-in-county,medium,2,1000,0,2.2,"Brook Trout, L.L. Salmon",2026-05-11,2026-10-01
+SPRING RIVER L,T10 SD,Hancock,lake/pond,4432,Spring River Lake,663.9,31,187,44.62106,-68.05072,name,high,2,1400,1400,2.1,"Brook Trout, Brown Trout",2026-10-14,2026-10-14
+SPRINGY P (LOWER),OTIS,Hancock,lake/pond,4540,Lower Springy Pond,124.3,44,277,44.75618,-68.48961,name,high,1,300,300,2.4,Brook Trout,2026-10-23,2026-10-23
+TILDEN P,T10 SD,Hancock,lake/pond,4418,Tilden Pond,37.6,35,227,44.63508,-68.07191,name,high,1,1250,0,33.2,Brook Trout,2026-10-27,2026-10-27
+TITCOMB P,T32 MD,Hancock,lake/pond,4582,Titcomb Pond,30.7,27,276,44.93225,-68.43901,name,high,1,350,350,11.4,Brook Trout,2026-05-11,2026-05-11
+TODDY P,ORLAND,Hancock,lake/pond,4340,Toddy Pond,2408.5,122,165,44.52878,-68.62093,name,high,1,400,0,0.2,L.L. Salmon,2026-05-08,2026-05-08
+TODDY P,SURRY,Hancock,lake/pond,4340,Toddy Pond,2408.5,122,165,44.52878,-68.62093,name,high,2,2000,2000,0.8,"Brown Trout, Splake",2026-05-18,2026-10-08
+TROUT P,T40 MD,Hancock,lake/pond,4772,Trout Pond,5.2,39,345,45.05921,-68.22715,name,high,1,280,0,53.8,Brook Trout,2026-10-16,2026-10-16
+TUNK L,T10 SD,Hancock,lake/pond,4434,Tunk Lake,2070.8,222,208,44.58576,-68.0712,name,high,2,900,0,0.4,"Brook Trout, L.L. Salmon",2026-05-07,2026-05-07
+WALKER P,BROOKSVILLE,Hancock,lake/pond,4640,Walker Pond,692.6,47,23,44.33095,-68.69411,name,high,2,1200,1200,1.7,"Brook Trout, Brown Trout",2026-10-16,2026-10-16
+WEST L,T3 ND,Hancock,lake/pond,503,West Lake Basin,1389.0,70,400,45.10881,-68.21361,name+only-one-in-county,medium,4,1600,1100,1.2,"Brook Trout, L.L. Salmon",2026-04-23,2026-10-07
+WILLIAMS P,T28 MD,Hancock,lake/pond,4486,Williams Pond,25.6,22,425,44.91385,-68.15016,name,high,1,250,250,9.8,Brook Trout,2026-10-29,2026-10-29
+WITCH HOLE P,BAR HARBOR,Hancock,lake/pond,4458,Witch Hole Pond,23.8,33,185,44.39995,-68.24311,name,high,2,675,75,28.4,Brook Trout,2026-11-04,2026-11-04
+YOUNGS P,OTIS,Hancock,lake/pond,4360,Youngs Pond,15.4,27,260,44.71663,-68.44747,name,high,1,250,0,16.2,Brook Trout,2026-10-21,2026-10-21
+BELGRADE STREAM,BELGRADE,Kennebec,river/stream,,,,,,,,n/a (flowing water),,3,750,400,,Brook Trout,2026-04-15,2026-06-02
+CHINA L,CHINA,Kennebec,lake/pond,5448,China Lake,3938.9,92,196,44.43025,-69.54731,name,high,3,1650,1450,0.4,"Brook Trout, Brown Trout",2026-04-27,2026-11-06
+CHINA L,VASSALBORO,Kennebec,lake/pond,5448,China Lake,3938.9,92,196,44.43025,-69.54731,name,high,1,250,0,0.1,Brook Trout,2026-04-27,2026-04-27
+COBBOSSEECONTEE L,MANCHESTER,Kennebec,lake/pond,5236,Cobbosseecontee Lake,5540.5,100,166,44.2694,-69.92963,name,high,1,900,900,0.2,Brown Trout,2026-10-15,2026-10-15
+COBBOSSEECONTEE L,MONMOUTH,Kennebec,lake/pond,5236,Cobbosseecontee Lake,5540.5,100,166,44.2694,-69.92963,name,high,2,1600,1600,0.3,Brown Trout,2026-10-14,2026-10-15
+COBBOSSEECONTEE STREAM,GARDINER,Kennebec,river/stream,,,,,,,,n/a (flowing water),,1,1000,0,,Brook Trout,2026-04-23,2026-04-23
+COCHNEWAGON P,MONMOUTH,Kennebec,lake/pond,3814,Cochnewagon Pond,394.2,,270,44.2314,-70.04436,name,high,3,1035,1035,2.6,"Brook Trout, Brown Trout",2026-10-13,2026-11-12
+ECHO L (CROTCHED P),FAYETTE,Kennebec,lake/pond,5814,Echo Lake,1108.9,117,318,44.43977,-70.02181,name+closest-of-3,medium,4,1600,600,1.4,"Brook Trout, L.L. Salmon, Splake",2026-04-16,2026-11-03
+FLYING P,VIENNA,Kennebec,lake/pond,5182,Flying Pond,402.9,80,345,44.52148,-69.99264,name,high,4,825,625,2.0,"Brook Trout, Brown Trout, L.L. Salmon",2026-04-16,2026-10-30
+GOULD P,SIDNEY,Kennebec,lake/pond,5290,Gould Pond,22.8,,270,44.3986,-69.82684,name,high,2,200,200,8.8,Rainbow Trout,2026-04-23,2026-04-23
+GREAT P,BELGRADE,Kennebec,lake/pond,5274,Great Pond,8509.3,,248,44.53329,-69.84094,name+closest-of-2,medium,3,3500,3500,0.4,Brown Trout,2026-10-27,2026-11-18
+JAMIES (JIMMIE) P,MANCHESTER,Kennebec,lake/pond,5302,Jamies Pond,98.7,,173,44.28067,-69.85796,name,high,4,800,800,8.1,"Brook Trout, Splake",2026-04-15,2026-10-21
+JUG STREAM,MONMOUTH,Kennebec,river/stream,,,,,,,,n/a (flowing water),,1,75,75,,Brook Trout,2026-10-14,2026-10-14
+KIMBALL P,VIENNA,Kennebec,lake/pond,5330,Kimball Pond,56.0,,905,44.57718,-69.98791,name,high,1,800,0,14.3,Brook Trout,2026-10-09,2026-10-09
+LITCHFIELD SPORTSMAN CLUB P,LITCHFIELD,Kennebec,lake/pond,5247,Litchfield Sports Pond,0.9,,315,44.16483,-69.94372,word-overlap(0.50),low,2,200,200,222.2,Brook Trout,2026-04-15,2026-05-12
+LONG P,BELGRADE,Kennebec,lake/pond,5272,Long Pond,2556.8,105,238,44.50556,-69.91417,name,high,2,500,0,0.2,Brook Trout,2026-04-16,2026-06-02
+LONG P,ROME,Kennebec,lake/pond,5272,Long Pond,2556.8,105,238,44.50556,-69.91417,name,high,2,4000,4000,1.6,Rainbow Trout,2026-10-29,2026-10-29
+MARANACOOK L,WINTHROP,Kennebec,lake/pond,5312,Maranacook Lake,1844.4,127,211,44.34114,-69.95035,name,high,3,950,600,0.5,"Brook Trout, Brown Trout, L.L. Salmon",2026-05-19,2026-11-02
+MCGRATH P,OAKLAND,Kennebec,lake/pond,5348,McGrath Pond,468.7,,277,44.55569,-69.76613,name,high,1,400,400,0.9,Brook Trout,2026-10-23,2026-10-23
+MESSALONSKEE L,OAKLAND,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,5,1400,400,0.4,"Brook Trout, Splake",2026-04-16,2026-06-07
+MESSALONSKEE L,SIDNEY,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,1,2000,2000,0.5,Brown Trout,2026-10-20,2026-10-20
+MESSALONSKEE STREAM,OAKLAND,Kennebec,river/stream,,,,,,,,n/a (flowing water),,4,1450,150,,Brook Trout,2026-04-16,2026-06-02
+MESSALONSKEE STREAM,WATERVILLE,Kennebec,river/stream,,,,,,,,n/a (flowing water),,2,800,0,,Brook Trout,2026-04-16,2026-05-14
+MINNEHONK L,MOUNT VERNON,Kennebec,lake/pond,5812,Minnehonk Lake,84.6,,329,44.49559,-69.98922,name,high,5,1035,785,12.2,"Brook Trout, Splake",2026-04-16,2026-11-12
+MONMOUTH SPORTSMAN CLUB P,MONMOUTH,Kennebec,lake/pond,3821,Monmouth Fish Game Pd,1.6,,310,44.25355,-70.06276,word-overlap(1.00),low,1,200,200,125.0,Brook Trout,2026-04-21,2026-04-21
+NARROWS P (LOWER),WINTHROP,Kennebec,lake/pond,103,Lower Narrows Pond,222.9,,172,44.29045,-69.95224,name,high,2,400,400,1.8,Brook Trout,2026-04-15,2026-11-03
+NARROWS P (UPPER),WINTHROP,Kennebec,lake/pond,98,Upper Narrows Pond,239.0,,172,44.30613,-69.94469,name,high,3,1000,600,4.2,"Brook Trout, L.L. Salmon",2026-04-21,2026-10-27
+PARKER P,MOUNT VERNON,Kennebec,lake/pond,5186,Parker Pond,1524.0,,358,44.49422,-70.0315,name,high,2,800,800,0.5,"Brook Trout, L.L. Salmon",2026-10-06,2026-10-27
+SALMON L (ELLIS P),BELGRADE,Kennebec,lake/pond,5352,Salmon Pond,693.1,,277,44.52753,-69.77965,name-pond/lake-swapped,low,3,1200,900,1.7,"Brook Trout, Brown Trout",2026-04-24,2026-10-23
+SAM ASSOCIATION P (LOWER SMALL),AUGUSTA,Kennebec,lake/pond,,,,,,,,UNMATCHED,,4,550,50,,Brook Trout,2026-05-18,2026-10-09
+SAM ASSOCIATION P (UPPER BIG),AUGUSTA,Kennebec,lake/pond,,,,,,,,UNMATCHED,,4,550,100,,Brook Trout,2026-05-18,2026-10-09
+SAND P (TACOMA LKS),MONMOUTH,Kennebec,lake/pond,5238,Sand Pond,278.6,,176,44.18094,-69.96976,name,high,3,800,800,2.9,"Brook Trout, Brown Trout",2026-04-22,2026-10-14
+SAVADE P,WINDSOR,Kennebec,lake/pond,5442,Savade Pond,61.7,,222,44.31868,-69.53506,name,high,1,300,300,4.9,Brook Trout,2026-11-11,2026-11-11
+SEBASTICOOK R,CLINTON,Kennebec,river/stream,,,,,,,,n/a (flowing water),,1,250,0,,Brook Trout,2026-04-30,2026-04-30
+SILVER L,SIDNEY,Kennebec,lake/pond,5294,Silver Lake,34.4,,267,44.39363,-69.82455,name,high,3,125,125,3.6,"Brown Trout, Rainbow Trout",2026-10-20,2026-10-30
+SPECTACLE P,VASSALBORO,Kennebec,lake/pond,5410,Spectacle Pond,149.6,,209,44.37258,-69.67251,name,high,2,650,150,4.3,"Brook Trout, Brown Trout",2026-05-18,2026-10-27
+THREEMILE P,CHINA,Kennebec,lake/pond,5416,Threemile Pond,1174.2,,180,44.36669,-69.60456,name,high,2,850,850,0.7,"Brook Trout, Brown Trout",2026-10-23,2026-10-23
+TOGUS P,AUGUSTA,Kennebec,lake/pond,9931,Togus Pond,674.4,49,181,44.32444,-69.65812,name,high,4,1350,950,2.0,"Brook Trout, Brown Trout",2026-04-21,2026-10-16
+TOGUS VA HOSPITAL,AUGUSTA,Kennebec,unknown,9932,Togus VA Pond,1.6,,155,44.28128,-69.70274,word-overlap(0.67),low,1,300,0,187.5,Brook Trout,2026-04-23,2026-04-23
+TYLER P,MANCHESTER,Kennebec,lake/pond,5298,Tyler Pond,25.1,,261,44.385,-69.82444,name,high,1,110,110,4.4,Brook Trout,2026-05-22,2026-05-22
+WAYNE F&G CLUB P,WINTHROP,Kennebec,several waters,,,,,,,,n/a (report lists several waters together),,1,200,200,,Brook Trout,2026-05-12,2026-05-12
+WILSON STREAM,MONMOUTH,Kennebec,river/stream,,,,,,,,n/a (flowing water),,1,300,300,,Brook Trout,2026-04-22,2026-04-22
+WOODBURY P,LITCHFIELD,Kennebec,lake/pond,5240,Woodbury Pond (Purgatory Pond),513.1,,175,44.19881,-69.95182,name,high,3,750,750,1.5,"Brook Trout, Brown Trout",2026-04-22,2026-10-14
+ALFORD L,HOPE,Knox,lake/pond,4798,Alford Lake,584.9,77,267,44.23704,-69.215,name,high,4,1400,450,2.4,"Brook Trout, Brown Trout, L.L. Salmon",2026-04-24,2026-11-05
+BOOTH QUARRY P,VINALHAVEN,Knox,lake/pond,7939,Booth Quarry,2.1,,45,44.05251,-68.80555,name,high,1,250,0,119.0,Brook Trout,2026-05-01,2026-05-01
+CHICKAWAUKIE P,ROCKLAND,Knox,lake/pond,4822,Chickawaukie Pond,354.4,33,123,44.1404,-69.1137,name,high,3,1100,500,3.1,Brook Trout,2026-04-24,2026-11-05
+CRYSTAL P,WASHINGTON,Knox,lake/pond,4900,Crystal Pond,98.8,28,377,44.29152,-69.39513,name,high,4,750,500,7.6,"Brook Trout, Brown Trout",2026-11-10,2026-11-17
+GOOSE R,CAMDEN,Knox,river/stream,,,,,,,,n/a (flowing water),,1,200,0,,Brook Trout,2026-04-24,2026-04-24
+HOBBS P,HOPE,Knox,lake/pond,4806,Hobbs Pond,266.4,20,355,44.24911,-69.16708,name,high,1,200,200,0.8,Brook Trout,2026-11-03,2026-11-03
+HOSMER P,CAMDEN,Knox,lake/pond,4808,Hosmer Pond,54.5,16,212,44.21436,-69.12824,name,high,4,750,500,13.8,"Brook Trout, Brown Trout",2026-04-24,2026-11-17
+LAWSON QUARRY P,VINALHAVEN,Knox,lake/pond,9973,Lawson Quarry Pond,1.2,,75,44.0568,-68.83633,name+closest-of-2,medium,1,250,0,208.3,Brook Trout,2026-05-01,2026-05-01
+LONG P (TURNERS L),ISLE AU HAUT,Knox,lake/pond,5562,Long Pond,63.2,59,16,44.03833,-68.61194,name,high,1,1000,0,15.8,Brook Trout,2026-10-20,2026-10-20
+MACES P,ROCKPORT,Knox,lake/pond,4820,Maces Pond,29.8,10,253,44.16783,-69.1216,name,high,3,650,350,21.8,Brook Trout,2026-11-03,2026-11-17
+MEGUNTICOOK R,CAMDEN,Knox,river/stream,,,,,,,,n/a (flowing water),,4,850,450,,"Brook Trout, Rainbow Trout",2026-05-19,2026-11-12
+ROCKY P,ROCKPORT,Knox,lake/pond,4816,Rocky Pond,10.6,15,250,44.17685,-69.12934,name,high,2,325,75,30.7,Brook Trout,2026-11-12,2026-11-12
+SAINT GEORGE R,APPLETON,Knox,river/stream,,,,,,,,n/a (flowing water),,4,1450,250,,Brook Trout,2026-04-16,2026-11-13
+SAINT GEORGE R,UNION,Knox,river/stream,,,,,,,,n/a (flowing water),,8,2450,1350,,"Brook Trout, Brown Trout",2026-04-22,2026-11-18
+SAINT GEORGE R,WARREN,Knox,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brown Trout,2026-05-13,2026-05-13
+SENNEBEC P,APPLETON,Knox,lake/pond,5682,Sennebec Pond,537.4,57,87,44.25318,-69.26523,name,high,1,250,250,0.5,Brook Trout,2026-10-20,2026-10-20
+SEVEN TREE P,UNION,Knox,lake/pond,5686,Seven Tree Pond,527.9,45,34,44.19009,-69.27737,name,high,1,350,350,0.7,Brook Trout,2026-11-05,2026-11-05
+TOLMAN P,ROCKPORT,Knox,lake/pond,4823,Tolman Pond,35.6,,175,44.17443,-69.14913,name,high,1,200,200,5.6,Brook Trout,2026-11-12,2026-11-12
+ADAMS P,BOOTHBAY,Lincoln,lake/pond,5366,Adams Pond,78.3,22,37,43.89222,-69.63167,name,high,1,250,250,3.2,Brook Trout,2026-04-09,2026-04-09
+BISCAY P,BREMEN,Lincoln,lake/pond,5710,Biscay Pond,381.5,62,77,44.00317,-69.47887,name,high,3,1250,750,3.3,"Brook Trout, Brown Trout",2026-11-05,2026-11-17
+DAMARISCOTTA L,JEFFERSON,Lincoln,lake/pond,5400,Damariscotta Lake,4665.6,116,54,44.14111,-69.48539,name,high,3,1600,1000,0.3,"Brown Trout, Lake Trout",2026-05-01,2026-11-18
+KALERS P,WALDOBORO,Lincoln,lake/pond,5700,Kalers Pond,88.8,15,126,44.10929,-69.42242,name,high,2,450,450,5.1,"Brook Trout, Brown Trout",2026-11-04,2026-11-04
+KNICKERBOCKER P,BOOTHBAY,Lincoln,lake/pond,5368,Knickerbocker Ponds,109.2,32,12,43.88222,-69.64944,name,high,3,700,500,6.4,"Brook Trout, Rainbow Trout",2026-04-30,2026-10-15
+LITTLE P,DAMARISCOTTA,Lincoln,lake/pond,5706,Little Pond,82.6,44,109,44.04116,-69.47314,name,high,1,500,0,6.1,Brook Trout,2026-04-29,2026-04-29
+MCCURDY P,BREMEN,Lincoln,lake/pond,5712,McCurdy Pond,194.4,41,77,44.01184,-69.45247,name,high,1,250,250,1.3,Brown Trout,2026-11-05,2026-11-05
+MEDOMAK P (LITTLE),WALDOBORO,Lincoln,lake/pond,5694,Little Medomak Pond,76.7,28,228,44.18989,-69.34213,name,high,3,400,200,5.2,"Brook Trout, Brown Trout",2026-05-11,2026-11-10
+MEDOMAK R,WALDOBORO,Lincoln,river/stream,,,,,,,,n/a (flowing water),,8,4400,1100,,"Brook Trout, Brown Trout",2026-04-16,2026-11-17
+MONTSWEAG B,WISCASSET,Lincoln,river/stream,,,,,,,,n/a (flowing water),,1,400,0,,Brook Trout,2026-04-30,2026-04-30
+PEMAQUID P,DAMARISCOTTA,Lincoln,lake/pond,5704,Pemaquid Pond,1560.3,61,77,44.05976,-69.45299,name,high,2,950,950,0.6,"Brook Trout, Brown Trout",2026-10-15,2026-11-04
+PEMAQUID P,NOBLEBORO,Lincoln,lake/pond,5704,Pemaquid Pond,1560.3,61,77,44.05976,-69.45299,name,high,1,200,200,0.1,Brook Trout,2026-11-04,2026-11-04
+PEMAQUID R,BRISTOL,Lincoln,river/stream,,,,,,,,n/a (flowing water),,5,1300,500,,"Brook Trout, Brown Trout",2026-04-22,2026-11-02
+PETERS (GROSS) P,WALDOBORO,Lincoln,lake/pond,5714,Peter's Pond,11.9,59,95,44.0574,-69.39195,name,high,2,250,50,21.0,"Brook Trout, Brown Trout",2026-05-29,2026-11-09
+PINKHAM P,ALNA,Lincoln,lake/pond,5402,Pinkham Pond,21.8,14,214,44.10866,-69.66456,name,high,1,200,200,9.2,Brook Trout,2026-11-02,2026-11-02
+POLY CLARK B,WISCASSET,Lincoln,river/stream,,,,,,,,n/a (flowing water),,1,100,0,,Brook Trout,2026-04-30,2026-04-30
+ROSS P,BRISTOL,Lincoln,lake/pond,4858,Ross Pond,16.1,23,121,43.92205,-69.49368,name,high,3,750,200,46.6,Brook Trout,2026-05-14,2026-11-10
+THOMPSON'S ICE P,SOUTH BRISTOL,Lincoln,lake/pond,9623,Thompson's Ice Pond ,0.3,,,43.87929,-69.55979,name,high,3,400,50,1333.3,Brook Trout,2026-05-14,2026-11-10
+UPPER P,BRISTOL,Lincoln,lake/pond,5362,Upper Pond,10.3,30,115,43.98797,-69.5146,name,high,1,100,0,9.7,Brook Trout,2026-05-29,2026-05-29
+WALDOBORO QUARRY P,WALDOBORO,Lincoln,lake/pond,,,,,,,,UNMATCHED,,1,200,0,,Brook Trout,2026-05-11,2026-05-11
+WILEY P,BOOTHBAY,Lincoln,lake/pond,5374,Wiley Pond,23.0,25,79,43.90148,-69.63692,name,high,3,950,100,41.3,Brook Trout,2026-04-15,2026-10-15
+ANASAGUNTICOOK L,CANTON,Oxford,lake/pond,3604,Lake Anasagunticook,597.9,54,402,44.42564,-70.32386,name,high,2,525,525,0.9,Brown Trout,2026-10-07,2026-11-11
+ANDROSCOGGIN R,BETHEL,Oxford,river/stream,,,,,,,,n/a (flowing water),,6,2675,2675,,"Brook Trout, Brown Trout, Rainbow Trout",2026-05-13,2026-09-30
+ANDROSCOGGIN R,GILEAD,Oxford,river/stream,,,,,,,,n/a (flowing water),,6,2425,2425,,"Brook Trout, Brown Trout, Rainbow Trout",2026-05-13,2026-09-30
+ANDROSCOGGIN R,HANOVER,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,3000,3000,,"Brook Trout, Brown Trout",2026-05-15,2026-05-27
+ANDROSCOGGIN R,MEXICO,Oxford,river/stream,,,,,,,,n/a (flowing water),,4,995,995,,"Brook Trout, Brown Trout, L.L. Salmon, Rainbow Trout",2026-05-08,2026-11-06
+ANDROSCOGGIN R,RUMFORD,Oxford,river/stream,,,,,,,,n/a (flowing water),,3,925,925,,"Brook Trout, Brown Trout, Rainbow Trout",2026-05-08,2026-10-05
+ANDROSCOGGIN R (LITTLE),GREENWOOD,Oxford,river/stream,,,,,,,,n/a (flowing water),,5,22772,440,,"Brook Trout, Brown Trout",2026-04-17,2026-06-08
+ANDROSCOGGIN R (LITTLE),OXFORD,Oxford,river/stream,,,,,,,,n/a (flowing water),,11,13415,715,,"Brook Trout, Brown Trout, L.L. Salmon, Rainbow Trout",2026-04-22,2026-11-16
+ANDROSCOGGIN R (LITTLE),PARIS,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,300,0,,Brown Trout,2026-05-04,2026-05-04
+ANDROSCOGGIN R (LITTLE),WEST PARIS,Oxford,river/stream,,,,,,,,n/a (flowing water),,5,12676,660,,"Brook Trout, Brown Trout",2026-04-17,2026-06-08
+AUNT HANNAH B,DIXFIELD,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,200,100,,Brook Trout,2026-04-21,2026-05-15
+AZISCOHOS P,MAGALLOWAY PLT,Oxford,lake/pond,3106,Aziscohos Pond,14.8,32,2045,44.89621,-70.9909,name,high,1,500,0,33.8,Brook Trout,2026-10-28,2026-10-28
+B POND,UPTON,Oxford,lake/pond,3276,B Pond,357.4,110,1389,44.74333,-70.95965,name,high,1,350,0,1.0,L.L. Salmon,2026-05-12,2026-05-12
+BACK P (5 KEZARS),STONEHAM,Oxford,lake/pond,3199,Back Pond Kezar,184.9,,572,44.20992,-70.81385,word-overlap(0.67),low,1,200,200,1.1,Brook Trout,2026-05-12,2026-05-12
+BEAR P,WATERFORD,Oxford,lake/pond,3420,Bear Pond,250.4,72,376,44.1531,-70.71785,name,high,3,650,600,2.6,"Brook Trout, L.L. Salmon, Splake",2026-04-27,2026-10-22
+BEAVER P (LITTLE),MAGALLOWAY PLT,Oxford,lake/pond,3312,Little Beaver Pond,47.7,51,1490,44.90184,-70.95499,name,high,1,1500,0,31.4,Brook Trout,2026-10-28,2026-10-28
+BICKFORD P,PORTER,Oxford,lake/pond,3158,Bickford Pond,214.2,69,462,43.83867,-70.97184,name,high,3,365,365,1.7,"Brook Trout, Brown Trout",2026-10-21,2026-11-10
+BRADLEY P,LOVELL,Oxford,lake/pond,3220,Bradley Pond,34.7,29,509,44.23516,-70.86155,name,high,1,35,35,1.0,Brown Trout,2026-10-23,2026-10-23
+BROKEN BRIDGE P,ALBANY TWP,Oxford,lake/pond,3264,Broken Bridge Pond,20.0,25,794,44.3111,-70.81744,name,high,1,300,0,15.0,Brook Trout,2026-10-07,2026-10-07
+BRYANT P,WOODSTOCK,Oxford,lake/pond,3464,Bryant Pond,276.2,63,695,44.37626,-70.65032,name,high,4,1225,1125,4.4,"Brook Trout, L.L. Salmon, Splake",2026-04-27,2026-09-30
+BUNGANOCK B,HARTFORD,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,500,0,,Brown Trout,2026-05-12,2026-05-12
+BURNT MEADOW P,BROWNFIELD,Oxford,lake/pond,5572,Burnt Meadow Pond,64.8,45,374,43.9262,-70.88816,name,high,2,250,250,3.9,"Brook Trout, Brown Trout",2026-10-23,2026-10-28
+CHAPMAN P,PORTER,Oxford,lake/pond,3168,Chapman Pond,11.1,12,515,43.83798,-70.90629,name,high,1,150,0,13.5,Brook Trout,2026-04-27,2026-04-27
+CLAYS P,FRYEBURG,Oxford,lake/pond,5566,Clays Pond,24.0,21,420,43.98234,-70.95398,name,high,3,425,425,17.7,"Brook Trout, Brown Trout",2026-05-11,2026-11-24
+CLAYS P OUTLET,FRYEBURG,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-05-11,2026-05-11
+CLEMONS P (BIG),HIRAM,Oxford,lake/pond,3174,Big Clemons Pond,81.4,44,401,43.8767,-70.87944,name,high,1,150,150,1.8,Brook Trout,2026-10-23,2026-10-23
+CLEMONS P (LITTLE),HIRAM,Oxford,lake/pond,3176,Little Clemons Pond,30.1,30,410,43.86547,-70.885,name,high,3,650,100,21.6,Brook Trout,2026-04-16,2026-10-23
+COLCORD P,PORTER,Oxford,lake/pond,3160,Colcord Lake,246.2,105,533,43.84785,-70.95674,name,high,1,100,100,0.4,L.L. Salmon,2026-11-02,2026-11-02
+COLD R,STOW,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,850,850,,"Brook Trout, Brown Trout",2026-05-02,2026-05-11
+CONCORD P (LITTLE),WOODSTOCK,Oxford,lake/pond,3468,Little Concord Pond,30.5,56,1082,44.43605,-70.53579,name,high,1,600,0,19.7,Brook Trout,2026-10-20,2026-10-20
+CONCORD R,MILTON TWP,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,500,0,,Brown Trout,2026-05-11,2026-05-11
+CONCORD R,RUMFORD,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,1000,0,,Brown Trout,2026-05-11,2026-05-11
+CONSERVATION CAMP P,WOODSTOCK,Oxford,lake/pond,3465,Conservation Camp Pond,0.3,,0,44.38168,-70.6665,name,high,2,200,100,666.7,Brook Trout,2026-05-15,2026-06-01
+CROCKER P,ALBANY TWP,Oxford,lake/pond,361,Crocker Pond,9.5,,824,44.30859,-70.82421,name,high,2,215,15,22.6,Brook Trout,2026-10-07,2026-10-07
+CUSHMAN P,LOVELL,Oxford,lake/pond,3224,Cushman Pond,37.3,21,713,44.22002,-70.83186,name,high,1,300,300,8.0,Brook Trout,2026-05-12,2026-05-12
+CUSHMAN P,SUMNER,Oxford,lake/pond,3614,Cushman Pond,10.8,21,891,44.3486,-70.41134,name,high,1,600,0,55.6,Brook Trout,2026-11-03,2026-11-03
+ELLIS (ROXBURY) P,ROXBURY,Oxford,lake/pond,3504,Ellis Pond,919.0,41,812,44.65904,-70.67576,name,high,3,1475,1475,1.6,Brook Trout,2026-09-23,2026-11-13
+ELLIS P (LITTLE),BYRON,Oxford,lake/pond,3502,Little Ellis Pond,293.2,41,1135,44.70472,-70.66917,name,high,3,1150,0,3.9,"Brook Trout, L.L. Salmon",2026-05-20,2026-09-30
+ELLIS R,ANDOVER,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,650,400,,Brook Trout,2026-04-21,2026-05-19
+ELLIS R,RUMFORD,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,650,400,,Brook Trout,2026-04-21,2026-05-19
+ELLIS R (WEST BRANCH),ANDOVER,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,400,400,,Brook Trout,2026-05-19,2026-05-19
+FOREST P,CANTON,Oxford,lake/pond,3602,Forest Pond,45.1,23,438,44.45761,-70.27732,name,high,1,200,200,4.4,Rainbow Trout,2026-06-02,2026-06-02
+GREELEY B,OTISFIELD,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,150,150,,Brook Trout,2026-05-20,2026-05-20
+GREELEY B,OXFORD,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,150,150,,Brook Trout,2026-05-20,2026-05-20
+HALLS P,PARIS,Oxford,lake/pond,3780,Hall Pond,47.8,26,838,44.21841,-70.45718,name,high,5,1250,200,26.2,"Brook Trout, Brown Trout",2026-04-17,2026-11-11
+HANCOCK B,HIRAM,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,125,125,,Brook Trout,2026-05-21,2026-05-21
+HANCOCK P,DENMARK,Oxford,lake/pond,3132,Hancock Pond,1009.8,59,503,43.93962,-70.74578,name+closest-of-2,medium,1,1000,1000,1.0,Brown Trout,2026-10-14,2026-10-14
+HORSESHOE P,LOVELL,Oxford,lake/pond,3196,Horseshoe Pond,135.8,,545,44.22861,-70.93972,name,high,2,350,350,2.6,"Brook Trout, Brown Trout",2026-05-31,2026-11-18
+HUTCHINSON P,ALBANY TWP,Oxford,lake/pond,3494,Hutchinson Pond,87.6,38,915,44.27418,-70.70848,name,high,2,300,300,3.4,"Brook Trout, Brown Trout",2026-10-08,2026-10-21
+INDIAN P,GREENWOOD,Oxford,lake/pond,3480,Indian Pond,60.9,62,604,44.35472,-70.65023,name,high,2,800,300,13.1,"Brook Trout, Splake",2026-04-27,2026-05-13
+KEEWAYDIN L,STONEHAM,Oxford,lake/pond,3272,Keewaydin Lake,262.9,52,676,44.26318,-70.83572,name,high,3,750,750,2.9,"Brook Trout, L.L. Salmon",2026-05-12,2026-11-02
+KEOKA L,WATERFORD,Oxford,lake/pond,3416,Keoka Lake,459.9,42,494,44.17992,-70.70636,name,high,2,720,720,1.6,"Brook Trout, L.L. Salmon",2026-10-14,2026-11-02
+KEYES P,SWEDEN,Oxford,lake/pond,3232,Keys Pond,191.3,42,508,44.14332,-70.81997,name,high,1,2300,0,12.0,Brook Trout,2026-11-06,2026-11-06
+KEZAR L,LOVELL,Oxford,lake/pond,97,Kezar Lake,2664.7,155,377,44.18613,-70.90331,name,high,1,400,0,0.2,L.L. Salmon,2026-05-13,2026-05-13
+LINCOLN P,PARKERTOWN TWP,Oxford,lake/pond,3964,Lincoln Pond,327.0,95,1751,45.06,-70.94778,name,high,1,1080,0,3.3,Brook Trout,2026-05-12,2026-05-12
+LONG P,DENMARK,Oxford,lake/pond,3084,Long Pond,44.5,,401,44.00057,-70.85678,name,high,1,300,300,6.7,Brook Trout,2026-05-11,2026-05-11
+LOVEWELL P,FRYEBURG,Oxford,lake/pond,3254,Lovewell Pond,1116.4,45,357,44.00556,-70.93139,name,high,1,1100,1100,1.0,Brown Trout,2026-10-16,2026-10-16
+MOOSE P,WATERFORD,Oxford,lake/pond,,,,,,,,UNMATCHED,,1,500,500,,Brook Trout,2026-05-21,2026-05-21
+MOSQUITO P,ALBANY TWP,Oxford,lake/pond,6765,Mosquito Pond,4.3,,950,44.299,-70.79945,name,high,1,75,0,17.4,Brook Trout,2026-10-07,2026-10-07
+NEZINSCOT R (EAST BRANCH),BUCKFIELD,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,500,500,,Brown Trout,2026-05-12,2026-05-12
+NEZINSCOT R (EAST BRANCH),HARTFORD,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,1500,1500,,Brown Trout,2026-05-12,2026-05-12
+NEZINSCOT R (EAST BRANCH),PERU,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-04-23,2026-04-23
+NEZINSCOT R (EAST BRANCH),SUMNER,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,500,500,,Brook Trout,2026-04-23,2026-04-23
+NEZINSCOT R (WEST BRANCH),BUCKFIELD,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,2000,500,,Brown Trout,2026-05-12,2026-05-12
+NORTH P,SUMNER,Oxford,lake/pond,3616,North Pond,156.4,,510,44.32798,-70.40032,name,high,1,250,250,1.6,Brook Trout,2026-11-03,2026-11-03
+NORTH P,WOODSTOCK,Oxford,lake/pond,3460,North Pond,307.2,,721,44.40612,-70.67644,name,high,1,275,275,0.9,Brown Trout,2026-11-03,2026-11-03
+OSSIPEE R,HIRAM,Oxford,river/stream,,,,,,,,n/a (flowing water),,4,2580,1240,,"Brook Trout, Brown Trout",2026-04-29,2026-10-14
+OVERSET P,GREENWOOD,Oxford,lake/pond,3482,Overset Pond,21.5,40,924,44.32747,-70.68029,name,high,1,300,0,14.0,Brook Trout,2026-10-28,2026-10-28
+PENNESSEEWASSEE L,NORWAY,Oxford,lake/pond,3434,Pennesseewassee Lake,869.6,48,397,44.23027,-70.58293,name,high,6,2215,2215,2.5,"Brook Trout, L.L. Salmon, Rainbow Trout",2026-05-29,2026-11-30
+PENNESSEEWASSEE L OUTLET,NORWAY,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,200,200,,Brook Trout,2026-04-21,2026-05-20
+PENNESSEEWASSEE P (LITTLE),NORWAY,Oxford,lake/pond,367,Little Pennesseewassee,100.0,,544,44.22431,-70.61647,name,high,4,1300,600,13.0,"Brook Trout, Brown Trout",2026-05-12,2026-10-21
+PEPPERPOT P,ADAMSTOWN TWP,Oxford,lake/pond,3298,Pepperpot Pond,53.0,23,1499,44.91739,-70.91069,name,high,1,100,100,1.9,Brook Trout,2026-09-28,2026-09-28
+PLEASANT L,OTISFIELD,Oxford,lake/pond,3446,Pleasant Lake,1332.0,,426,44.03729,-70.52249,name,high,1,400,0,0.3,L.L. Salmon,2026-04-27,2026-04-27
+RICHARDSON LAKES,RICHARDSONTOWN TW,Oxford,lake/pond,3308,Richardson Lakes,7751.9,,1448,44.82456,-70.87038,name+closest-of-2,medium,2,3480,600,0.4,"Brook Trout, L.L. Salmon",2026-05-04,2026-09-28
+RICHARDSON LAKES,RICHARDSONTOWN TWP,Oxford,lake/pond,3308,Richardson Lakes,7751.9,,1448,44.82456,-70.87038,name+closest-of-2,medium,2,3480,600,0.4,"Brook Trout, L.L. Salmon",2026-05-04,2026-09-28
+RICHARDSON LAKES,TOWNSHIP C,Oxford,lake/pond,3308,Richardson Lakes,7751.9,,1448,44.82456,-70.87038,name+closest-of-2,medium,2,2920,2920,0.4,"Brook Trout, L.L. Salmon",2026-05-27,2026-11-03
+RICHARDSON P (LOWER EAST),ADAMSTOWN TWP,Oxford,lake/pond,,,,,,,,UNMATCHED,,1,300,0,,Brook Trout,2026-05-12,2026-05-12
+RICHARDSON P (UPPER EAST),ADAMSTOWN TWP,Oxford,lake/pond,,,,,,,,UNMATCHED,,1,500,0,,Brook Trout,2026-05-12,2026-05-12
+RICHARDSON P (WEST),ADAMSTOWN TWP,Oxford,lake/pond,3292,West Richardson Pond,464.9,,1505,44.92636,-70.91848,name,high,1,675,0,1.5,Brook Trout,2026-05-04,2026-05-04
+ROUND P,FRYEBURG,Oxford,lake/pond,5576,Round Pond,5.0,,419,43.99635,-70.95749,name,high,1,150,150,30.0,Brook Trout,2026-05-11,2026-05-11
+SACO R,FRYEBURG,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,300,300,,Brook Trout,2026-04-28,2026-05-21
+SACO R,HIRAM,Oxford,river/stream,,,,,,,,n/a (flowing water),,3,700,700,,"Brook Trout, Brown Trout",2026-04-28,2026-10-13
+SAND (WALDEN) P,DENMARK,Oxford,lake/pond,3130,Sand Pond,,,503,43.95432,-70.76666,name,high,1,300,300,,Brown Trout,2026-10-27,2026-10-27
+SHAGG P,WOODSTOCK,Oxford,lake/pond,3470,Shagg Pond,55.5,41,842,44.42374,-70.53105,name,high,2,650,150,11.7,"Brook Trout, Splake",2026-04-27,2026-05-13
+SONGO P,ALBANY TWP,Oxford,lake/pond,3262,Songo Pond,196.0,25,651,44.36056,-70.79111,name,high,1,150,150,0.8,Brook Trout,2026-10-08,2026-10-08
+SOUTH & ROUND PDS,GREENWOOD,Oxford,several waters,,,,,,,,n/a (report lists several waters together),,2,300,200,,"Brook Trout, L.L. Salmon",2026-04-27,2026-10-08
+SPEARS STREAM,PERU,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,800,200,,"Brook Trout, Brown Trout",2026-04-22,2026-04-22
+SPECK P,GRAFTON TWP,Oxford,lake/pond,3288,Speck Pond,10.0,,3400,44.56375,-70.97306,name,high,1,400,0,40.0,Brook Trout,2026-10-28,2026-10-28
+SPECK P #2,NORWAY,Oxford,lake/pond,3492,Speck Pond 2,15.2,39,855,44.26337,-70.70139,name,high,1,150,0,9.9,Brook Trout,2026-10-28,2026-10-28
+STANLEY P,HIRAM,Oxford,lake/pond,3182,Stanley Pond,145.6,75,382,43.83458,-70.88766,name,high,4,985,985,6.8,"Brook Trout, Rainbow Trout",2026-04-23,2026-11-19
+STEARNS P,SWEDEN,Oxford,lake/pond,3234,Stearns Pond,248.1,49,440,44.12222,-70.77722,name,high,1,250,250,1.0,Brown Trout,2026-10-28,2026-10-28
+STURTEVANT P,MAGALLOWAY PLT,Oxford,lake/pond,3104,Sturtevant Pond,527.6,65,1244,44.86659,-71.02465,name,high,1,200,200,0.4,L.L. Salmon,2026-09-28,2026-09-28
+SUNDAY R,NEWRY,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,800,800,,Brook Trout,2026-05-12,2026-05-12
+SWIFT R,BYRON,Oxford,river/stream,,,,,,,,n/a (flowing water),,3,1100,900,,"Brook Trout, Brown Trout, Rainbow Trout",2026-05-11,2026-05-20
+SWIFT R,ROXBURY,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,350,150,,"Brown Trout, Rainbow Trout",2026-05-11,2026-05-12
+THOMPSON L,OTISFIELD,Oxford,lake/pond,3444,Thompson Lake,4418.6,,325,44.01894,-70.47888,name,high,1,750,0,0.2,L.L. Salmon,2026-04-27,2026-04-27
+TROUT P,MASON TWP,Oxford,lake/pond,3260,Trout Pond,15.4,,868,44.37042,-70.8742,name,high,1,400,0,26.0,Brook Trout,2026-10-20,2026-10-20
+TWITCHELL B,GREENWOOD,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,600,0,,Brown Trout,2026-05-04,2026-05-04
+TWITCHELL P,GREENWOOD,Oxford,lake/pond,3478,Twitchell Pond,169.3,44,763,44.35808,-70.68116,name,high,2,300,300,1.8,"Brook Trout, Brown Trout",2026-10-08,2026-10-22
+VIRGINIA L,STONEHAM,Oxford,lake/pond,3274,Virginia Lake,145.3,28,820,44.27084,-70.86407,name,high,1,300,300,2.1,Brook Trout,2026-10-08,2026-10-08
+WASHBURN P,WOODSTOCK,Oxford,lake/pond,3476,Washburn Pond,10.2,18,910,44.4197,-70.52208,name,high,1,250,0,24.5,Brook Trout,2026-10-07,2026-10-07
+WHITNEY B,CANTON,Oxford,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brook Trout,2026-05-19,2026-05-19
+WILD R,BATCHELDERS GRANT T,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,666,0,,Brook Trout,2026-05-19,2026-06-01
+WILD R,GILEAD,Oxford,river/stream,,,,,,,,n/a (flowing water),,2,1332,0,,Brook Trout,2026-05-19,2026-06-01
+WORTHLEY P,PERU,Oxford,lake/pond,3594,Worthley Pond,374.7,49,571,44.45942,-70.40026,name,high,4,1615,1615,4.3,"Brook Trout, Brown Trout, Rainbow Trout",2026-05-28,2026-11-13
+BREWER L,ORRINGTON,Penobscot,lake/pond,4284,Brewer Lake,958.0,48,112,44.71083,-68.72611,name,high,1,300,300,0.3,L.L. Salmon,2026-10-08,2026-10-08
+BURLINGTON FIRE P,BURLINGTON,Penobscot,lake/pond,4712,Burlington Fire Pond,0.1,,525,45.20925,-68.42474,name,high,2,110,110,1100.0,Brook Trout,2026-04-16,2026-05-15
+"CARIBOU,EGG,LONG P",LINCOLN,Penobscot,lake/pond,2216,"Caribou, Egg & Long Pd",823.1,46,309,45.39801,-68.41416,name,high,2,700,700,0.9,Brook Trout,2026-09-30,2026-11-13
+CARRY P,T8 R7 WELS,Penobscot,lake/pond,3016,Carry Pond,18.7,6,892,46.34536,-68.59418,name,high,1,180,0,9.6,Brook Trout,2026-10-21,2026-10-21
+CEDAR L,T3 R9 NWP,Penobscot,lake/pond,2004,Cedar Lake,654.5,24,500,45.52836,-68.80046,name+only-one-in-county,medium,2,500,300,0.8,"L.L. Salmon, Splake",2026-05-28,2026-10-20
+COLD STREAM,ENFIELD,Penobscot,river/stream,,,,,,,,n/a (flowing water),,6,21000,1000,,Brook Trout,2026-04-16,2026-06-05
+COLD STREAM P,ENFIELD,Penobscot,lake/pond,2146,Cold Stream Pond,3619.9,103,190,45.26687,-68.54456,name,high,5,3635,2285,1.0,"Brook Trout, L.L. Salmon",2026-04-16,2026-11-11
+COLD STREAM P (UPPER),LINCOLN,Penobscot,lake/pond,2232,Upper Cold Stream Pond (west),648.3,66,351,45.29951,-68.47508,name,high,5,1500,1100,2.3,"Brook Trout, L.L. Salmon",2026-04-16,2026-09-25
+DAVIS (WAPITI) P,T5 R7 WELS,Penobscot,lake/pond,2196,Davis Pond,64.8,54,920,46.09563,-68.58867,name,high,1,300,300,4.6,Brook Trout,2026-05-06,2026-05-06
+EDWARDS FAMILY KIDS FISHING P,LINCOLN,Penobscot,lake/pond,,,,,,,,UNMATCHED,,5,580,580,,Brook Trout,2026-04-21,2026-11-11
+ENDLESS L,T3 R9 NWP,Penobscot,lake/pond,942,Endless Lake,1439.0,36,410,45.47315,-68.81856,name+only-one-in-county,medium,2,800,400,0.6,"L.L. Salmon, Splake",2026-05-28,2026-11-04
+ETNA P,ETNA,Penobscot,lake/pond,2274,Etna Pond,361.9,12,205,44.82869,-69.10047,name,high,1,350,350,1.0,Brook Trout,2026-10-29,2026-10-29
+FITTS P,CLIFTON,Penobscot,lake/pond,4268,Fitts Pond,112.0,59,318,44.76361,-68.55528,name,high,1,400,400,3.6,Splake,2026-05-20,2026-05-20
+FLATIRON P,T3 R9 NWP,Penobscot,lake/pond,2006,Flatiron Pond,286.3,18,466,45.50203,-68.79401,name+only-one-in-county,medium,1,275,275,1.0,Brook Trout,2026-11-17,2026-11-17
+GILES P,PATTEN,Penobscot,lake/pond,8512,Giles Pond,0.2,,660,46.0158,-68.45421,name,high,2,200,200,1000.0,Brook Trout,2026-04-30,2026-05-21
+GREEN MOUNTAIN P,T6 R6 WELS,Penobscot,lake/pond,3666,Green Mountain Pond,4.0,23,1146,46.19235,-68.46165,name,high,1,200,0,50.0,Brook Trout,2026-10-21,2026-10-21
+HAY L,T6 R8 WELS,Penobscot,lake/pond,2178,Hay Lake,625.1,34,661,46.14654,-68.71838,name,high,4,900,900,1.4,"Brook Trout, L.L. Salmon",2026-05-06,2026-11-02
+HERMON P,HERMON,Penobscot,lake/pond,2286,Hermon Pond,461.4,16,121,44.78083,-68.93544,name,high,1,500,500,1.1,Brook Trout,2026-10-29,2026-10-29
+IRELAND P,T7 R8 WELS,Penobscot,lake/pond,4168,Ireland Pond,43.1,35,838,46.25421,-68.77096,name,high,1,100,0,2.3,Brook Trout,2026-06-09,2026-06-09
+JERRY P,MILLINOCKET,Penobscot,lake/pond,2122,Jerry Pond,64.5,18,406,45.66966,-68.68176,name,high,4,1207,1207,18.7,Brook Trout,2026-04-30,2026-11-06
+KENDUSKEAG STREAM,BANGOR,Penobscot,river/stream,,,,,,,,n/a (flowing water),,2,2000,2000,,Brook Trout,2026-04-23,2026-05-13
+LUNKSOOS L,T4 R7 WELS,Penobscot,lake/pond,2206,Lunksoos Lake,269.8,13,668,46.01118,-68.67473,name,high,1,1200,0,4.4,Brook Trout,2026-10-21,2026-10-21
+MATTAGODUS STREAM,SPRINGFIELD,Penobscot,river/stream,,,,,,,,n/a (flowing water),,1,350,350,,Brook Trout,2026-04-28,2026-04-28
+MILLINOCKET L,T1 R8 WELS,Penobscot,lake/pond,2020,Millinocket Lake,8571.4,78,478,45.75929,-68.79399,name,high,1,1500,0,0.2,L.L. Salmon,2026-05-06,2026-05-06
+MILLINOCKET STREAM,T1 R8 WELS,Penobscot,river/stream,,,,,,,,n/a (flowing water),,2,1000,1000,,Brook Trout,2026-05-15,2026-10-15
+MUD (PERCH) P,OLD TOWN,Penobscot,lake/pond,2278,Mud Pond,365.8,,114,44.95194,-68.77956,name,high,2,1400,1400,3.8,Brook Trout,2026-10-13,2026-11-12
+PEMADUMCOOK CHAIN L,T4 INDIAN PURCHASE T,Penobscot,lake/pond,982,Pemadumcook Chain Lake,18651.7,100,492,45.70594,-68.93628,name,high,2,880,880,0.0,Brook Trout,2026-10-06,2026-11-02
+PENOBSCOT CLUB P,BREWER,Penobscot,lake/pond,9566,Penobscot Club Pond,1.5,,25,44.80668,-68.74472,name,high,3,630,205,420.0,Brook Trout,2026-04-24,2026-10-28
+PUFFERS P (ECHO L),DEXTER,Penobscot,lake/pond,744,Puffers Pond,114.8,52,342,45.01599,-69.26366,name,high,2,600,200,5.2,Brook Trout,2026-04-30,2026-10-02
+ROCKY B,LINCOLN,Penobscot,river/stream,,,,,,,,n/a (flowing water),,2,300,300,,Brook Trout,2026-04-21,2026-05-15
+ROUND P (LITTLE),LINCOLN,Penobscot,lake/pond,2224,Little Round Pond,81.3,15,374,45.31408,-68.44705,name,high,2,525,525,6.5,Brook Trout,2026-05-11,2026-11-18
+SCRAGGLY L,T7 R8 WELS,Penobscot,lake/pond,4264,Scraggly Lake,835.8,70,723,46.23878,-68.75484,name,high,2,1200,900,1.4,"Brook Trout, L.L. Salmon",2026-05-06,2026-06-09
+SEBASTICOOK R (EAST BRANCH),CORINNA,Penobscot,river/stream,,,,,,,,n/a (flowing water),,1,250,0,,Brook Trout,2026-04-15,2026-04-15
+SEBASTICOOK R (EAST BRANCH),DEXTER,Penobscot,river/stream,,,,,,,,n/a (flowing water),,1,100,0,,Brook Trout,2026-04-15,2026-04-15
+SEBASTICOOK R (EAST BRANCH),NEWPORT,Penobscot,river/stream,,,,,,,,n/a (flowing water),,1,250,0,,Brook Trout,2026-04-15,2026-04-15
+SEBOEIS STREAM,SEBOEIS PLT,Penobscot,river/stream,,,,,,,,n/a (flowing water),,3,1300,1300,,Brook Trout,2026-05-04,2026-06-01
+SHIN P (LOWER),MOUNT CHASE,Penobscot,lake/pond,2198,Lower Shin Pond,657.3,23,778,46.09056,-68.56583,name,high,3,1050,800,1.6,"Brook Trout, L.L. Salmon",2026-05-01,2026-10-14
+SHIN P (UPPER),MOUNT CHASE,Penobscot,lake/pond,2202,Upper Shin Pond,589.4,64,791,46.11945,-68.53916,name,high,4,950,750,1.6,"Brook Trout, L.L. Salmon",2026-05-01,2026-10-14
+SILVER (MATTAKEUNK) L,LEE,Penobscot,lake/pond,2242,Silver Lake,530.1,29,399,45.35196,-68.31706,name,high,1,700,700,1.3,Brook Trout,2026-10-07,2026-10-07
+SMITH P,T3 INDIAN PURCHASE T,Penobscot,lake/pond,2012,Smith Pond,197.5,14,527,45.67667,-68.77778,name,high,1,275,275,1.4,Brook Trout,2026-11-02,2026-11-02
+SOUADABSCOOK STREAM,HAMPDEN,Penobscot,river/stream,,,,,,,,n/a (flowing water),,1,200,0,,Brook Trout,2026-05-20,2026-05-20
+STILLWATER R,OLD TOWN,Penobscot,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-05-11,2026-05-11
+STILLWATER R,ORONO,Penobscot,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-05-11,2026-05-11
+SYSLADOBSIS L (LO),LAKEVILLE,Penobscot,lake/pond,4730,Sysladobsis Lake,5430.6,66,304,45.24012,-68.02129,name-without-qualifier,low,1,800,0,0.1,L.L. Salmon,2026-05-12,2026-05-12
+SYSLADOBSIS L (UP),LAKEVILLE,Penobscot,lake/pond,4688,Upper Sysladobsis Lake,1060.6,40,336,45.30012,-68.12093,name,high,1,400,0,0.4,L.L. Salmon,2026-05-12,2026-05-12
+TROUT P,LOWELL,Penobscot,lake/pond,4716,Trout Pond,32.4,20,235,45.2425,-68.48854,name,high,1,450,450,13.9,Brook Trout,2026-05-11,2026-05-11
+TROUT P,SOLDIERTOWN TWP T2,Penobscot,lake/pond,2316,Trout Pond,14.6,13,819,45.84889,-68.68833,name,high,1,350,350,24.0,Brook Trout,2026-05-15,2026-05-15
+UPPER P,LINCOLN,Penobscot,lake/pond,2230,Upper Pond,730.1,30,275,45.32115,-68.4164,name,high,2,600,600,0.8,Brook Trout,2026-10-07,2026-11-13
+WASSOOKEAG L,DEXTER,Penobscot,lake/pond,227,Lake Wassookeag,1152.1,85,433,45.03189,-69.30624,name,high,3,1750,0,1.5,"Brook Trout, L.L. Salmon",2026-04-30,2026-10-02
+WILEY P,PATTEN,Penobscot,lake/pond,2204,Wiley Pond,27.7,19,775,46.00107,-68.53998,name,high,3,400,400,14.4,Brook Trout,2026-11-05,2026-11-05
+ABOL P,T2 R9 WELS,Piscataquis,lake/pond,2068,Abol Pond,87.8,30,592,45.83824,-68.92445,name,high,1,675,0,7.7,Brook Trout,2026-09-22,2026-09-22
+ALDER STREAM,ATKINSON,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-05-12,2026-05-12
+BEAN P,T2 R12 WELS,Piscataquis,lake/pond,656,Bean Pond,14.1,,1005,45.80683,-69.21634,name+closest-of-2,medium,1,150,0,10.6,Brook Trout,2026-10-19,2026-10-19
+BEAN P (LOWER),RAINBOW TWP,Piscataquis,lake/pond,646,Lower Bean Pond,39.4,30,1048,45.81264,-69.18986,name,high,1,600,0,15.2,Brook Trout,2026-10-19,2026-10-19
+BEAN P (UPPER),RAINBOW TWP,Piscataquis,lake/pond,650,Upper Bean Pond,26.0,,1093,45.82725,-69.18115,name,high,1,250,0,9.6,Brook Trout,2026-10-19,2026-10-19
+BEAR B,SEBEC,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-05-12,2026-05-12
+BELL P,MONSON,Piscataquis,lake/pond,340,Bell Pond,18.5,28,1278,45.34294,-69.52136,name,high,1,350,0,18.9,Brook Trout,2026-10-07,2026-10-07
+BENNETT P,PARKMAN,Piscataquis,lake/pond,750,Bennett Pond,36.3,44,595,45.14298,-69.45634,name,high,1,350,350,9.6,Brook Trout,2026-04-23,2026-04-23
+BENNETT P (BIG),GUILFORD,Piscataquis,lake/pond,844,Big Bennett Pond,56.5,42,361,45.25073,-69.33528,name,high,2,750,750,13.3,"Brook Trout, Splake",2026-04-29,2026-05-13
+BILLFISH P,TROUT BROOK TWP,Piscataquis,lake/pond,4254,Billfish Pond,64.7,84,926,46.13584,-68.82267,name,high,1,270,0,4.2,Brook Trout,2026-10-21,2026-10-21
+BLACK STREAM,SANGERVILLE,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,2,500,500,,Brook Trout,2026-04-28,2026-05-13
+BRANNS MILL P,DOVER-FOXCROFT,Piscataquis,lake/pond,4130,Branns Mill Pond North,352.0,15,440,45.10871,-69.16894,name,high,3,1395,1395,4.0,Brook Trout,2026-10-02,2026-11-11
+BUNKER P (BIG),SHIRLEY,Piscataquis,lake/pond,362,Big Bunker Pond,9.7,23,1103,45.32736,-69.58304,name+closest-of-2,medium,1,200,0,20.6,Brook Trout,2026-06-01,2026-06-01
+CARRY P,T3 R11 WELS,Piscataquis,lake/pond,678,Carry Pond,10.7,12,930,45.87254,-69.16356,name,high,1,500,0,46.7,Brook Trout,2026-10-19,2026-10-19
+CENTER P,SANGERVILLE,Piscataquis,lake/pond,760,Center Pond,376.1,19,503,45.12366,-69.30355,name,high,4,3300,3300,8.8,"Brook Trout, Brown Trout",2026-04-29,2026-10-29
+CHESUNCOOK P,T3 R11 WELS,Piscataquis,lake/pond,672,Chesuncook Pond,298.7,30,1060,45.8552,-69.18206,name,high,1,700,0,2.3,Splake,2026-10-19,2026-10-19
+CLIFFORD P,RAINBOW TWP,Piscataquis,lake/pond,624,Clifford Pond,21.2,24,1192,45.83505,-69.09291,name,high,1,250,0,11.8,Brook Trout,2026-10-19,2026-10-19
+CRESCENT P,RAINBOW TWP,Piscataquis,lake/pond,652,Crescent Pond,8.9,16,970,45.7691,-69.18054,name,high,1,225,0,25.3,Brook Trout,2026-10-19,2026-10-19
+CURRIER P (FIRST),T9 R11 WELS,Piscataquis,lake/pond,2768,First Currier Pond,21.7,18,1265,46.41987,-69.09942,name,high,1,90,0,4.1,Brook Trout,2026-10-21,2026-10-21
+DAVIS P (FIRST),GUILFORD,Piscataquis,lake/pond,774,First Davis Pond,,54,439,45.23642,-69.40858,name,high,3,1150,700,,"Brook Trout, L.L. Salmon, Splake",2026-05-20,2026-09-30
+DEBSCONEAG L (5TH),RAINBOW TWP,Piscataquis,lake/pond,602,Fifth Debsconeag Lake,86.6,42,816,45.76226,-69.09953,name,high,1,1600,0,18.5,Brook Trout,2026-10-19,2026-10-19
+DEBSCONEAG L (6TH),T1 R11 WELS,Piscataquis,lake/pond,580,Sixth Debsconeag Lake,30.0,26,967,45.76016,-69.12162,name,high,1,600,0,20.0,Brook Trout,2026-10-19,2026-10-19
+DEER P,T3 R13 WELS,Piscataquis,lake/pond,2922,Deer Pond,178.5,36,974,45.91151,-69.38377,name,high,1,475,475,2.7,Splake,2026-05-11,2026-05-11
+DOE P,MONSON,Piscataquis,lake/pond,372,Doe Pond,49.9,8,887,45.2725,-69.54583,name,high,3,1300,750,26.1,Brook Trout,2026-05-20,2026-10-15
+DRAPER P,T3 R10 WELS,Piscataquis,lake/pond,714,Draper Pond,13.5,12,1075,45.90117,-69.04482,name,high,1,315,0,23.3,Brook Trout,2026-10-19,2026-10-19
+DRUMMOND P,ABBOT,Piscataquis,lake/pond,297,Drummond Pond,3.7,,385,45.17049,-69.41867,name,high,5,1025,775,277.0,Brook Trout,2026-04-28,2026-11-05
+DUNHAM B,DOVER-FOXCROFT,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,8,1620,1620,,Brook Trout,2026-04-28,2026-10-02
+FITZGERALD (MTN VIEW) P,BIG MOOSE TWP,Piscataquis,lake/pond,269,Fitzgerald Pond,532.9,,1122,45.52,-69.68958,name,high,6,6850,4150,12.9,Brook Trout,2026-05-06,2026-11-05
+FOWLER P,T3 R11 WELS,Piscataquis,lake/pond,686,Fowler Pond,18.7,12,1243,45.88811,-69.09576,name,high,1,400,0,21.4,Brook Trout,2026-10-19,2026-10-19
+FROST P,TROUT BROOK TWP,Piscataquis,lake/pond,4238,Frost Pond,39.8,32,876,46.17411,-68.91627,name,high,1,270,0,6.8,Brook Trout,2026-10-21,2026-10-21
+GARLAND P,DOVER-FOXCROFT,Piscataquis,lake/pond,4132,Garland Pond,26.7,38,564,45.22045,-69.16761,name,high,3,700,600,26.2,"Brook Trout, Splake",2026-04-23,2026-11-04
+GRAVEL PIT P,MOOSEHEAD JUNCTION,Piscataquis,lake/pond,337,Gravel Pit Pond,1.8,,1055,45.44895,-69.62415,name,high,4,1000,750,555.6,Brook Trout,2026-04-28,2026-10-15
+GREENWOOD P (LITTLE),ELLIOTTSVILLE TWP,Piscataquis,lake/pond,886,Little Greenwood Pond,75.5,38,679,45.36915,-69.41343,name+closest-of-2,medium,1,150,0,2.0,Splake,2026-11-04,2026-11-04
+GRINDSTONE P,WILLIMANTIC,Piscataquis,lake/pond,862,Grindstone Pond,27.7,32,649,45.32314,-69.39388,name,high,2,975,0,35.2,"Brook Trout, Splake",2026-10-07,2026-10-07
+HARLOW P,PARKMAN,Piscataquis,lake/pond,756,Harlow Pond,178.0,25,448,45.14167,-69.3987,name,high,4,620,620,3.5,Brook Trout,2026-10-07,2026-11-11
+HAYMOCK L,T7 R11 WELS,Piscataquis,lake/pond,2814,Haymock Lake,929.2,,965,46.30238,-69.18219,name,high,1,1700,0,1.8,Lake Trout,2026-05-21,2026-05-21
+HEBRON L,MONSON,Piscataquis,lake/pond,301,Lake Hebron,637.8,102,846,45.28054,-69.52733,name,high,4,10725,2150,16.8,Brook Trout,2026-04-23,2026-11-03
+HOLBROOK P,RAINBOW TWP,Piscataquis,lake/pond,632,Holbrook Pond,221.7,79,1009,45.84942,-69.14678,name,high,1,500,0,2.3,Splake,2026-10-19,2026-10-19
+HORSESHOE P,WILLIMANTIC,Piscataquis,lake/pond,858,Horseshoe Pond,62.6,11,534,45.28691,-69.37635,name,high,1,1300,0,20.8,Brook Trout,2026-10-07,2026-10-07
+HOUSTON P,T7 R9 NWP,Piscataquis,lake/pond,916,Big Houston Pond,644.2,92,822,45.42761,-69.23461,name,high,1,1400,0,2.2,Brook Trout,2026-10-07,2026-10-07
+INDIAN & DAM PONDS,T7 R9 NWP,Piscataquis,several waters,,,,,,,,n/a (report lists several waters together),,1,1000,0,,Brook Trout,2026-10-07,2026-10-07
+INDIAN P,BIG MOOSE TWP,Piscataquis,lake/pond,4090,Indian Pond,3456.4,118,955,45.51562,-69.81801,name,high,1,1000,0,0.3,L.L. Salmon,2026-05-05,2026-05-05
+ISLAND (CHASE) P,T10 R10 WELS,Piscataquis,lake/pond,1942,Island Pond,230.4,,1223,46.48361,-69.03,name,high,1,750,750,3.3,Brook Trout,2026-06-10,2026-06-10
+JO-MARY L (UPPER),TA R10 WELS,Piscataquis,lake/pond,243,Upper Jo-Mary Lake,1846.5,72,525,45.60081,-68.96201,name+closest-of-2,medium,2,2600,1800,1.4,"Brook Trout, L.L. Salmon",2026-05-13,2026-05-28
+JO-MARY P,TB R10 WELS,Piscataquis,lake/pond,476,Jo-Mary Pond,39.9,12,1066,45.5768,-69.03946,name,high,1,300,0,7.5,Brook Trout,2026-11-02,2026-11-02
+KINGSBURY P,KINGSBURY PLT,Piscataquis,lake/pond,262,Kingsbury Pond,620.6,62,927,45.10691,-69.66484,name,high,1,750,0,1.2,L.L. Salmon,2026-05-22,2026-05-22
+LAZY TOM P,T1 R13 WELS,Piscataquis,lake/pond,458,Lazy Tom Pond,16.8,16,1497,45.73987,-69.42349,name,high,1,350,0,20.8,Brook Trout,2026-10-19,2026-10-19
+LEAVITT P,T1 R11 WELS,Piscataquis,lake/pond,546,Leavitt Pond,50.6,30,1053,45.68343,-69.09613,name,high,1,500,0,9.9,Brook Trout,2026-10-19,2026-10-19
+LILY P,MONSON,Piscataquis,lake/pond,384,Lily Pond,11.6,,1127,45.34025,-69.50882,name+closest-of-2,low,1,100,0,8.6,Brook Trout,2026-10-07,2026-10-07
+LONG BOG,SHAWTOWN TWP,Piscataquis,lake/pond,450,Long Bog,11.7,5,1307,45.66316,-69.26191,name,high,1,300,0,25.6,Brook Trout,2026-10-19,2026-10-19
+LONG P,TA R11 WELS,Piscataquis,lake/pond,506,Long Pond,370.3,50,1389,45.66946,-69.1369,name,high,1,100,0,0.3,Splake,2026-10-19,2026-10-19
+MANHANOCK P,SANGERVILLE,Piscataquis,lake/pond,758,Manhancock Pond,476.3,36,448,45.14778,-69.37083,name+closest-of-2,medium,2,1325,1325,2.8,Brook Trout,2026-10-07,2026-11-11
+MATTHEWS P,T8 R10 WELS,Piscataquis,lake/pond,2836,Matthews Pond,15.6,20,1081,46.31839,-69.06188,name,high,1,180,0,11.5,Brook Trout,2026-10-21,2026-10-21
+MCKENNA P,T3 R11 WELS,Piscataquis,lake/pond,688,McKenna Pond,54.7,,1148,45.90942,-69.10225,name,high,1,800,0,14.6,Brook Trout,2026-10-19,2026-10-19
+MCLELLAN P,ELLIOTTSVILLE TWP,Piscataquis,lake/pond,364,McLellan Pond,14.3,,1274,45.3487,-69.51868,name,high,1,300,0,21.0,Brook Trout,2026-10-07,2026-10-07
+MILL B,BOWERBANK,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,1,250,250,,Brook Trout,2026-05-12,2026-05-12
+MILO FARM (HARRIS) P,MILO,Piscataquis,lake/pond,949,Milo Pond,0.6,,0,45.26832,-68.99335,word-overlap(0.50),low,4,355,355,591.7,Brook Trout,2026-04-17,2026-10-29
+MITCHELL P,T7 R9 WELS,Piscataquis,lake/pond,9757,Mitchell Pond,19.9,22,818,46.23502,-68.83553,name,high,2,400,100,20.1,Brook Trout,2026-11-02,2026-11-02
+MOOSEHEAD L,GREENVILLE,Piscataquis,lake/pond,390,Moosehead Lake,75472.9,240,1029,45.66383,-69.69434,name,high,1,2000,0,0.0,L.L. Salmon,2026-05-20,2026-05-20
+MOOSEHEAD L,LILY BAY TWP,Piscataquis,lake/pond,390,Moosehead Lake,75472.9,240,1029,45.82257,-69.69068,name,high,1,1500,0,0.0,L.L. Salmon,2026-05-20,2026-05-20
+MOUNTAIN P,T10 R10 WELS,Piscataquis,lake/pond,1956,Mountain Pond,70.7,9,1210,46.55787,-69.01087,name,high,1,248,0,3.5,Brook Trout,2026-10-21,2026-10-21
+MURPHY P (BIG),RAINBOW TWP,Piscataquis,lake/pond,638,Big Murphy Pond,8.1,26,985,45.79483,-69.16857,name,high,1,525,0,64.8,Brook Trout,2026-10-19,2026-10-19
+NAHMAKANTA L,T1 R11 WELS,Piscataquis,lake/pond,698,Nahmakanta Lake,986.2,110,647,45.75311,-69.14032,name,high,1,600,0,0.6,Lake Trout,2026-05-11,2026-05-11
+NORTON P,BROWNVILLE,Piscataquis,lake/pond,962,Norton Pond,23.6,11,485,45.37187,-68.96958,name,high,1,250,250,10.6,Brook Trout,2026-10-08,2026-10-08
+PEMADUMCOOK CHAIN L,T1 R9 WELS,Piscataquis,lake/pond,982,Pemadumcook Chain Lake,18651.7,100,492,45.70594,-68.93628,name,high,3,4880,880,0.3,"Brook Trout, Lake Trout",2026-05-06,2026-11-02
+PILLSBURY P (LITTLE),T8 R11 WELS,Piscataquis,lake/pond,2800,Little Pillsbury Pond,40.8,8,1070,46.32837,-69.15252,name,high,1,1350,0,33.1,Brook Trout,2026-10-15,2026-10-15
+PINE P (BIG),T3 R13 WELS,Piscataquis,lake/pond,2920,Big Pine Pond,147.6,33,1098,45.86799,-69.42782,name,high,1,1600,0,10.8,Brook Trout,2026-10-19,2026-10-19
+PIPER P,ABBOT,Piscataquis,lake/pond,298,Piper Pond,423.4,56,619,45.20401,-69.52272,name,high,3,900,300,2.1,"Brook Trout, L.L. Salmon, Splake",2026-05-01,2026-05-01
+PISCATAQUIS R,BLANCHARD TWP,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,2,800,800,,Brook Trout,2026-05-05,2026-05-19
+PISCATAQUIS R,DOVER-FOXCROFT,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,6,5250,5250,,Brook Trout,2026-04-29,2026-10-20
+PISCATAQUIS R,GUILFORD,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,7,8500,8500,,Brook Trout,2026-04-29,2026-10-15
+PISCATAQUIS R,MONSON,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,2,800,800,,Brook Trout,2026-05-05,2026-05-19
+PLEASANT R,BROWNVILLE,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,1,1200,1200,,Brook Trout,2026-05-04,2026-05-04
+POWER TROUT P,MOOSEHEAD JUNCTION,Piscataquis,lake/pond,341,Power Trout Pond,1.4,,1050,45.39791,-69.61864,name,high,1,500,500,357.1,Brook Trout,2026-05-22,2026-05-22
+PRONG P,BEAVER COVE,Piscataquis,lake/pond,9791,Prong Pond,446.9,27,1032,45.53537,-69.52752,name,high,4,5550,1350,12.4,Brook Trout,2026-04-29,2026-11-05
+RABBIT P,ELLIOTTSVILLE TWP,Piscataquis,lake/pond,366,Rabbit Pond,8.9,,1152,45.35614,-69.50189,name,high,1,100,0,11.2,Brook Trout,2026-10-07,2026-10-07
+RAGGED L,T2 R13 WELS,Piscataquis,lake/pond,2936,Ragged Lake,2605.6,54,1135,45.81737,-69.37259,name,high,1,1800,1800,0.7,Splake,2026-05-11,2026-05-11
+ROACH P (FIRST),FRENCHTOWN TWP,Piscataquis,lake/pond,436,First Roach Pond,3320.0,123,1227,45.65703,-69.38237,name,high,3,5430,3630,1.6,"Brook Trout, L.L. Salmon",2026-05-11,2026-05-22
+ROACH P (FOURTH),SHAWTOWN TWP,Piscataquis,lake/pond,446,Fourth Roach Pond,248.0,38,1304,45.6407,-69.24815,name,high,1,400,400,1.6,Splake,2026-05-11,2026-05-11
+ROCKY P,T2 R9 WELS,Piscataquis,lake/pond,2094,Rocky Pond,9.8,8,615,45.8361,-68.90793,name,high,1,180,0,18.4,Brook Trout,2026-09-22,2026-09-22
+ROCKY P,T3 R11 WELS,Piscataquis,lake/pond,676,Rocky Pond,14.1,,1195,45.86032,-69.1264,name+closest-of-2,medium,1,75,0,5.3,Brook Trout,2026-10-19,2026-10-19
+ROUND P,T2 R9 WELS,Piscataquis,lake/pond,2096,Round Pond,9.2,19,635,45.83958,-68.90687,name,high,1,225,0,24.5,Brook Trout,2026-09-22,2026-09-22
+SALMON P,T4 R13 WELS,Piscataquis,lake/pond,2900,Salmon Pond,103.1,24,1117,45.94131,-69.46266,name,high,1,900,0,8.7,Brook Trout,2026-10-19,2026-10-19
+SAWYER P,GREENVILLE,Piscataquis,lake/pond,386,Sawyer Pond,72.2,24,1248,45.47723,-69.55511,name,high,3,1750,1050,24.2,Brook Trout,2026-05-19,2026-10-05
+SCHOODIC L,LAKE VIEW PLT,Piscataquis,lake/pond,956,Schoodic Lake,7020.6,187,430,45.37076,-68.92192,name,high,4,3800,2400,0.5,"Brook Trout, L.L. Salmon",2026-04-17,2026-11-18
+SCHOODIC STREAM,MEDFORD,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,1,15000,0,,Brook Trout,2026-06-09,2026-06-09
+SEBEC L,DOVER-FOXCROFT,Piscataquis,lake/pond,848,Sebec Lake,6362.4,155,323,45.26095,-69.23294,name,high,1,2000,0,0.3,Lake Trout,2026-05-15,2026-05-15
+SEBEC R,MILO,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,3,1445,1445,,Brook Trout,2026-05-05,2026-05-21
+SEBEC R,SEBEC,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,3,1200,1200,,Brook Trout,2026-05-05,2026-10-07
+SEBOEIS L,LAKE VIEW PLT,Piscataquis,lake/pond,954,Seboeis Lake,4913.1,69,438,45.45249,-68.88133,name,high,2,1300,1300,0.3,"L.L. Salmon, Splake",2026-10-09,2026-11-02
+SEBOEIS L,T4 R9 NWP,Piscataquis,lake/pond,954,Seboeis Lake,4913.1,69,438,45.45249,-68.88133,name,high,2,1100,700,0.2,"L.L. Salmon, Splake",2026-05-06,2026-05-06
+SHADOW P,MOOSEHEAD JUNCTION,Piscataquis,lake/pond,331,Shadow Pond,15.5,39,1035,45.46871,-69.62437,name,high,3,550,175,35.5,"Brook Trout, Splake",2026-04-28,2026-11-04
+SHIRLEY P,SHIRLEY,Piscataquis,lake/pond,335,Shirley Pond,64.2,14,1032,45.36815,-69.62101,name,high,2,900,900,14.0,Brook Trout,2026-04-30,2026-10-15
+SMITH P,ELLIOTTSVILLE TWP,Piscataquis,lake/pond,896,Smith Pond,11.3,29,1032,45.38454,-69.49251,name,high,1,100,0,8.8,Brook Trout,2026-10-07,2026-10-07
+SNOWS P,DOVER-FOXCROFT,Piscataquis,lake/pond,4131,Snow's Pond,25.7,8,365,45.20057,-69.24371,name,high,3,600,600,23.3,Brook Trout,2026-04-23,2026-10-13
+SOUTH P,MONSON,Piscataquis,lake/pond,874,South Pond,17.6,24,690,45.34174,-69.45554,name,high,1,360,0,20.5,Brook Trout,2026-10-07,2026-10-07
+SPECTACLE P,MONSON,Piscataquis,lake/pond,368,Spectacle Ponds (east),177.5,38,1164,45.33667,-69.54389,name,high,3,1950,1950,11.0,"Brook Trout, Splake",2026-04-28,2026-05-14
+SPENCER P (BIG),EAST MIDDLESEX CANA,Piscataquis,lake/pond,404,Spencer Pond,1064.6,,1046,45.74522,-69.5657,name,high,1,900,0,0.8,Brook Trout,2026-06-03,2026-06-03
+TEN-FORTY P,T2 R12 WELS,Piscataquis,lake/pond,9704,Ten-Forty Pond,27.7,25,1050,45.79001,-69.24143,name,high,1,450,0,16.2,Brook Trout,2026-10-19,2026-10-19
+THIRD (MATAGAMON) L,T7 R10 WELS,Piscataquis,lake/pond,2704,Third Lake,402.6,37,751,46.24531,-69.03067,name,high,1,1000,0,2.5,Brook Trout,2026-10-21,2026-10-21
+TOGUE P (LOWER),T2 R9 WELS,Piscataquis,lake/pond,2084,Lower Togue Pond,395.7,60,599,45.81972,-68.87177,name,high,1,400,400,1.0,Splake,2026-05-06,2026-05-06
+WHETSTONE P,BLANCHARD TWP,Piscataquis,lake/pond,296,Whetstone Pond,256.0,125,704,45.21516,-69.55876,name,high,2,2300,1000,9.0,Brook Trout,2026-05-01,2026-05-21
+WILSON P (LOWER),GREENVILLE,Piscataquis,lake/pond,342,Lower Wilson Pond,1419.3,88,1121,45.48249,-69.52555,name,high,1,500,0,0.4,L.L. Salmon,2026-06-01,2026-06-01
+CAESAR P,BOWDOIN,Sagadahoc,lake/pond,5258,Caesar Pond,50.9,8,338,44.064,-69.98379,name,high,2,260,260,5.1,Brook Trout,2026-10-08,2026-11-23
+CENTER P,PHIPPSBURG,Sagadahoc,lake/pond,277,Center Pond,83.5,7,10,43.81531,-69.81482,name,high,2,115,115,1.4,Brook Trout,2026-10-28,2026-11-19
+CHARLES P,GEORGETOWN,Sagadahoc,lake/pond,7779,Charles Pond,14.0,,27,43.82429,-69.72396,name,high,2,225,75,16.1,Brook Trout,2026-10-28,2026-10-28
+EDDY P (BIG),TOPSHAM,Sagadahoc,lake/pond,6449,Big Eddy,4.7,,,43.93402,-69.92099,word-overlap(1.00),low,3,585,85,124.5,Brook Trout,2026-10-28,2026-11-19
+NEQUASSET L,WOOLWICH,Sagadahoc,lake/pond,5222,Nequassett Lake,464.6,63,17,43.95262,-69.77426,name,high,3,1350,1350,2.9,"Brown Trout, Rainbow Trout",2026-05-20,2026-10-14
+SEWALL P,ARROWSIC,Sagadahoc,lake/pond,9943,Sewall Pond,46.0,11,10,43.86972,-69.78094,name,high,2,300,300,6.5,Brook Trout,2026-10-16,2026-11-20
+SPRAGUE P,PHIPPSBURG,Sagadahoc,lake/pond,5228,Sprague Pond,9.4,24,68,43.78421,-69.83458,name,high,1,200,0,21.3,Brook Trout,2026-11-19,2026-11-19
+ATTEAN P,ATTEAN TWP,Somerset,lake/pond,2682,Attean Pond,5048.7,54,1160,45.56861,-70.29035,name,high,1,1100,0,0.2,L.L. Salmon,2026-05-11,2026-05-11
+AUSTIN P,BALD MOUNTAIN TWP T2,Somerset,lake/pond,278,Austin Pond,657.4,34,1184,45.20988,-69.74768,name,high,3,1700,500,2.6,Brook Trout,2026-05-19,2026-09-29
+AUSTIN P (LITTLE),BALD MOUNTAIN TWP T2,Somerset,lake/pond,244,Little Austin Pond,127.9,33,1213,45.22667,-69.77722,name,high,1,3800,0,29.7,Brook Trout,2026-09-29,2026-09-29
+BAKER P,SOLON,Somerset,lake/pond,62,Baker Pond,57.6,67,628,44.98162,-69.77107,name,high,2,175,175,3.0,"Brook Trout, Brown Trout",2026-10-15,2026-11-04
+BASIN P,PIERCE POND TWP,Somerset,lake/pond,42,Basin Pond,83.8,33,1258,45.24533,-70.13969,name,high,1,1800,0,21.5,Brook Trout,2026-10-26,2026-10-26
+BEAN P,PLEASANT RIDGE PLT,Somerset,lake/pond,204,Bean Pond,27.6,38,1250,45.12772,-69.9788,name,high,1,800,0,29.0,Brook Trout,2026-10-26,2026-10-26
+BEAVER P,FORSYTH TWP,Somerset,lake/pond,2636,Beaver Pond,13.1,,1603,45.67362,-70.43129,name,high,1,150,0,11.5,Brook Trout,2026-10-19,2026-10-19
+BILL MORRIS P,T3 R5 BKP WKR,Somerset,lake/pond,128,Bill Morris Pond,22.3,23,1615,45.38472,-70.2429,name,high,1,500,0,22.4,Brook Trout,2026-10-26,2026-10-26
+BLACK HILL P,EMBDEN,Somerset,lake/pond,79,Black Hill Pond,24.9,48,447,44.9134,-69.97528,name,high,1,1000,0,40.2,Brook Trout,2026-10-26,2026-10-26
+BRASSUA L,TAUNTON & RAYNHAM A,Somerset,lake/pond,4120,Brassua Lake,9569.6,65,1074,45.67038,-69.87084,name,high,1,500,0,0.1,L.L. Salmon,2026-05-20,2026-05-20
+CARRABASSETT R,NEW PORTLAND,Somerset,river/stream,,,,,,,,n/a (flowing water),,7,1550,950,,"Brook Trout, Rainbow Trout",2026-04-22,2026-10-14
+CARRABASSETT STREAM,CANAAN,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,300,0,,Brook Trout,2026-04-17,2026-04-17
+CHASE P,MOSCOW,Somerset,lake/pond,190,Chase Pond,108.9,8,1350,45.15875,-69.8878,name,high,1,600,600,5.5,Brook Trout,2026-05-28,2026-05-28
+CHASE STREAM P (LITTLE),MISERY TWP,Somerset,lake/pond,5798,Little Chase Stream Pd,22.0,25,1237,45.52117,-69.93453,name,high,1,575,0,26.1,Brook Trout,2026-10-30,2026-10-30
+CHUB P,HOBBSTOWN TWP,Somerset,lake/pond,5100,Chub Pond,30.2,19,1094,45.45928,-70.30473,name,high,1,250,250,8.3,Brook Trout,2026-06-01,2026-06-01
+CLEARWATER P,ATTEAN TWP,Somerset,lake/pond,2692,Clearwater Pond,43.2,35,1261,45.5863,-70.36376,name,high,1,350,0,8.1,Brook Trout,2026-10-19,2026-10-19
+CLEARWATER P,PRENTISS TWP T4 R4 NB,Somerset,lake/pond,2476,Clearwater Pond,11.5,,1945,45.89051,-70.22861,name,high,1,75,0,6.5,Brook Trout,2026-10-19,2026-10-19
+CROCKER P,DENNISTOWN PLT,Somerset,lake/pond,2626,Crocker Pond,249.9,,1453,45.6849,-70.34862,name,high,1,2200,0,8.8,Brook Trout,2026-05-11,2026-05-11
+DAYMOND P,MOOSE RIVER,Somerset,lake/pond,2622,Daymond Pond,10.8,17,1450,45.69557,-70.27019,name,high,1,200,0,18.5,Brook Trout,2026-10-19,2026-10-19
+DEAD RIVER,T3 R4 BKP WKR,Somerset,river/stream,,,,,,,,n/a (flowing water),,4,1450,350,,"Brook Trout, L.L. Salmon",2026-05-27,2026-10-20
+DEMO P,ROCKWOOD STRIP T1 R,Somerset,lake/pond,,,,,,,,UNMATCHED,,1,3800,0,,Brook Trout,2026-10-01,2026-10-01
+DIMMICK P (BIG),CARATUNK,Somerset,lake/pond,236,Big Dimmock Pond,82.8,,1463,45.21913,-69.85933,name,high,1,2600,0,31.4,Brook Trout,2026-10-01,2026-10-01
+DIMMICK P (LITTLE),CARATUNK,Somerset,lake/pond,240,Little Dimmick Pond,40.5,14,1401,45.22908,-69.8725,name,high,1,2500,0,61.7,Brook Trout,2026-10-26,2026-10-26
+EMBDEN P,EMBDEN,Somerset,lake/pond,78,Embden Pond,1541.7,,415,44.93966,-69.95241,name,high,3,3475,1275,2.3,"Brook Trout, L.L. Salmon",2026-04-24,2026-10-01
+FAHI P,EMBDEN,Somerset,lake/pond,74,Fahi Pond,200.6,11,416,44.90583,-69.89889,name+closest-of-2,medium,2,405,405,2.0,Brook Trout,2026-10-22,2026-11-06
+FAIRFIELD REC (PAL) P,FAIRFIELD,Somerset,lake/pond,8079,Fairfield Rec Pond,3.2,18,130,44.58791,-69.61332,name,high,4,900,50,281.2,Brook Trout,2026-04-16,2026-10-16
+FISH P,MOXIE GORE,Somerset,lake/pond,4054,Fish Pond,13.1,34,885,45.37869,-69.92236,name,high,1,600,0,45.8,Brook Trout,2026-10-26,2026-10-26
+FISH P,THORNDIKE TWP,Somerset,lake/pond,2524,Fish Pond,222.4,,1501,45.74563,-70.12794,name,high,1,3050,0,13.7,Brook Trout,2026-09-30,2026-09-30
+GREAT MOOSE L,HARTLAND,Somerset,lake/pond,2590,Moose Pond,3855.6,50,245,44.93049,-69.52335,name-pond/lake-swapped,low,1,800,800,0.2,Brown Trout,2026-10-06,2026-10-06
+HALE P,ALDER BROOK TWP,Somerset,lake/pond,2508,Hale Pond,37.1,12,1466,45.82146,-70.16716,name,high,1,800,0,21.6,Brook Trout,2026-10-09,2026-10-09
+HANCOCK P,EMBDEN,Somerset,lake/pond,82,Hancock Pond,313.7,,538,44.95701,-69.99602,name,high,3,955,705,3.0,"Brook Trout, L.L. Salmon",2026-05-13,2026-10-22
+HARMONY FIRE P,HARMONY,Somerset,lake/pond,2583,Harmone Fire Pond,0.2,,366,44.97804,-69.54684,fuzzy(0.94),low,1,100,0,500.0,Brook Trout,2026-05-13,2026-05-13
+HEALD STREAM,JACKMAN,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,500,0,,Brook Trout,2026-04-29,2026-04-29
+HIGGINS B,HARMONY,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,200,0,,Brook Trout,2026-04-17,2026-04-17
+HIGHT P,SKOWHEGAN,Somerset,lake/pond,2301,Hight Pond,0.3,,0,44.77253,-69.721,name,high,1,200,0,666.7,Brook Trout,2026-04-16,2026-04-16
+HOLEB P,HOLEB TWP,Somerset,lake/pond,2652,Holeb Pond,1098.2,,1233,45.58412,-70.40623,name+closest-of-2,medium,3,1875,500,1.7,"Brook Trout, L.L. Salmon, Splake",2026-05-11,2026-05-11
+INDIAN P (BIG),SAINT ALBANS,Somerset,lake/pond,5464,Big Indian Pond,1143.8,32,269,44.93505,-69.38613,name,high,1,500,500,0.4,Brook Trout,2026-11-02,2026-11-02
+INDIAN P (LITTLE),SQUARETOWN TWP,Somerset,lake/pond,4070,Little Indian Pond,21.7,22,1085,45.41841,-69.83456,name,high,1,1250,0,57.6,Brook Trout,2026-10-07,2026-10-07
+INDIAN STREAM,SAINT ALBANS,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,300,0,,Brook Trout,2026-04-17,2026-04-17
+KENNEBEC R,ANSON,Somerset,river/stream,,,,,,,,n/a (flowing water),,3,3750,3750,,"Brook Trout, Brown Trout",2026-05-06,2026-10-16
+KENNEBEC R,EMBDEN,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,325,325,,Brown Trout,2026-05-06,2026-05-06
+KENNEBEC R,FAIRFIELD,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,2000,2000,,Brown Trout,2026-10-19,2026-10-19
+KENNEBEC R,SAPLING TWP,Somerset,river/stream,,,,,,,,n/a (flowing water),,3,2300,800,,Brook Trout,2026-04-28,2026-10-15
+KENNEBEC R,SKOWHEGAN,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,800,800,,Brown Trout,2026-10-19,2026-10-19
+KENNEBEC R,SOLON,Somerset,river/stream,,,,,,,,n/a (flowing water),,4,1575,1575,,"Brook Trout, Brown Trout",2026-05-06,2026-11-18
+KILGORE P (UPPER),PIERCE POND TWP,Somerset,lake/pond,106,Upper Kilgore Pond,14.1,26,1187,45.32117,-70.0779,name,high,1,250,0,17.7,Brook Trout,2026-10-26,2026-10-26
+KING P,BOWTOWN TWP,Somerset,lake/pond,111,King Pond,22.4,15,1214,45.30421,-70.07078,name,high,1,450,0,20.1,Brook Trout,2026-10-26,2026-10-26
+LAKE GEORGE,CANAAN,Somerset,lake/pond,2608,Lake George,318.1,68,230,44.7775,-69.58722,name,high,3,970,470,3.0,"Brook Trout, Rainbow Trout",2026-09-29,2026-10-23
+LANE P (LITTLE),HAMMOND TWP,Somerset,lake/pond,2502,Little Lane Pond,16.4,23,1677,45.92538,-70.09799,name,high,1,300,0,18.3,Brook Trout,2026-10-19,2026-10-19
+LONG (MARTIN) P,THE FORKS PLT,Somerset,lake/pond,4108,Long Pond,22.6,30,534,45.2704,-69.99428,name,high,1,500,0,22.1,Brook Trout,2026-04-23,2026-04-23
+LONG P,FORSYTH TWP,Somerset,lake/pond,2646,Long Pond,82.1,8,1380,45.61067,-70.47538,name,high,1,1000,0,12.2,Brook Trout,2026-10-21,2026-10-21
+LONG P,LONG POND TWP,Somerset,lake/pond,2536,Long Pond,2949.7,44,1158,45.62847,-70.09893,name,high,1,3000,3000,1.0,Brook Trout,2026-05-19,2026-05-19
+LONG P,TAUNTON & RAYNHAM A,Somerset,lake/pond,4118,Long Pond,149.4,25,1022,45.64194,-69.76083,name,high,1,1800,0,12.0,Brook Trout,2026-05-13,2026-05-13
+LOON P,ATTEAN TWP,Somerset,lake/pond,2688,Loon Pond,38.3,10,1283,45.60652,-70.39351,name,high,1,750,0,19.6,Brook Trout,2026-10-19,2026-10-19
+LOST P,PLEASANT RIDGE PLT,Somerset,lake/pond,208,Lost Pond,21.2,20,1254,45.14501,-69.98437,name,high,1,750,0,35.4,Brook Trout,2026-10-26,2026-10-26
+LUTHER P,THORNDIKE TWP,Somerset,lake/pond,2528,Luther Pond,137.4,,1524,45.72875,-70.08366,name+closest-of-2,medium,1,1500,0,10.9,Brook Trout,2026-10-19,2026-10-19
+MACDOUGALL P,CARATUNK,Somerset,lake/pond,403,MacDougall Pond,7.2,45,495,45.17208,-69.98434,name,high,2,200,100,27.8,Brook Trout,2026-04-23,2026-09-24
+MCKENNEY P,HOLEB TWP,Somerset,lake/pond,2650,McKenney Pond,21.5,48,1341,45.60525,-70.48582,name,high,1,1000,0,46.5,Brook Trout,2026-10-21,2026-10-21
+MILL STREAM,EMBDEN,Somerset,river/stream,,,,,,,,n/a (flowing water),,4,320,140,,Brook Trout,2026-04-24,2026-06-11
+MOORE P,BRADSTREET TWP,Somerset,lake/pond,5096,Moore Pond,37.3,29,1203,45.48971,-70.25363,name,high,1,850,0,22.8,Brook Trout,2026-10-19,2026-10-19
+MOOSE P,BOWTOWN TWP,Somerset,lake/pond,118,Moose Pond,12.5,15,1186,45.2931,-70.02646,name,high,1,650,0,52.0,Brook Trout,2026-10-26,2026-10-26
+MOOSEHEAD L,ROCKWOOD STRIP T1 R,Somerset,lake/pond,390,Moosehead Lake,75472.9,240,1029,45.82257,-69.69068,name,high,1,1500,0,0.0,L.L. Salmon,2026-05-20,2026-05-20
+MORRILL P,HARTLAND,Somerset,lake/pond,2592,Morrill Pond,144.9,48,295,44.83392,-69.51761,name,high,3,725,475,5.0,"Brook Trout, Brown Trout",2026-04-17,2026-10-23
+MOUNTAIN DIMMICK P,CARATUNK,Somerset,lake/pond,238,Mountain Dimmock Pond,42.9,58,2030,45.20481,-69.87509,name,high,1,2400,0,55.9,Brook Trout,2026-06-03,2026-06-03
+MOXIE P,THE FORKS PLT,Somerset,lake/pond,4050,Moxie Pond,2219.9,51,970,45.3178,-69.84716,name,high,2,3500,3000,1.6,"Brook Trout, L.L. Salmon",2026-05-21,2026-05-21
+OTTER P,BOWTOWN TWP,Somerset,lake/pond,114,Otter Pond,80.2,36,1130,45.2667,-70.04099,name,high,1,1200,0,15.0,Brook Trout,2026-10-01,2026-10-01
+OTTER P,SANDWICH ACADEMY G,Somerset,lake/pond,4110,Otter Pond,13.6,15,1285,45.60358,-69.90691,name,high,1,475,0,34.9,Brook Trout,2026-10-07,2026-10-07
+OTTER P (LITTLE),SANDWICH ACADEMY G,Somerset,lake/pond,4112,Little Otter Pond,9.1,9,1512,45.60731,-69.93277,name,high,1,200,0,22.0,Brook Trout,2026-10-07,2026-10-07
+OTTER P (NORTH),BOWTOWN TWP,Somerset,lake/pond,116,North Otter Pond,68.0,18,1159,45.27487,-70.03565,name,high,1,700,0,10.3,Brook Trout,2026-10-01,2026-10-01
+PALMER P,MAYFIELD TWP,Somerset,lake/pond,266,Palmer Pond,37.0,40,1258,45.16788,-69.73114,name,high,1,650,0,17.6,Brook Trout,2026-05-28,2026-05-28
+PARADISE P (UPPER),PARLIN POND TWP,Somerset,lake/pond,9731,Upper Paradise Pond,6.3,,1690,45.56659,-70.07953,name,high,1,75,0,11.9,Brook Trout,2026-10-19,2026-10-19
+PARLIN P,PARLIN POND TWP,Somerset,lake/pond,2544,Parlin Pond,585.6,,1606,45.52337,-70.0858,name,high,1,2700,0,4.6,Brook Trout,2026-04-30,2026-04-30
+PIERCE P,PIERCE POND TWP,Somerset,lake/pond,86,Pierce Pond,1525.9,,1141,45.26497,-70.07392,name,high,1,600,0,0.4,L.L. Salmon,2026-05-12,2026-05-12
+RANCOURT P,DENNISTOWN PLT,Somerset,lake/pond,2632,Rancourt Pond,30.9,,1321,45.66171,-70.30647,name,high,1,450,0,14.6,Brook Trout,2026-10-19,2026-10-19
+RODERIQUE P,ROCKWOOD STRIP T2 R,Somerset,lake/pond,317,Roderique Pond,36.4,16,1085,45.65423,-69.92736,name,high,1,450,0,12.4,Brook Trout,2026-10-19,2026-10-19
+ROWE P,PLEASANT RIDGE PLT,Somerset,lake/pond,202,Rowe Pond,204.8,,1204,45.12431,-69.99148,name,high,1,1500,0,7.3,Brook Trout,2026-05-07,2026-05-07
+SANDY P,EMBDEN,Somerset,lake/pond,76,Sandy Pond,110.2,41,416,44.90865,-69.91957,name,high,6,1585,935,14.4,"Brook Trout, Brown Trout",2026-04-24,2026-11-10
+SANDY R,NORRIDGEWOCK,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,800,0,,Brown Trout,2026-05-26,2026-05-26
+SANDY STREAM,JACKMAN,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,500,0,,Brook Trout,2026-04-29,2026-04-29
+SEBASTICOOK R,HARTLAND,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,150,0,,Brook Trout,2026-04-30,2026-04-30
+SEBASTICOOK R,PITTSFIELD,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,750,0,,Brook Trout,2026-04-30,2026-04-30
+SHAW P (LOWER),T3 R4 BKP WKR,Somerset,lake/pond,5153,Lower Shaw Pond-North,,,1235,45.28551,-70.26371,name+closest-of-2,low,1,150,150,,Brook Trout,2026-10-13,2026-10-13
+SMITH (WEEKS) P,BRIGHTON PLT,Somerset,lake/pond,254,Smith Pond,165.5,32,923,45.06187,-69.71123,name,high,3,745,745,4.5,"Brook Trout, Brown Trout",2026-10-02,2026-11-10
+SMITH P,PARLIN POND TWP,Somerset,lake/pond,2546,Smith Pond,17.0,5,1535,45.5672,-70.02581,name,high,1,650,0,38.2,Brook Trout,2026-10-09,2026-10-09
+SPENCER L,HOBBSTOWN TWP,Somerset,lake/pond,5104,Spencer Lake,1669.3,135,1086,45.39737,-70.29415,name+closest-of-2,medium,1,500,0,0.3,L.L. Salmon,2026-06-01,2026-06-01
+SPLIT ROCK P,PIERCE POND TWP,Somerset,lake/pond,112,Split Rock Pond,6.7,15,1285,45.2979,-70.07293,name,high,1,300,0,44.8,Brook Trout,2026-05-27,2026-05-27
+SPRING L,T3 R4 BKP WKR,Somerset,lake/pond,170,Spring Lake,729.5,,1302,45.23617,-70.26283,name,high,3,2025,825,2.8,"Brook Trout, L.L. Salmon",2026-05-27,2026-10-20
+SPRUCE P,LEXINGTON TWP,Somerset,lake/pond,52,Spruce Pond,61.8,29,1432,45.01934,-70.00075,name,high,1,1700,0,27.5,Brook Trout,2026-10-26,2026-10-26
+SUGAR BERTH P,DENNISTOWN PLT,Somerset,lake/pond,2634,Sugar Berth Pond,22.9,17,1326,45.64328,-70.35143,name,high,1,900,0,39.3,Brook Trout,2026-10-19,2026-10-19
+SUPPLY P,MOOSE RIVER,Somerset,lake/pond,2522,Supply Pond,92.9,,1336,45.65669,-70.19877,name,high,1,400,0,4.3,Brook Trout,2026-05-11,2026-05-11
+TIBBETTS P,CONCORD TWP,Somerset,lake/pond,184,Tibbetts Pond,4.7,28,375,45.00882,-69.8656,name,high,5,500,300,106.4,Brook Trout,2026-04-24,2026-10-08
+TRICKEY P,ALDER BROOK TWP,Somerset,lake/pond,2514,Big Trickey Pond,21.4,30,1401,45.80492,-70.11916,name,high,1,450,0,21.0,Brook Trout,2026-10-19,2026-10-19
+WENTWORTH P,SOLON,Somerset,lake/pond,2580,Wentworth Pond,224.2,48,579,44.97778,-69.74278,name,high,5,1380,880,6.2,"Brook Trout, Brown Trout, Splake",2026-05-14,2026-11-10
+WESSERUNSETT L,MADISON,Somerset,lake/pond,70,Wesserunsett Lake,1405.6,22,335,44.84015,-69.76783,name,high,3,4390,4390,3.1,"Brook Trout, Brown Trout",2026-10-08,2026-11-19
+WESSERUNSETT STREAM,ATHENS,Somerset,river/stream,,,,,,,,n/a (flowing water),,1,400,0,,Brown Trout,2026-05-12,2026-05-12
+WEST OUTLET (MOOSEHEAD L),TAUNTON & RAYNHAM A,Somerset,river/stream,,,,,,,,n/a (flowing water),,6,2800,1100,,"Brook Trout, L.L. Salmon",2026-04-28,2026-09-24
+WOOD P (BIG),ATTEAN TWP,Somerset,lake/pond,2698,Wood Pond,,72,1160,45.62028,-70.28186,name+closest-of-2,medium,6,4250,1300,,"Brook Trout, L.L. Salmon, Splake",2026-05-07,2026-10-30
+WOOD P (LITTLE BIG),DENNISTOWN PLT,Somerset,lake/pond,2630,Little Big Wood Pond,716.2,,1244,45.63558,-70.35315,name,high,1,500,0,0.7,Splake,2026-05-27,2026-05-27
+WYMAN L,MOSCOW,Somerset,lake/pond,7122,Wyman Lake,1818.9,140,485,45.09113,-69.93953,name,high,1,1450,1450,0.8,Splake,2026-10-22,2026-10-22
+BOWLER (BELTON) P,PALERMO,Waldo,lake/pond,5732,Bowler Pond,35.4,40,578,44.41831,-69.40633,name,high,1,300,0,8.5,Brook Trout,2026-05-07,2026-05-07
+DUTTON P,KNOX,Waldo,lake/pond,4872,Dutton Pond,131.1,22,291,44.48486,-69.15446,name+closest-of-2,medium,4,700,250,5.3,"Brook Trout, Brown Trout",2026-05-07,2026-11-08
+GOOSE RIVER,BELFAST,Waldo,river/stream,,,,,,,,n/a (flowing water),,2,300,0,,Brook Trout,2026-04-17,2026-10-12
+GOOSE RIVER,SWANVILLE,Waldo,river/stream,,,,,,,,n/a (flowing water),,3,850,0,,Brook Trout,2026-04-17,2026-10-12
+HALFMOON P,PROSPECT,Waldo,lake/pond,5536,Halfmoon Pond,159.2,41,325,44.55683,-68.93877,name,high,2,550,350,3.5,Brook Trout,2026-05-07,2026-11-03
+KNIGHT P,NORTHPORT,Waldo,lake/pond,5528,Knight Pond,95.1,13,204,44.31789,-69.00102,name,high,1,400,400,4.2,Brook Trout,2026-11-13,2026-11-13
+LEVENSELLER P,SEARSMONT,Waldo,lake/pond,4836,Levenseller Pond,33.7,10,463,44.32378,-69.13193,name,high,4,950,300,28.2,Brook Trout,2026-11-06,2026-11-20
+MEGUNTICOOK L,LINCOLNVILLE,Waldo,lake/pond,4852,Megunticook Lake,1350.7,64,141,44.25683,-69.10641,name,high,2,1000,1000,0.7,"Brown Trout, Rainbow Trout",2026-10-14,2026-10-16
+MOODY P,LINCOLNVILLE,Waldo,lake/pond,4838,Moody Pond,60.8,26,348,44.29358,-69.14373,name,high,2,450,200,7.4,Brook Trout,2026-11-12,2026-11-12
+NORTON P,LINCOLNVILLE,Waldo,lake/pond,4850,Norton Pond,132.5,55,141,44.28744,-69.10995,name+closest-of-2,medium,4,1050,550,7.9,"Brook Trout, Brown Trout",2026-10-05,2026-11-17
+QUANTABACOOK L,SEARSMONT,Waldo,lake/pond,4832,Quantabacook Lake,703.0,51,183,44.39401,-69.17613,name,high,1,400,400,0.6,Brook Trout,2026-11-13,2026-11-13
+SAINT GEORGE L,LIBERTY,Waldo,lake/pond,9971,St George Lake,1108.6,65,509,44.38577,-69.33466,name,high,3,3500,0,3.2,"Brook Trout, L.L. Salmon",2026-05-18,2026-10-20
+SAINT GEORGE R,SEARSMONT,Waldo,river/stream,,,,,,,,n/a (flowing water),,6,2250,350,,"Brook Trout, Brown Trout",2026-04-16,2026-11-13
+SANBORN P,BROOKS,Waldo,lake/pond,4870,Sanborn Pond,,62,290,44.48081,-69.14294,name,high,3,550,300,,"Brook Trout, Brown Trout",2026-05-07,2026-11-08
+SANDY STREAM,UNITY,Waldo,river/stream,,,,,,,,n/a (flowing water),,1,500,0,,Brook Trout,2026-04-28,2026-04-28
+SEBASTICOOK R,BURNHAM,Waldo,river/stream,,,,,,,,n/a (flowing water),,1,250,0,,Brook Trout,2026-04-30,2026-04-30
+SHEEPSCOT P,PALERMO,Waldo,lake/pond,4896,Sheepscot Pond,1213.8,150,284,44.36135,-69.43277,name,high,3,1500,500,1.2,Brook Trout,2026-04-17,2026-11-09
+SWAN L,SWANVILLE,Waldo,lake/pond,5492,Swan Lake,1388.6,85,201,44.54818,-68.98956,name,high,2,1250,0,0.9,"Brook Trout, L.L. Salmon",2026-04-29,2026-11-03
+ACKLEY P,CUTLER,Washington,lake/pond,1398,Ackley Pond,10.4,,90,44.67601,-67.22313,name,high,1,400,0,38.5,Brook Trout,2026-10-27,2026-10-27
+BERRYPATCH P,T31 MD BPP - DAY BLOC,Washington,lake/pond,9815,Berrypatch Pond,4.4,15,232,44.90915,-67.72427,name+only-one-in-county,medium,2,175,25,39.8,Brook Trout,2026-10-08,2026-10-08
+BIG L,GRAND LAKE STREAM P,Washington,lake/pond,1288,Big Lake,17619.4,70,202,45.17119,-67.68707,name,high,1,1500,0,0.1,L.L. Salmon,2026-05-13,2026-05-13
+BOG L,NORTHFIELD,Washington,lake/pond,1258,Bog Lake,828.4,46,170,44.85073,-67.57782,name,high,2,900,900,1.1,"Brook Trout, L.L. Salmon",2026-10-05,2026-10-05
+BOYDEN L,PERRY,Washington,lake/pond,1404,Boyden Lake,1759.1,34,77,45.01576,-67.14979,name,high,1,400,400,0.2,L.L. Salmon,2026-10-13,2026-10-13
+CATHANCE L,NO 14 TWP - CATHANCE,Washington,lake/pond,9661,Cathance Lake,3226.8,75,214,44.94778,-67.39634,name+only-one-in-county,medium,1,800,0,0.2,L.L. Salmon,2026-05-06,2026-05-06
+CLARK B (MAGURREWOCK S),CALAIS,Washington,river/stream,,,,,,,,n/a (flowing water),,1,150,0,,Brook Trout,2026-04-30,2026-04-30
+COBSCOOK BAY STATE PARK P,EDMUNDS TWP,Washington,lake/pond,,,,,,,,UNMATCHED,,1,400,0,,Brook Trout,2026-06-09,2026-06-09
+FARROW L,TOPSFIELD,Washington,lake/pond,1086,Farrow Lake,286.5,86,456,45.42511,-67.76732,name,high,1,750,750,2.6,Brook Trout,2026-04-30,2026-04-30
+FOXHOLE P,DEBLOIS,Washington,lake/pond,,,,,,,,UNMATCHED,,3,455,205,,Brook Trout,2026-04-24,2026-10-28
+GARDNER L,EAST MACHIAS,Washington,lake/pond,1358,Gardner Lake,5541.8,58,67,44.77224,-67.35492,name,high,1,1500,0,0.3,L.L. Salmon,2026-05-06,2026-05-06
+GOULDING L,ROBBINSTON,Washington,lake/pond,1434,Goulding Lake,18.2,26,329,45.07335,-67.18586,name,high,2,575,75,31.6,Brook Trout,2026-10-13,2026-10-13
+GRAND L (EAST),DANFORTH,Washington,lake/pond,1070,East Grand Lake,16805.1,127,434,45.73539,-67.8044,name,high,3,3645,475,0.2,"Brook Trout, L.L. Salmon",2026-05-15,2026-10-06
+GRAND L (EAST),FOREST CITY TWP,Washington,lake/pond,1070,East Grand Lake,16805.1,127,434,45.73539,-67.8044,name,high,2,375,75,0.0,Brook Trout,2026-06-04,2026-10-14
+GRAND L (WEST),T6 ND BPP,Washington,lake/pond,1150,Pug Lake (West Grand Lake),14475.7,127,298,45.27726,-67.95479,name,high,1,9000,0,0.6,L.L. Salmon,2026-05-20,2026-05-20
+GRAND LAKE STREAM,GRAND LAKE STREAM P,Washington,river/stream,,,,,,,,n/a (flowing water),,6,650,250,,"Brook Trout, L.L. Salmon",2026-04-22,2026-05-27
+GRAND LAKE STREAM CANAL,GRAND LAKE STREAM P,Washington,river/stream,,,,,,,,n/a (flowing water),,3,400,0,,Brook Trout,2026-04-22,2026-05-27
+GREENLAND P (LITTLE),DANFORTH,Washington,lake/pond,7526,Little Greenland Pond,41.8,30,587,45.60528,-67.75525,name,high,1,150,150,3.6,Brook Trout,2026-05-11,2026-05-11
+HOSEA PUG L,T26 ED BPP,Washington,lake/pond,1306,Hoese Pug Lake,57.8,35,271,45.03709,-67.68291,name,high,1,150,150,2.6,Splake,2026-05-19,2026-05-19
+INDIAN L,WHITING,Washington,lake/pond,1362,Indian Lake,126.2,20,122,44.75455,-67.26562,name,high,4,2925,325,23.2,Brook Trout,2026-04-30,2026-11-19
+JAMES P,CHARLOTTE,Washington,lake/pond,9671,James Pond,26.5,30,184,45.03461,-67.27351,name,high,1,1250,0,47.2,Brook Trout,2026-10-14,2026-10-14
+KEENE L,CALAIS,Washington,lake/pond,1424,Keene Lake,91.9,37,195,45.1097,-67.1744,name,high,3,1725,225,18.8,Brook Trout,2026-10-14,2026-11-19
+LAMBERT L,LAMBERT LAKE TWP,Washington,lake/pond,1332,Lambert Lake,520.7,60,417,45.55194,-67.55917,name,high,3,1500,0,2.9,"Brook Trout, L.L. Salmon",2026-05-01,2026-11-23
+LEDGE (BALD LEDGE) P,CHARLOTTE,Washington,lake/pond,9673,Ledge Pond,13.1,34,256,45.03521,-67.28396,name,high,1,400,0,30.5,Brook Trout,2026-10-14,2026-10-14
+LILY L,TRESCOTT TWP,Washington,lake/pond,1396,Lily Lake,20.7,7,106,44.8286,-67.10567,name,high,1,1000,0,48.3,Brook Trout,2026-10-14,2026-10-14
+LONG L,MARION TWP,Washington,lake/pond,1370,Long Lake,125.9,,117,44.81621,-67.29858,name,high,1,250,250,2.0,Splake,2026-10-27,2026-10-27
+LOVE L,T19 ED BPP,Washington,lake/pond,1238,Love Lake,650.8,40,191,44.99647,-67.51909,name,high,1,200,200,0.3,L.L. Salmon,2026-10-08,2026-10-08
+MEDDYBEMPS L,BAILEYVILLE,Washington,lake/pond,177,Meddybemps Lake,6719.6,40,173,45.07572,-67.38197,name,high,1,600,0,0.1,L.L. Salmon,2026-05-06,2026-05-06
+MEYERS P (NORTH),COLUMBIA,Washington,lake/pond,181,North Myers Pond,3.8,29,212,44.67657,-67.83761,fuzzy(0.97),low,2,450,0,118.4,Brook Trout,2026-05-13,2026-10-09
+MEYERS P (SOUTH),COLUMBIA,Washington,lake/pond,183,South Myers Pond,3.0,12,215,44.67562,-67.83806,fuzzy(0.97),low,1,100,0,33.3,Brook Trout,2026-05-13,2026-05-13
+MIC-MAC P,DEBLOIS,Washington,lake/pond,6026,Mic-Mac Pond,48.7,,212,44.72912,-67.94084,name,high,2,1100,100,22.6,Brook Trout,2026-10-28,2026-10-28
+MIDDLE R,MARSHFIELD,Washington,river/stream,,,,,,,,n/a (flowing water),,1,450,0,,Brook Trout,2026-04-30,2026-04-30
+MONEYMAKER L,ROBBINSTON,Washington,lake/pond,1438,Moneymaker Lake,25.7,39,233,45.09446,-67.16873,name,high,1,300,0,11.7,Brook Trout,2026-10-13,2026-10-13
+MONROE L,T43 MD BPP,Washington,lake/pond,1126,Monroe Lake,43.2,,262,45.086,-67.79457,name,high,1,1500,0,34.7,Brook Trout,2026-10-06,2026-10-06
+MONROE P (EAST),T43 MD BPP,Washington,lake/pond,9641,East Monroe Pond,5.6,26,275,45.07989,-67.80364,name,high,1,600,0,107.1,Brook Trout,2026-10-06,2026-10-06
+MONROE P (WEST),T43 MD BPP,Washington,lake/pond,9811,West Monroe Pond,8.4,36,284,45.07765,-67.80692,name,high,1,500,0,59.5,Brook Trout,2026-10-06,2026-10-06
+MONTEGAIL P,T19 MD BPP,Washington,lake/pond,1196,Montegail Pond,193.4,10,212,44.75615,-67.77132,name,high,3,2700,200,14.0,Brook Trout,2026-10-09,2026-11-19
+MOPANG L,DEVEREAUX TWP,Washington,lake/pond,1172,Mopang Lake,1555.8,76,338,44.91972,-68.00472,name,high,2,700,700,0.4,"L.L. Salmon, Splake",2026-10-08,2026-11-06
+MUSQUASH L (EAST),TOPSFIELD,Washington,lake/pond,1088,East Musquash Lake,818.3,,368,45.41009,-67.80553,name,high,3,1315,115,1.6,"Brook Trout, L.L. Salmon",2026-05-01,2026-10-27
+NASHS L,CALAIS,Washington,lake/pond,1418,Nashs Lake,855.5,56,165,45.10783,-67.20997,name,high,2,700,700,0.8,"Brook Trout, L.L. Salmon",2026-10-13,2026-10-13
+NORSE P,CUTLER,Washington,lake/pond,7471,Norse Pond,15.2,,130,44.70962,-67.12407,name,high,1,200,0,13.2,Brook Trout,2026-10-27,2026-10-27
+PEAKED MOUNTAIN P,NORTHFIELD,Washington,lake/pond,1254,Peaked Mountain Pond,207.3,48,230,44.76681,-67.69844,name,high,1,250,250,1.2,Splake,2026-10-27,2026-10-27
+PEEP L,T30 MD BPP,Washington,lake/pond,9821,Peep Lake,36.4,20,268,44.91288,-67.89202,name,high,1,1300,0,35.7,Brook Trout,2026-10-08,2026-10-08
+PENNAMAQUAN L,CHARLOTTE,Washington,lake/pond,1402,Pennamaquan Lake,,24,76,45.00589,-67.22808,name,high,1,1200,1200,,Brown Trout,2026-10-07,2026-10-07
+PIKE BROOK P (EAST),T18 MD BPP,Washington,lake/pond,9819,East Pike Brook Pond,8.6,20,215,44.71435,-67.90977,name,high,1,300,0,34.9,Brook Trout,2026-10-09,2026-10-09
+PIKE BROOK P (WEST),T18 MD BPP,Washington,lake/pond,9667,West Pike Brook Pond,24.9,32,213,44.71408,-67.91293,name,high,1,800,0,32.1,Brook Trout,2026-10-09,2026-10-09
+PINEO P,DEBLOIS,Washington,lake/pond,3,Pineo Pond,7.0,52,205,44.71858,-67.93813,name,high,1,100,0,14.3,Brook Trout,2026-05-07,2026-05-07
+PLEASANT L,ALEXANDER,Washington,lake/pond,159,Pleasant Lake,337.0,36,230,45.06449,-67.48425,name,high,1,175,0,0.5,L.L. Salmon,2026-05-06,2026-05-06
+PLEASANT L,KOSSUTH TWP,Washington,lake/pond,1100,Pleasant Lake,1549.6,64,319,45.35374,-67.92197,name,high,2,1700,0,1.1,"Brook Trout, L.L. Salmon",2026-05-18,2026-05-18
+PLEASANT RIVER L,BEDDINGTON,Washington,lake/pond,1210,Pleasant River Lake,908.0,54,318,44.84949,-67.97823,name,high,3,1075,1075,1.2,"Brook Trout, L.L. Salmon, Splake",2026-10-08,2026-11-06
+POCUMCUS L,T6 ND BPP,Washington,lake/pond,1110,Pocumcus Lake,2211.0,,298,45.19377,-67.90941,name,high,1,500,0,0.2,L.L. Salmon,2026-05-20,2026-05-20
+PORK BARREL L,T6 R1 NBPP,Washington,lake/pond,1102,Pork Barrel Lake,30.3,,516,45.29957,-67.9062,name,high,1,250,0,8.3,Brook Trout,2026-10-27,2026-10-27
+ROUND L,CHARLOTTE,Washington,lake/pond,171,Round Pond,542.4,14,77,45.02,-67.26778,name,high,1,525,525,1.0,Brown Trout,2026-10-07,2026-10-07
+SALMON P,T30 MD BPP,Washington,lake/pond,1158,Salmon Pond,9.7,22,228,44.92012,-67.85901,name,high,1,400,0,41.2,Brook Trout,2026-10-08,2026-10-08
+SCHOODIC L,CHERRYFIELD,Washington,lake/pond,1230,Schoodic Lake,406.3,37,225,44.69665,-67.89035,name,high,2,225,25,0.6,"Brook Trout, L.L. Salmon",2026-05-13,2026-11-19
+SECOND L (OLD STREAM),T37 MD BPP,Washington,lake/pond,1134,Second Lake,243.9,56,234,45.0125,-67.79175,name,high,1,350,350,1.4,Splake,2026-05-19,2026-05-19
+SHATTUCK L,ROBBINSTON,Washington,lake/pond,1426,Shattuck Lake,24.1,17,198,45.1044,-67.16783,name,high,1,200,0,8.3,Brook Trout,2026-04-30,2026-04-30
+SIMPSON P,ROQUE BLUFFS,Washington,lake/pond,9752,Simpson Pond,33.2,6,10,44.61198,-67.48755,name,high,2,450,50,13.6,"Brook Trout, Brown Trout",2026-04-30,2026-10-07
+SIX MILE L,MARSHFIELD,Washington,lake/pond,1280,Six Mile Lake,53.2,22,215,44.76615,-67.52311,name,high,4,1700,400,32.0,Brook Trout,2026-04-30,2026-11-19
+SOUTHWEST P,BEDDINGTON,Washington,lake/pond,1208,Southwest Pond,143.7,34,378,44.80543,-67.96972,name,high,1,25,25,0.2,Splake,2026-11-06,2026-11-06
+SPECTACLE L (UPPER),T19 ED BPP,Washington,lake/pond,1344,Upper Spectacle Lake,31.2,,240,44.95859,-67.47916,name,high,1,700,0,22.4,Brook Trout,2026-10-14,2026-10-14
+SPECTACLE P,DEBLOIS,Washington,lake/pond,7461,Spectacle Pond West,8.1,,205,44.71866,-67.93339,name+closest-of-2,low,1,850,0,104.9,Brook Trout,2026-10-09,2026-10-09
+SPEDNIC L,FOREST CITY TWP,Washington,lake/pond,121,Spednic Lake,19618.2,,380,45.60321,-67.60818,name,high,1,2100,0,0.1,L.L. Salmon,2026-05-18,2026-05-18
+SPEDNIC L,VANCEBORO,Washington,lake/pond,121,Spednic Lake,19618.2,,380,45.60321,-67.60818,name,high,1,1600,0,0.1,L.L. Salmon,2026-05-18,2026-05-18
+TOMAH L,FOREST TWP,Washington,lake/pond,135,Tomah Lake,58.9,46,541,45.59083,-67.74278,name,high,1,500,0,8.5,Brook Trout,2026-10-14,2026-10-14
+VINING L,COOPER,Washington,lake/pond,1346,Vining Lake,25.0,43,270,44.94477,-67.45067,name,high,2,950,100,38.0,Brook Trout,2026-10-13,2026-10-13
+ADAMS P (ROCK HAVEN),NEWFIELD,York,lake/pond,3890,Adams Pond,228.3,22,440,43.64454,-70.90855,name,high,1,250,250,1.1,Brook Trout,2026-10-19,2026-10-19
+ALEWIFE P,KENNEBUNK,York,lake/pond,3984,Alewife Pond,41.8,,115,43.43795,-70.60417,name,high,2,60,60,1.4,Brook Trout,2026-10-12,2026-11-10
+BATSON R,KENNEBUNKPORT,York,river/stream,,,,,,,,n/a (flowing water),,1,200,200,,Brook Trout,2026-04-29,2026-04-29
+BROWN B,LIMERICK,York,river/stream,,,,,,,,n/a (flowing water),,1,200,0,,Brown Trout,2026-05-06,2026-05-06
+CAPE NEDDICK R,YORK,York,river/stream,,,,,,,,n/a (flowing water),,1,200,200,,Brook Trout,2026-04-15,2026-04-15
+CASCADE FALLS B,SACO,York,river/stream,,,,,,,,n/a (flowing water),,1,200,200,,Brook Trout,2026-04-28,2026-04-28
+COOKS B,DAYTON,York,river/stream,,,,,,,,n/a (flowing water),,2,400,400,,Brook Trout,2026-04-29,2026-05-12
+DEER P,HOLLIS,York,lake/pond,5016,Deer Pond,27.4,65,295,43.65209,-70.65989,name,high,3,750,150,27.4,"Brook Trout, Brown Trout",2026-10-20,2026-10-23
+ELL (L) P,WELLS,York,lake/pond,119,Little Ell Pond,34.0,51,210,43.34674,-70.71623,name,high,2,160,160,4.7,Rainbow Trout,2026-04-23,2026-04-23
+GOFF MILL B,KENNEBUNKPORT,York,river/stream,,,,,,,,n/a (flowing water),,1,300,300,,Brook Trout,2026-04-15,2026-04-15
+GREAT B,LEBANON,York,river/stream,,,,,,,,n/a (flowing water),,2,200,200,,Brook Trout,2026-04-13,2026-04-28
+GREAT WORKS R,NORTH BERWICK,York,river/stream,,,,,,,,n/a (flowing water),,4,1750,950,,"Brook Trout, Brown Trout",2026-04-15,2026-06-08
+GREAT WORKS R,SANFORD,York,river/stream,,,,,,,,n/a (flowing water),,2,400,400,,Brook Trout,2026-04-15,2026-06-08
+GREAT WORKS R,SOUTH BERWICK,York,river/stream,,,,,,,,n/a (flowing water),,3,500,200,,"Brook Trout, Brown Trout",2026-04-15,2026-06-08
+GREEN B,WELLS,York,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brook Trout,2026-04-28,2026-04-28
+HORNE (PEQUAWKET) P,LIMINGTON,York,lake/pond,3408,Horne Pond,139.2,,279,43.77435,-70.68487,name,high,4,650,250,4.7,"Brook Trout, Brown Trout",2026-04-16,2026-11-13
+ISINGLASS P,WATERBORO,York,lake/pond,5010,Isinglass Pond,28.5,25,285,43.66919,-70.69186,name,high,1,200,0,7.0,Brook Trout,2026-04-16,2026-04-16
+JOSIAS R,YORK,York,river/stream,,,,,,,,n/a (flowing water),,1,225,225,,Brook Trout,2026-04-15,2026-04-15
+KEAY B,BERWICK,York,river/stream,,,,,,,,n/a (flowing water),,1,200,200,,Brook Trout,2026-04-13,2026-04-13
+KENNEBUNK P,LYMAN,York,lake/pond,3998,Kennebunk Pond,199.0,43,273,43.50488,-70.64823,name,high,6,1190,690,6.0,"Brook Trout, Brown Trout, Rainbow Trout",2026-04-17,2026-11-19
+KENNEBUNK R,KENNEBUNK,York,river/stream,,,,,,,,n/a (flowing water),,3,1800,1000,,"Brook Trout, Brown Trout",2026-04-15,2026-05-05
+KITTERY CLUB P,KITTERY,York,lake/pond,107,Kittery Club Pond,1.3,,85,43.10907,-70.76227,name,high,1,100,100,76.9,Brook Trout,2026-05-07,2026-05-07
+KNIGHT P,SOUTH BERWICK,York,lake/pond,3884,Knight Pond (west),50.7,18,101,43.25671,-70.76485,name,high,3,1100,350,21.7,Brook Trout,2026-05-07,2026-10-23
+LEAVITT B,LIMERICK,York,river/stream,,,,,,,,n/a (flowing water),,2,200,100,,Brook Trout,2026-04-16,2026-04-16
+LITTLE R,BERWICK,York,river/stream,,,,,,,,n/a (flowing water),,3,1200,800,,"Brook Trout, Brown Trout",2026-04-13,2026-05-06
+LITTLE R,BUXTON,York,river/stream,,,,,,,,n/a (flowing water),,1,950,950,,Brook Trout,2026-05-05,2026-05-05
+LITTLE R,LEBANON,York,river/stream,,,,,,,,n/a (flowing water),,3,1150,450,,"Brook Trout, Brown Trout",2026-04-13,2026-05-07
+LITTLEFIELD P,SANFORD,York,lake/pond,3840,Littlefield Pond,21.1,,530,43.48386,-70.79219,name,high,3,975,75,46.2,Brook Trout,2026-05-07,2026-10-30
+LONG P,PARSONSFIELD,York,lake/pond,9701,Long Pond,263.3,34,459,43.75861,-70.85944,name,high,3,565,565,2.1,"Brook Trout, Brown Trout",2026-10-21,2026-11-10
+MATHEW'S MILL P,BERWICK,York,lake/pond,143,Mathews Millpond,2.3,,185,43.28768,-70.829,fuzzy(0.97),low,1,200,200,87.0,Brook Trout,2026-04-15,2026-04-15
+MERRILAND R,WELLS,York,river/stream,,,,,,,,n/a (flowing water),,3,1750,600,,"Brook Trout, Brown Trout",2026-04-15,2026-05-05
+MILLIKEN MILLS P,OLD ORCHARD BEACH,York,lake/pond,6859,Milliken Mills Pond,5.4,,30,43.54339,-70.39469,name,high,1,200,200,37.0,Brook Trout,2026-04-28,2026-04-28
+MOOSE P,ACTON,York,lake/pond,3926,Moose Pond,26.1,,579,43.58823,-70.93345,name,high,1,50,50,1.9,Brook Trout,2026-10-19,2026-10-19
+MOUSAM L,SHAPLEIGH,York,lake/pond,3838,Mousam Lake,981.4,88,478,43.5075,-70.85876,name+closest-of-2,medium,5,1805,1805,1.8,"Brook Trout, Brown Trout, L.L. Salmon",2026-10-15,2026-11-20
+MOUSAM R,KENNEBUNK,York,river/stream,,,,,,,,n/a (flowing water),,5,2100,1600,,"Brook Trout, Brown Trout",2026-04-28,2026-10-22
+MOUSAM R,SANFORD,York,river/stream,,,,,,,,n/a (flowing water),,4,1700,800,,"Brook Trout, Brown Trout",2026-04-13,2026-10-12
+MOUSAM R,SHAPLEIGH,York,river/stream,,,,,,,,n/a (flowing water),,4,600,300,,"Brook Trout, Brown Trout",2026-04-13,2026-10-12
+NEOUTAQUET R,NORTH BERWICK,York,river/stream,,,,,,,,n/a (flowing water),,2,550,550,,Brook Trout,2026-04-15,2026-04-28
+NONESUCH R,SACO,York,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brook Trout,2026-04-28,2026-04-28
+OGUNQUIT R,WELLS,York,river/stream,,,,,,,,n/a (flowing water),,4,1600,1000,,"Brook Trout, Brown Trout",2026-04-15,2026-10-15
+OSSIPEE L (LITTLE),WATERBORO,York,lake/pond,5024,Little Ossipee Lake,1342.2,72,311,43.61132,-70.69918,name,high,6,3495,3495,2.6,"Brook Trout, L.L. Salmon, Rainbow Trout",2026-05-05,2026-11-20
+OSSIPEE R (LITTLE),LIMERICK,York,river/stream,,,,,,,,n/a (flowing water),,4,1350,275,,"Brook Trout, Brown Trout",2026-04-16,2026-05-09
+OSSIPEE R (LITTLE),LIMINGTON,York,river/stream,,,,,,,,n/a (flowing water),,1,200,0,,Brook Trout,2026-04-16,2026-04-16
+OSSIPEE R (LITTLE),NEWFIELD,York,river/stream,,,,,,,,n/a (flowing water),,3,550,100,,"Brook Trout, Brown Trout",2026-04-16,2026-05-09
+OSSIPEE R (LITTLE),SHAPLEIGH,York,river/stream,,,,,,,,n/a (flowing water),,3,900,100,,"Brook Trout, Brown Trout",2026-04-16,2026-05-09
+PARKER (BARKER) P,LYMAN,York,lake/pond,5036,Parker Pond,24.6,,265,43.53436,-70.60948,name,high,3,865,115,35.2,Brook Trout,2026-10-16,2026-11-10
+PENDEXTER B,PARSONSFIELD,York,river/stream,,,,,,,,n/a (flowing water),,1,150,0,,Brook Trout,2026-04-16,2026-04-16
+ROUND P,LYMAN,York,lake/pond,5038,Round Pond,3.9,,215,43.5155,-70.58897,name,high,3,550,250,141.0,Brook Trout,2026-04-29,2026-10-16
+SACO R,BUXTON,York,river/stream,,,,,,,,n/a (flowing water),,5,1650,1400,,"Brook Trout, Brown Trout",2026-04-28,2026-10-14
+SACO R,DAYTON,York,river/stream,,,,,,,,n/a (flowing water),,4,1050,1050,,"Brook Trout, Brown Trout",2026-04-28,2026-10-14
+SACO R,LIMINGTON,York,river/stream,,,,,,,,n/a (flowing water),,1,300,0,,Brown Trout,2026-05-04,2026-05-04
+SMELT B,YORK,York,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brook Trout,2026-04-28,2026-04-28
+SOUTH R,PARSONSFIELD,York,river/stream,,,,,,,,n/a (flowing water),,2,300,150,,Brook Trout,2026-04-16,2026-05-09
+SQUARE P,SHAPLEIGH,York,lake/pond,3916,Square Pond,877.1,45,523,43.55712,-70.88624,name,high,1,500,500,0.6,Brown Trout,2026-10-15,2026-10-15
+STEVENS B,WELLS,York,river/stream,,,,,,,,n/a (flowing water),,1,800,800,,Brown Trout,2026-10-20,2026-10-20
+SWAN POND B,DAYTON,York,river/stream,,,,,,,,n/a (flowing water),,2,700,700,,Brook Trout,2026-04-10,2026-05-12
+SYMMES P,NEWFIELD,York,lake/pond,3892,Symmes Pond,37.1,,499,43.64895,-70.87834,name,high,2,115,115,3.1,Brook Trout,2026-10-19,2026-11-10
+THACHER B,BIDDEFORD,York,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brook Trout,2026-04-10,2026-04-10
+TOWN OFFICE (MEMORIAL) P,HOLLIS,York,lake/pond,5019,Town Office Pond,0.4,,0,43.63844,-70.60004,name,high,2,200,200,500.0,Brook Trout,2026-04-10,2026-05-12
+UNNAMED B,YORK,York,river/stream,,,,,,,,n/a (flowing water),,1,100,100,,Brook Trout,2026-04-15,2026-04-15
+WARD B,KENNEBUNK,York,river/stream,,,,,,,,n/a (flowing water),,2,300,300,,Brook Trout,2026-04-15,2026-04-29
+WARREN P,SOUTH BERWICK,York,lake/pond,5584,Warren Pond,24.8,,176,43.22778,-70.72806,name,high,2,200,200,8.1,Rainbow Trout,2026-04-23,2026-04-23
+WEST B,WELLS,York,river/stream,,,,,,,,n/a (flowing water),,1,150,150,,Brook Trout,2026-04-28,2026-04-28
+WILCOX P,BIDDEFORD,York,lake/pond,5620,Wilcox Pond,3.8,7,125,43.47121,-70.45713,name,high,3,400,400,105.3,Brook Trout,2026-04-10,2026-05-12
+WILSON L,ACTON,York,lake/pond,3920,Wilson Lake,307.5,44,574,43.55785,-70.93787,name,high,4,590,590,1.9,"Brook Trout, Brown Trout",2026-10-13,2026-11-13
+WORSTER B,BERWICK,York,river/stream,,,,,,,,n/a (flowing water),,2,400,200,,Brook Trout,2026-04-17,2026-04-28
+YORK P,ELIOT,York,lake/pond,9713,York Pond,47.6,11,170,43.18816,-70.76731,name,high,1,200,200,4.2,Brook Trout,2026-10-23,2026-10-23
+YORK R,ELIOT,York,river/stream,,,,,,,,n/a (flowing water),,1,200,200,,Brook Trout,2026-04-28,2026-04-28

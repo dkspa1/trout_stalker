@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - "scraper/lakes_ref.py"
+      - "scraper/match_waters.py"
+      - "scraper/geo.py"
       - ".github/workflows/lakes.yml"
 
 permissions:

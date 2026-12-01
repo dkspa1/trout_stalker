@@ -9,7 +9,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "scraper/**"
+      - "scraper/fetch.py"
+      - "scraper/parse.py"
+      - "scraper/run.py"
       - ".github/workflows/scrape.yml"
 
 permissions:
@@ -37,6 +39,10 @@ jobs:
       - name: Fetch and parse
         id: run
         run: python scraper/run.py
+
+      - name: Match stocked waters to lakes
+        if: success() && hashFiles('data/reference/lakes_dep.csv') != ''
+        run: python scraper/match_waters.py
 
       - name: Save results to the repo
         if: always()
