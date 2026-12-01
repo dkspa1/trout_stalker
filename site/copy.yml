@@ -6,6 +6,8 @@
 site:
   tagline: "Maine fish stocking reports, searchable and updated daily"
   footer: "Independent site, not affiliated with the State of Maine. Stocking data comes from the Maine Department of Inland Fisheries & Wildlife. Lake data comes from the Maine Department of Environmental Protection."
+  support_text: "Find this useful? Help cover the costs of running it."
+  support_link: "Buy us a coffee"
   rules_reminder: "Season dates, bag limits and ice-fishing rules are set water by water. Check the official rules before you go."
 
 home:

@@ -214,7 +214,7 @@ def main() -> int:
     common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
-              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "noindex": False}
+              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "noindex": False}
 
     if OUT.exists():
         shutil.rmtree(OUT)
