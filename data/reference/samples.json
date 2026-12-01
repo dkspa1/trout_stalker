@@ -1,0 +1,89 @@
+{
+  "point": [
+    {
+      "MIDAS_NUMB": 3713,
+      "LAKENAME": "Pineland Pond",
+      "GNIS_NAME": " ",
+      "ELEVATION": 315,
+      "WATER_TYPE": " ",
+      "LONGITUDE": -70.2532089,
+      "LATITUDE": 43.90223877,
+      "COUNTY": "Cumberland",
+      "RETIRED": "no",
+      "NAME_NOTES": "Hospital Pond",
+      "OBJECTID": 1
+    },
+    {
+      "MIDAS_NUMB": 8109,
+      "LAKENAME": "Dead Stream Pond",
+      "GNIS_NAME": " ",
+      "ELEVATION": 245,
+      "WATER_TYPE": " ",
+      "LONGITUDE": -69.97627187,
+      "LATITUDE": 44.38917047,
+      "COUNTY": "Kennebec",
+      "RETIRED": "yes",
+      "NAME_NOTES": "no 24k - no feature shown on 1:24K USGS map",
+      "OBJECTID": 2
+    },
+    {
+      "MIDAS_NUMB": 8650,
+      "LAKENAME": "unnamed pond",
+      "GNIS_NAME": " ",
+      "ELEVATION": 1905,
+      "WATER_TYPE": " ",
+      "LONGITUDE": -69.93307392,
+      "LATITUDE": 46.06743867,
+      "COUNTY": "Somerset",
+      "RETIRED": "no",
+      "NAME_NOTES": " ",
+      "OBJECTID": 3
+    }
+  ],
+  "polygon": [
+    {
+      "MIDAS_NUM": 1680,
+      "LAKENAME": "Mud Lake",
+      "GNIS_NAME": "Mud Lake",
+      "ACRES": 1002.41542566,
+      "OBJECTID": 1
+    },
+    {
+      "MIDAS_NUM": 1524,
+      "LAKENAME": "Denny Pond",
+      "GNIS_NAME": "Denny Pond",
+      "ACRES": 27.77150613,
+      "OBJECTID": 2
+    },
+    {
+      "MIDAS_NUM": 1646,
+      "LAKENAME": "Third Sly Brook Lake",
+      "GNIS_NAME": "Sly Brook Lakes",
+      "ACRES": 137.75340031,
+      "OBJECTID": 3
+    }
+  ],
+  "depth": [
+    [
+      83,
+      {
+        "max_depth_ft": 24,
+        "n_points": 25
+      }
+    ],
+    [
+      0,
+      {
+        "max_depth_ft": 9,
+        "n_points": 9
+      }
+    ],
+    [
+      42,
+      {
+        "max_depth_ft": 33,
+        "n_points": 60
+      }
+    ]
+  ]
+}
