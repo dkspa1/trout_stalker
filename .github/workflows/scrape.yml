@@ -12,6 +12,9 @@ on:
       - "scraper/fetch.py"
       - "scraper/parse.py"
       - "scraper/run.py"
+      - "site/build_seo.py"
+      - "site/names.py"
+      - "site/config.json"
       - ".github/workflows/scrape.yml"
 
 permissions:
@@ -44,12 +47,16 @@ jobs:
         if: success() && hashFiles('data/reference/lakes_dep.csv') != ''
         run: python scraper/match_waters.py
 
+      - name: Rebuild search pages plan, sitemap and crawler files
+        if: success() && hashFiles('data/waters.csv') != ''
+        run: python site/build_seo.py
+
       - name: Save results to the repo
         if: always()
         run: |
           git config user.name "trout-stalker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data
+          git add data site/seo site/public
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0

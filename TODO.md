@@ -20,4 +20,5 @@ Decision (Dec 1): launch a solid free tool first and don't mention Pro anywhere 
   - Homepage: "New this week" strip, plus a table of every water stocked this year (one row per water, running totals, filters by species, county and water type, plus search).
   - Keep all hand-written wording (headlines, blurbs, FAQ, footer) in one file, `site/copy.yml`, so Daniel can edit it on github.com. Lake names and numbers come from the data.
 - [ ] Buttondown account (Daniel), then signup and alert emails (Claude).
-- [ ] Pick a name and buy the domain.
+- [ ] Buy the domain (Daniel). Recommended: stockingreports.com, plus thestockingreport.com as a redirect. whatsstocked.com was the earlier pick. Update `site/config.json` if the choice changes.
+- [ ] Optimize for AI assistants (later): FAQ blocks on water pages, an expanded llms.txt, a public data/API page, citations-friendly summaries.

@@ -35,12 +35,15 @@ jobs:
       - name: Match stocked waters to lakes
         if: hashFiles('scraper/match_waters.py') != ''
         run: python scraper/match_waters.py
+      - name: Rebuild search pages plan, sitemap and crawler files
+        if: hashFiles('site/build_seo.py') != ''
+        run: python site/build_seo.py
       - name: Save results to the repo
         if: always()
         run: |
           git config user.name "trout-stalker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data
+          git add data site/seo site/public
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -m "Lake reference data: $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do

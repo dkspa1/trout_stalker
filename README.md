@@ -43,6 +43,21 @@ In December 2026 the window is Spring 2026 + Fall/Winter 2026–27. In May 2027 
 
 `data/waters_review.csv` lists low-confidence matches and unmatched ponds for a person to check.
 
+## Search groundwork (`site/`)
+
+`site/build_seo.py` runs after every scrape and builds the plan for every page on the site from the live data:
+
+- **Pages:** the Maine report, 817 waters, 16 counties, 229 towns (towns with 2+ stocked waters) and 6 species. Each gets a permanent web address, a search title, a description and a heading, all in `site/seo/pages.json`.
+- **Structured data (JSON-LD):** each water is marked up as a lake, pond or river with coordinates, acres and depth. The state page is marked up as a Dataset, and every page has breadcrumbs.
+- **`site/public/sitemap.xml`:** every page, with last-updated dates.
+- **`site/public/robots.txt`:** search engines and AI assistants (GPTBot, ClaudeBot, PerplexityBot and others) are all allowed in.
+- **`site/public/llms.txt`:** a plain-language summary of the site for AI tools, with the latest stockings.
+- **`site/public/data/maine-stocking.csv`:** the full stocking history as a download.
+
+The domain and brand live in `site/config.json`. Change them there and everything rebuilds.
+
+Web addresses look like `/maine/little-sebago-lake-windham/` and are built from official lake names, so they don't change once Google indexes them.
+
 ## Data files
 
 | File | What it is |

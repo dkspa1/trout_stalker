@@ -1,0 +1,26 @@
+# Stocking Reports
+
+> Searchable fish stocking reports. Covers Maine today: every trout and salmon stocking reported by the Maine Department of Inland Fisheries and Wildlife, checked twice a day and published within hours of each new state report.
+
+Data last updated from the state's report of Dec 1, 2026. Totals on the site cover the last two stocking seasons (Spring 2026 + Fall/Winter 2026–27); spring runs March to August, fall/winter September to February.
+
+## Key pages
+- [Maine stocking report](https://stockingreports.com/maine/): every stocked water, searchable by species, county and town
+- [Full stocking history as CSV](https://stockingreports.com/data/maine-stocking.csv): date, water, town, county, species, number of fish, length in inches
+- Each water has its own page, e.g. [Crystal Lake](https://stockingreports.com/maine/crystal-lake-gray/), with every stocking, lake size and depth
+
+## Most recently stocked
+- [Crystal Lake, Gray](https://stockingreports.com/maine/crystal-lake-gray/): Nov 30, 2026, 25 rainbow trout (21 in)
+- [Little Sebago Lake, Windham](https://stockingreports.com/maine/little-sebago-lake-windham/): Nov 30, 2026, 50 rainbow trout (21 in)
+- [Pennesseewassee Lake, Norway](https://stockingreports.com/maine/pennesseewassee-lake-norway/): Nov 30, 2026, 50 rainbow trout (21 in)
+- [Tripp Pond, Poland](https://stockingreports.com/maine/tripp-pond-poland/): Nov 24, 2026, 50 brown trout (17 in)
+- [Coffee Pond, Casco](https://stockingreports.com/maine/coffee-pond-casco/): Nov 24, 2026, 300 brook trout (13 in)
+- [Presumpscot River, Windham](https://stockingreports.com/maine/presumpscot-river-cumberland-county/): Nov 24, 2026, 75 brown trout (17 in)
+- [Tricky Pond, Naples](https://stockingreports.com/maine/tricky-pond-naples/): Nov 24, 2026, 50 brook trout (13 in)
+- [Clays Pond, Fryeburg](https://stockingreports.com/maine/clays-pond-fryeburg/): Nov 24, 2026, 100 brook trout (13 in)
+- [Bartlett Pond, Livermore](https://stockingreports.com/maine/bartlett-pond-livermore/): Nov 23, 2026, 50 brook trout (18 in)
+- [Round Pond, Livermore](https://stockingreports.com/maine/round-pond-livermore/): Nov 23, 2026, 100 brook trout (21 in)
+
+## Source
+- Official report: https://www.maine.gov/ifw/docs/current_stocking_report.pdf (Maine Department of Inland Fisheries and Wildlife)
+- This site is independent and not affiliated with the State of Maine. Check official fishing rules before you go: https://www.maine.gov/ifw/fishing-boating/fishing/laws-rules/special-laws.html
