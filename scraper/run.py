@@ -98,6 +98,12 @@ def main() -> int:
         print(log["result"])
         return 0
 
+    # Archive this report version before parsing, so a parse failure can be
+    # debugged against the exact file.
+    archive = RAW / f"{best.run_date.isoformat()}.pdf"
+    if not archive.exists():
+        archive.write_bytes(best.content)
+
     rows, unparsed = parse_pdf(best.content)
     UNPARSED.write_text("\n".join(unparsed) + ("\n" if unparsed else ""))
 
@@ -113,11 +119,6 @@ def main() -> int:
         write_json(FETCH_LOG, log)
         print(log["result"])
         return 1
-
-    # Archive this report version.
-    archive = RAW / f"{best.run_date.isoformat()}.pdf"
-    if not archive.exists():
-        archive.write_bytes(best.content)
 
     # Current snapshot.
     with CURRENT.open("w", newline="") as f:

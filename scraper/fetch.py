@@ -35,8 +35,10 @@ HEADERS = {
     "Pragma": "no-cache",
 }
 
-# Footer looks like: "Page 1 of 47 11/30/2026Preliminary Stocking Receipt Data"
-FOOTER_RE = re.compile(r"Page\s+\d+\s+of\s+(\d+)\s+(\d{1,2}/\d{1,2}/\d{4})")
+# Footer line, e.g. "Page 2 of 47 Preliminary Stocking Receipt Data - This data
+# is correct to the best of our 11/30/2026". Older layouts put the date right
+# after the page count. Match the first date on the footer line either way.
+FOOTER_RE = re.compile(r"Page\s+\d+\s+of\s+(\d+)\b[^\n]*?(\d{1,2}/\d{1,2}/\d{4})")
 
 
 @dataclass

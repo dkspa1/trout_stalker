@@ -1,10 +1,17 @@
 """Turn the stocking-report PDF into rows.
 
-Each data line in the PDF reads roughly:
-    ANDROSCOGGIN R (LITTLE) BROOK TROUT10/16/2026 MINOT 200 13
-i.e. WATER, SPECIES, DATE (often glued to the species), TOWN, QTY, SIZE.
-Rows sit under county headings like "CountyAndroscoggin".
-Lines we can't read go to `unparsed` so nothing is silently dropped.
+Layout (as of Nov 2026):
+    2026 Year to Date STOCKING REPORT
+    Androscoggin County
+    DATE WATER City/Town SPECIES QTY SIZE (inch)
+    4/21/2026 ANDROSCOGGIN R LISBON BROOK TROUT 300 10
+    ...
+    End of : Androscoggin County
+
+WATER and City/Town are both free text with nothing between them in plain
+text, so we split them by each word's horizontal position relative to the
+"City/Town" column header. Lines we can't read go to `unparsed` so nothing
+is silently dropped.
 """
 
 from __future__ import annotations
@@ -16,7 +23,6 @@ from datetime import datetime
 
 import pdfplumber
 
-# Longest names first so "BROOK TROUT" doesn't shadow anything longer.
 KNOWN_SPECIES = [
     "RAINBOW TROUT",
     "BROOK TROUT",
@@ -27,27 +33,12 @@ KNOWN_SPECIES = [
     "ATLANTIC SALMON",
     "SPLAKE",
 ]
-SPECIES_ALT = "|".join(re.escape(s) for s in sorted(KNOWN_SPECIES, key=len, reverse=True))
+_SPECIES_TOKENS = sorted((s.split() for s in KNOWN_SPECIES), key=len, reverse=True)
 
-ROW_RE = re.compile(
-    rf"^(?P<water>.+?)\s+(?P<species>{SPECIES_ALT})\s*"
-    r"(?P<date>\d{1,2}/\d{1,2}/\d{4})\s+"
-    r"(?P<town>.+?)\s+(?P<qty>\d[\d,]*)\s+(?P<size>\d+(?:\.\d+)?)\s*$"
-)
-# Same row when the extractor puts the date/town/qty/size first.
-ROW_ALT_RE = re.compile(
-    r"^(?P<date>\d{1,2}/\d{1,2}/\d{4})\s+(?P<town>.+?)\s+(?P<qty>\d[\d,]*)\s+"
-    rf"(?P<size>\d+(?:\.\d+)?)\s+(?P<water>.+?)\s+(?P<species>{SPECIES_ALT})\s*$"
-)
-COUNTY_RE = re.compile(r"^County\s*([A-Za-z]+?)(?:End of\s*:?)?\s*$")
-
-SKIP_RES = [
-    re.compile(r"^WATER\s+SPECIES"),
-    re.compile(r"^\d{4}$"),
-    re.compile(r"Year to Date\s+STOCKING REPORT"),
-    re.compile(r"^Page\s+\d+\s+of\s+\d+"),
-    re.compile(r"Preliminary Stocking|Stocking Receipt Data|best of our|verification and quality|may find and correct|knowledge at this time", re.I),
-]
+DATE_RE = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
+NUM_RE = re.compile(r"^\d[\d,]*(?:\.\d+)?$")
+COUNTY_RE = re.compile(r"^([A-Za-z .]+?) County$")
+END_COUNTY_RE = re.compile(r"^End of\s*:")
 
 
 @dataclass
@@ -60,50 +51,80 @@ class Row:
     qty: int
     size_in: float
 
-    def key(self) -> tuple:
-        return (self.county, self.water, self.town, self.species, self.date, self.qty, self.size_in)
 
-    def event_key(self) -> tuple:
-        """What counts as 'the same stocking' even if the state edits qty/size."""
-        return (self.water, self.town, self.species, self.date)
+def _lines(page) -> list[list[dict]]:
+    """Group a page's words into lines by vertical position."""
+    words = page.extract_words(keep_blank_chars=False, use_text_flow=False, x_tolerance=1.5)
+    words.sort(key=lambda w: (round(w["top"]), w["x0"]))
+    lines: list[list[dict]] = []
+    for w in words:
+        if lines and abs(lines[-1][0]["top"] - w["top"]) <= 3:
+            lines[-1].append(w)
+        else:
+            lines.append([w])
+    for ln in lines:
+        ln.sort(key=lambda w: w["x0"])
+    return lines
 
 
-def _norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s).strip()
+def _split_species(tokens: list[str]) -> tuple[list[str], str] | None:
+    for sp in _SPECIES_TOKENS:
+        n = len(sp)
+        if len(tokens) > n and tokens[-n:] == sp:
+            return tokens[:-n], " ".join(sp)
+    return None
 
 
 def parse_pdf(content: bytes) -> tuple[list[Row], list[str]]:
     rows: list[Row] = []
     unparsed: list[str] = []
     county = ""
+    town_x = None  # x position where the City/Town column starts
+
     with pdfplumber.open(io.BytesIO(content)) as pdf:
         for page in pdf.pages:
-            text = page.extract_text() or ""
-            for raw in text.splitlines():
-                line = _norm(raw)
-                if not line:
+            for ln in _lines(page):
+                texts = [w["text"] for w in ln]
+                line = " ".join(texts)
+
+                if texts and texts[0] == "DATE" and "City/Town" in texts:
+                    town_x = next(w["x0"] for w in ln if w["text"] == "City/Town")
+                    continue
+                if END_COUNTY_RE.match(line):
                     continue
                 m = COUNTY_RE.match(line)
                 if m:
-                    if "End of" not in line:
-                        county = m.group(1)
+                    county = m.group(1).strip()
                     continue
-                if any(r.search(line) for r in SKIP_RES):
+                if not DATE_RE.match(texts[0]):
+                    # Titles, footers, disclaimers.
                     continue
-                m = ROW_RE.match(line) or ROW_ALT_RE.match(line)
-                if not m:
+
+                # date ... water ... town ... species qty size
+                if len(ln) < 6 or not (NUM_RE.match(texts[-1]) and NUM_RE.match(texts[-2])):
                     unparsed.append(f"[{county}] {line}")
                     continue
-                d = datetime.strptime(m.group("date"), "%m/%d/%Y").date().isoformat()
+                middle = ln[1:-2]
+                split = _split_species([w["text"] for w in middle])
+                if split is None or town_x is None:
+                    unparsed.append(f"[{county}] {line}")
+                    continue
+                place_words = middle[: len(split[0])]
+                water = [w["text"] for w in place_words if w["x0"] < town_x - 2]
+                town = [w["text"] for w in place_words if w["x0"] >= town_x - 2]
+                if not water or not town:
+                    unparsed.append(f"[{county}] {line}")
+                    continue
+
                 rows.append(
                     Row(
                         county=county,
-                        water=_norm(m.group("water")),
-                        town=_norm(m.group("town")),
-                        species=m.group("species"),
-                        date=d,
-                        qty=int(m.group("qty").replace(",", "")),
-                        size_in=float(m.group("size")),
+                        water=" ".join(water),
+                        town=" ".join(town),
+                        species=split[1],
+                        date=datetime.strptime(texts[0], "%m/%d/%Y").date().isoformat(),
+                        qty=int(texts[-2].replace(",", "")),
+                        size_in=float(texts[-1]),
                     )
                 )
     return rows, unparsed
