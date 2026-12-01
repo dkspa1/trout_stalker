@@ -1,13 +1,13 @@
 {
-  "checked_utc": "2026-12-01T15:59:39Z",
-  "chosen_host": null,
+  "checked_utc": "2026-12-01T16:01:23Z",
+  "chosen_host": "www1.maine.gov",
   "hosts": [
     {
       "host": "www1.maine.gov",
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": null,
+      "run_date": "2026-11-30",
       "pages": 47,
       "bytes": 246269
     },
@@ -16,7 +16,7 @@
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": null,
+      "run_date": "2026-11-30",
       "pages": 47,
       "bytes": 246269
     },
@@ -25,7 +25,7 @@
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": null,
+      "run_date": "2026-11-30",
       "pages": 47,
       "bytes": 246269
     },
@@ -34,7 +34,7 @@
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": null,
+      "run_date": "2026-11-30",
       "pages": 47,
       "bytes": 246269
     },
@@ -43,10 +43,10 @@
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": null,
+      "run_date": "2026-11-30",
       "pages": 47,
       "bytes": 246269
     }
   ],
-  "result": "FAILED: no hostname returned a readable report"
+  "result": "OK: report run 2026-11-30 from www1.maine.gov, 506 rows, 506 new (baseline load), 1281 unparsed lines"
 }
