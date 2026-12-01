@@ -176,6 +176,17 @@ def main() -> int:
         ]},
     })
 
+    # ---- Map page ("maine trout stocking map")
+    map_path = f"/{ST['slug']}/map/"
+    pages.append({
+        "type": "map", "path": map_path,
+        "title": f"{ST['name']} Trout Stocking Map {year}",
+        "description": fit(f"Map of every lake and pond {ST['name']} stocked in the last two seasons, shaded by how recently. Click a pin for the latest stocking date, species and size.", 160),
+        "h1": f"{ST['name']} stocking map", "lastmod": updated,
+        "jsonld": {"@context": "https://schema.org", "@graph": [
+            crumbs([(CFG["brand"], "/"), (ST["name"], state_path), ("Map", map_path)])]},
+    })
+
     # ---- Water pages
     for e in sorted(entities.values(), key=lambda x: x["path"]):
         last = e["events"][0]
@@ -222,6 +233,7 @@ def main() -> int:
                 "name": e["name"], "kind": e["kind"], "county": e["county"], "towns": e["towns"], "midas": e["midas"],
                 "acres": e["acres"], "max_depth_ft": e["max_depth_ft"], "elevation_ft": e["elevation_ft"],
                 "lat": e["lat"], "lon": e["lon"], "report_names": sorted({r["water"] for r in e["rows"]}),
+                "row_keys": sorted([r["water"], r["town"]] for r in e["rows"]),
             },
             "jsonld": {"@context": "https://schema.org", "@graph": [
                 body,
@@ -242,6 +254,7 @@ def main() -> int:
             "title": f"{county} County, {ST['name']} Fish Stocking {year}",
             "description": fit(f"Every stocked lake, pond and stream in {county} County, {ST['name']}: {nw} waters and {wf:,} fish in the last two seasons, with dates, species and sizes.", 160),
             "h1": f"{county} County", "lastmod": max(e["events"][0]["date"] for e in es),
+            "entity": {"county": county, "members": sorted(e["path"] for e in es)},
             "jsonld": {"@context": "https://schema.org", "@graph": [
                 crumbs([(CFG["brand"], "/"), (ST["name"], state_path), (f"{county} County", p)])]},
         })
@@ -271,6 +284,7 @@ def main() -> int:
             "title": f"Stocked Ponds and Streams in {t}, {ST['abbr']} ({year})",
             "description": fit(f"{len(es)} stocked waters in {t}, {ST['name']}, including {names_}. Latest dates, species and sizes.", 160),
             "h1": f"Stocked waters in {t}", "lastmod": max(e["events"][0]["date"] for e in es),
+            "entity": {"town": t, "county": county, "members": sorted(e["path"] for e in es)},
             "jsonld": {"@context": "https://schema.org", "@graph": [
                 crumbs([(CFG["brand"], "/"), (ST["name"], state_path), (f"{county} County", f"/{ST['slug']}/{slug(county + ' county')}/"), (t, p)])]},
         })
@@ -288,6 +302,7 @@ def main() -> int:
             "title": f"Where {label.title()} Are Stocked in {ST['name']} ({year})",
             "description": fit(f"All {len(es)} {ST['name']} waters stocked with {label.lower()}, with the latest dates, numbers and sizes. Searchable by town and county.", 160),
             "h1": f"Where {label.lower()} are stocked in {ST['name']}", "lastmod": max(e["events"][0]["date"] for e in es),
+            "entity": {"species": code, "label": label, "members": sorted(e["path"] for e in es)},
             "jsonld": {"@context": "https://schema.org", "@graph": [
                 crumbs([(CFG["brand"], "/"), (ST["name"], state_path), (label, p)])]},
         })

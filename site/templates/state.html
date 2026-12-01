@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+<h1>{{ page.h1 }}</h1>
+<p class="lede">{{ copy.state.intro }}</p>
+<p class="updated">Updated {{ updated_long }} from the {{ state.agency }} report. {{ copy.state.seasons_note }}</p>
+
+<div class="stats">
+<div><div class="value num">{{ stats.fish }}</div><div class="label">fish stocked, last 2 seasons</div></div>
+<div><div class="value num">{{ stats.stockings }}</div><div class="label">stockings, last 2 seasons</div></div>
+<div><div class="value num">{{ stats.waters }}</div><div class="label">waters stocked</div></div>
+<div><div class="value">2× daily</div><div class="label">checked against the state report</div></div>
+</div>
+
+<section>
+<div class="section-head"><h2>{{ copy.state.new_heading }}</h2><span class="faint" style="font-size:14px">Stocked {{ new_range }}</span></div>
+<div class="new-cards">
+{% for n in new %}
+<a class="new-card" href="{{ n.path }}">
+<span class="faint num" style="font-size:13px">{{ n.date }}</span>
+<span class="name">{{ n.name }}</span>
+<span class="muted" style="font-size:14px">{{ n.town }}</span>
+<span class="sp" style="font-size:14px;margin-top:4px"><span class="dot" style="background:{{ species_color[n.sp] }}"></span>{{ n.what }}</span>
+</a>
+{% endfor %}
+</div>
+</section>
+
+<section id="table">
+<div class="section-head" style="align-items:flex-end">
+<div>
+<h2 style="font-size:32px">{{ copy.state.table_heading }}</h2>
+<p class="muted" id="summary" style="margin:8px 0 0" aria-live="polite">{{ stats.waters }} waters, {{ stats.stockings }} stockings, {{ stats.fish }} fish</p>
+<div class="seg" role="group" aria-label="View" style="margin-top:12px"><span aria-current="page">List</span><a href="/{{ state.slug }}/map/">Map</a></div>
+</div>
+<div class="seg" role="group" aria-label="Season" id="seasons"></div>
+</div>
+
+<div class="controls">
+<div class="field grow"><label for="q">Search</label><input id="q" type="search" placeholder="Lake, pond, river or town" autocomplete="off"></div>
+<div class="field"><label for="county">County</label><select id="county"><option value="">All counties</option>{% for c in counties %}<option>{{ c.name }}</option>{% endfor %}</select></div>
+<div class="seg" role="group" aria-label="Type of water" id="kinds">
+<button type="button" data-kind="" aria-pressed="true">All</button><button type="button" data-kind="lake" aria-pressed="false">Lakes &amp; ponds</button><button type="button" data-kind="river" aria-pressed="false">Rivers &amp; streams</button>
+</div>
+</div>
+<div class="pills" role="group" aria-label="Filter by species" id="species"></div>
+
+<div class="table-box">
+<table id="waters">
+<thead><tr>
+<th style="width:48px"><span class="sr-only">Details</span></th>
+<th aria-sort="none" data-key="name"><button class="sort" type="button">Water</button></th>
+<th class="c-town" aria-sort="none" data-key="town"><button class="sort" type="button">Town</button></th>
+<th class="c-sp">Species stocked</th>
+<th class="r" aria-sort="none" data-key="fish"><button class="sort" type="button" id="fish-head">Fish</button></th>
+<th class="r c-n" aria-sort="none" data-key="n"><button class="sort" type="button">Stockings</button></th>
+<th aria-sort="descending" data-key="last"><button class="sort" type="button">Last stocked</button></th>
+<th class="c-alert"><span class="sr-only">Alerts</span></th>
+</tr></thead>
+<tbody id="rows"><tr><td colspan="8" class="muted">Loading every stocked water…</td></tr></tbody>
+</table>
+<noscript><p style="padding:16px">This table needs JavaScript. Every water is also listed on the county pages below.</p></noscript>
+<div class="table-foot"><span id="shown"></span><button class="btn btn-secondary" type="button" id="more" hidden>Show 25 more</button></div>
+</div>
+</section>
+
+<section id="alerts" class="grid-2">
+<div class="main alert-box">
+<h2>{{ copy.state.alerts_heading }}</h2>
+<p style="margin:10px 0 0;color:#DCE7E0">{{ copy.state.alerts_text }}</p>
+<p style="margin:16px 0 0"><a class="btn btn-accent" href="#table">Find your water</a></p>
+</div>
+<div class="side mint"><h2 style="font-size:22px">{{ copy.water.rules_heading }}</h2><p style="margin:10px 0 14px">{{ copy.site.rules_reminder }}</p><a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a></div>
+</section>
+
+<section id="counties">
+<h2 style="margin-bottom:14px">{{ copy.state.counties_heading }}</h2>
+<div class="county-links">{% for c in counties %}<a href="{{ c.path }}">{{ c.name }}<span class="faint num">{{ c.n }} waters</span></a>{% endfor %}</div>
+<p style="margin-top:14px">By species: {% for s in species_pages %}<a href="{{ s.path }}">{{ s.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section>
+
+<section>
+<h2 style="margin-bottom:14px">{{ copy.state.how_heading }}</h2>
+<div class="steps">{% for s in copy.state.how_steps %}<div class="card"><div class="step-n">{{ loop.index }}</div><h3 style="margin:14px 0 6px">{{ s.title }}</h3><p class="muted" style="margin:0">{{ s.text }}</p></div>{% endfor %}</div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/assets/report.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}"></script>{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="padding:24px 0 8px">
+<h1 style="max-width:820px">{{ copy.home.heading }}</h1>
+<p class="lede">{{ copy.home.intro }}</p>
+</div>
+<section class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<div>
+<h2>{{ state.name }}</h2>
+<p class="muted" style="margin:8px 0 0">{{ stats.waters }} waters and {{ stats.fish }} fish in the last two seasons. Updated {{ updated_long }}.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn btn-primary" href="/{{ state.slug }}/">{{ copy.home.state_card_cta }}</a>
+<a class="btn btn-secondary" href="/{{ state.slug }}/map/">Map</a>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>{{ copy.state.new_heading }} in {{ state.name }}</h2></div>
+<div class="new-cards">
+{% for n in new %}
+<a class="new-card" href="{{ n.path }}"><span class="faint num" style="font-size:13px">{{ n.date }}</span><span class="name">{{ n.name }}</span><span class="muted" style="font-size:14px">{{ n.town }}</span><span class="sp" style="font-size:14px;margin-top:4px"><span class="dot" style="background:{{ species_color[n.sp] }}"></span>{{ n.what }}</span></a>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

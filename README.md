@@ -70,3 +70,18 @@ Web addresses look like `/maine/little-sebago-lake-windham/` and are built from 
 | `data/waters.csv` | Lake attributes and stocking totals for each stocked water |
 | `data/waters_review.csv` | Matches that need a person to check them |
 | `data/reference/` | Lake and town reference data (refreshed weekly) |
+
+## The website
+
+`site/build_site.py` turns the data into the full website (about 1,070 pages) in
+`site/build/`. It runs in GitHub Actions ("Publish website") after every report
+check, so the site updates itself twice a day. The build is not saved in the repo.
+
+- **Wording:** every sentence written by hand lives in `site/copy.yml`. Edit it on
+  github.com (pencil icon) and commit; the site rebuilds in a few minutes.
+- **Look:** `site/assets/site.css` (colors, fonts, spacing). Pages: `site/templates/`.
+- **Launch switch:** until the repo variable `SITE_LIVE` is `true`, the live domain
+  keeps showing the coming-soon page. Each run still builds the full site and keeps a
+  private copy under the run's "Artifacts" (site-build) for review.
+- **Email alerts:** the sign-up forms appear once `buttondown_username` is added to
+  `site/config.json`. Until then pages say alerts are being set up.

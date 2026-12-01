@@ -1,0 +1,109 @@
+// The "Every stocked water" table: season views, filters, search, sorting and
+// expandable stocking logs. Data comes from /<state>/waters.json (built daily).
+(function () {
+  var script = document.currentScript;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var fmt = function (d) { return MONTHS[+d.slice(5, 7) - 1] + " " + (+d.slice(8)) + ", " + d.slice(0, 4); };
+  var num = function (n) { return n.toLocaleString("en-US"); };
+  var DEFAULT_DIR = { name: "asc", town: "asc", fish: "desc", n: "desc", last: "desc" };
+  var D, S = { view: 0, species: -1, county: "", kind: "", q: "", limit: 25, key: "last", dir: "desc", open: {} };
+
+  function dot(sp) { return '<span class="dot" style="background:' + D.species[sp][1] + '"></span>'; }
+
+  function compute() {
+    var v = D.views[S.view], q = S.q.trim().toLowerCase(), out = [];
+    D.waters.forEach(function (w, i) {
+      // w = [name, town, county, kind, acres, path, kids, [[sp, date, qty, size, season], ...]]
+      if (S.county && w[2] !== S.county) return;
+      if (S.kind && w[3] !== S.kind) return;
+      if (q && w[0].toLowerCase().indexOf(q) < 0 && w[1].toLowerCase().indexOf(q) < 0) return;
+      var inView = w[7].filter(function (e) { return v.seasons.indexOf(e[4]) >= 0; });
+      var ev = S.species < 0 ? inView : inView.filter(function (e) { return e[0] === S.species; });
+      if (!ev.length) return;
+      var fish = 0, sp = [];
+      ev.forEach(function (e) { fish += e[2]; });
+      inView.forEach(function (e) { if (sp.indexOf(e[0]) < 0) sp.push(e[0]); });
+      out.push({ i: i, w: w, ev: ev, fish: fish, n: ev.length, last: ev[0][1], sp: sp });
+    });
+    var get = { name: function (m) { return m.w[0]; }, town: function (m) { return m.w[1]; }, fish: function (m) { return m.fish; }, n: function (m) { return m.n; }, last: function (m) { return m.last; } }[S.key];
+    var d = S.dir === "asc" ? 1 : -1;
+    out.sort(function (a, b) {
+      var x = get(a), y = get(b);
+      if (x < y) return -d; if (x > y) return d;
+      return a.last < b.last ? 1 : a.last > b.last ? -1 : b.fish - a.fish;
+    });
+    return out;
+  }
+
+  function render() {
+    var rows = compute(), v = D.views[S.view];
+    var fish = 0, n = 0;
+    rows.forEach(function (m) { fish += m.fish; n += m.n; });
+    var sp = S.species < 0 ? "" : " stocked with " + D.species[S.species][0].toLowerCase();
+    $("summary").textContent = v.summary + ": " + num(rows.length) + " waters" + sp + ", " + num(n) + " stockings, " + num(fish) + " fish";
+    $("fish-head").textContent = S.species < 0 ? "Fish" : D.species[S.species][0];
+    var html = "";
+    rows.slice(0, S.limit).forEach(function (m) {
+      var w = m.w, open = !!S.open[m.i], e0 = m.ev[0];
+      var sub = esc(w[2]) + " County" + (w[4] ? " · " + num(w[4]) + " acres" : "");
+      var label = (open ? "Hide" : "Show") + " stockings for " + esc(w[0]);
+      html += '<tr class="' + (open ? "open" : "") + '">' +
+        '<td><button class="expand" type="button" data-i="' + m.i + '" aria-expanded="' + open + '" aria-label="' + label + '"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></td>' +
+        '<td><a class="water-link" href="' + w[5] + '">' + esc(w[0]) + "</a>" + (w[6] ? ' <span class="kids">Under 16 only</span>' : "") + '<span class="sub">' + sub + "</span></td>" +
+        '<td class="muted c-town">' + esc(w[1]) + "</td>" +
+        '<td class="c-sp"><span style="display:flex;flex-wrap:wrap;gap:4px 12px">' + m.sp.map(function (s) { return '<span class="sp">' + dot(s) + D.species[s][0] + "</span>"; }).join("") + "</span></td>" +
+        '<td class="r num">' + num(m.fish) + "</td>" +
+        '<td class="r num muted c-n">' + m.n + "</td>" +
+        '<td><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + " in</span></td>" +
+        '<td class="c-alert"><a class="alert-btn" href="' + w[5] + '#alert">Alert me</a></td></tr>';
+      if (open) {
+        var sizes = m.ev.map(function (e) { return e[3]; }), lo = Math.min.apply(null, sizes), hi = Math.max.apply(null, sizes);
+        html += '<tr class="detail"><td></td><td colspan="7"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>' +
+          m.n + (m.n === 1 ? " stocking" : " stockings") + " · " + num(m.fish) + " fish · " + (lo === hi ? lo : lo + "–" + hi) + " in · " + esc(v.summary) +
+          '</span><a href="' + w[5] + '">Open lake page</a></div><table><thead><tr><th>Date</th><th>Season</th><th>Species</th><th class="r">Length</th><th class="r">Fish</th></tr></thead><tbody>' +
+          m.ev.map(function (e) { return '<tr><td class="num">' + fmt(e[1]) + '</td><td class="faint">' + D.seasons[e[4]] + '</td><td><span class="sp">' + dot(e[0]) + D.species[e[0]][0] + '</span></td><td class="r num">' + e[3] + ' in</td><td class="r num">' + num(e[2]) + "</td></tr>"; }).join("") +
+          "</tbody></table></div></td></tr>";
+      }
+    });
+    $("rows").innerHTML = html || '<tr><td colspan="8" class="muted">No waters match. Try another species, county or search.</td></tr>';
+    $("shown").textContent = "Showing " + Math.min(S.limit, rows.length) + " of " + num(rows.length);
+    $("more").hidden = rows.length <= S.limit;
+    document.querySelectorAll("#waters th[data-key]").forEach(function (th) {
+      th.setAttribute("aria-sort", th.dataset.key === S.key ? (S.dir === "asc" ? "ascending" : "descending") : "none");
+    });
+    document.querySelectorAll("#seasons button").forEach(function (b, i) { b.setAttribute("aria-pressed", i === S.view); });
+    document.querySelectorAll("#species button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.sp === S.species); });
+    document.querySelectorAll("#kinds button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.kind === S.kind); });
+  }
+
+  function setup() {
+    $("seasons").innerHTML = D.views.map(function (v, i) { return '<button type="button" data-v="' + i + '">' + esc(v.label) + "</button>"; }).join("");
+    $("species").innerHTML = '<button class="pill" type="button" data-sp="-1"><span class="dot" style="background:#CFCBC0"></span>All species</button>' +
+      D.species.map(function (s, i) { return '<button class="pill" type="button" data-sp="' + i + '"><span class="dot" style="background:' + s[1] + '"></span>' + s[0] + "</button>"; }).join("");
+    var reset = function (o) { for (var k in o) S[k] = o[k]; S.limit = 25; render(); };
+    $("seasons").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) reset({ view: +b.dataset.v }); });
+    $("species").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) reset({ species: +b.dataset.sp }); });
+    $("kinds").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) reset({ kind: b.dataset.kind }); });
+    $("county").addEventListener("change", function (e) { reset({ county: e.target.value }); });
+    $("q").addEventListener("input", function (e) { reset({ q: e.target.value }); });
+    $("more").addEventListener("click", function () { S.limit += 25; render(); });
+    $("rows").addEventListener("click", function (e) {
+      var b = e.target.closest("button.expand"); if (!b) return;
+      var i = b.dataset.i; if (S.open[i]) delete S.open[i]; else S.open[i] = 1; render();
+    });
+    document.querySelectorAll("#waters th[data-key] button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.parentNode.dataset.key;
+        S.dir = S.key === k ? (S.dir === "asc" ? "desc" : "asc") : DEFAULT_DIR[k];
+        S.key = k; S.limit = 25; render();
+      });
+    });
+    render();
+  }
+
+  fetch(script.dataset.src).then(function (r) { return r.json(); }).then(function (d) { D = d; setup(); }).catch(function () {
+    $("rows").innerHTML = '<tr><td colspan="8" class="muted">The table could not load. Every water is also listed on the county pages below.</td></tr>';
+  });
+})();

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.crumbs([(state.name, "/" ~ state.slug ~ "/"), ("Map", page.path)]) }}
+<div class="section-head" style="align-items:flex-end;margin-bottom:0">
+<div>
+<h1>{{ page.h1 }}</h1>
+<p class="lede" id="map-summary" aria-live="polite">{{ copy.map.intro }}</p>
+</div>
+<div class="seg" role="group" aria-label="View"><a href="/{{ state.slug }}/#table">List</a><span aria-current="page">Map</span></div>
+</div>
+<div class="pills" role="group" aria-label="Filter by species" id="map-species"></div>
+
+<div class="grid-2" style="margin-top:20px;align-items:flex-start">
+<div class="map-box">
+<div class="map" id="map" style="aspect-ratio:{{ map.w }} / 1000">
+<svg viewBox="0 0 {{ map.w }} 1000" preserveAspectRatio="none" aria-hidden="true">
+<path d="{{ map.outline }}" fill="#F1EFE9" stroke="#B9B4A8" stroke-width="2" stroke-linejoin="round"/>
+{% for c in map.counties %}<path d="{{ c.d }}" fill="none" stroke="#C9C5BA" stroke-width="1.4" stroke-linejoin="round"/>{% endfor %}
+</svg>
+</div>
+</div>
+<div class="side">
+<div class="card" id="pick" hidden></div>
+<div class="card">
+<h2 style="font-size:18px;margin-bottom:6px">Pin colors</h2>
+<div id="legend"></div>
+<p class="faint" style="font-size:13px;margin:8px 0 0">{{ copy.map.rivers_note }}</p>
+</div>
+<div class="card">
+<h2 style="font-size:18px;margin-bottom:6px">Latest on the map</h2>
+<div class="list-rows" id="latest"></div>
+</div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/assets/map.js?v={{ asset_v }}" data-src="/{{ state.slug }}/map.json?v={{ data_v }}"></script>{% endblock %}

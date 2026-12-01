@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.crumbs(crumbs) }}
+<h1>{{ page.h1 }}</h1>
+<p class="lede">{{ intro }}</p>
+<div class="stats">
+<div><div class="value num">{{ stats.waters }}</div><div class="label">waters stocked</div></div>
+<div><div class="value num">{{ stats.fish }}</div><div class="label">{{ stats.fish_label }}</div></div>
+<div><div class="value num">{{ stats.stockings }}</div><div class="label">stockings</div></div>
+<div><div class="value num">{{ stats.latest }}</div><div class="label">latest stocking</div></div>
+</div>
+<p class="updated">{{ window_label }}. {{ copy.state.seasons_note }}</p>
+
+<div class="table-box">
+<table class="sortable">
+<thead><tr>
+<th aria-sort="none"><button class="sort" type="button" data-key="0">Water</button></th>
+<th aria-sort="none"><button class="sort" type="button" data-key="1">Town</button></th>
+<th>Species</th>
+<th class="r" aria-sort="none"><button class="sort" type="button" data-key="3" data-num>{{ fish_head }}</button></th>
+<th class="r" aria-sort="none"><button class="sort" type="button" data-key="4" data-num>Stockings</button></th>
+<th aria-sort="descending"><button class="sort" type="button" data-key="5">Last stocked</button></th>
+</tr></thead>
+<tbody>
+{% for r in rows %}
+<tr data-sort='{{ r.sortkeys | tojson }}'>
+<td><a class="water-link" href="{{ r.path }}">{{ r.name }}</a>{% if r.kids %} <span class="kids">Under 16 only</span>{% endif %}<span class="sub">{{ r.sub }}</span></td>
+<td class="muted">{{ r.town }}</td>
+<td><span style="display:flex;flex-wrap:wrap;gap:4px 12px">{% for s in r.species %}{{ m.sp(s) }}{% endfor %}</span></td>
+<td class="r num">{{ r.fish }}</td>
+<td class="r num muted">{{ r.n }}</td>
+<td><span class="num">{{ r.last }}</span><span class="sub">{{ r.last_what }}</span></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+{% if towns %}
+<section>
+<h2 style="margin-bottom:14px">Towns in {{ county }} County</h2>
+<div class="county-links">{% for t in towns %}<a href="{{ t.path }}">{{ t.name }}<span class="faint num">{{ t.n }}</span></a>{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/assets/sort.js?v={{ asset_v }}"></script>{% endblock %}

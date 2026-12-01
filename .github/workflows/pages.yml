@@ -1,11 +1,19 @@
 name: Publish website
 
+# Builds the site and publishes it to stockingreports.com.
+# Until launch, the "coming soon" page stays live. To launch, go to
+# Settings > Secrets and variables > Actions > Variables, add SITE_LIVE = true,
+# then run this workflow once (Actions > Publish website > Run workflow).
+
 on:
   workflow_dispatch: {}
+  workflow_run:
+    workflows: ["Check Maine stocking report", "Refresh lake reference data"]
+    types: [completed]
   push:
     branches: [main]
     paths:
-      - "site/placeholder/**"
+      - "site/**"
       - ".github/workflows/pages.yml"
 
 permissions:
@@ -19,16 +27,36 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Build site
+        run: python site/build_site.py
+      - name: Keep a downloadable copy of the build (private)
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-build
+          path: site/build
+          retention-days: 7
       - uses: actions/configure-pages@v5
-      # Pre-launch: publish the "coming soon" page (noindex). At launch this
-      # switches to the built site.
-      - uses: actions/upload-pages-artifact@v3
+      - name: Publish the full site
+        if: vars.SITE_LIVE == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/build
+      - name: Publish the coming-soon page (pre-launch)
+        if: vars.SITE_LIVE != 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site/placeholder
       - id: deployment

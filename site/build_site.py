@@ -1,0 +1,386 @@
+"""Build the whole website into site/build/ (plain HTML files, no server needed).
+
+Inputs:  site/seo/pages.json (page plan from build_seo.py), data/stocking_events.csv,
+         data/reference/towns.geojson + towns_census.csv + lakes_dep.csv (map shapes),
+         site/config.json, site/copy.yml (all hand-written wording), site/templates/, site/assets/
+Output:  site/build/  -> published by .github/workflows/pages.yml once launched.
+
+Run: python site/build_site.py
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import shutil
+import sys
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from math import cos, radians
+from pathlib import Path
+
+import yaml
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+sys.path.insert(0, str(ROOT / "scraper"))
+sys.path.insert(0, str(SITE))
+
+import seasons  # noqa: E402
+from names import SPECIES  # noqa: E402
+
+CFG = json.loads((SITE / "config.json").read_text())
+ST = CFG["state"]
+COPY = yaml.safe_load((SITE / "copy.yml").read_text())
+OUT = SITE / "build"
+
+# Species colors are reserved: nothing else on the site uses these hues.
+SPECIES_ORDER = ["BROOK TROUT", "BROWN TROUT", "RAINBOW TROUT", "LAKE TROUT", "L.L. SALMON", "SPLAKE", "TIGER TROUT"]
+SPECIES_COLOR = {"BROOK TROUT": "#2F7D5B", "BROWN TROUT": "#8A5A2B", "RAINBOW TROUT": "#C2410C", "LAKE TROUT": "#4B5D6E",
+                 "L.L. SALMON": "#3B6EA8", "SPLAKE": "#7A5BA6", "TIGER TROUT": "#9C7A1E"}
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MAINE_FIPS = {"001": "Androscoggin", "003": "Aroostook", "005": "Cumberland", "007": "Franklin", "009": "Hancock",
+              "011": "Kennebec", "013": "Knox", "015": "Lincoln", "017": "Oxford", "019": "Penobscot", "021": "Piscataquis",
+              "023": "Sagadahoc", "025": "Somerset", "027": "Waldo", "029": "Washington", "031": "York"}
+
+
+def d_short(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{MONTHS[d.month - 1]} {d.day}"
+
+
+def d_long(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{MONTHS[d.month - 1]} {d.day}, {d.year}"
+
+
+def size_num(x: str) -> float | int:
+    f = float(x)
+    return int(f) if f.is_integer() else f
+
+
+def short_num(n: int) -> str:
+    if n >= 10000:
+        return f"{n / 1000:.0f}k"
+    if n >= 1000:
+        return f"{n / 1000:.1f}k".replace(".0k", "k")
+    return str(n) if n else ""
+
+
+def sp_name(code: str) -> str:
+    return SPECIES.get(code, (code.title(), ""))[0]
+
+
+def size_range(sizes) -> str:
+    lo, hi = min(sizes), max(sizes)
+    return f"{lo}" if lo == hi else f"{lo}–{hi}"
+
+
+# --------------------------------------------------------------------------- map shapes
+
+def map_shapes(lakes_xy):
+    """Maine outline + county borders projected to a 1000-unit-tall SVG, and a projector for pins."""
+    from shapely.geometry import Point, shape
+    from shapely.ops import polylabel, unary_union
+    from shapely.strtree import STRtree
+
+    gj = json.loads((ROOT / "data" / "reference" / "towns.geojson").read_text())
+    polys = [shape(f["geometry"]).buffer(0) for f in gj["features"]]
+    whole = unary_union(polys)
+    minx, miny, maxx, maxy = whole.bounds
+    kx = cos(radians((miny + maxy) / 2))
+    k = 1000 / (maxy - miny)
+    width = round((maxx - minx) * kx * k, 1)
+
+    def proj(lon, lat):
+        return ((lon - minx) * kx * k, (maxy - lat) * k)
+
+    # Which county is each town polygon in? Census points first, then lake points, then neighbors.
+    tree = STRtree(polys)
+    county = [None] * len(polys)
+    votes = [Counter() for _ in polys]
+    for r in csv.DictReader((ROOT / "data" / "reference" / "towns_census.csv").open()):
+        c = MAINE_FIPS.get(r["GEOID"][2:5])
+        p = Point(float(r["INTPTLONG"]), float(r["INTPTLAT"]))
+        for i in tree.query(p, predicate="intersects"):
+            votes[i][c] += 3
+    for lon, lat, c in lakes_xy:
+        p = Point(lon, lat)
+        for i in tree.query(p, predicate="intersects"):
+            votes[i][c] += 1
+    for i, v in enumerate(votes):
+        if v:
+            county[i] = v.most_common(1)[0][0]
+    for _ in range(6):
+        for i, p in enumerate(polys):
+            if county[i]:
+                continue
+            near = Counter(county[j] for j in tree.query(p.buffer(0.002), predicate="intersects") if county[j])
+            if near:
+                county[i] = near.most_common(1)[0][0]
+    by = defaultdict(list)
+    for i, p in enumerate(polys):
+        if county[i]:
+            by[county[i]].append(p)
+
+    def path(geom, min_area):
+        from shapely import affinity
+        g = affinity.affine_transform(geom, [kx * k, 0, 0, -k, -minx * kx * k, maxy * k]).simplify(0.9)
+        parts = getattr(g, "geoms", [g])
+        out = []
+        for poly in parts:
+            if poly.area < min_area:
+                continue
+            ring = list(poly.exterior.coords)
+            out.append("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in ring) + "Z")
+        return " ".join(out)
+
+    counties, labels = [], []
+    for c in sorted(by):
+        g = unary_union(by[c])
+        counties.append({"name": c, "d": path(g, 6)})
+        big = max(getattr(g, "geoms", [g]), key=lambda x: x.area)
+        pt = polylabel(big, tolerance=0.002)
+        x, y = proj(pt.x, pt.y)
+        labels.append([c, round(x / width * 100, 1), round(y / 10, 1)])
+    return {"w": width, "outline": path(whole, 4), "counties": counties}, labels, proj
+
+
+# --------------------------------------------------------------------------- data
+
+def main() -> int:
+    plan = json.loads((SITE / "seo" / "pages.json").read_text())
+    pages = plan["pages"]
+    updated = plan["updated"]
+    upd = date.fromisoformat(updated)
+    events = list(csv.DictReader((ROOT / "data" / "stocking_events.csv").open()))
+    win = seasons.window(upd)
+    win_label = f"Last two seasons: {seasons.label(win[0])} and {seasons.label(win[1])}"
+
+    ev_by_row = defaultdict(list)
+    for ev in events:
+        ev["season"] = seasons.season_of(date.fromisoformat(ev["date"]))
+        ev["n"] = int(ev["qty"])
+        ev["sz"] = size_num(ev["size_in"])
+        ev_by_row[(ev["water"], ev["town"])].append(ev)
+
+    season_list = sorted({ev["season"] for ev in events} | set(win), key=lambda s: (s[1], s[0] == "fallwinter"))
+    s_idx = {s: i for i, s in enumerate(season_list)}
+    sp_codes = [c for c in SPECIES_ORDER if any(ev["species"] == c for ev in events)]
+    sp_codes += sorted({ev["species"] for ev in events} - set(sp_codes))
+    sp_idx = {c: i for i, c in enumerate(sp_codes)}
+
+    by_path = {p["path"]: p for p in pages}
+    waters = []
+    for p in pages:
+        if p["type"] != "water":
+            continue
+        e = p["entity"]
+        evs = [ev for wk, tk in e["row_keys"] for ev in ev_by_row[(wk, tk)]]
+        evs.sort(key=lambda x: (x["date"], x["n"]), reverse=True)
+        win_evs = [ev for ev in evs if ev["season"] in win]
+        waters.append({"page": p, "e": e, "path": p["path"], "name": e["name"], "county": e["county"],
+                       "town": e["towns"][0] if e["towns"] else "", "kind": "river" if e["kind"] == "river/stream" else "lake",
+                       "events": evs, "win": win_evs, "win_fish": sum(ev["n"] for ev in win_evs),
+                       "last": evs[0]["date"] if evs else "0000"})
+    w_by_path = {w["path"]: w for w in waters}
+    county_path = {p["entity"]["county"]: p["path"] for p in pages if p["type"] == "county"}
+
+    def what(ev):
+        return f"{ev['n']:,} {sp_name(ev['species']).lower()}, {ev['sz']} in"
+
+    # "New this week": stockings in the 7 days up to the latest stocking date.
+    latest = max(ev["date"] for ev in events)
+    cutoff = (date.fromisoformat(latest) - timedelta(days=6)).isoformat()
+    new = []
+    for w in sorted(waters, key=lambda w: (w["last"], w["win_fish"]), reverse=True):
+        recent = [ev for ev in w["events"] if ev["date"] >= cutoff]
+        if recent:
+            ev = recent[0]
+            new.append({"path": w["path"], "name": w["name"], "town": w["town"], "date": d_short(ev["date"]), "sp": ev["species"], "what": what(ev)})
+    new = new[:8]
+    new_range = f"{d_short(cutoff)} – {d_short(latest)}"
+
+    all_win = [ev for w in waters for ev in w["win"]]
+    stats = {"fish": f"{sum(ev['n'] for ev in all_win):,}", "stockings": f"{len(all_win):,}",
+             "waters": f"{sum(1 for w in waters if w['win']):,}"}
+
+    # ---- Jinja
+    env = Environment(loader=FileSystemLoader(SITE / "templates"), autoescape=select_autoescape(["html"]),
+                      trim_blocks=True, lstrip_blocks=True)
+    asset_v = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((SITE / "assets").iterdir()))).hexdigest()[:8]
+    common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
+              "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
+              "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
+              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "noindex": False}
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+
+    def write(path: str, tpl: str, **ctx):
+        f = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(env.get_template(tpl).render(**{**common, **ctx}))
+
+    state_slug = ST["slug"]
+    counties = sorted(({"name": c, "path": p, "n": sum(1 for w in waters if w["county"] == c and w["win"])}
+                       for c, p in county_path.items()), key=lambda x: x["name"])
+    species_pages = [{"name": p["entity"]["label"], "path": p["path"]}
+                     for p in sorted((p for p in pages if p["type"] == "species"), key=lambda p: SPECIES_ORDER.index(p["entity"]["species"]) if p["entity"]["species"] in SPECIES_ORDER else 99)]
+
+    write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats)
+    write(f"/{state_slug}/", "state.html", page=by_path[f"/{state_slug}/"], nav="report", new=new, new_range=new_range,
+          stats=stats, counties=counties, species_pages=species_pages)
+
+    # ---- waters.json for the report table
+    views = [{"label": "Last 2 seasons", "summary": f"{seasons.label(win[0])} + {seasons.label(win[1])}", "seasons": [s_idx[win[0]], s_idx[win[1]]]}]
+    for s in reversed(season_list):
+        if any(ev["season"] == s for ev in events):
+            views.append({"label": seasons.label(s), "summary": seasons.label(s), "seasons": [s_idx[s]]})
+    table = {"species": [[sp_name(c), SPECIES_COLOR.get(c, "#5B655F")] for c in sp_codes],
+             "seasons": [seasons.label(s) for s in season_list], "views": views,
+             "waters": [[w["name"], w["town"], w["county"], w["kind"],
+                         round(float(w["e"]["acres"])) if w["e"]["acres"] else 0, w["path"], 0,
+                         [[sp_idx[ev["species"]], ev["date"], ev["n"], ev["sz"], s_idx[ev["season"]]] for ev in w["events"]]]
+                        for w in waters if w["events"]]}
+    (OUT / state_slug / "waters.json").write_text(json.dumps(table, separators=(",", ":")))
+
+    # ---- Water pages
+    months_order = [(3 + i - 1) % 12 + 1 for i in range(12)]  # Mar..Feb, the two-season window
+    for w in waters:
+        e, evs = w["e"], w["events"]
+        if not evs:
+            continue
+        last = evs[0]
+        days = (upd - date.fromisoformat(last["date"])).days
+        by_m = Counter()
+        for ev in w["win"]:
+            by_m[int(ev["date"][5:7])] += ev["n"]
+        top = max(by_m.values(), default=0)
+        months = [{"name": MONTHS[m - 1], "v": by_m[m], "label": short_num(by_m[m]),
+                   "h": max(4, round(by_m[m] / top * 140)) if by_m[m] else 4} for m in months_order]
+        sp_rows = defaultdict(list)
+        for ev in w["win"]:
+            sp_rows[ev["species"]].append(ev)
+        what_rows = [{"sp": c, "fish_txt": f"{sum(x['n'] for x in rows):,}", "sizes": size_range([x["sz"] for x in rows])}
+                     for c, rows in sorted(sp_rows.items(), key=lambda kv: -sum(x["n"] for x in kv[1]))]
+        towns_txt = ", ".join(e["towns"][:3])
+        kind_txt = "River or stream" if w["kind"] == "river" else "Lake or pond"
+        where = f"{kind_txt} in {towns_txt}, {e['county']} County, {ST['name']}" if towns_txt else f"{kind_txt} in {e['county']} County, {ST['name']}"
+        nearby = [x for x in sorted(waters, key=lambda x: x["last"], reverse=True) if x["county"] == w["county"] and x["path"] != w["path"] and x["events"]][:6]
+        lat, lon = e["lat"], e["lon"]
+        ctx = {
+            "name": w["name"], "slug": w["path"].strip("/").split("/")[-1], "county": e["county"],
+            "county_path": county_path.get(e["county"], f"/{state_slug}/"), "where": where,
+            "where_short": f"{w['town']}, {ST['abbr']}" if w["town"] else f"{e['county']} County",
+            "kids": False, "recent": days <= 30,
+            "last": {"sp": last["species"], "date_short": d_short(last["date"]), "date_long": d_long(last["date"]),
+                     "qty_txt": f"{last['n']:,}", "size": last["sz"]},
+            "acres": f"{float(e['acres']):,.0f}" if e["acres"] and float(e["acres"]) >= 10 else (f"{float(e['acres']):.1f}" if e["acres"] else ""),
+            "depth": f"{float(e['max_depth_ft']):.0f}" if e["max_depth_ft"] else "",
+            "elevation": f"{float(e['elevation_ft']):,.0f}" if e["elevation_ft"] else "",
+            "win_fish": w["win_fish"], "win_fish_txt": f"{w['win_fish']:,}",
+            "months": months, "what": what_rows,
+            "chart_label": "Fish stocked by month: " + ", ".join(f"{b['name']} {b['v']:,}" for b in months if b["v"]),
+            "history": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"], "size": ev["sz"],
+                         "qty": f"{ev['n']:,}", "town": ev["town"].title()} for ev in evs],
+            "multi_town": len({ev["town"] for ev in evs}) > 1,
+            "report_names": ", ".join(e["report_names"]),
+            "nearby": [{"path": x["path"], "name": x["name"], "town": x["town"], "date": d_short(x["last"]), "what": what(x["events"][0])} for x in nearby],
+            "directions": f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}" if lat else "",
+            "coords": f"{float(lat):.4f}, {float(lon):.4f}" if lat else "",
+        }
+        write(w["path"], "water.html", page=w["page"], nav="report", w=ctx)
+
+    # ---- County, town and species listing pages
+    for p in pages:
+        if p["type"] not in ("county", "town", "species"):
+            continue
+        ent = p["entity"]
+        members = [w_by_path[m] for m in ent["members"] if m in w_by_path and w_by_path[m]["events"]]
+        only = ent.get("species")
+        rows, all_ev = [], []
+        for w in members:
+            evs = [ev for ev in w["events"] if not only or ev["species"] == only]
+            wev = [ev for ev in evs if ev["season"] in win]
+            all_ev += wev
+            if not evs:
+                continue
+            fish = sum(ev["n"] for ev in wev)
+            sp_set = [c for c in sp_codes if any(ev["species"] == c for ev in (w["win"] or w["events"]))]
+            acres = w["e"]["acres"]
+            rows.append({"path": w["path"], "name": w["name"], "town": w["town"], "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
+                         "last": d_long(evs[0]["date"]), "last_what": what(evs[0]),
+                         "sub": f"{w['county']} County" + (f" · {float(acres):,.0f} acres" if acres and float(acres) >= 1 else ""),
+                         "sortkeys": [w["name"].lower(), w["town"].lower(), 0, fish, len(wev), evs[0]["date"]]})
+        rows.sort(key=lambda r: r["sortkeys"][5], reverse=True)
+        st = {"waters": f"{sum(1 for r in rows if r['n']):,}", "fish": f"{sum(ev['n'] for ev in all_ev):,}",
+              "fish_label": f"{ent['label'].lower()} stocked" if only else "fish stocked",
+              "stockings": f"{len(all_ev):,}", "latest": d_short(max(ev["date"] for w in members for ev in w["events"] if not only or ev["species"] == only))}
+        crumbs = [(ST["name"], f"/{state_slug}/")]
+        towns = []
+        if p["type"] == "county":
+            intro = COPY["listing"]["county_intro"].format(county=ent["county"])
+            crumbs.append((f"{ent['county']} County", p["path"]))
+            towns = sorted(({"name": q["entity"]["town"], "path": q["path"], "n": len(q["entity"]["members"])}
+                            for q in pages if q["type"] == "town" and q["entity"]["county"] == ent["county"]), key=lambda t: t["name"])
+        elif p["type"] == "town":
+            intro = COPY["listing"]["town_intro"].format(town=ent["town"])
+            crumbs += [(f"{ent['county']} County", county_path.get(ent["county"], "/")), (ent["town"], p["path"])]
+        else:
+            intro = COPY["listing"]["species_intro"].format(species=ent["label"].lower())
+            crumbs.append((ent["label"], p["path"]))
+        write(p["path"], "listing.html", page=p, nav="report", crumbs=crumbs, intro=intro, stats=st, rows=rows,
+              fish_head=f"{ent['label']}" if only else "Fish", towns=towns, county=ent.get("county", ""))
+
+    # ---- Map
+    lakes_xy = []
+    for r in csv.DictReader((ROOT / "data" / "reference" / "lakes_dep.csv").open()):
+        c = r["county"].split(",")[0].strip().title()
+        if r["lat"] and c in MAINE_FIPS.values():  # skip border lakes listed as "Oxford, Franklin" etc.
+            lakes_xy.append((float(r["lon"]), float(r["lat"]), c))
+    shapes, labels, proj = map_shapes(lakes_xy)
+    cur = win[1]
+    cats = [["Stocked in the last 30 days", "#16201B", "#FFFFFF"],
+            [f"Earlier this {'spring' if cur[0] == 'spring' else 'fall/winter'}", "#7D8781", "#FFFFFF"],
+            [f"{seasons.label(win[0])} only", "#E4E2DB", "#8F9892"]]
+    pins = []
+    for w in waters:
+        e = w["e"]
+        if w["kind"] != "lake" or not e["lat"] or not w["win"]:
+            continue
+        last = w["win"][0]
+        days = (upd - date.fromisoformat(last["date"])).days
+        cat = 0 if days <= 30 else (1 if any(ev["season"] == cur for ev in w["win"]) else 2)
+        x, y = proj(float(e["lon"]), float(e["lat"]))
+        pins.append([w["name"], w["town"], w["county"], round(x / shapes["w"] * 100, 2), round(y / 10, 2), cat, last["date"], last["n"],
+                     sp_idx[last["species"]], last["sz"], w["win_fish"], len(w["win"]),
+                     sorted({sp_idx[ev["species"]] for ev in w["win"]}), round(float(e["acres"])) if e["acres"] else 0, w["path"]])
+    pins.sort(key=lambda p: -p[5])  # draw older first so recent pins sit on top
+    (OUT / state_slug / "map").mkdir(parents=True, exist_ok=True)
+    (OUT / state_slug / "map.json").write_text(json.dumps(
+        {"species": table["species"], "cats": cats, "pins": pins, "counties": labels}, separators=(",", ":")))
+    write(f"/{state_slug}/map/", "map.html", page=by_path[f"/{state_slug}/map/"], nav="map", map=shapes)
+
+    # ---- 404, assets, crawler files, data download, custom domain
+    write("/404.html", "404.html", page={"title": f"Page not found · {CFG['brand']}", "description": "", "path": "/404.html", "jsonld": None},
+          nav="", noindex=True)
+    shutil.copytree(SITE / "assets", OUT / "assets")
+    for f in (SITE / "public").rglob("*"):
+        if f.is_file():
+            dest = OUT / f.relative_to(SITE / "public")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dest)
+    (OUT / "CNAME").write_text(CFG["base_url"].split("//", 1)[1].strip("/") + "\n")
+
+    n = sum(1 for _ in OUT.rglob("index.html"))
+    size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
+    print(f"built {n} pages, {len(pins)} map pins, {len(table['waters'])} waters in table, {size / 1e6:.1f} MB -> {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,28 @@
+{% macro crumbs(items) -%}
+<nav class="crumbs" aria-label="Breadcrumb">
+{%- for name, url in items -%}
+{%- if not loop.last %}<a href="{{ url }}">{{ name }}</a><span aria-hidden="true">›</span>{% else %}<span aria-current="page">{{ name }}</span>{% endif -%}
+{%- endfor -%}
+</nav>
+{%- endmacro %}
+
+{% macro sp(code) -%}
+<span class="sp"><span class="dot" style="background:{{ species_color[code] }}"></span>{{ species_name[code] }}</span>
+{%- endmacro %}
+
+{% macro alert_box(heading, tag, note) -%}
+<div class="alert-box" id="alert">
+<h2>{{ heading }}</h2>
+{% if buttondown %}
+<form action="https://buttondown.com/api/emails/embed-subscribe/{{ buttondown }}" method="post">
+<label class="sr-only" for="alert-email">Email</label>
+<input id="alert-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+<input type="hidden" name="tag" value="{{ tag }}">
+<button class="btn btn-accent" type="submit">Alert me</button>
+<p class="note">{{ note }}</p>
+</form>
+{% else %}
+<p class="note" style="margin-top:10px">{{ copy.water.alerts_pending }}</p>
+{% endif %}
+</div>
+{%- endmacro %}

@@ -1,0 +1,54 @@
+# All hand-written wording on the site. Edit on github.com (pencil icon), then
+# "Commit changes". The site rebuilds itself within a few minutes.
+# Keep the quotes around text that contains a colon (:).
+# Names, numbers and dates come from the data and are filled in automatically.
+
+site:
+  tagline: "Maine fish stocking reports, searchable and updated daily"
+  footer: "Independent site, not affiliated with the State of Maine. Stocking data comes from the Maine Department of Inland Fisheries & Wildlife. Lake data comes from the Maine Department of Environmental Protection."
+  rules_reminder: "Season dates, bag limits and ice-fishing rules are set water by water. Check the official rules before you go."
+
+home:
+  heading: "Fish stocking reports, searchable and updated daily"
+  intro: "Find where trout and salmon were just stocked. We read the state's official stocking report every day and turn it into something you can search, sort and map."
+  state_card_cta: "Open the Maine report"
+
+state:
+  intro: "Every lake, pond and stream Maine stocked in the last two seasons. Search by water or town, filter by species and county, and open any row to see each stocking."
+  new_heading: "New this week"
+  table_heading: "Every stocked water"
+  alerts_heading: "Get an email when your waters are stocked"
+  alerts_text: "Find a water in the table and tap Alert me. It's free, and you can watch as many waters as you like."
+  seasons_note: "Spring runs March to August. Fall/Winter runs September to February."
+  counties_heading: "Browse by county"
+  how_heading: "How it works"
+  how_steps:
+    - title: "Pick your waters"
+      text: "Search any lake, pond or river, or browse by county."
+    - title: "We read the reports"
+      text: "We check the state's stocking report twice a day and catch every new stocking."
+    - title: "Get an email, go fishing"
+      text: "The species, the count, the size and a link to that water's rules."
+
+water:
+  alert_heading: "Get an email when {name} is stocked"
+  alert_note: "One email per stocking. Free."
+  alerts_pending: "Email alerts are being set up. Check back soon."
+  history_heading: "Stocking history"
+  what_heading: "What went in"
+  chart_heading: "Stockings by month"
+  nearby_heading: "Also stocked in {county} County"
+  rules_heading: "Check the rules before you go"
+  rules_button: "Official fishing rules"
+  directions_heading: "Getting there"
+  directions_button: "Directions in Google Maps"
+  not_recent: "Not stocked in the last two seasons."
+
+map:
+  intro: "Every lake and pond stocked in the last two seasons. Darker pins were stocked more recently. Click a pin for details, or a county name to highlight it."
+  rivers_note: "Lakes and ponds only. Rivers and streams are in the list view."
+
+listing:
+  county_intro: "Every lake, pond and stream stocked in {county} County in the last two seasons."
+  town_intro: "Stocked waters in and around {town}."
+  species_intro: "Every Maine water stocked with {species} in the last two seasons."

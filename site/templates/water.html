@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.crumbs([(state.name, "/" ~ state.slug ~ "/"), (w.county ~ " County", w.county_path), (w.name, page.path)]) }}
+
+<div class="grid-2" style="align-items:flex-start">
+<div class="main">
+{% if w.last %}<span class="badge {% if not w.recent %}quiet{% endif %}"><span class="dot" style="background:{{ species_color[w.last.sp] }}"></span>Stocked {{ w.last.date_short }} · {{ w.last.qty_txt }} {{ species_name[w.last.sp]|lower }}, {{ w.last.size }} in</span>{% endif %}
+<h1 style="margin-top:12px">{{ w.name }}</h1>
+<p class="lede">{{ w.where }}{% if w.kids %} · <span class="kids">Under 16 only</span>{% endif %}</p>
+
+<div class="tiles" style="margin-top:24px">
+{% if w.acres %}<div class="tile"><div class="label">Surface area</div><div class="value num">{{ w.acres }} ac</div></div>{% endif %}
+{% if w.depth %}<div class="tile"><div class="label">Max depth</div><div class="value num">{{ w.depth }} ft</div></div>{% endif %}
+{% if w.elevation %}<div class="tile"><div class="label">Elevation</div><div class="value num">{{ w.elevation }} ft</div></div>{% endif %}
+<div class="tile"><div class="label">Last 2 seasons</div><div class="value num">{{ w.win_fish_txt }} fish</div></div>
+</div>
+</div>
+<div class="side" style="max-width:420px">
+{{ m.alert_box(copy.water.alert_heading.format(name=w.name), "water:" ~ w.slug, copy.water.alert_note) }}
+</div>
+</div>
+
+<section class="grid-2">
+<div class="main card">
+<div class="section-head"><h2>{{ copy.water.chart_heading }}</h2><span class="faint" style="font-size:14px">{{ window_label }}</span></div>
+{% if w.win_fish %}
+<div class="bars" role="img" aria-label="{{ w.chart_label }}">
+{% for b in w.months %}<div class="bar"><span class="num">{{ b.label }}</span><i style="height:{{ b.h }}px;{% if not b.v %}background:var(--line){% endif %}"></i></div>{% endfor %}
+</div>
+<div class="bar-labels">{% for b in w.months %}<span>{{ b.name }}</span>{% endfor %}</div>
+{% else %}<p class="muted">{{ copy.water.not_recent }} Last stocked {{ w.last.date_long }}.</p>{% endif %}
+</div>
+<div class="side card">
+<h2>{{ copy.water.what_heading }}</h2>
+{% for r in w.what %}
+<div class="what-row"><span class="sp" style="font-weight:600"><span class="dot" style="background:{{ species_color[r.sp] }}"></span>{{ species_name[r.sp] }}</span><span style="text-align:right"><strong class="num">{{ r.fish_txt }}</strong><span class="sub">{{ r.sizes }} in</span></span></div>
+{% else %}<p class="muted">{{ copy.water.not_recent }}</p>{% endfor %}
+<p class="faint" style="font-size:14px;margin:6px 0 0">{{ window_label }}</p>
+</div>
+</section>
+
+<section class="card" style="padding:0">
+<div style="padding:22px 24px 6px"><h2>{{ copy.water.history_heading }}</h2></div>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Date</th><th>Season</th><th>Species</th><th class="r">Length</th><th class="r">Fish</th>{% if w.multi_town %}<th>Town</th>{% endif %}</tr></thead>
+<tbody>
+{% for e in w.history %}
+<tr><td class="num">{{ e.date }}</td><td class="faint">{{ e.season }}</td><td>{{ m.sp(e.sp) }}</td><td class="r num">{{ e.size }} in</td><td class="r num">{{ e.qty }}</td>{% if w.multi_town %}<td class="muted">{{ e.town }}</td>{% endif %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="faint" style="font-size:14px;margin:0;padding:12px 24px 18px">From the {{ state.agency }} stocking report. Report name: {{ w.report_names }}.</p>
+</section>
+
+<section class="grid-2">
+<div class="main card">
+<h2 style="margin-bottom:8px">{{ copy.water.nearby_heading.format(county=w.county) }}</h2>
+<div class="list-rows">
+{% for n in w.nearby %}<a href="{{ n.path }}"><span><span class="water-link" style="color:var(--green)">{{ n.name }}</span><span class="sub">{{ n.town }}</span></span><span style="text-align:right"><span class="num">{{ n.date }}</span><span class="sub">{{ n.what }}</span></span></a>{% endfor %}
+</div>
+<p style="margin:12px 0 0"><a href="{{ w.county_path }}">All stocked waters in {{ w.county }} County</a></p>
+</div>
+<div class="side">
+<div class="mint">
+<h2 style="font-size:22px">{{ copy.water.rules_heading }}</h2>
+<p style="margin:10px 0 14px;color:var(--ink-2)">{{ copy.site.rules_reminder }}</p>
+<a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a>
+</div>
+{% if w.directions %}
+<div class="card">
+<h2 style="font-size:22px">{{ copy.water.directions_heading }}</h2>
+<p class="muted" style="margin:10px 0 14px">{{ w.where_short }} · {{ w.coords }}</p>
+<a class="btn btn-secondary" href="{{ w.directions }}">{{ copy.water.directions_button }}</a>
+</div>
+{% endif %}
+</div>
+</section>
+{% endblock %}
