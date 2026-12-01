@@ -4,6 +4,9 @@
 - [ ] **Review uncertain lake matches.** Go through the 39 rows in `data/waters_review.csv`: low-confidence matches and unmatched ponds, mostly small club ponds and east/west pairs. Write the fixes into an overrides file so they stick across weekly refreshes. They hold under 2% of the fish; do this when the water pages go up.
 
 ## Premium (Pro) ideas
+- [ ] Map view of all stocked waters (Pro)
+- [ ] Distance: "near me" sorting, radius filter, and "alert me when anything within X miles is stocked" (Pro)
+- [ ] Advanced metrics: fish per acre, density rankings, size mix (Pro)
 - [ ] Alerts filtered by species and size (e.g., only brook trout, or only fish 12" and up)
 - [ ] This year vs last year for each water and county (needs 2010–2025 history loaded)
 - [ ] Long-term trends per water: fish per year, species mix, timing
