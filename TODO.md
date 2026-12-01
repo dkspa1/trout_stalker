@@ -3,7 +3,9 @@
 ## Later
 - [ ] **Review uncertain lake matches.** Go through the 39 rows in `data/waters_review.csv`: low-confidence matches and unmatched ponds, mostly small club ponds and east/west pairs. Write the fixes into an overrides file so they stick across weekly refreshes. They hold under 2% of the fish; do this when the water pages go up.
 
-## Premium (Pro) ideas
+## Pro: parked until it can launch as a complete product
+Decision (Dec 1): launch a solid free tool first and don't mention Pro anywhere on the site. Pro launches later as a finished set of NEW features, announced to the email list. Never ship any of these free and then take them away. Free alerts stay unlimited permanently.
+
 - [ ] Map view of all stocked waters (Pro)
 - [ ] Distance: "near me" sorting, radius filter, and "alert me when anything within X miles is stocked" (Pro)
 - [ ] Advanced metrics: fish per acre, density rankings, size mix (Pro)
