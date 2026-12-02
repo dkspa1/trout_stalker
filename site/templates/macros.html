@@ -27,13 +27,14 @@
 {% else %}
 <h2>{{ heading }}</h2>
 {% if buttondown %}
-<form action="https://buttondown.com/api/emails/embed-subscribe/{{ buttondown }}" method="post" data-picks{% if slug %} data-slug="{{ slug }}" data-name="{{ name }}"{% endif %}>
-<div class="chips">{% if slug %}<span class="chip">{{ name }}</span>{% endif %}</div>
+<form action="https://buttondown.com/api/emails/embed-subscribe/{{ buttondown }}" method="post" data-picks>
+{% if slug %}<button type="button" class="alert-btn pick on-dark" data-s="{{ slug }}" data-n="{{ name }}" data-off="Add {{ name }}" data-on="{{ name }} added" aria-pressed="false"><span class="box" aria-hidden="true"></span>Add {{ name }}</button>{% endif %}
+<div class="chips"></div>
 {% if not slug %}<p class="note empty">{{ copy.state.picks_empty }}</p>{% endif %}
-<div class="tags">{% if tag %}<input type="hidden" name="tag" value="{{ tag }}">{% endif %}</div>
+<div class="tags">{% if tag %}<noscript><input type="hidden" name="tag" value="{{ tag }}"></noscript>{% endif %}</div>
 <label class="sr-only" for="alert-email">Email</label>
 <input id="alert-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-<button class="btn btn-accent" type="submit"{% if not slug %} disabled{% endif %}>Alert me</button>
+<button class="btn btn-accent" type="submit">Alert me</button>
 <p class="note">{{ note }} By signing up you agree to our <a href="/privacy/" style="color:#DCE7E0">privacy policy</a>.</p>
 {% if slug %}<p class="note"><a href="/{{ state.slug }}/#table" style="color:#DCE7E0">+ Add more waters</a></p>{% endif %}
 </form>

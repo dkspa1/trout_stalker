@@ -15,6 +15,25 @@
 {% if w.elevation %}<div class="tile"><div class="label">Elevation</div><div class="value num">{{ w.elevation }} ft</div></div>{% endif %}
 <div class="tile"><div class="label">Last 2 seasons</div><div class="value num">{{ w.win_fish_txt }} fish</div></div>
 </div>
+{% if w.loc %}
+<div class="card locator-card">
+<svg class="locator" viewBox="0 0 {{ w.loc.w }} 1000" role="img" aria-label="Map of Maine showing {{ w.name }} in {{ w.county }} County">
+<use href="/assets/maine.svg?v={{ asset_v }}#outline" fill="#F1EFE9" stroke="#B9B4A8" stroke-width="4"/>
+<use href="/assets/maine.svg?v={{ asset_v }}#{{ w.loc.county_id }}" fill="#DCE9E1" stroke="#1F5C45" stroke-width="4"/>
+<circle cx="{{ w.loc.x }}" cy="{{ w.loc.y }}" r="26" fill="#F08A4B" stroke="#FFFFFF" stroke-width="8"/>
+</svg>
+<div>
+<h2 style="font-size:22px">{{ copy.water.directions_heading }}</h2>
+<p class="muted" style="margin:8px 0 0">{{ w.where_short }}, {{ w.county }} County</p>
+<p class="faint num" style="margin:2px 0 14px;font-size:14px">{{ w.coords }}</p>
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn btn-secondary" href="{{ w.directions }}" rel="noopener">{{ copy.water.directions_button }}</a>
+{% if w.depth_map %}<a class="btn btn-secondary" href="{{ w.depth_map }}" rel="noopener">{{ copy.water.depth_map_button }}</a>{% endif %}
+</p>
+{% if w.depth_map %}<p class="faint" style="font-size:13px;margin:10px 0 0">{{ copy.water.depth_map_note }}</p>{% endif %}
+</div>
+</div>
+{% endif %}
 </div>
 <div class="side" style="max-width:420px">
 {{ m.alert_box(copy.water.alert_heading.format(name=w.name), "water:" ~ w.slug, copy.water.alert_note, w.name, w.slug, w.name) }}
@@ -69,13 +88,6 @@
 <p style="margin:10px 0 14px;color:var(--ink-2)">{{ copy.site.rules_reminder }}</p>
 <a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a>
 </div>
-{% if w.directions %}
-<div class="card">
-<h2 style="font-size:22px">{{ copy.water.directions_heading }}</h2>
-<p class="muted" style="margin:10px 0 14px">{{ w.where_short }} · {{ w.coords }}</p>
-<a class="btn btn-secondary" href="{{ w.directions }}">{{ copy.water.directions_button }}</a>
-</div>
-{% endif %}
 </div>
 </section>
 {% endblock %}

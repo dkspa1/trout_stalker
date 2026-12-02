@@ -48,6 +48,8 @@ water:
   rules_heading: "Check the rules before you go"
   rules_button: "Official fishing rules"
   directions_heading: "Getting there"
+  depth_map_button: "Depth map"
+  depth_map_note: "Depth and aerial maps from Lakes of Maine, a volunteer lake monitoring site."
   directions_button: "Directions in Google Maps"
   not_recent: "Not stocked in the last two seasons."
 

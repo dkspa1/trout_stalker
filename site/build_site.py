@@ -254,6 +254,19 @@ def main() -> int:
                         for w in waters if w["events"]]}
     (OUT / state_slug / "waters.json").write_text(json.dumps(table, separators=(",", ":")))
 
+    lakes_xy = []
+    for r in csv.DictReader((ROOT / "data" / "reference" / "lakes_dep.csv").open()):
+        c = r["county"].split(",")[0].strip().title()
+        if r["lat"] and c in MAINE_FIPS.values():  # skip border lakes listed as "Oxford, Franklin" etc.
+            lakes_xy.append((float(r["lon"]), float(r["lat"]), c))
+    shapes, labels, proj = map_shapes(lakes_xy)
+    # Shared outline for the small "where it is" map on every lake page.
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    county_id = lambda c: "c-" + c.lower().replace(" ", "-")
+    (OUT / "assets" / "maine.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {shapes["w"]} 1000"><path id="outline" d="{shapes["outline"]}"/>'
+        + "".join(f'<path id="{county_id(c["name"])}" d="{c["d"]}"/>' for c in shapes["counties"]) + "</svg>")
+
     # ---- Water pages
     months_order = [(3 + i - 1) % 12 + 1 for i in range(12)]  # Mar..Feb, the two-season window
     for w in waters:
@@ -298,6 +311,9 @@ def main() -> int:
             "nearby": [{"path": x["path"], "name": x["name"], "town": x["town"], "date": d_short(x["last"]), "what": what(x["events"][0])} for x in nearby],
             "directions": f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}" if lat else "",
             "coords": f"{float(lat):.4f}, {float(lon):.4f}" if lat else "",
+            "loc": ({"x": round(proj(float(lon), float(lat))[0], 1), "y": round(proj(float(lon), float(lat))[1], 1),
+                     "county_id": county_id(e["county"]), "w": shapes["w"]} if lat else None),
+            "depth_map": f"https://lakesofmaine.org/lake-overview.html?m={e['midas']}" if e.get("midas") and w["kind"] == "lake" else "",
         }
         write(w["path"], "water.html", page=w["page"], nav="report", w=ctx)
 
@@ -343,12 +359,6 @@ def main() -> int:
               fish_head=f"{ent['label']}" if only else "Fish", towns=towns, county=ent.get("county", ""))
 
     # ---- Map
-    lakes_xy = []
-    for r in csv.DictReader((ROOT / "data" / "reference" / "lakes_dep.csv").open()):
-        c = r["county"].split(",")[0].strip().title()
-        if r["lat"] and c in MAINE_FIPS.values():  # skip border lakes listed as "Oxford, Franklin" etc.
-            lakes_xy.append((float(r["lon"]), float(r["lat"]), c))
-    shapes, labels, proj = map_shapes(lakes_xy)
     cur = win[1]
     cats = [["Stocked in the last 30 days", "#16201B", "#FFFFFF"],
             [f"Earlier this {'spring/summer' if cur[0] == 'spring' else 'fall/winter'}", "#7D8781", "#FFFFFF"],
@@ -393,7 +403,7 @@ def main() -> int:
     # ---- 404, assets, crawler files, data download, custom domain
     write("/404.html", "404.html", page={"title": f"Page not found · {CFG['brand']}", "description": "", "path": "/404.html", "jsonld": None},
           nav="", noindex=True)
-    shutil.copytree(SITE / "assets", OUT / "assets")
+    shutil.copytree(SITE / "assets", OUT / "assets", dirs_exist_ok=True)
     for f in (SITE / "public").rglob("*"):
         if f.is_file():
             dest = OUT / f.relative_to(SITE / "public")
