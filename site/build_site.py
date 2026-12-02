@@ -352,7 +352,11 @@ def main() -> int:
             rows.append({"path": w["path"], "name": w["name"], "town": w["town"], "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
                          "last": d_long(evs[0]["date"]), "last_what": what(evs[0]),
                          "sub": f"{w['county']} County" + (f" · {float(acres):,.0f} acres" if acres and float(acres) >= 1 else ""),
-                         "sortkeys": [w["name"].lower(), w["town"].lower(), 0, fish, len(wev), evs[0]["date"]]})
+                         "sortkeys": [w["name"].lower(), w["town"].lower(), 0, fish, len(wev), evs[0]["date"]],
+                         "log": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"],
+                                  "size": ev["sz"], "qty": f"{ev['n']:,}"} for ev in (wev or evs[:1])],
+                         "log_sum": (f"{len(wev)} stocking{'s' if len(wev) != 1 else ''} · {fish:,} fish · "
+                                     f"{size_range([ev['sz'] for ev in wev])} in · last two seasons") if wev else "Not stocked in the last two seasons"})
         rows.sort(key=lambda r: r["sortkeys"][5], reverse=True)
         st = {"waters": f"{sum(1 for r in rows if r['n']):,}", "fish": f"{sum(ev['n'] for ev in all_ev):,}",
               "fish_label": f"{ent['label'].lower()} stocked" if only else "fish stocked",
