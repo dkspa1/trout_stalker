@@ -2,7 +2,7 @@
 
 > Searchable fish stocking reports. Covers Maine today: every trout and salmon stocking reported by the Maine Department of Inland Fisheries and Wildlife, checked twice a day and published within hours of each new state report.
 
-Data last updated from the state's report of Dec 1, 2026. Totals on the site cover the last two stocking seasons (Spring/Summer 2026 + Fall/Winter 2026–27); spring runs March to August, fall/winter September to February.
+Data last updated from the state's report of Dec 2, 2026. Totals on the site cover the last two stocking seasons (Spring/Summer 2026 + Fall/Winter 2026–27); spring runs March to August, fall/winter September to February.
 
 ## Key pages
 - [Maine stocking report](https://stockingreports.com/maine/): every stocked water, searchable by species, county and town
