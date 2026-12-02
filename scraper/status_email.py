@@ -29,10 +29,14 @@ def main() -> int:
         rs = [r for r in runs if r.get("workflowName") == name and r.get("createdAt", "") >= since
               and r.get("conclusion") not in (None, "", "skipped", "cancelled")]
         ok = sum(1 for r in rs if r.get("conclusion") == "success")
-        return len(rs), ok, len(rs) - ok
+        # Only the most recent run decides the headline: a failure that a later run
+        # fixed (e.g. a one-off GitHub hiccup) isn't a problem anymore.
+        latest = max(rs, key=lambda r: r.get("createdAt", ""), default=None)
+        broken = bool(latest) and latest.get("conclusion") != "success"
+        return len(rs), ok, broken
 
-    checks, checks_ok, checks_bad = tally("Check Maine stocking report")
-    pubs, pubs_ok, pubs_bad = tally("Publish website")
+    checks, checks_ok, checks_broken = tally("Check Maine stocking report")
+    pubs, pubs_ok, pubs_broken = tally("Publish website")
 
     fetch = json.loads((DATA / "fetch_log.json").read_text())
     versions = list(csv.DictReader((DATA / "report_versions.csv").open()))
@@ -64,10 +68,10 @@ def main() -> int:
         subs = f"couldn't read ({ex})"
 
     problems = []
-    if checks_bad:
-        problems.append(f"{checks_bad} report check(s) failed")
-    if pubs_bad:
-        problems.append(f"{pubs_bad} website publish(es) failed")
+    if checks_broken:
+        problems.append("the latest report check failed")
+    if pubs_broken:
+        problems.append("the latest website publish failed")
     if fetch.get("checked_utc", "") < (now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"):
         problems.append("no successful report fetch in the last 24 hours")
     verdict = "All systems normal" if not problems else "Needs a look: " + "; ".join(problems)
