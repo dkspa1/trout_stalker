@@ -94,17 +94,36 @@ def api(method: str, path: str, body: dict | None = None, live: bool = False) ->
         raise RuntimeError(f"{method} {path} -> {e.code}: {e.read()[:400]!r}") from None
 
 
-def tag_filter(tag: str) -> dict:
-    return {"predicate": "and", "groups": [], "filters": [{"field": "subscriber.tags", "operator": "contains", "value": tag}]}
+_TAGS: dict | None = None
 
 
-def count_tagged(tag: str) -> int:
-    q = urllib.parse.urlencode({"tag": tag, "type": "regular"})
+def tag_ids() -> dict:
+    """Tag name -> Buttondown tag id (tags only exist once someone has used them)."""
+    global _TAGS
+    if _TAGS is None:
+        _TAGS, page = {}, "/tags"
+        while page:
+            r = api("GET", page)
+            for t in r.get("results", []):
+                _TAGS[t["name"]] = t["id"]
+            nxt = r.get("next")
+            page = nxt.replace(API, "") if nxt else None
+    return _TAGS
+
+
+def tag_filter(tag_id: str) -> dict:
+    return {"predicate": "and", "groups": [], "filters": [{"field": "subscriber.tags", "operator": "contains", "value": tag_id}]}
+
+
+def count_tagged(tag: str, tag_id: str) -> int:
+    q = urllib.parse.urlencode({"tag": tag_id, "type": "regular"})
     r = api("GET", f"/subscribers?{q}")
     results = r.get("results", [])
     # Belt and braces: confirm the API really filtered by our tag.
-    if any(tag not in (s.get("tags") or []) for s in results):
-        raise RuntimeError(f"subscriber filter for {tag} returned untagged subscribers; refusing to send")
+    for s in results:
+        tags = [t if isinstance(t, str) else (t.get("id") or t.get("name")) for t in (s.get("tags") or [])]
+        if tag not in tags and tag_id not in tags:
+            raise RuntimeError(f"subscriber filter for {tag} returned untagged subscribers; refusing to send")
     return int(r.get("count", len(results)))
 
 
@@ -174,8 +193,14 @@ def main() -> int:
         evs = [e for e in events if waters.get((e["water"], e["town"])) is info]
         evs.sort(key=lambda e: e["date"], reverse=True)
         subject, body = compose(info["name"], info["town"], info["county"], info["path"], evs[:3], run_date)
+        tag = f"water:{info['slug']}"
+        tid = tag_ids().get(tag)
+        if not tid:
+            t = api("POST", "/tags", {"name": tag})
+            tid = t["id"]
+            print(f"Created tag {tag} ({tid})")
         r = api("POST", "/emails", {"subject": "[TEST] " + subject, "body": body, "status": "draft",
-                                     "archival_mode": "disabled", "filters": tag_filter(f"water:{info['slug']}")})
+                                     "archival_mode": "disabled", "filters": tag_filter(tid)})
         print(f"Draft created: {r.get('id')} -> check Buttondown > Emails > Drafts\n\n{subject}\n\n{body}")
         return 0
 
@@ -221,14 +246,15 @@ def main() -> int:
                 print(f"Per-run cap reached; {slug} waits for next run")
                 continue
             try:
-                n = count_tagged(tag)
+                tid = tag_ids().get(tag)
+                n = count_tagged(tag, tid) if tid else 0
             except Exception as ex:  # never fall back to an unfiltered send
                 print(f"Skip {slug}: could not count subscribers ({ex})")
                 continue
             status, email_id = "no_subscribers", ""
             if n > 0:
                 r = api("POST", "/emails", {"subject": subject, "body": body, "status": "about_to_send",
-                                             "archival_mode": "disabled", "filters": tag_filter(tag)}, live=True)
+                                             "archival_mode": "disabled", "filters": tag_filter(tid)}, live=True)
                 status, email_id = "sent", r.get("id", "")
                 n_sent += 1
                 print(f"Sent to {n}: {subject}")
