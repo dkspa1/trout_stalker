@@ -64,12 +64,8 @@
 </div>
 </section>
 
-<section id="alerts" class="grid-2">
-<div class="main alert-box">
-<h2>{{ copy.state.alerts_heading }}</h2>
-<p style="margin:10px 0 0;color:#DCE7E0">{{ copy.state.alerts_text }}</p>
-<p style="margin:16px 0 0"><a class="btn btn-accent" href="#table">Find your water</a></p>
-</div>
+<section class="grid-2" style="align-items:flex-start">
+<div class="main">{{ m.alert_box(copy.state.alerts_heading, "", copy.water.alert_note) }}</div>
 <div class="side mint"><h2 style="font-size:22px">{{ copy.water.rules_heading }}</h2><p style="margin:10px 0 14px">{{ copy.site.rules_reminder }}</p><a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a></div>
 </section>
 

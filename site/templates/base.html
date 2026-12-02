@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/assets/site.css?v={{ asset_v }}">
 {% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld | tojson }}</script>{% endif %}
 </head>
-<body>
+<body data-alerts="{{ 'full' if alerts_full else ('open' if buttondown else 'pending') }}" data-state="{{ state.slug }}">
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap">
@@ -32,7 +32,7 @@
 <a href="/{{ state.slug }}/" {% if nav == 'report' %}aria-current="page"{% endif %}>Stocking report</a>
 <a href="/{{ state.slug }}/map/" {% if nav == 'map' %}aria-current="page"{% endif %}>Map</a>
 <a href="/{{ state.slug }}/#counties">Counties</a>
-<a class="cta" href="/{{ state.slug }}/#alerts">Get alerts</a>
+<a class="cta" href="/{{ state.slug }}/#alert">Get alerts</a>
 </nav>
 </div>
 </header>
@@ -48,6 +48,7 @@
 <p style="margin:0">Data updated {{ updated_long }} · <a href="/data/{{ state.slug }}-stocking.csv">Download the data</a> · <a href="{{ state.source_report }}">Official report</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>{% if feedback_url %} · <a href="{{ feedback_url }}?page={{ page.path | urlencode }}" rel="noopener">Feedback</a>{% endif %}{% if contact_email %} · <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% endif %}</p>
 </div>
 </footer>
+<script src="/assets/picks.js?v={{ asset_v }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

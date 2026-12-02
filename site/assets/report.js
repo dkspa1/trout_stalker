@@ -57,7 +57,9 @@
         '<td class="r num">' + num(m.fish) + "</td>" +
         '<td class="r num muted c-n">' + m.n + "</td>" +
         '<td><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + " in</span></td>" +
-        '<td class="c-alert"><a class="alert-btn" href="' + w[5] + '#alert">Alert me</a></td></tr>';
+        '<td class="c-alert">' + (document.body.dataset.alerts === "open"
+          ? '<button type="button" class="alert-btn pick" data-s="' + w[5].split("/").filter(Boolean).pop() + '" data-n="' + esc(w[0]) + '">Alert me</button>'
+          : '<a class="alert-btn" href="' + w[5] + '#alert">Alert me</a>') + "</td></tr>";
       if (open) {
         var sizes = m.ev.map(function (e) { return e[3]; }), lo = Math.min.apply(null, sizes), hi = Math.max.apply(null, sizes);
         html += '<tr class="detail"><td></td><td colspan="7"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>' +
@@ -73,6 +75,7 @@
     document.querySelectorAll("#waters th[data-key]").forEach(function (th) {
       th.setAttribute("aria-sort", th.dataset.key === S.key ? (S.dir === "asc" ? "ascending" : "descending") : "none");
     });
+    if (window.SRPicks) window.SRPicks.sync();
     document.querySelectorAll("#seasons button").forEach(function (b, i) { b.setAttribute("aria-pressed", i === S.view); });
     document.querySelectorAll("#species button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.sp === S.species); });
     document.querySelectorAll("#kinds button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.kind === S.kind); });
