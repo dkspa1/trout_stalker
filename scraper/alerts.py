@@ -196,7 +196,7 @@ def main() -> int:
         tag = f"water:{info['slug']}"
         tid = tag_ids().get(tag)
         if not tid:
-            t = api("POST", "/tags", {"name": tag})
+            t = api("POST", "/tags", {"name": tag, "color": "#2F7D5B"})
             tid = t["id"]
             print(f"Created tag {tag} ({tid})")
         r = api("POST", "/emails", {"subject": "[TEST] " + subject, "body": body, "status": "draft",
