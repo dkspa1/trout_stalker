@@ -10,13 +10,17 @@
 <span class="sp"><span class="dot" style="background:{{ species_color[code] }}"></span>{{ species_name[code] }}</span>
 {%- endmacro %}
 
-{% macro alert_box(heading, tag, note) -%}
+{% macro alert_box(heading, tag, note, heading_name="Stocking Reports alerts") -%}
 <div class="alert-box" id="alert">
 {% if buttondown and alerts_full %}
 <h2>{{ copy.water.alerts_full }}</h2>
 {% if waitlist_url %}
 <p class="note" style="margin-top:10px">{{ copy.water.waitlist_text }}</p>
 <p style="margin:14px 0 0"><a class="btn btn-accent" href="{{ waitlist_url }}?water={{ tag[6:] }}" rel="noopener">{{ copy.water.waitlist_button }}</a></p>
+{% elif contact_email %}
+<p class="note" style="margin-top:10px">{{ copy.water.waitlist_text }}</p>
+<p style="margin:14px 0 0"><a class="btn btn-accent" href="mailto:{{ contact_email }}?subject={{ ('Waitlist: ' ~ heading_name) | urlencode }}&body={{ ('Please add me to the alert waitlist for ' ~ heading_name ~ '.') | urlencode }}">{{ copy.water.waitlist_button }}</a></p>
+<p class="note" style="margin-top:8px">Or email {{ contact_email }} with the lake's name.</p>
 {% else %}
 <p class="note" style="margin-top:10px">{{ copy.water.alerts_full_no_waitlist }}</p>
 {% endif %}
