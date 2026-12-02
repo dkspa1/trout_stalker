@@ -45,7 +45,7 @@
 <div class="wrap">
 <p style="margin:0;max-width:720px">{{ copy.site.footer }}</p>
 {% if support_url %}<p style="margin:0;width:100%;font-size:13px;color:#8F9892">{{ copy.site.support_text }} <a href="{{ support_url }}" rel="noopener">{{ copy.site.support_link }}</a></p>{% endif %}
-<p style="margin:0">Data updated {{ updated_long }} · <a href="/data/{{ state.slug }}-stocking.csv">Download the data</a> · <a href="{{ state.source_report }}">Official report</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>{% if feedback_url %} · <a href="{{ feedback_url }}?page={{ page.path | urlencode }}" rel="noopener">Feedback</a>{% endif %}</p>
+<p style="margin:0">Data updated {{ updated_long }} · <a href="/data/{{ state.slug }}-stocking.csv">Download the data</a> · <a href="{{ state.source_report }}">Official report</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>{% if feedback_url %} · <a href="{{ feedback_url }}?page={{ page.path | urlencode }}" rel="noopener">Feedback</a>{% endif %}{% if contact_email %} · <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% endif %}</p>
 </div>
 </footer>
 {% block scripts %}{% endblock %}

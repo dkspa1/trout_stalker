@@ -214,7 +214,7 @@ def main() -> int:
     common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
-              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "noindex": False}
+              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "noindex": False}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -372,11 +372,14 @@ def main() -> int:
     if CFG.get("feedback_url"):
         support_item += '<li><a href="https://tally.so/help/privacy-policy">Tally</a> collects anything you send through our feedback form, including your email if you choose to give it.</li>'
 
+    contact = CFG.get("contact_email", "")
+    reach = (f'email <a href="mailto:{contact}">{contact}</a> or reply to any email from Stocking Reports' if contact
+             else "reply to any email from Stocking Reports")
     for path, h1, desc, html in [
         ("/privacy/", "Privacy policy", "How Stocking Reports handles your email address and data. We collect only what we need to send alerts and never sell it.",
-         legal.PRIVACY.replace("{support_item}", support_item)),
+         legal.PRIVACY.replace("{support_item}", support_item).replace("{reach}", reach)),
         ("/terms/", "Terms of use", "Terms for using Stocking Reports, an independent site that republishes Maine IFW stocking data. Always check official sources.",
-         legal.TERMS.replace("{source_report}", ST["source_report"]).replace("{rules_page}", ST["rules_page"])),
+         legal.TERMS.replace("{source_report}", ST["source_report"]).replace("{rules_page}", ST["rules_page"]).replace("{reach}", reach)),
     ]:
         write(path, "legal.html", page={"title": f"{h1} · {CFG['brand']}", "description": desc, "path": path, "h1": h1, "jsonld": None},
               nav="", body=html, legal_updated=legal.LEGAL_UPDATED)

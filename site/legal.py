@@ -34,18 +34,18 @@ PRIVACY = """
 <h2 style="margin-top:28px">Your choices</h2>
 <ul>
 <li><strong>Unsubscribe any time</strong> with the link at the bottom of every email. You can also manage which waters you follow from that link.</li>
-<li><strong>Ask us to delete your information</strong> or tell you what we hold by replying to any alert email. We'll act on it within 30 days.</li>
+<li><strong>Ask us to delete your information</strong> or tell you what we hold: {reach}. We'll act on it within 30 days.</li>
 </ul>
 <p>We keep your email address while you're subscribed. If you unsubscribe, our email provider may keep a record of the address so you aren't emailed again by mistake.</p>
 
 <h2 style="margin-top:28px">Children</h2>
-<p>The site is not directed to children under 13, and we do not knowingly collect their information. If you believe a child has signed up, reply to any alert email and we'll remove them.</p>
+<p>The site is not directed to children under 13, and we do not knowingly collect their information. If you believe a child has signed up, {reach} and we'll remove them.</p>
 
 <h2 style="margin-top:28px">Changes</h2>
 <p>If we change this policy we'll update the date at the top of this page. If a change affects how we use your email address, we'll tell subscribers by email first.</p>
 
 <h2 style="margin-top:28px">Contact</h2>
-<p>Questions about privacy: reply to any email from Stocking Reports.</p>
+<p>Questions about privacy: {reach}.</p>
 """
 
 TERMS = """
@@ -70,5 +70,5 @@ TERMS = """
 <p>We may update these terms and will change the date at the top of this page when we do. Continuing to use the site means you accept the updated terms.</p>
 
 <h2 style="margin-top:28px">Contact</h2>
-<p>Reply to any email from Stocking Reports.</p>
+<p>To reach us, {reach}.</p>
 """
