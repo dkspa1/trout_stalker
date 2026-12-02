@@ -70,7 +70,17 @@
       save(picks); all();
     }
   });
-  if (form) form.addEventListener("submit", function () { picks = []; save(picks); });
+  if (form) form.addEventListener("submit", function () {
+    picks = []; save(picks);
+    setTimeout(function () {  // after the browser has sent the form (it opens in a new tab)
+      all();
+      var email = form.querySelector("input[type=email]");
+      var done = form.querySelector(".sent") || document.createElement("p");
+      done.className = "note sent"; done.setAttribute("role", "status");
+      done.textContent = "Almost done: check " + (email.value || "your inbox") + " and click the confirm link from Buttondown.";
+      form.appendChild(done); email.value = "";
+    }, 0);
+  });
 
   window.SRPicks = { sync: renderButtons };
   all();

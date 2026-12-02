@@ -78,6 +78,20 @@ def size_range(sizes) -> str:
     return f"{lo}" if lo == hi else f"{lo}–{hi}"
 
 
+def external_new_tab(html: str, base_url: str) -> str:
+    """Open links to other sites (and the Buttondown sign-up) in a new tab."""
+    import re
+
+    def fix(m):
+        tag, url = m.group(0), m.group(1)
+        if url.startswith(base_url) or "target=" in tag:
+            return tag
+        tag = re.sub(r'\srel="[^"]*"', "", tag)
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    html = re.sub(r'<a\s[^>]*href="(https?://[^"]+)"[^>]*>', fix, html)
+    return html.replace('method="post" data-picks>', 'method="post" target="_blank" data-picks>')
+
+
 # --------------------------------------------------------------------------- map shapes
 
 def map_shapes(lakes_xy):
@@ -229,7 +243,8 @@ def main() -> int:
     def write(path: str, tpl: str, **ctx):
         f = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(env.get_template(tpl).render(**{**common, **ctx}))
+        html = env.get_template(tpl).render(**{**common, **ctx})
+        f.write_text(external_new_tab(html, common["base_url"]))
 
     state_slug = ST["slug"]
     counties = sorted(({"name": c, "path": p, "n": sum(1 for w in waters if w["county"] == c and w["win"])}
