@@ -92,8 +92,9 @@ td.r, th.r { text-align: right; }
 th button.sort { font: inherit; font-size: 13px; font-weight: 600; color: var(--faint); background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
 th[aria-sort="ascending"] button.sort, th[aria-sort="descending"] button.sort { color: var(--ink); }
 th[aria-sort="ascending"] button.sort::after { content: "↑"; } th[aria-sort="descending"] button.sort::after { content: "↓"; }
-.expand { width: 36px; height: 36px; border: 1px solid var(--field); border-radius: 5px; background: var(--card); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.expand svg { transition: transform 120ms; } .expand[aria-expanded="true"] svg { transform: rotate(90deg); }
+.expand { width: 36px; height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.expand:hover { background: var(--sand); color: var(--ink); }
+.expand svg { transition: transform 150ms; } .expand[aria-expanded="true"] svg { transform: rotate(180deg); } .expand[aria-expanded="true"] { color: var(--ink); }
 tr.open > td { background: var(--paper); }
 tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16px; }
 .log { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }

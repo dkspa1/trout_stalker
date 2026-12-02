@@ -50,7 +50,7 @@
       var sub = esc(w[2]) + " County" + (w[4] ? " · " + num(w[4]) + " acres" : "");
       var label = (open ? "Hide" : "Show") + " stockings for " + esc(w[0]);
       html += '<tr class="' + (open ? "open" : "") + '">' +
-        '<td><button class="expand" type="button" data-i="' + m.i + '" aria-expanded="' + open + '" aria-label="' + label + '"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></td>' +
+        '<td><button class="expand" type="button" data-i="' + m.i + '" aria-expanded="' + open + '" aria-label="' + label + '"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></td>' +
         '<td><a class="water-link" href="' + w[5] + '">' + esc(w[0]) + "</a>" + (w[6] ? ' <span class="kids">Under 16 only</span>' : "") + '<span class="sub">' + sub + "</span></td>" +
         '<td class="muted c-town">' + esc(w[1]) + "</td>" +
         '<td class="c-sp"><span style="display:flex;flex-wrap:wrap;gap:4px 12px">' + m.sp.map(function (s) { return '<span class="sp">' + dot(s) + D.species[s][0] + "</span>"; }).join("") + "</span></td>" +
