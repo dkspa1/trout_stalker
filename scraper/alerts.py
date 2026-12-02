@@ -194,13 +194,16 @@ def main() -> int:
         evs.sort(key=lambda e: e["date"], reverse=True)
         subject, body = compose(info["name"], info["town"], info["county"], info["path"], evs[:3], run_date)
         tag = f"water:{info['slug']}"
-        tid = tag_ids().get(tag)
-        if not tid:
-            t = api("POST", "/tags", {"name": tag, "color": "#2F7D5B"})
-            tid = t["id"]
-            print(f"Created tag {tag} ({tid})")
-        r = api("POST", "/emails", {"subject": "[TEST] " + subject, "body": body, "status": "draft",
-                                     "archival_mode": "disabled", "filters": tag_filter(tid)})
+        payload = {"subject": "[TEST, don't send to list] " + subject, "body": body, "status": "draft", "archival_mode": "disabled"}
+        try:
+            tid = tag_ids().get(tag)
+            if not tid:
+                tid = api("POST", "/tags", {"name": tag, "color": "#2F7D5B"})["id"]
+                print(f"Created tag {tag} ({tid})")
+            payload["filters"] = tag_filter(tid)
+        except RuntimeError as ex:
+            print(f"NOTE: tags unavailable on this Buttondown plan ({ex}). Draft has no audience filter; preview only.")
+        r = api("POST", "/emails", payload)
         print(f"Draft created: {r.get('id')} -> check Buttondown > Emails > Drafts\n\n{subject}\n\n{body}")
         return 0
 
