@@ -214,7 +214,7 @@ def main() -> int:
     common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
-              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "noindex": False}
+              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "noindex": False}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -369,6 +369,9 @@ def main() -> int:
     import legal
     support_item = (f'<li><a href="https://more.ko-fi.com/privacy">Ko-fi</a> handles optional tips if you choose to leave one; we never see your card details.</li>'
                     if CFG.get("support_url") else "")
+    if CFG.get("feedback_url"):
+        support_item += '<li><a href="https://tally.so/help/privacy-policy">Tally</a> collects anything you send through our feedback form, including your email if you choose to give it.</li>'
+
     for path, h1, desc, html in [
         ("/privacy/", "Privacy policy", "How Stocking Reports handles your email address and data. We collect only what we need to send alerts and never sell it.",
          legal.PRIVACY.replace("{support_item}", support_item)),

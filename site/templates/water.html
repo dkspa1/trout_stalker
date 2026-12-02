@@ -52,7 +52,7 @@
 </tbody>
 </table>
 </div>
-<p class="faint" style="font-size:14px;margin:0;padding:12px 24px 18px">From the {{ state.agency }} stocking report. Report name: {{ w.report_names }}.</p>
+<p class="faint" style="font-size:14px;margin:0;padding:12px 24px 18px">From the {{ state.agency }} stocking report. Report name: {{ w.report_names }}.{% if feedback_url %} <a href="{{ feedback_url }}?page={{ page.path | urlencode }}&water={{ w.name | urlencode }}" rel="noopener">Spot something wrong? Tell us</a>.{% endif %}</p>
 </section>
 
 <section class="grid-2">

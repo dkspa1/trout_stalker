@@ -6,14 +6,24 @@
 ## Pro: parked until it can launch as a complete product
 Decision (Dec 1): launch a solid free tool first and don't mention Pro anywhere on the site. Pro launches later as a finished set of NEW features, announced to the email list. Never ship any of these free and then take them away. Free alerts stay unlimited permanently.
 
-- [ ] Zoomable street/satellite map with boat launches and access points (Pro). A basic statewide pin map is FREE (decided Dec 1).
-- [ ] Distance: "near me" sorting, radius filter, and "alert me when anything within X miles is stocked" (Pro)
-- [ ] Advanced metrics: fish per acre, density rankings, size mix (Pro)
-- [ ] Alerts filtered by species and size (e.g., only brook trout, or only fish 12" and up)
-- [ ] This year vs last year for each water and county (needs 2010–2025 history loaded)
-- [ ] Long-term trends per water: fish per year, species mix, timing
-- [ ] Forecast of when a water is likely to be stocked next, from past stocking dates
-- [ ] Text alert within the hour
+Ranked by what people will pay for (Dec 2). Positioning: own "stocked fish" — don't copy Fishbrain (social/catch logs) or TroutRoutes (stream maps, access points). Price ~$20/yr per state (TroutRoutes single-state $19.99, Pro $39.99; Fishbrain Pro $74.99). Later: all-states tier ~$40.
+
+**Pro v1, fall 2027 — email/text only, no logins** (Buttondown paid subscriptions via Stripe):
+- [ ] 1. Next-stocking forecast per water ("usually stocked the 3rd week of October"), from 2010–2025 history. Backtest on spring 2027 first.
+- [ ] 2. Text alerts within the hour (Twilio, ~1.2–1.5¢/text, cap ~25 waters per member). Phone collected at Stripe checkout; Stripe is the source of truth. Start carrier (10DLC) registration ~1 month before launch.
+- [ ] 3. Alerts filtered by species and size (e.g., only brook trout, only fish 12" and up)
+- [ ] 4. "Alert me when anything within X miles is stocked" (radius alerts)
+- [ ] 5. Weekly "best bets" email: top freshly stocked waters near you, Fridays in season
+
+**Pro web, 2028 — needs logins** (hosted login service such as Outseta/Memberstack + a Cloudflare gatekeeper; the static site can't hide Pro data):
+- [ ] 6. Near me: distance sorting and radius filter on the site
+- [ ] 7. Advanced metrics: fish per acre, density rankings, size mix
+- [ ] 8. This year vs last year for each water and county
+- [ ] 9. Long-term trends per water: fish per year, species mix, timing
+- [ ] 10. Rules flags per water (kids only, closed to ice fishing, special laws) as flag + link to official rules, never reworded
+- [ ] 11. Zoomable street/satellite map with boat launches and access points (most work; TroutRoutes is strong here). The basic statewide pin map stays FREE.
+
+**Before charging:** update privacy policy and terms for payments and phone numbers; EIN, business bank account, MA business certificate (DBA); employer outside-activity check; sales tax question for an accountant.
 
 ## Next
 - [x] Website built (Dec 1): `site/build_site.py`, templates, styles; report, 817 water pages, county/town/species pages, pin map, 404. Builds on every run; stays private until repo variable `SITE_LIVE=true`.
@@ -21,6 +31,7 @@ Decision (Dec 1): launch a solid free tool first and don't mention Pro anywhere 
 - [ ] Buttondown account (Daniel, later; must be done before spring ads), then signup and alert emails (Claude).
   - Signup cap: `subscriber_cap` in site/config.json (start ~1,000). Each build reads the subscriber count from the Buttondown API (key stored by Daniel as a GitHub secret); at the cap, forms switch to "Alerts are full right now. Leave your email for the waitlist" (waitlist tag, no alerts sent). Daniel raises the number to reopen.
   - Add the tip line to the bottom of alert emails.
+- [ ] Feedback form (Daniel): free Tally form (tally.so) with fields: what's this about (wrong info / missing water / feature idea / other), message, optional email, plus hidden fields `page` and `water` (filled from the link). Paste its link into `feedback_url` in site/config.json; footer "Feedback" link and a "Spot something wrong? Tell us" link on every lake page appear automatically, and the privacy policy adds Tally.
 - [ ] Web push notifications (free, no per-message cost): "Allow notifications" on lake pages; works on Android; iPhone only after "Add to Home Screen". A free extra next to email. Not Messenger/WhatsApp (Meta now charges per message for re-engagement and needs ad-permission approval).
 - [ ] Facebook/Instagram ads, spring 2027 (only after email alerts work):
   - Run late March to May (searches peak in April), small October push.
