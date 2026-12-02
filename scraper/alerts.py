@@ -148,7 +148,7 @@ def compose(name: str, town: str, county: str, path: str, evs: list[dict], run_d
         f"<td {tdr}>{h(size(e['size_in']))} in</td><td {tdr}>{int(e['qty']):,}</td></tr>" for e in evs)
     support = ""
     if CFG.get("support_url"):
-        support = (f' Find these alerts useful? <a href="{h(CFG["support_url"])}">Buy us a coffee</a>'
+        support = (f' Find these alerts useful? <a href="{h(CFG["support_url"])}">Buy us a lure</a>'
                    " to help cover the costs of running them.")
     body = f"""<!-- buttondown-editor-mode: fancy -->
 <p><strong>{h(name)}</strong> ({h(where)}) was stocked, according to the {h(ST['agency'])} report dated {h(d_long(run_date))}.</p>
