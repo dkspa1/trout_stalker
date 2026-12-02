@@ -59,6 +59,9 @@ jobs:
           path: site/placeholder
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Ping search engines about changed pages (IndexNow)
+        if: vars.SITE_LIVE == 'true'
+        run: python scraper/indexnow.py
       # After publishing, so it never gets mixed up with the Pages upload.
       - name: Keep a downloadable copy of the build (private)
         uses: actions/upload-artifact@v4

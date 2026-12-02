@@ -75,6 +75,13 @@
 <p style="margin-top:14px">By species: {% for s in species_pages %}<a href="{{ s.path }}">{{ s.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 </section>
 
+<section id="faq">
+<h2 style="margin-bottom:14px">Common questions</h2>
+<div class="card" style="padding:8px 24px">
+{% for q, a in faq %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a | replace(state.rules_page, '') }}{% if state.rules_page in a %}<a href="{{ state.rules_page }}">Maine fishing laws</a>.{% endif %}</p></details>{% endfor %}
+</div>
+</section>
+
 <section>
 <h2 style="margin-bottom:14px">{{ copy.state.how_heading }}</h2>
 <div class="steps">{% for s in copy.state.how_steps %}<div class="card"><div class="step-n">{{ loop.index }}</div><h3 style="margin:14px 0 6px">{{ s.title }}</h3><p class="muted" style="margin:0">{{ s.text }}</p></div>{% endfor %}</div>

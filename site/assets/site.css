@@ -134,6 +134,11 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .hero > .h-head { grid-area: head; } .hero > .h-tiles { grid-area: tiles; } .hero > .h-loc { grid-area: loc; } .hero > .h-alert { grid-area: alert; }
 @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "tiles" "alert" "loc"; } .hero > .h-alert { margin-top: 16px; } }
 
+.faq { border-top: 1px solid var(--line-2); }
+.faq:first-child { border-top: 0; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 18px; padding: 16px 0; min-height: 44px; list-style-position: outside; }
+.faq p { margin: 0 0 16px; color: var(--ink-2); max-width: 760px; }
+
 /* Layout pieces */
 .grid-2 { display: flex; flex-wrap: wrap; gap: 20px; }
 .grid-2 > .main { flex: 999 1 560px; min-width: 0; }

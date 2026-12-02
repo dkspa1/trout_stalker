@@ -92,6 +92,24 @@ def external_new_tab(html: str, base_url: str) -> str:
     return html.replace('method="post" data-picks>', 'method="post" target="_blank" data-picks>')
 
 
+def lake_summary(w: dict, e: dict) -> str:
+    """One plain-English paragraph per water: unique text that search engines and AI answers can quote."""
+    evs, win_evs = w["events"], w["win"]
+    last = evs[0]
+    parts = []
+    if win_evs:
+        by = Counter()
+        for ev in win_evs:
+            by[ev["species"]] += ev["n"]
+        mix = ", ".join(f"{n:,} {sp_name(c).lower()}" for c, n in by.most_common())
+        times = len(win_evs)
+        parts.append(f"{w['name']} was stocked {times} time{'s' if times != 1 else ''} in the last two seasons with {w['win_fish']:,} fish: {mix}.")
+    parts.append(f"The most recent stocking was {d_long(last['date'])}: {last['n']:,} {sp_name(last['species']).lower()} about {last['sz']} inches long.")
+    if e.get("acres") and e.get("max_depth_ft"):
+        parts.append(f"It covers about {float(e['acres']):,.0f} acres and is up to {float(e['max_depth_ft']):.0f} feet deep.")
+    return " ".join(parts)
+
+
 # --------------------------------------------------------------------------- map shapes
 
 def map_shapes(lakes_xy):
@@ -254,8 +272,51 @@ def main() -> int:
     species_pages = [{"name": p["entity"]["label"], "path": p["path"]}
                      for p in sorted((p for p in pages if p["type"] == "species"), key=lambda p: SPECIES_ORDER.index(p["entity"]["species"]) if p["entity"]["species"] in SPECIES_ORDER else 99)]
 
+    # ---- FAQ for the state page (numbers recomputed every build), plus FAQPage structured data
+    tot = sum(ev["n"] for ev in all_win) or 1
+    by_month = Counter()
+    for ev in all_win:
+        by_month[int(ev["date"][5:7])] += ev["n"]
+    pct = lambda n: f"{round(n / tot * 100)}%"
+    spring = sum(v for m, v in by_month.items() if 3 <= m <= 8)
+    MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    spring_top = sorted(sorted((kv for kv in by_month.items() if 3 <= kv[0] <= 8), key=lambda kv: -kv[1])[:2])
+    fall_top = max((kv for kv in by_month.items() if not 3 <= kv[0] <= 8), key=lambda kv: kv[1], default=(10, 0))
+    by_sp = Counter()
+    for ev in all_win:
+        by_sp[ev["species"]] += ev["n"]
+    sp_txt = ", ".join(f"{sp_name(c).lower()} {pct(v)}" for c, v in by_sp.most_common())
+    mid = sum(ev["n"] for ev in all_win if 6 <= ev["sz"] < 14)
+    big = sum(ev["n"] for ev in all_win if ev["sz"] >= 14)
+    w0, w1 = seasons.label(win[0]), seasons.label(win[1])
+    faq = [
+        (f"When does {ST['name']} stock trout?",
+         f"In two waves. Over the last two seasons ({w0} and {w1}), {pct(spring)} of fish went in between March and August, mostly in "
+         f"{' and '.join(MONTH_NAMES[m - 1] for m, _ in spring_top)}, and {pct(tot - spring)} between September and February, "
+         f"mostly in {MONTH_NAMES[fall_top[0] - 1]}. Almost nothing is stocked in the middle of winter."),
+        ("How often is the stocking report updated?",
+         f"The {ST['agency']} updates its stocking report about every business day during stocking season, usually a day after the fish go in. "
+         "We check it twice a day and send alerts as soon as a new stocking appears."),
+        (f"What fish does {ST['name']} stock?",
+         f"By number of fish over the last two seasons: {sp_txt}."),
+        ("How big are stocked trout?",
+         f"Most are catchable size: {pct(mid)} of fish were 6 to 13 inches long, and about {pct(big)} were 14 inches or bigger. "
+         "Each water's page lists the length of every stocking."),
+        ("Can I fish a water right after it's stocked?",
+         "Usually, but many waters have special rules, such as fly-fishing only, closed seasons, children-only waters or bag limits. "
+         f"Always check the official fishing laws for that water first: {ST['rules_page']}"),
+        ("How do I get an email when a lake is stocked?",
+         "Tick Alert me next to any waters you fish, enter your email once and click the confirm link we send. It's free. "
+         "You'll get one short email each time one of your waters is stocked."),
+    ]
+    state_page = dict(by_path[f"/{state_slug}/"])
+    jl = json.loads(json.dumps(state_page.get("jsonld") or {"@context": "https://schema.org", "@graph": []}))
+    jl.setdefault("@graph", []).append({"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    state_page["jsonld"] = jl
+
     write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
-    write(f"/{state_slug}/", "state.html", page=by_path[f"/{state_slug}/"], nav="report", new=new, new_range=new_range, new_heading=new_heading,
+    write(f"/{state_slug}/", "state.html", page=state_page, faq=faq, nav="report", new=new, new_range=new_range, new_heading=new_heading,
           stats=stats, counties=counties, species_pages=species_pages)
 
     # ---- waters.json for the report table
@@ -324,6 +385,7 @@ def main() -> int:
             "history": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"], "size": ev["sz"],
                          "qty": f"{ev['n']:,}", "town": ev["town"].title()} for ev in evs],
             "multi_town": len({ev["town"] for ev in evs}) > 1,
+            "summary": lake_summary(w, e),
             "report_names": ", ".join(e["report_names"]),
             "nearby": [{"path": x["path"], "name": x["name"], "town": x["town"], "date": d_short(x["last"]), "what": what(x["events"][0])} for x in nearby],
             "directions": f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}" if lat else "",

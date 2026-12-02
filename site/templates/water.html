@@ -8,6 +8,7 @@
 {% if w.last %}<span class="badge {% if not w.recent %}quiet{% endif %}"><span class="dot" style="background:{{ species_color[w.last.sp] }}"></span>Stocked {{ w.last.date_short }} · {{ w.last.qty_txt }} {{ species_name[w.last.sp]|lower }}, {{ w.last.size }} in</span>{% endif %}
 <h1 style="margin-top:12px">{{ w.name }}</h1>
 <p class="lede">{{ w.where }}{% if w.kids %} · <span class="kids">Under 16 only</span>{% endif %}</p>
+<p style="margin:14px 0 0;max-width:720px">{{ w.summary }}</p>
 </div>
 <div class="h-tiles">
 <div class="tiles" style="margin-top:24px">
