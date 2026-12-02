@@ -12,6 +12,15 @@
 
 {% macro alert_box(heading, tag, note) -%}
 <div class="alert-box" id="alert">
+{% if buttondown and alerts_full %}
+<h2>{{ copy.water.alerts_full }}</h2>
+{% if waitlist_url %}
+<p class="note" style="margin-top:10px">{{ copy.water.waitlist_text }}</p>
+<p style="margin:14px 0 0"><a class="btn btn-accent" href="{{ waitlist_url }}?water={{ tag[6:] }}" rel="noopener">{{ copy.water.waitlist_button }}</a></p>
+{% else %}
+<p class="note" style="margin-top:10px">{{ copy.water.alerts_full_no_waitlist }}</p>
+{% endif %}
+{% else %}
 <h2>{{ heading }}</h2>
 {% if buttondown %}
 <form action="https://buttondown.com/api/emails/embed-subscribe/{{ buttondown }}" method="post">
@@ -23,6 +32,7 @@
 </form>
 {% else %}
 <p class="note" style="margin-top:10px">{{ copy.water.alerts_pending }}</p>
+{% endif %}
 {% endif %}
 </div>
 {%- endmacro %}

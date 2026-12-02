@@ -14,5 +14,7 @@
   "support_url": "https://ko-fi.com/stockingreports",
   "buttondown_username": "stockingreports",
   "feedback_url": "",
-  "contact_email": "hello@stockingreports.com"
+  "contact_email": "hello@stockingreports.com",
+  "subscriber_cap": 1000,
+  "waitlist_url": ""
 }

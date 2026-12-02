@@ -211,10 +211,16 @@ def main() -> int:
     env = Environment(loader=FileSystemLoader(SITE / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     asset_v = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((SITE / "assets").iterdir()))).hexdigest()[:8]
+    # Sign-up cap: forms switch to the waitlist once Buttondown's count reaches subscriber_cap.
+    cnt_file = SITE / "subscriber_count.json"
+    sub_count = json.loads(cnt_file.read_text())["count"] if cnt_file.exists() else None
+    cap = int(CFG.get("subscriber_cap") or 0)
+    alerts_full = bool(cap and sub_count is not None and sub_count >= cap)
+    print(f"subscribers: {sub_count if sub_count is not None else 'unknown'} / cap {cap or 'none'}{' -> WAITLIST' if alerts_full else ''}")
     common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
-              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "noindex": False}
+              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -369,8 +375,8 @@ def main() -> int:
     import legal
     support_item = (f'<li><a href="https://more.ko-fi.com/privacy">Ko-fi</a> handles optional tips if you choose to leave one; we never see your card details.</li>'
                     if CFG.get("support_url") else "")
-    if CFG.get("feedback_url"):
-        support_item += '<li><a href="https://tally.so/help/privacy-policy">Tally</a> collects anything you send through our feedback form, including your email if you choose to give it.</li>'
+    if CFG.get("feedback_url") or CFG.get("waitlist_url"):
+        support_item += '<li><a href="https://tally.so/help/privacy-policy">Tally</a> collects anything you send through our feedback or waitlist forms, including your email if you give it.</li>'
 
     contact = CFG.get("contact_email", "")
     reach = (f'email <a href="mailto:{contact}">{contact}</a> or reply to any email from Stocking Reports' if contact
