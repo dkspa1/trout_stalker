@@ -1,0 +1,32 @@
+name: Weekly status email
+
+# Mondays ~9:13am ET (and on demand): emails subscribers tagged "admin" a summary
+# of report checks, publishes, new stockings, alerts sent and subscribers.
+
+on:
+  schedule:
+    - cron: "13 14 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Recent workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run list --limit 200 --json workflowName,conclusion,createdAt > runs.json
+      - name: Send status email
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python scraper/status_email.py runs.json
