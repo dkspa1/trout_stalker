@@ -19,7 +19,7 @@
 <input id="alert-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
 <input type="hidden" name="tag" value="{{ tag }}">
 <button class="btn btn-accent" type="submit">Alert me</button>
-<p class="note">{{ note }}</p>
+<p class="note">{{ note }} By signing up you agree to our <a href="/privacy/" style="color:#DCE7E0">privacy policy</a>.</p>
 </form>
 {% else %}
 <p class="note" style="margin-top:10px">{{ copy.water.alerts_pending }}</p>

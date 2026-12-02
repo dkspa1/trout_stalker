@@ -1,0 +1,74 @@
+"""Privacy policy and terms of use. Plain-language drafts; review before relying on them.
+Edit the text here (HTML). Update LEGAL_UPDATED when you change either page."""
+
+LEGAL_UPDATED = "December 2, 2026"
+
+PRIVACY = """
+<p>Stocking Reports is a free website that republishes the Maine Department of Inland Fisheries and Wildlife (IFW) fish stocking report and sends email alerts when waters you choose are stocked. This page explains what we collect and what we do with it. The short version: we collect only what we need to send your alerts, and we never sell it.</p>
+
+<h2 style="margin-top:28px">What we collect</h2>
+<ul>
+<li><strong>Your email address and the waters you follow,</strong> when you sign up for alerts. Each water you follow is stored as a label on your subscription so we only email you about those waters.</li>
+<li><strong>Basic email statistics,</strong> such as whether an alert was delivered, opened or clicked, which our email provider may record to keep delivery working.</li>
+<li><strong>Standard web server logs</strong> (such as IP address, browser type and pages requested) kept by our website host when you visit.</li>
+</ul>
+<p>We do not ask for your name, location, phone number or payment details, and the site does not use advertising or tracking cookies.</p>
+
+<h2 style="margin-top:28px">How we use it</h2>
+<ul>
+<li>To send the stocking alerts you asked for, and occasional notes about the service (for example, a new feature or a new state).</li>
+<li>To keep the site and emails working and to understand, in aggregate, which waters people follow.</li>
+</ul>
+<p>We do not sell, rent or trade your information, and we do not share it with advertisers.</p>
+
+<h2 style="margin-top:28px">Services we use</h2>
+<p>These companies handle parts of the service on our behalf, under their own privacy policies:</p>
+<ul>
+<li><a href="https://buttondown.com/legal/privacy">Buttondown</a> stores subscriber emails and sends our alerts.</li>
+<li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts the website.</li>
+<li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides our domain name service.</li>
+<li><a href="https://policies.google.com/privacy">Google Fonts</a> supplies the site's typefaces, so your browser requests them from Google.</li>
+{support_item}
+</ul>
+
+<h2 style="margin-top:28px">Your choices</h2>
+<ul>
+<li><strong>Unsubscribe any time</strong> with the link at the bottom of every email. You can also manage which waters you follow from that link.</li>
+<li><strong>Ask us to delete your information</strong> or tell you what we hold by replying to any alert email. We'll act on it within 30 days.</li>
+</ul>
+<p>We keep your email address while you're subscribed. If you unsubscribe, our email provider may keep a record of the address so you aren't emailed again by mistake.</p>
+
+<h2 style="margin-top:28px">Children</h2>
+<p>The site is not directed to children under 13, and we do not knowingly collect their information. If you believe a child has signed up, reply to any alert email and we'll remove them.</p>
+
+<h2 style="margin-top:28px">Changes</h2>
+<p>If we change this policy we'll update the date at the top of this page. If a change affects how we use your email address, we'll tell subscribers by email first.</p>
+
+<h2 style="margin-top:28px">Contact</h2>
+<p>Questions about privacy: reply to any email from Stocking Reports.</p>
+"""
+
+TERMS = """
+<p>By using Stocking Reports you agree to these terms. They're short.</p>
+
+<h2 style="margin-top:28px">Not an official source</h2>
+<p>Stocking Reports is independent. It is not affiliated with or endorsed by the Maine Department of Inland Fisheries and Wildlife (IFW) or any government agency. We republish information from the <a href="{source_report}">official IFW stocking report</a> and other public sources, and we add our own matching of waters to lakes, maps and totals.</p>
+
+<h2 style="margin-top:28px">No guarantee of accuracy</h2>
+<p>We work to keep the information current, but the state's report can change, our processing can make mistakes, and alerts can be delayed or missed. Everything on this site and in our emails is provided "as is", without warranties of any kind. Always check the official report before relying on it.</p>
+
+<h2 style="margin-top:28px">Fishing laws are your responsibility</h2>
+<p>A water appearing on this site does not mean it is open to fishing, that you may access it, or that any method or season applies. Many waters have special laws, closures or access limits. Check the <a href="{rules_page}">official fishing laws</a> and respect private property and posted signs.</p>
+
+<h2 style="margin-top:28px">Limitation of liability</h2>
+<p>To the fullest extent allowed by law, Stocking Reports and its operator are not liable for any loss or damage arising from your use of the site or emails, including missed or inaccurate alerts, trips, fines or citations.</p>
+
+<h2 style="margin-top:28px">Using our data</h2>
+<p>You're welcome to use and share the information for personal, non-commercial purposes. Please don't scrape the site in a way that slows it down, and don't present our pages or data as official IFW material.</p>
+
+<h2 style="margin-top:28px">Changes</h2>
+<p>We may update these terms and will change the date at the top of this page when we do. Continuing to use the site means you accept the updated terms.</p>
+
+<h2 style="margin-top:28px">Contact</h2>
+<p>Reply to any email from Stocking Reports.</p>
+"""

@@ -365,6 +365,19 @@ def main() -> int:
         {"species": table["species"], "cats": cats, "pins": pins, "counties": labels}, separators=(",", ":")))
     write(f"/{state_slug}/map/", "map.html", page=by_path[f"/{state_slug}/map/"], nav="map", map=shapes)
 
+    # ---- Privacy policy and terms of use (text lives in site/legal.py)
+    import legal
+    support_item = (f'<li><a href="https://more.ko-fi.com/privacy">Ko-fi</a> handles optional tips if you choose to leave one; we never see your card details.</li>'
+                    if CFG.get("support_url") else "")
+    for path, h1, desc, html in [
+        ("/privacy/", "Privacy policy", "How Stocking Reports handles your email address and data. We collect only what we need to send alerts and never sell it.",
+         legal.PRIVACY.replace("{support_item}", support_item)),
+        ("/terms/", "Terms of use", "Terms for using Stocking Reports, an independent site that republishes Maine IFW stocking data. Always check official sources.",
+         legal.TERMS.replace("{source_report}", ST["source_report"]).replace("{rules_page}", ST["rules_page"])),
+    ]:
+        write(path, "legal.html", page={"title": f"{h1} · {CFG['brand']}", "description": desc, "path": path, "h1": h1, "jsonld": None},
+              nav="", body=html, legal_updated=legal.LEGAL_UPDATED)
+
     # ---- 404, assets, crawler files, data download, custom domain
     write("/404.html", "404.html", page={"title": f"Page not found · {CFG['brand']}", "description": "", "path": "/404.html", "jsonld": None},
           nav="", noindex=True)
