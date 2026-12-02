@@ -18,6 +18,7 @@ home:
 state:
   intro: "Every lake, pond and stream Maine stocked in the last two seasons. Search by water or town, filter by species and county, and open any row to see each stocking."
   new_heading: "New this week"
+  recent_heading: "Most recent stockings"
   table_heading: "Every stocked water"
   alerts_heading: "Get an email when your waters are stocked"
   alerts_text: "Find a water in the table and tap Alert me. It's free and unlimited."

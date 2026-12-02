@@ -28,7 +28,7 @@
 <h2>{{ heading }}</h2>
 {% if buttondown %}
 <form action="https://buttondown.com/api/emails/embed-subscribe/{{ buttondown }}" method="post" data-picks>
-{% if slug %}<button type="button" class="alert-btn pick on-dark" data-s="{{ slug }}" data-n="{{ name }}" data-off="Add {{ name }}" data-on="{{ name }} added" aria-pressed="false"><span class="box" aria-hidden="true"></span>Add {{ name }}</button>{% endif %}
+{% if slug %}<button type="button" class="alert-btn pick on-dark" data-s="{{ slug }}" data-n="{{ name }}" data-off="Add {{ name }}" data-on="{{ name }} added" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Add {{ name }}</span></button>{% endif %}
 <div class="chips"></div>
 {% if not slug %}<p class="note empty">{{ copy.state.picks_empty }}</p>{% endif %}
 <div class="tags">{% if tag %}<noscript><input type="hidden" name="tag" value="{{ tag }}"></noscript>{% endif %}</div>
@@ -48,5 +48,5 @@
 
 {% macro pick_btn(path, name) -%}
 {% set slug = path.strip('/').split('/')[-1] %}
-{% if buttondown and not alerts_full %}<button type="button" class="alert-btn pick" data-s="{{ slug }}" data-n="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span>Alert me</button>{% else %}<a class="alert-btn" href="{{ path }}#alert">Alert me</a>{% endif %}
+{% if buttondown and not alerts_full %}<button type="button" class="alert-btn pick" data-s="{{ slug }}" data-n="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>{% else %}<a class="alert-btn" href="{{ path }}#alert">Alert me</a>{% endif %}
 {%- endmacro %}

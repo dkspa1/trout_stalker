@@ -216,6 +216,8 @@ def main() -> int:
             new.append({"path": w["path"], "name": w["name"], "town": w["town"], "date": d_short(ev["date"]), "sp": ev["species"], "what": what(ev)})
     new = new[:8]
     new_range = f"{d_short(cutoff)} – {d_short(latest)}"
+    # Off-season: the newest stockings can be weeks old, so don't call them "new this week".
+    new_heading = COPY["state"]["new_heading"] if (upd - date.fromisoformat(latest)).days <= 10 else COPY["state"]["recent_heading"]
 
     all_win = [ev for w in waters for ev in w["win"]]
     stats = {"fish": f"{sum(ev['n'] for ev in all_win):,}", "stockings": f"{len(all_win):,}",
@@ -252,13 +254,13 @@ def main() -> int:
     species_pages = [{"name": p["entity"]["label"], "path": p["path"]}
                      for p in sorted((p for p in pages if p["type"] == "species"), key=lambda p: SPECIES_ORDER.index(p["entity"]["species"]) if p["entity"]["species"] in SPECIES_ORDER else 99)]
 
-    write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats)
-    write(f"/{state_slug}/", "state.html", page=by_path[f"/{state_slug}/"], nav="report", new=new, new_range=new_range,
+    write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
+    write(f"/{state_slug}/", "state.html", page=by_path[f"/{state_slug}/"], nav="report", new=new, new_range=new_range, new_heading=new_heading,
           stats=stats, counties=counties, species_pages=species_pages)
 
     # ---- waters.json for the report table
     views = [{"label": "Last 2 seasons", "summary": f"{seasons.label(win[0])} + {seasons.label(win[1])}", "seasons": [s_idx[win[0]], s_idx[win[1]]]}]
-    for s in reversed(season_list):
+    for s in reversed(win):  # only the two seasons in the window; older ones are incomplete
         if any(ev["season"] == s for ev in events):
             views.append({"label": seasons.label(s), "summary": seasons.label(s), "seasons": [s_idx[s]]})
     table = {"species": [[sp_name(c), SPECIES_COLOR.get(c, "#5B655F")] for c in sp_codes],

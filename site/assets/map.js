@@ -68,7 +68,7 @@
         '<h2 style="margin:8px 0 4px">' + esc(p[0]) + '</h2><p class="muted" style="margin:0">' + esc(p[1]) + " · " + esc(p[2]) + " County" + (p[13] ? " · " + num(p[13]) + " acres" : "") + "</p>" +
         '<p style="margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line-2)"><span class="faint">Last stocked</span> <strong>' + fmt(p[6]) + "</strong><br>" + num(p[7]) + " " + D.species[p[8]][0].toLowerCase() + ", " + p[9] + ' in<br><span class="muted">' + num(p[10]) + " fish in " + p[11] + (p[11] === 1 ? " stocking" : " stockings") + " over the last two seasons</span></p>" +
         '<p style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-primary" href="' + p[14] + '">View lake page</a>' + (document.body.dataset.alerts === "open"
-          ? '<button type="button" class="alert-btn pick" style="min-height:44px" data-s="' + p[14].split("/").filter(Boolean).pop() + '" data-n="' + esc(p[0]) + '"><span class="box" aria-hidden="true"></span>Alert me</button>'
+          ? '<button type="button" class="alert-btn pick" style="min-height:44px" data-s="' + p[14].split("/").filter(Boolean).pop() + '" data-n="' + esc(p[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
           : '<a class="btn btn-secondary" href="' + p[14] + '#alert">Alert me</a>') + "</p>";
       if (window.SRPicks) window.SRPicks.sync();
     } else { box.hidden = true; }

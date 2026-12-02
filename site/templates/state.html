@@ -13,7 +13,7 @@
 </div>
 
 <section>
-<div class="section-head"><h2>{{ copy.state.new_heading }}</h2><span class="faint" style="font-size:14px">Stocked {{ new_range }}</span></div>
+<div class="section-head"><h2>{{ new_heading }}</h2><span class="faint" style="font-size:14px">Stocked {{ new_range }}</span></div>
 <div class="new-cards">
 {% for n in new %}
 <a class="new-card" href="{{ n.path }}">
@@ -45,17 +45,17 @@
 </div>
 <div class="pills" role="group" aria-label="Filter by species" id="species"></div>
 
-<div class="table-box">
+<div class="table-box" tabindex="0" role="region" aria-label="Every stocked water">
 <table id="waters">
 <thead><tr>
 <th style="width:48px"><span class="sr-only">Details</span></th>
 <th aria-sort="none" data-key="name"><button class="sort" type="button">Water</button></th>
 <th class="c-town" aria-sort="none" data-key="town"><button class="sort" type="button">Town</button></th>
 <th class="c-sp">Species stocked</th>
-<th class="r" aria-sort="none" data-key="fish"><button class="sort" type="button" id="fish-head">Fish</button></th>
+<th class="r c-fish" aria-sort="none" data-key="fish"><button class="sort" type="button" id="fish-head">Fish</button></th>
 <th class="r c-n" aria-sort="none" data-key="n"><button class="sort" type="button">Stockings</button></th>
 <th aria-sort="descending" data-key="last"><button class="sort" type="button">Last stocked</button></th>
-<th class="c-alert"><span class="sr-only">Alerts</span></th>
+<th class="c-alert">Alert</th>
 </tr></thead>
 <tbody id="rows"><tr><td colspan="8" class="muted">Loading every stocked water…</td></tr></tbody>
 </table>

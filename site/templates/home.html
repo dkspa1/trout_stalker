@@ -15,11 +15,16 @@
 </div>
 </section>
 <section>
-<div class="section-head"><h2>{{ copy.state.new_heading }} in {{ state.name }}</h2></div>
+<div class="section-head"><h2>{{ new_heading }} in {{ state.name }}</h2></div>
 <div class="new-cards">
 {% for n in new %}
 <a class="new-card" href="{{ n.path }}"><span class="faint num" style="font-size:13px">{{ n.date }}</span><span class="name">{{ n.name }}</span><span class="muted" style="font-size:14px">{{ n.town }}</span><span class="sp" style="font-size:14px;margin-top:4px"><span class="dot" style="background:{{ species_color[n.sp] }}"></span>{{ n.what }}</span></a>
 {% endfor %}
 </div>
+</section>
+<section>
+<h2 style="margin-bottom:14px">{{ copy.state.how_heading }}</h2>
+<div class="steps">{% for st in copy.state.how_steps %}<div class="card"><div class="step-n">{{ loop.index }}</div><h3 style="margin:14px 0 6px">{{ st.title }}</h3><p class="muted" style="margin:0">{{ st.text }}</p></div>{% endfor %}</div>
+<p style="margin-top:18px"><a class="btn btn-accent" href="/{{ state.slug }}/#table">Pick your waters</a></p>
 </section>
 {% endblock %}
