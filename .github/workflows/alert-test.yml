@@ -1,7 +1,8 @@
-name: Alert email test (draft only)
+name: Alert email test
 
-# Creates an UNSENT draft in Buttondown for one water so you can preview it
-# (Buttondown > Emails). Nothing is sent to subscribers.
+# draft: creates an UNSENT draft in Buttondown for one water to preview (Emails > Drafts).
+# send:  really sends a [TEST] alert for one water, only to subscribers tagged
+#        water:<slug>, through the same path the live alerts use.
 
 on:
   workflow_dispatch:
@@ -10,6 +11,12 @@ on:
         description: "Water page slug, e.g. rangeley-lake-rangeley"
         required: true
         default: "rangeley-lake-rangeley"
+      mode:
+        description: "draft (preview only) or send (real test to that water's subscribers)"
+        required: true
+        default: "draft"
+        type: choice
+        options: [draft, send]
 
 permissions:
   contents: read
@@ -24,7 +31,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Create draft
+      - name: Run test
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-        run: python scraper/alerts.py --draft "${{ inputs.slug }}"
+        run: |
+          if [ "${{ inputs.mode }}" = "send" ]; then
+            python scraper/alerts.py --simulate "${{ inputs.slug }}"
+          else
+            python scraper/alerts.py --draft "${{ inputs.slug }}"
+          fi

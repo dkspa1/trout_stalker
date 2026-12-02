@@ -183,6 +183,8 @@ def load_waters() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", help="create an unsent draft for this water slug (test)")
+    ap.add_argument("--simulate", help="really send a [TEST] alert for this water slug through the live path "
+                                       "(tag lookup, subscriber count, filtered send). Ignores ALERTS_LIVE; records nothing.")
     args = ap.parse_args()
 
     events = list(csv.DictReader((DATA / "stocking_events.csv").open()))
@@ -209,6 +211,28 @@ def main() -> int:
             print(f"NOTE: tags unavailable on this Buttondown plan ({ex}). Draft has no audience filter; preview only.")
         r = api("POST", "/emails", payload)
         print(f"Draft created: {r.get('id')} -> check Buttondown > Emails > Drafts\n\n{subject}\n\n{body}")
+        return 0
+
+    if args.simulate:
+        info = next((v for v in waters.values() if v["slug"] == args.simulate), None)
+        if not info:
+            print(f"No water page with slug {args.simulate}")
+            return 1
+        evs = sorted((e for e in events if waters.get((e["water"], e["town"])) is info), key=lambda e: e["date"], reverse=True)[:3]
+        tag = f"water:{info['slug']}"
+        tid = tag_ids().get(tag)
+        if not tid:
+            print(f"Tag {tag} doesn't exist yet: no one has subscribed to this water. Nothing sent.")
+            return 1
+        n = count_tagged(tag, tid)
+        print(f"{n} subscriber(s) tagged {tag}")
+        if n == 0:
+            print("Nothing sent.")
+            return 1
+        subject, body = compose(info["name"], info["town"], info["county"], info["path"], evs, run_date)
+        r = api("POST", "/emails", {"subject": "[TEST] " + subject, "body": body, "status": "about_to_send",
+                                     "archival_mode": "disabled", "filters": tag_filter(tid)}, live=True)
+        print(f"Sent test {r.get('id')} to {n} subscriber(s) tagged {tag}: {subject}")
         return 0
 
     live = os.environ.get("ALERTS_LIVE", "").lower() == "true"
