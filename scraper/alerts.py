@@ -156,10 +156,9 @@ def compose(name: str, town: str, county: str, path: str, evs: list[dict], run_d
 <thead><tr><th {th}>Date</th><th {th}>Species</th><th {th.replace('text-align:left', 'text-align:right')}>Length</th><th {th.replace('text-align:left', 'text-align:right')}>Fish</th></tr></thead>
 <tbody>{rows}</tbody>
 </table>
-<p><a href="{h(url)}" style="display:inline-block;background:#1F5C45;color:#FFFFFF;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:600">See {h(name)} and its stocking history</a></p>
+<p><a href="{h(url)}" style="display:inline-block;background:#1F5C45;color:#FFFFFF !important;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:600"><span style="color:#FFFFFF !important">See {h(name)} and its stocking history</span></a></p>
 <p>Check the <a href="{h(ST['rules_page'])}">special fishing laws</a> for this water before you go.</p>
-<hr>
-<p style="font-size:13px;color:#5B655F">You're getting this because you asked for alerts on {h(name)}. Stocking Reports is independent and not affiliated with the {h(ST['agency'])}; always confirm details in the <a href="{h(ST['source_report'])}">official report</a>.{support}</p>
+<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this because you asked for alerts on {h(name)}. Stocking Reports is independent and not affiliated with the {h(ST['agency'])}; always confirm details in the <a href="{h(ST['source_report'])}">official report</a>.{support}</p>
 """
     return subject, body
 
