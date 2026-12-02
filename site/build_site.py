@@ -421,6 +421,23 @@ def main() -> int:
         write(path, "legal.html", page={"title": f"{h1} · {CFG['brand']}", "description": desc, "path": path, "h1": h1, "jsonld": None},
               nav="", body=html, legal_updated=legal.LEGAL_UPDATED)
 
+    # ---- Pages Buttondown sends people to after signing up and after confirming
+    sp = state_slug
+    for path, h1, body in [
+        ("/check-email/", "Almost done: check your email",
+         '<p class="lede">We just sent you an email from <strong>Stocking Reports</strong>. Open it and click <strong>Confirm</strong> to start your alerts.</p>'
+         '<ul style="font-size:18px;line-height:1.7;margin-top:20px"><li>It can take a minute or two to arrive.</li>'
+         '<li>Not there? Check your spam or promotions folder.</li>'
+         f'<li>Still nothing? Email <a href="mailto:{CFG.get("contact_email", "")}">{CFG.get("contact_email", "")}</a> and we\'ll sort it out.</li></ul>'
+         f'<p style="margin-top:24px"><a class="btn btn-secondary" href="/{sp}/">Back to the {ST["name"]} report</a></p>'),
+        ("/confirmed/", "You're all set",
+         '<p class="lede">Your alerts are on. When the state reports a stocking on a water you picked, we\'ll email you, usually within a day of the report.</p>'
+         '<p style="font-size:18px;margin-top:20px">Want more waters? Tick <strong>Alert me</strong> next to any water and sign up again with the same email. Your new picks are added to the ones you have.</p>'
+         f'<p style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-primary" href="/{sp}/#table">Add more waters</a><a class="btn btn-secondary" href="/{sp}/map/">See the map</a></p>'),
+    ]:
+        write(path, "simple.html", page={"title": f"{h1} · {CFG['brand']}", "description": "", "path": path, "h1": h1, "jsonld": None},
+              nav="", noindex=True, body=body)
+
     # ---- 404, assets, crawler files, data download, custom domain
     write("/404.html", "404.html", page={"title": f"Page not found · {CFG['brand']}", "description": "", "path": "/404.html", "jsonld": None},
           nav="", noindex=True)

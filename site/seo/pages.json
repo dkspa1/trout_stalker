@@ -33,7 +33,7 @@
      {
       "@type": "Dataset",
       "name": "Maine fish stocking report",
-      "description": "Every trout and salmon stocking reported by the Maine Department of Inland Fisheries and Wildlife: date, water, town, county, species, number of fish and length. Updated after each new state report.",
+      "description": "Every trout and salmon stocking reported by the Maine Department of Inland Fisheries and Wildlife in the last two stocking seasons: date, water, town, county, species, number of fish and length. Updated after each new state report.",
       "url": "https://stockingreports.com/maine/",
       "keywords": [
        "Maine stocking report",
@@ -41,7 +41,7 @@
        "fish stocking",
        "stocked ponds"
       ],
-      "temporalCoverage": "2026-01-29/2026-11-30",
+      "temporalCoverage": "2026-04-02/2026-11-30",
       "spatialCoverage": {
        "@type": "Place",
        "name": "Maine, USA"
