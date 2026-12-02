@@ -130,6 +130,8 @@ def count_tagged(tag: str, tag_id: str) -> int:
 # --------------------------------------------------------------------------- content
 
 def compose(name: str, town: str, county: str, path: str, evs: list[dict], run_date: str) -> tuple[str, str]:
+    """Subject + HTML body (HTML renders the same in every Buttondown editor mode)."""
+    from html import escape as h
     fish = sum(int(e["qty"]) for e in evs)
     if len(evs) == 1:
         e = evs[0]
@@ -137,24 +139,27 @@ def compose(name: str, town: str, county: str, path: str, evs: list[dict], run_d
     else:
         subject = f"Stocked: {name}, {fish:,} fish in {len(evs)} stockings"
     where = ", ".join(x for x in [town, f"{county} County"] if x)
-    rows = "\n".join(f"| {d_long(e['date'])} | {sp(e['species'])} | {size(e['size_in'])} in | {int(e['qty']):,} |" for e in evs)
     url = f"{BASE}{path}"
+    th = 'style="text-align:left;padding:6px 10px;border-bottom:1px solid #E2DED4;font-size:13px;color:#5B655F"'
+    td = 'style="padding:8px 10px;border-bottom:1px solid #EEEBE4"'
+    tdr = 'style="padding:8px 10px;border-bottom:1px solid #EEEBE4;text-align:right"'
+    rows = "".join(
+        f"<tr><td {td}>{h(d_long(e['date']))}</td><td {td}>{h(sp(e['species']))}</td>"
+        f"<td {tdr}>{h(size(e['size_in']))} in</td><td {tdr}>{int(e['qty']):,}</td></tr>" for e in evs)
     support = ""
     if CFG.get("support_url"):
-        support = f"\n\nFind these alerts useful? [Buy us a coffee]({CFG['support_url']}) to help cover the costs of running them."
-    body = f"""**{name}** ({where}) was stocked, according to the {ST['agency']} report dated {d_long(run_date)}.
-
-| Date | Species | Length | Fish |
-|---|---|---|---|
-{rows}
-
-[See {name}'s page and full stocking history]({url})
-
-Check the [special fishing laws]({ST['rules_page']}) for this water before you go.
-
----
-
-You're getting this because you asked for alerts on {name}. Stocking Reports is independent and not affiliated with the {ST['agency']}; always confirm details in the [official report]({ST['source_report']}).{support}
+        support = (f' Find these alerts useful? <a href="{h(CFG["support_url"])}">Buy us a coffee</a>'
+                   " to help cover the costs of running them.")
+    body = f"""<!-- buttondown-editor-mode: fancy -->
+<p><strong>{h(name)}</strong> ({h(where)}) was stocked, according to the {h(ST['agency'])} report dated {h(d_long(run_date))}.</p>
+<table style="border-collapse:collapse;width:100%;max-width:560px;margin:8px 0 16px">
+<thead><tr><th {th}>Date</th><th {th}>Species</th><th {th.replace('text-align:left', 'text-align:right')}>Length</th><th {th.replace('text-align:left', 'text-align:right')}>Fish</th></tr></thead>
+<tbody>{rows}</tbody>
+</table>
+<p><a href="{h(url)}" style="display:inline-block;background:#1F5C45;color:#FFFFFF;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:600">See {h(name)} and its stocking history</a></p>
+<p>Check the <a href="{h(ST['rules_page'])}">special fishing laws</a> for this water before you go.</p>
+<hr>
+<p style="font-size:13px;color:#5B655F">You're getting this because you asked for alerts on {h(name)}. Stocking Reports is independent and not affiliated with the {h(ST['agency'])}; always confirm details in the <a href="{h(ST['source_report'])}">official report</a>.{support}</p>
 """
     return subject, body
 
