@@ -6,7 +6,7 @@ Data last updated from the state's report of Dec 2, 2026. Totals on the site cov
 
 ## Key pages
 - [Maine stocking report](https://stockingreports.com/maine/): every stocked water, searchable by species, county and town
-- [Stockings from the last two seasons as CSV](https://stockingreports.com/data/maine-stocking.csv): date, water, town, county, species, number of fish, length in inches
+- [This year's stockings as CSV](https://stockingreports.com/data/maine-stocking.csv): date, water, town, county, species, number of fish, length in inches
 - Each water has its own page, e.g. [Crystal Lake](https://stockingreports.com/maine/crystal-lake-gray/), with every stocking, lake size and depth
 
 ## Most recently stocked

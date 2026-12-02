@@ -6,7 +6,7 @@ address, title, description, heading and structured data (JSON-LD), plus:
   site/public/sitemap.xml        every page for search engines
   site/public/robots.txt         lets search and AI crawlers in
   site/public/llms.txt           plain-language guide to the site for AI tools
-  site/public/data/maine-stocking.csv  stockings from the last two seasons, downloadable
+  site/public/data/maine-stocking.csv  this calendar year's stockings (same span as the state report), downloadable
 
 Web addresses are permanent once Google indexes them, so slugs are derived
 from stable things (official lake names and IDs) and never from counts.
@@ -162,7 +162,7 @@ def main() -> int:
             {
                 "@type": "Dataset",
                 "name": f"{ST['name']} fish stocking report",
-                "description": f"Every trout and salmon stocking reported by the {ST['agency']} in the last two stocking seasons: date, water, town, county, species, number of fish and length. Updated after each new state report.",
+                "description": f"Every trout and salmon stocking reported by the {ST['agency']}: date, water, town, county, species, number of fish and length. Updated after each new state report.",
                 "url": BASE + state_path,
                 "keywords": [f"{ST['name']} stocking report", "trout stocking", "fish stocking", "stocked ponds"],
                 "temporalCoverage": f"{min(ev['date'] for ev in all_win)}/{max(ev['date'] for ev in all_win)}",
@@ -339,7 +339,7 @@ def main() -> int:
         "",
         "## Key pages",
         f"- [{ST['name']} stocking report]({BASE}{state_path}): every stocked water, searchable by species, county and town",
-        f"- [Stockings from the last two seasons as CSV]({BASE}{csv_url}): date, water, town, county, species, number of fish, length in inches",
+        f"- [This year's stockings as CSV]({BASE}{csv_url}): date, water, town, county, species, number of fish, length in inches",
         f"- Each water has its own page, e.g. [{top[0]['name']}]({BASE}{top[0]['path']}), with every stocking, lake size and depth",
         "",
         "## Most recently stocked",
@@ -359,7 +359,9 @@ def main() -> int:
     with (OUT_PUB / "data" / f"{ST['slug']}-stocking.csv").open("w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["date", "water", "town", "county", "species", "fish", "length_in", "season", "report_name", "page"])
-        for ev in sorted(all_win, key=lambda x: x["date"], reverse=True):  # last two seasons only, same as the site
+        # This calendar year only: the same span as the state's public report, which starts over each January.
+        ytd = [ev for ev in events if ev["date"][:4] == updated[:4]]
+        for ev in sorted(ytd, key=lambda x: x["date"], reverse=True):
             ent_path = path_by_row.get((ev["water"], ev["town"]), "")
             wr.writerow([ev["date"], next((e["name"] for e in entities.values() if e["path"] == ent_path), water_name(ev["water"])),
                          town_name(ev["town"]), ev["county"], SPECIES.get(ev["species"], (ev["species"].title(),))[0], ev["qty"],
