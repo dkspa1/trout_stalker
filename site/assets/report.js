@@ -58,7 +58,7 @@
         '<td class="r num muted c-n">' + m.n + "</td>" +
         '<td><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + " in</span></td>" +
         '<td class="c-alert">' + (document.body.dataset.alerts === "open"
-          ? '<button type="button" class="alert-btn pick" data-s="' + w[5].split("/").filter(Boolean).pop() + '" data-n="' + esc(w[0]) + '">Alert me</button>'
+          ? '<button type="button" class="alert-btn pick" data-s="' + w[5].split("/").filter(Boolean).pop() + '" data-n="' + esc(w[0]) + '"><span class="box" aria-hidden="true"></span>Alert me</button>'
           : '<a class="alert-btn" href="' + w[5] + '#alert">Alert me</a>') + "</td></tr>";
       if (open) {
         var sizes = m.ev.map(function (e) { return e[3]; }), lo = Math.min.apply(null, sizes), hi = Math.max.apply(null, sizes);

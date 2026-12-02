@@ -67,7 +67,10 @@
       box.innerHTML = '<span class="sp" style="font-size:13px;font-weight:600;color:var(--muted)"><span class="swatch" style="background:' + c[1] + ";border-color:" + (c[2] === "#FFFFFF" ? c[1] : c[2]) + '"></span>' + esc(c[0]) + "</span>" +
         '<h2 style="margin:8px 0 4px">' + esc(p[0]) + '</h2><p class="muted" style="margin:0">' + esc(p[1]) + " · " + esc(p[2]) + " County" + (p[13] ? " · " + num(p[13]) + " acres" : "") + "</p>" +
         '<p style="margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line-2)"><span class="faint">Last stocked</span> <strong>' + fmt(p[6]) + "</strong><br>" + num(p[7]) + " " + D.species[p[8]][0].toLowerCase() + ", " + p[9] + ' in<br><span class="muted">' + num(p[10]) + " fish in " + p[11] + (p[11] === 1 ? " stocking" : " stockings") + " over the last two seasons</span></p>" +
-        '<p style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-primary" href="' + p[14] + '">View lake page</a><a class="btn btn-secondary" href="' + p[14] + '#alert">Alert me</a></p>';
+        '<p style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-primary" href="' + p[14] + '">View lake page</a>' + (document.body.dataset.alerts === "open"
+          ? '<button type="button" class="alert-btn pick" style="min-height:44px" data-s="' + p[14].split("/").filter(Boolean).pop() + '" data-n="' + esc(p[0]) + '"><span class="box" aria-hidden="true"></span>Alert me</button>'
+          : '<a class="btn btn-secondary" href="' + p[14] + '#alert">Alert me</a>') + "</p>";
+      if (window.SRPicks) window.SRPicks.sync();
     } else { box.hidden = true; }
     var sp = S.species < 0 ? "" : " with " + D.species[S.species][0].toLowerCase();
     $("map-summary").textContent = num(visible.length) + " lakes and ponds stocked in the last two seasons" + sp + "." + (S.county ? " Highlighting " + S.county + " County; click its name again to clear." : " Click a pin for details, or a county name to highlight it.");

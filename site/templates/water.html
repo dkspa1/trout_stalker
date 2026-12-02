@@ -59,7 +59,7 @@
 <div class="main card">
 <h2 style="margin-bottom:8px">{{ copy.water.nearby_heading.format(county=w.county) }}</h2>
 <div class="list-rows">
-{% for n in w.nearby %}<a href="{{ n.path }}"><span><span class="water-link" style="color:var(--green)">{{ n.name }}</span><span class="sub">{{ n.town }}</span></span><span style="text-align:right"><span class="num">{{ n.date }}</span><span class="sub">{{ n.what }}</span></span></a>{% endfor %}
+{% for n in w.nearby %}<div class="near-row"><a href="{{ n.path }}"><span><span class="water-link" style="color:var(--green)">{{ n.name }}</span><span class="sub">{{ n.town }}</span></span><span style="text-align:right"><span class="num">{{ n.date }}</span><span class="sub">{{ n.what }}</span></span></a>{{ m.pick_btn(n.path, n.name) }}</div>{% endfor %}
 </div>
 <p style="margin:12px 0 0"><a href="{{ w.county_path }}">All stocked waters in {{ w.county }} County</a></p>
 </div>

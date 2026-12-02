@@ -37,7 +37,7 @@
     document.querySelectorAll("button.pick").forEach(function (b) {
       var on = has(b.dataset.s);
       b.setAttribute("aria-pressed", on);
-      b.textContent = on ? "✓ Added" : "Alert me";
+      b.innerHTML = '<span class="box" aria-hidden="true"></span>' + (on ? "Added" : "Alert me");
     });
   }
 

@@ -21,6 +21,7 @@
 <th class="r" aria-sort="none"><button class="sort" type="button" data-key="3" data-num>{{ fish_head }}</button></th>
 <th class="r" aria-sort="none"><button class="sort" type="button" data-key="4" data-num>Stockings</button></th>
 <th aria-sort="descending"><button class="sort" type="button" data-key="5">Last stocked</button></th>
+<th><span class="sr-only">Alerts</span></th>
 </tr></thead>
 <tbody>
 {% for r in rows %}
@@ -31,11 +32,17 @@
 <td class="r num">{{ r.fish }}</td>
 <td class="r num muted">{{ r.n }}</td>
 <td><span class="num">{{ r.last }}</span><span class="sub">{{ r.last_what }}</span></td>
+<td>{{ m.pick_btn(r.path, r.name) }}</td>
 </tr>
 {% endfor %}
 </tbody>
 </table>
 </div>
+
+<section class="grid-2" style="align-items:flex-start">
+<div class="main">{{ m.alert_box(copy.state.alerts_heading, "", copy.water.alert_note) }}</div>
+<div class="side mint"><h2 style="font-size:22px">{{ copy.water.rules_heading }}</h2><p style="margin:10px 0 14px">{{ copy.site.rules_reminder }}</p><a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a></div>
+</section>
 
 {% if towns %}
 <section>
