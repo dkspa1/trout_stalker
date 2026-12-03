@@ -1,14 +1,15 @@
 name: Alert email test
 
-# draft: creates an UNSENT draft in Buttondown for one water to preview (Emails > Drafts).
-# send:  really sends a [TEST] alert for one water, only to subscribers tagged
-#        water:<slug>, through the same path the live alerts use.
+# draft: creates an UNSENT draft in Buttondown to preview (Emails > Drafts). Give several
+#        comma-separated slugs to preview the combined (digest) email.
+# send:  really sends a [TEST] alert, only to subscribers who follow every listed water
+#        (water:<slug> tags), through the same path the live alerts use.
 
 on:
   workflow_dispatch:
     inputs:
       slug:
-        description: "Water page slug, e.g. rangeley-lake-rangeley"
+        description: "Water page slug, e.g. rangeley-lake-rangeley. Comma-separate two or more to preview the combined email."
         required: true
         default: "rangeley-lake-rangeley"
       mode:
