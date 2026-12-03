@@ -49,9 +49,10 @@
 <div class="section-head"><h2>{{ copy.water.chart_heading }}</h2><span class="faint" style="font-size:14px">{{ window_label }}</span></div>
 {% if w.win_fish %}
 <div class="bars" role="img" aria-label="{{ w.chart_label }}">
-{% for b in w.months %}<div class="bar"><span class="num">{{ b.label }}</span><i style="height:{{ b.h }}px;{% if not b.v %}background:var(--line){% endif %}"></i></div>{% endfor %}
+{% for b in w.months %}<div class="bar"{% if b.v %} title="{{ b.title }}"{% endif %}><span class="num">{{ b.label }}</span><i style="height:{{ b.h }}px;{% if not b.v %}background:var(--line){% endif %}">{% for sg in b.segs %}<b style="height:{{ sg.pct }}%;background:{{ sg.color }}"></b>{% endfor %}</i></div>{% endfor %}
 </div>
 <div class="bar-labels">{% for b in w.months %}<span>{{ b.name }}</span>{% endfor %}</div>
+{% if w.chart_species %}<div class="chart-key">{% for k in w.chart_species %}<span><span class="dot" style="background:{{ k.color }}"></span>{{ k.name }}</span>{% endfor %}</div>{% endif %}
 {% else %}<p class="muted">{{ copy.water.not_recent }} Last stocked {{ w.last.date_long }}.</p>{% endif %}
 </div>
 <div class="side card">
