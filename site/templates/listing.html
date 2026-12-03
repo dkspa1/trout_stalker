@@ -12,6 +12,9 @@
 </div>
 <p class="updated">{{ window_label }}. {{ copy.state.seasons_note }}</p>
 
+<div class="m-only m-tools m-sort-row"><label class="sr-only" for="sort-m">Sort by</label>
+<select id="sort-m"><option value="5:descending">Newest stocking</option><option value="3:descending">Most fish</option><option value="4:descending">Most stockings</option><option value="0:ascending">Name A–Z</option><option value="1:ascending">Town A–Z</option></select>
+</div>
 <div class="table-box" tabindex="0" role="region" aria-label="Stocked waters">
 <table class="sortable">
 <thead><tr>
@@ -24,7 +27,7 @@
 <th aria-sort="descending"><button class="sort" type="button" data-key="5">Last stocked</button></th>
 <th>Alert</th>
 </tr></thead>
-<tbody>
+<tbody id="rows">
 {% for r in rows %}
 <tr data-sort='{{ r.sortkeys | tojson }}'>
 <td><button class="expand" type="button" aria-expanded="false" aria-label="Show stockings for {{ r.name }}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></td>
@@ -33,12 +36,12 @@
 <td class="c-sp"><span style="display:flex;flex-wrap:wrap;gap:4px 12px">{% for s in r.species %}{{ m.sp(s) }}{% endfor %}</span></td>
 <td class="r num c-fish">{{ r.fish }}</td>
 <td class="r num muted c-n">{{ r.n }}</td>
-<td><span class="num">{{ r.last }}</span><span class="sub">{{ r.last_what }}</span></td>
-<td>{{ m.pick_btn(r.path, r.name) }}</td>
+<td class="c-last"><span class="num">{{ r.last }}</span><span class="sub">{{ r.last_what }}</span></td>
+<td class="c-alert">{{ m.pick_btn(r.path, r.name) }}</td>
 </tr>
 <tr class="detail" hidden><td></td><td colspan="7"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>{{ r.log_sum }}</span><a href="{{ r.path }}">Open lake page</a></div>
 <table><thead><tr><th>Date</th><th class="c-season">Season</th><th class="c-sp">Species</th><th class="r">Length</th><th class="r">Fish</th></tr></thead><tbody>
-{% for e in r.log %}<tr><td class="num">{{ e.date }}</td><td class="faint c-season">{{ e.season }}</td><td>{{ m.sp(e.sp) }}</td><td class="r num">{{ e.size }} in</td><td class="r num">{{ e.qty }}</td></tr>{% endfor %}
+{% for e in r.log %}<tr><td class="num">{{ e.date }}</td><td class="faint c-season">{{ e.season }}</td><td>{{ m.sp(e.sp) }}</td><td class="r num">{{ e.size }} in</td><td class="r num c-qty">{{ e.qty }}</td></tr>{% endfor %}
 </tbody></table></div></td></tr>
 {% endfor %}
 </tbody>

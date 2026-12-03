@@ -211,8 +211,8 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   #table:not(.show-filters) #kinds, #table:not(.show-filters) #species { display: none; }
   #table .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .table-box { overflow-x: visible; }
-  #waters, #rows { display: block; min-width: 0; }
-  #waters thead { display: none; }
+  #waters, table.sortable, #rows { display: block; min-width: 0; }
+  #waters thead, table.sortable thead { display: none; }
   #rows > tr:not(.detail) { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 4px; align-items: start; padding: 12px 10px; border-top: 1px solid var(--line-2); }
   #rows > tr:first-child { border-top: 0; }
   #rows > tr:not(.detail) > td { display: block; padding: 0; border: 0; }
@@ -220,11 +220,12 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   #rows > tr:not(.detail) > td:nth-child(2) { grid-column: 2; grid-row: 1; }
   #rows > tr:not(.detail) > td.c-last { grid-column: 2; grid-row: 2; font-size: 15px; }
   #rows > tr:not(.detail) > td.c-alert { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
-  #waters td.c-last::before { content: "Last stocked "; color: var(--muted); }
-  #waters td.c-last .sub { display: inline; color: var(--muted); font-size: 15px; }
-  #waters td.c-last .sub::before { content: " · "; }
-  #waters #rows .alert-btn.pick .lbl { display: inline; }
-  #waters .alert-btn.pick { padding: 0 10px; min-height: 40px; }
+  #rows td.c-last::before { content: "Last stocked "; color: var(--muted); }
+  #rows td.c-last .sub { display: inline; color: var(--muted); font-size: 15px; }
+  #rows td.c-last .sub::before { content: " · "; }
+  .table-box #rows .alert-btn.pick .lbl { display: inline; }
+  .m-sort-row { margin-bottom: 12px; }
+  #rows .alert-btn.pick { padding: 0 10px; min-height: 40px; }
   #rows > tr.detail { display: block; padding: 0 10px 12px; }
   #rows > tr.detail > td:first-child { display: none; }
   #rows > tr.detail > td { display: block; padding: 0; border: 0; }
@@ -253,6 +254,10 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   .expand { width: 32px; }
   .wrap { padding: 0 16px; }
   .site-nav { gap: 6px 16px; font-size: 14px; }
-  .stats > div { border-right: 0; border-bottom: 1px solid var(--line-2); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .stats > div { border-right: 0; border-bottom: 1px solid var(--line-2); padding: 14px 16px; }
+  .stats > div:nth-child(odd) { border-right: 1px solid var(--line-2); }
+  .stats > div:nth-last-child(-n+2):nth-child(odd), .stats > div:nth-last-child(-n+2):nth-child(odd) ~ div { border-bottom: 0; }
+  .stats .value { font-size: 24px; }
 }
 @media (max-width: 480px) { .bars, .bar-labels { gap: 3px; } .bar-labels span { font-size: 11px; } .bars .bar span { font-size: 11px; } }
