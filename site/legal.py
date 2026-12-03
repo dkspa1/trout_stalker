@@ -63,7 +63,7 @@ TERMS = """
 <h2 style="margin-top:28px">Limitation of liability</h2>
 <p>To the fullest extent allowed by law, Stocking Reports and its operator are not liable for any loss or damage arising from your use of the site or emails, including missed or inaccurate alerts, trips, fines or citations.</p>
 
-<h2 style="margin-top:28px">Using our data</h2>
+<h2 id="data" style="margin-top:28px">Using our data</h2>
 <p>You're welcome to use and share the information for personal, non-commercial purposes. Please don't scrape the site in a way that slows it down, and don't present our pages or data as official IFW material.</p>
 
 <h2 style="margin-top:28px">Changes</h2>

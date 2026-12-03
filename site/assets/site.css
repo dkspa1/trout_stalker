@@ -126,6 +126,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .pick-bar:hover { color: #FFFFFF; background: #0E1612; }
 .pick-bar span:last-child { color: var(--accent); font-weight: 600; white-space: nowrap; }
 /* Homepage water search */
+.home-stats { margin: 12px 0 0; font-size: 15px; }
 .home-search .hs-label { display: block; font-family: var(--head); font-size: 22px; font-weight: 600; margin-bottom: 12px; }
 .home-search input[type=search] { width: 100%; box-sizing: border-box; min-height: 54px; padding: 0 16px; font: inherit; font-size: 18px; border: 2px solid var(--field); border-radius: var(--radius); background: var(--card); color: var(--ink); }
 .home-search input[type=search]:focus { outline: none; border-color: var(--green); }

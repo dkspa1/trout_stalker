@@ -11,16 +11,7 @@
 </form>
 <div id="home-results" aria-live="polite" hidden></div>
 </section>
-<section class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
-<div>
-<h2>{{ state.name }}</h2>
-<p class="muted" style="margin:8px 0 0">{{ stats.waters }} waters and {{ stats.fish }} fish in the last two seasons. Updated {{ updated_long }}.</p>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<a class="btn btn-primary" href="/{{ state.slug }}/">{{ copy.home.state_card_cta }}</a>
-<a class="btn btn-secondary" href="/{{ state.slug }}/map/">Map</a>
-</div>
-</section>
+<p class="muted home-stats">{{ stats.waters }} waters · {{ stats.fish }} fish in the last two seasons · Updated {{ updated_long }}</p>
 <section>
 <div class="section-head"><h2>{{ new_heading }} in {{ state.name }}</h2></div>
 <div class="new-cards">

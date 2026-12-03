@@ -13,7 +13,6 @@ site:
 home:
   heading: "Fish stocking reports, searchable and updated daily"
   intro: "Find where trout and salmon were stocked. We read the state's official stocking report every day and turn it into something you can search, sort and map."
-  state_card_cta: "Open the Maine report"
   search_label: "Look up a lake, pond or river"
   search_placeholder: "Water name or town, like Sebago or Rangeley"
 

@@ -169,6 +169,7 @@ def main() -> int:
                 "spatialCoverage": {"@type": "Place", "name": f"{ST['name']}, USA"},
                 "dateModified": updated,
                 "isBasedOn": ST["source_report"],
+                "license": BASE + "/terms/#data",  # personal, non-commercial use (see site/legal.py)
                 "creator": {"@type": "Organization", "name": CFG["brand"], "url": BASE + "/"},
                 "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": BASE + csv_url}],
             },
