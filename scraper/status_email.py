@@ -46,7 +46,10 @@ def main() -> int:
 
     sent = [r for r in csv.DictReader((DATA / "alerts_sent.csv").open())
             if r["handled_utc"] >= since and r["status"] != "baseline"]
-    emails = {r["email_id"]: int(r["recipients"] or 0) for r in sent if r["status"] == "sent"}
+    sends_file = DATA / "alert_emails.csv"
+    sends = [r for r in csv.DictReader(sends_file.open()) if r["sent_utc"] >= since] if sends_file.exists() else []
+    emails = {r["email_id"]: int(r["recipients"] or 0) for r in sends}
+    send_failed = sorted({r["slug"] for r in sent if r["status"] in ("partial", "send_failed")})
     no_subs = sorted({r["slug"] for r in sent if r["status"] == "no_subscribers"})
 
     # Subscribers and most-followed waters
@@ -72,6 +75,8 @@ def main() -> int:
         problems.append("the latest report check failed")
     if pubs_broken:
         problems.append("the latest website publish failed")
+    if send_failed:
+        problems.append(f"alert emails failed to send for {len(send_failed)} water(s): {', '.join(send_failed[:5])}")
     if fetch.get("checked_utc", "") < (now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"):
         problems.append("no successful report fetch in the last 24 hours")
     verdict = "All systems normal" if not problems else "Needs a look: " + "; ".join(problems)

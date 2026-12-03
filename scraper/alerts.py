@@ -1,7 +1,14 @@
 """Send stocking alert emails through Buttondown.
 
-One email per stocked water, sent only to subscribers tagged "water:<slug>"
-(the tag the lake page's "Alert me" form adds).
+One email per person per run (a digest). Each subscriber gets a single email that
+covers every water they follow that has new stockings, never one email per water.
+Followers are the subscribers tagged "water:<slug>" (the tag the "Alert me" form adds).
+
+How the digest is sent (Buttondown only sends to filtered groups, not to one person):
+- List the followers of every stocked water, then group subscribers by exactly which
+  stocked waters they follow. Each group gets one email, filtered to "has all of these
+  water tags AND none of the other stocked water tags", so every subscriber lands in
+  exactly one group.
 
 Safety rules
 - Nothing is sent unless the repo variable ALERTS_LIVE is "true". Otherwise the run
@@ -9,12 +16,15 @@ Safety rules
 - First run (no data/alerts_sent.csv yet) records every existing stocking as already
   handled, so the backlog never goes out.
 - A stocking dated after the report's run date is held until that date arrives.
-- Before each send we count the water's tagged subscribers. Zero means no email; a
-  failed count means no email (never risk sending to the whole list).
-- At most MAX_EMAILS_PER_RUN emails per run.
+- Every send is filtered by water tags. If listing followers fails for any water,
+  nothing is sent this run (it retries next run); we never fall back to an
+  unfiltered send.
+- More than MAX_EMAILS_PER_RUN groups in one run means something is off: nothing is
+  sent and the run fails loudly.
 
-Test mode: `python scraper/alerts.py --draft <slug>` creates an unsent DRAFT in
-Buttondown for that water (latest stockings), to preview in Buttondown > Emails.
+Test mode: `python scraper/alerts.py --draft <slug>[,<slug>...]` creates an unsent
+DRAFT in Buttondown (latest stockings for each water) to preview in Buttondown >
+Emails. Give two or more slugs to preview the combined email.
 
 Needs env BUTTONDOWN_API_KEY (GitHub secret).
 """
@@ -45,7 +55,9 @@ from names import SPECIES  # noqa: E402
 SENT = DATA / "alerts_sent.csv"
 SENT_FIELDS = ["event_key", "slug", "status", "handled_utc", "email_id", "recipients"]
 API = "https://api.buttondown.com/v1"
-MAX_EMAILS_PER_RUN = 60
+SENDS = DATA / "alert_emails.csv"  # one row per email actually sent
+SENDS_FIELDS = ["email_id", "sent_utc", "waters", "recipients", "subject"]
+MAX_EMAILS_PER_RUN = 150
 LOOKBACK_DAYS = 21  # only alert on stockings first seen recently
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -69,6 +81,18 @@ def d_long(iso: str) -> str:
 
 def sp(code: str) -> str:
     return SPECIES.get(code, (code.title(), ""))[0]
+
+
+def d_short(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{MONTHS[d.month - 1]} {d.day}"
+
+
+NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+
+
+def possessive(name: str) -> str:
+    return name + ("'" if name.endswith("s") else "'s")
 
 
 def size(x: str) -> str:
@@ -111,54 +135,86 @@ def tag_ids() -> dict:
     return _TAGS
 
 
-def tag_filter(tag_id: str) -> dict:
-    return {"predicate": "and", "groups": [], "filters": [{"field": "subscriber.tags", "operator": "contains", "value": tag_id}]}
+def tag_filter(include: list[str], exclude: list[str] = ()) -> dict:
+    """Subscribers who have every `include` tag and none of the `exclude` tags."""
+    f = [{"field": "subscriber.tags", "operator": "contains", "value": t} for t in include]
+    f += [{"field": "subscriber.tags", "operator": "not_contains", "value": t} for t in exclude]
+    return {"predicate": "and", "groups": [], "filters": f}
 
 
-def count_tagged(tag: str, tag_id: str) -> int:
-    q = urllib.parse.urlencode({"tag": tag_id, "type": "regular"})
-    r = api("GET", f"/subscribers?{q}")
-    results = r.get("results", [])
-    # Belt and braces: confirm the API really filtered by our tag.
-    for s in results:
-        tags = [t if isinstance(t, str) else (t.get("id") or t.get("name")) for t in (s.get("tags") or [])]
-        if tag not in tags and tag_id not in tags:
-            raise RuntimeError(f"subscriber filter for {tag} returned untagged subscribers; refusing to send")
-    return int(r.get("count", len(results)))
+def followers(tag: str, tag_id: str) -> set[str]:
+    """Ids of confirmed subscribers tagged `tag` (all pages)."""
+    names = {v: k for k, v in tag_ids().items()}
+    out, page = set(), "/subscribers?" + urllib.parse.urlencode({"tag": tag_id, "type": "regular"})
+    while page:
+        r = api("GET", page)
+        for sub in r.get("results", []):
+            tags = set()
+            for t in sub.get("tags") or []:
+                v = t if isinstance(t, str) else (t.get("name") or t.get("id"))
+                tags.add(names.get(v, v))
+            # Belt and braces: confirm the API really filtered by our tag.
+            if tag not in tags and tag_id not in tags:
+                raise RuntimeError(f"subscriber filter for {tag} returned untagged subscribers; refusing to send")
+            out.add(sub["id"])
+        nxt = r.get("next")
+        page = nxt.replace(API, "") if nxt else None
+    return out
 
 
 # --------------------------------------------------------------------------- content
 
-def compose(name: str, town: str, county: str, path: str, evs: list[dict], run_date: str) -> tuple[str, str]:
-    """Subject + HTML body (HTML renders the same in every Buttondown editor mode)."""
+def compose(items: list[tuple[dict, list[dict]]], run_date: str) -> tuple[str, str]:
+    """Subject + HTML body for one email covering one or more waters.
+
+    items: (water info, its new stockings). HTML renders the same in every Buttondown
+    editor mode.
+    """
     from html import escape as h
-    fish = sum(int(e["qty"]) for e in evs)
-    if len(evs) == 1:
-        e = evs[0]
-        subject = f"Stocked: {name}, {int(e['qty']):,} {sp(e['species']).lower()}"
+    items = sorted(items, key=lambda x: x[0]["name"])
+    names = [i["name"] for i, _ in items]
+    n = len(items)
+    link = "color:#1F5C45;font-weight:600"
+
+    def where(i: dict) -> str:
+        return ", ".join(x for x in [i["town"], f"{i['county']} County" if i["county"] else ""] if x)
+
+    def lines(evs: list[dict]) -> str:
+        evs = sorted(evs, key=lambda e: e["date"], reverse=True)
+        return "<br>".join(
+            f"{h(d_short(e['date']))} · {h(sp(e['species']))} · {h(size(e['size_in']))} in · {int(e['qty']):,} fish"
+            for e in evs)
+
+    if n == 1:
+        info, evs = items[0]
+        subject = f"{info['name']} was just stocked"
+        url = f"{BASE}{info['path']}"
+        main = f"""<p><strong>{h(info['name'])}</strong> ({h(where(info))}) was just stocked.</p>
+<p>{lines(evs)}</p>
+<p><a href="{h(url)}" style="display:inline-block;background:#1F5C45;color:#FFFFFF !important;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:600"><span style="color:#FFFFFF !important">See {h(possessive(info['name']))} stocking history</span></a></p>"""
+        these = "this water"
     else:
-        subject = f"Stocked: {name}, {fish:,} fish in {len(evs)} stockings"
-    where = ", ".join(x for x in [town, f"{county} County"] if x)
-    url = f"{BASE}{path}"
-    th = 'style="text-align:left;padding:6px 10px;border-bottom:1px solid #E2DED4;font-size:13px;color:#5B655F"'
-    td = 'style="padding:8px 10px;border-bottom:1px solid #EEEBE4"'
-    tdr = 'style="padding:8px 10px;border-bottom:1px solid #EEEBE4;text-align:right"'
-    rows = "".join(
-        f"<tr><td {td}>{h(d_long(e['date']))}</td><td {td}>{h(sp(e['species']))}</td>"
-        f"<td {tdr}>{h(size(e['size_in']))} in</td><td {tdr}>{int(e['qty']):,}</td></tr>" for e in evs)
+        if n == 2:
+            subject = f"2 of your waters were just stocked: {names[0]} and {names[1]}"
+        else:
+            subject = f"{n} of your waters were just stocked: {names[0]}, {names[1]} and {n - 2} more"
+        count = NUM[n] if n < len(NUM) else str(n)
+        sections = "\n".join(
+            f"""<p style="margin:18px 0 0"><strong>{h(i['name'])}</strong> ({h(where(i))})<br>
+{lines(evs)}<br>
+<a href="{h(BASE + i['path'])}" style="{link}">See {h(possessive(i['name']))} stocking history</a></p>"""
+            for i, evs in items)
+        main = f"<p>{count} of the waters you follow were just stocked.</p>\n{sections}"
+        these = "these waters"
+
     support = ""
     if CFG.get("support_url"):
         support = (f' Find these alerts useful? <a href="{h(CFG["support_url"])}">Buy us a lure</a>'
                    " to help cover the costs of running them.")
     body = f"""<!-- buttondown-editor-mode: fancy -->
-<p><strong>{h(name)}</strong> ({h(where)}) was stocked, according to the {h(ST['agency'])} report dated {h(d_long(run_date))}.</p>
-<table style="border-collapse:collapse;width:100%;max-width:560px;margin:8px 0 16px">
-<thead><tr><th {th}>Date</th><th {th}>Species</th><th {th.replace('text-align:left', 'text-align:right')}>Length</th><th {th.replace('text-align:left', 'text-align:right')}>Fish</th></tr></thead>
-<tbody>{rows}</tbody>
-</table>
-<p><a href="{h(url)}" style="display:inline-block;background:#1F5C45;color:#FFFFFF !important;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:600"><span style="color:#FFFFFF !important">See {h(name)} and its stocking history</span></a></p>
-<p>Check the <a href="{h(ST['rules_page'])}">special fishing laws</a> for this water before you go.</p>
-<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this because you asked for alerts on {h(name)}. Stocking Reports is independent and not affiliated with the {h(ST['agency'])}; always confirm details in the <a href="{h(ST['source_report'])}">official report</a>.{support}</p>
+{main}
+<p style="margin-top:18px">Check the <a href="{h(ST['rules_page'])}">special fishing laws</a> for {these} before you go.</p>
+<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this because you asked for alerts on {these}. Details come from the state's stocking report dated {h(d_long(run_date))}. Always confirm in the <a href="{h(ST['source_report'])}">official report</a>. {h(CFG['brand'])} isn't affiliated with the State of {h(ST['name'])}.{support}</p>
 """
     return subject, body
 
@@ -180,11 +236,36 @@ def load_waters() -> dict:
     return out
 
 
+def latest_for(slugs: str, waters: dict, events: list[dict]) -> list[tuple[dict, list[dict]]] | None:
+    """Test helper: (info, latest 3 stockings) for each comma-separated slug."""
+    items = []
+    for slug in [x.strip() for x in slugs.split(",") if x.strip()]:
+        info = next((v for v in waters.values() if v["slug"] == slug), None)
+        if not info:
+            print(f"No water page with slug {slug}")
+            return None
+        evs = sorted((e for e in events if waters.get((e["water"], e["town"])) is info), key=lambda e: e["date"], reverse=True)
+        items.append((info, evs[:3]))
+    return items
+
+
+def append_csv(path: Path, fields: list[str], rows: list[dict]) -> None:
+    if not rows:
+        return
+    write_header = not path.exists()
+    with path.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        if write_header:
+            w.writeheader()
+        w.writerows(rows)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--draft", help="create an unsent draft for this water slug (test)")
-    ap.add_argument("--simulate", help="really send a [TEST] alert for this water slug through the live path "
-                                       "(tag lookup, subscriber count, filtered send). Ignores ALERTS_LIVE; records nothing.")
+    ap.add_argument("--draft", help="create an unsent draft for these water slugs, comma-separated (test)")
+    ap.add_argument("--simulate", help="really send a [TEST] alert for these water slugs (comma-separated) to "
+                                       "subscribers who follow all of them, through the live path. "
+                                       "Ignores ALERTS_LIVE; records nothing.")
     args = ap.parse_args()
 
     events = list(csv.DictReader((DATA / "stocking_events.csv").open()))
@@ -192,47 +273,56 @@ def main() -> int:
     waters = load_waters()
 
     if args.draft:
-        info = next((v for v in waters.values() if v["slug"] == args.draft), None)
-        if not info:
-            print(f"No water page with slug {args.draft}")
+        items = latest_for(args.draft, waters, events)
+        if not items:
             return 1
-        evs = [e for e in events if waters.get((e["water"], e["town"])) is info]
-        evs.sort(key=lambda e: e["date"], reverse=True)
-        subject, body = compose(info["name"], info["town"], info["county"], info["path"], evs[:3], run_date)
-        tag = f"water:{info['slug']}"
+        subject, body = compose(items, run_date)
         payload = {"subject": "[TEST, don't send to list] " + subject, "body": body, "status": "draft", "archival_mode": "disabled"}
         try:
-            tid = tag_ids().get(tag)
-            if not tid:
-                tid = api("POST", "/tags", {"name": tag, "color": "#2F7D5B"})["id"]
-                print(f"Created tag {tag} ({tid})")
-            payload["filters"] = tag_filter(tid)
+            tids = []
+            for info, _ in items:
+                tag = f"water:{info['slug']}"
+                tid = tag_ids().get(tag)
+                if not tid:
+                    tid = api("POST", "/tags", {"name": tag, "color": "#2F7D5B"})["id"]
+                    print(f"Created tag {tag} ({tid})")
+                tids.append(tid)
+            payload["filters"] = tag_filter(tids)
         except RuntimeError as ex:
             print(f"NOTE: tags unavailable on this Buttondown plan ({ex}). Draft has no audience filter; preview only.")
         r = api("POST", "/emails", payload)
         print(f"Draft created: {r.get('id')} -> check Buttondown > Emails > Drafts\n\n{subject}\n\n{body}")
+        if len(items) > 1 and "filters" in payload:
+            # Exercise the "doesn't have tag" filter the digest relies on: followers of the
+            # first water who follow none of the others.
+            s1, b1 = compose(items[:1], run_date)
+            r = api("POST", "/emails", {"subject": "[TEST, exclusion check] " + s1, "body": b1, "status": "draft",
+                                         "archival_mode": "disabled", "filters": tag_filter(tids[:1], tids[1:])})
+            print(f"Exclusion-check draft created: {r.get('id')} (audience: followers of {items[0][0]['name']} only)")
         return 0
 
     if args.simulate:
-        info = next((v for v in waters.values() if v["slug"] == args.simulate), None)
-        if not info:
-            print(f"No water page with slug {args.simulate}")
+        items = latest_for(args.simulate, waters, events)
+        if not items:
             return 1
-        evs = sorted((e for e in events if waters.get((e["water"], e["town"])) is info), key=lambda e: e["date"], reverse=True)[:3]
-        tag = f"water:{info['slug']}"
-        tid = tag_ids().get(tag)
-        if not tid:
-            print(f"Tag {tag} doesn't exist yet: no one has subscribed to this water. Nothing sent.")
-            return 1
-        n = count_tagged(tag, tid)
-        print(f"{n} subscriber(s) tagged {tag}")
-        if n == 0:
+        tids, people = [], None
+        for info, _ in items:
+            tag = f"water:{info['slug']}"
+            tid = tag_ids().get(tag)
+            if not tid:
+                print(f"Tag {tag} doesn't exist yet: no one has subscribed to this water. Nothing sent.")
+                return 1
+            tids.append(tid)
+            ids = followers(tag, tid)
+            people = ids if people is None else people & ids
+        print(f"{len(people)} subscriber(s) follow all of: {args.simulate}")
+        if not people:
             print("Nothing sent.")
             return 1
-        subject, body = compose(info["name"], info["town"], info["county"], info["path"], evs, run_date)
+        subject, body = compose(items, run_date)
         r = api("POST", "/emails", {"subject": "[TEST] " + subject, "body": body, "status": "about_to_send",
-                                     "archival_mode": "disabled", "filters": tag_filter(tid)}, live=True)
-        print(f"Sent test {r.get('id')} to {n} subscriber(s) tagged {tag}: {subject}")
+                                     "archival_mode": "disabled", "filters": tag_filter(tids)}, live=True)
+        print(f"Sent test {r.get('id')} to {len(people)} subscriber(s): {subject}")
         return 0
 
     live = os.environ.get("ALERTS_LIVE", "").lower() == "true"
@@ -241,67 +331,98 @@ def main() -> int:
     if not first_run:
         sent = {r["event_key"]: r for r in csv.DictReader(SENT.open())}
 
-    new_rows = []
     if first_run:
-        for e in events:
-            new_rows.append({"event_key": key_str(e), "slug": (waters.get((e["water"], e["town"])) or {}).get("slug", ""),
-                             "status": "baseline", "handled_utc": now(), "email_id": "", "recipients": ""})
-        print(f"First run: recorded {len(new_rows)} existing stockings as already handled. Nothing sent.")
-    else:
-        cutoff = (datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        todo = defaultdict(list)
-        for e in events:
-            k = key_str(e)
-            if k in sent or e["first_seen_utc"] < cutoff:
-                continue
-            if e["date"] > run_date:
-                print(f"Holding (dated after report): {e['water']} {e['date']}")
-                continue
-            info = waters.get((e["water"], e["town"]))
-            if not info:
-                new_rows.append({"event_key": k, "slug": "", "status": "no_page", "handled_utc": now(), "email_id": "", "recipients": ""})
-                continue
-            todo[info["slug"]].append((info, e))
+        rows = [{"event_key": key_str(e), "slug": (waters.get((e["water"], e["town"])) or {}).get("slug", ""),
+                 "status": "baseline", "handled_utc": now(), "email_id": "", "recipients": ""} for e in events]
+        append_csv(SENT, SENT_FIELDS, rows)
+        print(f"First run: recorded {len(rows)} existing stockings as already handled. Nothing sent.")
+        return 0
 
-        print(f"{len(todo)} waters with new stockings. Live sending: {live}")
-        n_sent = 0
-        for slug, items in sorted(todo.items()):
-            info = items[0][0]
-            evs = sorted((e for _, e in items), key=lambda e: e["date"], reverse=True)
+    new_rows = []
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    todo = defaultdict(list)  # slug -> new stockings
+    info_of = {}
+    for e in events:
+        k = key_str(e)
+        if k in sent or e["first_seen_utc"] < cutoff:
+            continue
+        if e["date"] > run_date:
+            print(f"Holding (dated after report): {e['water']} {e['date']}")
+            continue
+        info = waters.get((e["water"], e["town"]))
+        if not info:
+            new_rows.append({"event_key": k, "slug": "", "status": "no_page", "handled_utc": now(), "email_id": "", "recipients": ""})
+            continue
+        todo[info["slug"]].append(e)
+        info_of[info["slug"]] = info
+
+    print(f"{len(todo)} waters with new stockings. Live sending: {live}")
+    if not live:
+        for slug in sorted(todo):
+            print(f"[dry run] new stockings at {info_of[slug]['name']} -> followers of water:{slug}")
+        append_csv(SENT, SENT_FIELDS, new_rows)  # no_page rows only; the rest send once alerts go live
+        return 0
+
+    # 1. Who follows each stocked water. Any failure here: send nothing, retry next run.
+    tid_of, follows = {}, defaultdict(set)  # slug -> tag id; subscriber id -> stocked slugs they follow
+    try:
+        for slug in sorted(todo):
             tag = f"water:{slug}"
-            subject, body = compose(info["name"], info["town"], info["county"], info["path"], evs, run_date)
-            if not live:
-                print(f"[dry run] {subject}  -> tag {tag}")
-                continue  # not recorded, so it sends once alerts go live (if still recent)
-            if n_sent >= MAX_EMAILS_PER_RUN:
-                print(f"Per-run cap reached; {slug} waits for next run")
-                continue
-            try:
-                tid = tag_ids().get(tag)
-                n = count_tagged(tag, tid) if tid else 0
-            except Exception as ex:  # never fall back to an unfiltered send
-                print(f"Skip {slug}: could not count subscribers ({ex})")
-                continue
-            status, email_id = "no_subscribers", ""
-            if n > 0:
-                r = api("POST", "/emails", {"subject": subject, "body": body, "status": "about_to_send",
-                                             "archival_mode": "disabled", "filters": tag_filter(tid)}, live=True)
-                status, email_id = "sent", r.get("id", "")
-                n_sent += 1
-                print(f"Sent to {n}: {subject}")
-            for e in evs:
-                new_rows.append({"event_key": key_str(e), "slug": slug, "status": status, "handled_utc": now(),
-                                 "email_id": email_id, "recipients": n})
-        print(f"Emails sent this run: {n_sent}")
+            tid = tag_ids().get(tag)
+            if not tid:
+                continue  # nobody has ever followed it
+            tid_of[slug] = tid
+            for sid in followers(tag, tid):
+                follows[sid].add(slug)
+    except Exception as ex:  # never fall back to an unfiltered send
+        print(f"Could not list followers ({ex}). Nothing sent; will retry next run.")
+        append_csv(SENT, SENT_FIELDS, new_rows)
+        return 1
 
-    if new_rows:
-        write_header = not SENT.exists()
-        with SENT.open("a", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=SENT_FIELDS)
-            if write_header:
-                w.writeheader()
-            w.writerows(new_rows)
-    return 0
+    # 2. Group people by exactly which stocked waters they follow: one email per group.
+    groups = defaultdict(int)
+    for slugs in follows.values():
+        groups[frozenset(slugs)] += 1
+    if len(groups) > MAX_EMAILS_PER_RUN:
+        print(f"ERROR: {len(groups)} different emails needed, over the {MAX_EMAILS_PER_RUN} safety cap. Nothing sent.")
+        append_csv(SENT, SENT_FIELDS, new_rows)
+        return 1
+
+    # 3. Send.
+    ids_for, people_for, failed = defaultdict(list), defaultdict(int), set()
+    send_rows = []
+    for group, n in sorted(groups.items(), key=lambda g: (-g[1], sorted(g[0]))):
+        items = [(info_of[s], todo[s]) for s in group]
+        others = [tid_of[s] for s in tid_of if s not in group]
+        subject, body = compose(items, run_date)
+        try:
+            r = api("POST", "/emails", {"subject": subject, "body": body, "status": "about_to_send", "archival_mode": "disabled",
+                                         "filters": tag_filter([tid_of[s] for s in group], others)}, live=True)
+        except Exception as ex:
+            print(f"SEND FAILED for {sorted(group)} ({n} people): {ex}")
+            failed |= group
+            continue
+        eid = r.get("id", "")
+        print(f"Sent to {n}: {subject}")
+        send_rows.append({"email_id": eid, "sent_utc": now(), "waters": " ".join(sorted(group)), "recipients": n, "subject": subject})
+        for s in group:
+            ids_for[s].append(eid)
+            people_for[s] += n
+
+    # 4. Record every stocking as handled (no automatic resend: a retry would double-send to
+    #    the groups that already got it). Failures show up in the weekly status email.
+    for slug, evs in todo.items():
+        if slug in failed:
+            status = "partial" if ids_for[slug] else "send_failed"
+        else:
+            status = "sent" if ids_for[slug] else "no_subscribers"
+        for e in evs:
+            new_rows.append({"event_key": key_str(e), "slug": slug, "status": status, "handled_utc": now(),
+                             "email_id": ";".join(ids_for[slug]), "recipients": people_for[slug]})
+    append_csv(SENT, SENT_FIELDS, new_rows)
+    append_csv(SENDS, SENDS_FIELDS, send_rows)
+    print(f"Emails sent this run: {len(send_rows)} (to {sum(groups.values())} people)")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

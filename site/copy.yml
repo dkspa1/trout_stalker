@@ -21,7 +21,7 @@ state:
   recent_heading: "Most recent stockings"
   table_heading: "Every stocked water"
   alerts_heading: "Get an email when your waters are stocked"
-  alerts_text: "Find a water in the table and tap Alert me. It's free and unlimited."
+  alerts_text: "Tap Alert me on every water you fish. When any of them are stocked, you'll get one email with the details. Free, and follow as many as you like."
   picks_empty: "Tap Alert me on any water in the table above to add it here, then enter your email once for all of them."
   seasons_note: "Spring/Summer runs March to August. Fall/Winter runs September to February."
   counties_heading: "Browse by county"
@@ -36,7 +36,7 @@ state:
 
 water:
   alert_heading: "Get an email when {name} is stocked"
-  alert_note: "One email per stocking. Free."
+  alert_note: "Free. If several of your waters are stocked on the same day, you'll get one email that covers them all."
   alerts_pending: "Email alerts are being set up. Check back soon."
   alerts_full: "Alerts are full right now"
   waitlist_text: "We're keeping free alerts small while we grow. Join the waitlist and we'll email you when a spot opens."
