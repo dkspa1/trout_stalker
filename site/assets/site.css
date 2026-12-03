@@ -162,7 +162,11 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .bars { display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 1px solid var(--field); margin-top: 18px; }
 .bars .bar { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
 .bars .bar span { font-size: 13px; font-weight: 600; }
-.bars .bar i { display: block; width: 100%; max-width: 40px; background: var(--green); border-radius: 3px 3px 0 0; }
+.bars .bar i { display: flex; flex-direction: column; width: 100%; max-width: 40px; background: var(--green); border-radius: 3px 3px 0 0; overflow: hidden; }
+.bars .bar i b { display: block; width: 100%; flex: none; }
+.bars .bar i b + b { border-top: 1px solid var(--card); }
+.chart-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+.chart-key > span { display: inline-flex; align-items: center; gap: 6px; }
 .bar-labels { display: flex; gap: 6px; margin-top: 6px; }
 .bar-labels span { flex: 1 1 0; text-align: center; font-size: 13px; color: var(--faint); }
 .what-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-2); }
@@ -194,3 +198,4 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   .site-nav { gap: 6px 16px; font-size: 14px; }
   .stats > div { border-right: 0; border-bottom: 1px solid var(--line-2); }
 }
+@media (max-width: 480px) { .bars, .bar-labels { gap: 3px; } .bar-labels span { font-size: 11px; } .bars .bar span { font-size: 11px; } }

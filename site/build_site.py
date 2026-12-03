@@ -353,15 +353,23 @@ def main() -> int:
             continue
         last = evs[0]
         days = (upd - date.fromisoformat(last["date"])).days
-        by_m = Counter()
+        by_m, by_m_sp = Counter(), defaultdict(Counter)
         for ev in w["win"]:
             by_m[int(ev["date"][5:7])] += ev["n"]
-        top = max(by_m.values(), default=0)
-        months = [{"name": MONTHS[m - 1], "v": by_m[m], "label": short_num(by_m[m]),
-                   "h": max(4, round(by_m[m] / top * 140)) if by_m[m] else 4} for m in months_order]
+            by_m_sp[int(ev["date"][5:7])][ev["species"]] += ev["n"]
         sp_rows = defaultdict(list)
         for ev in w["win"]:
             sp_rows[ev["species"]].append(ev)
+        # Stack order = the "What's stocked" list order (most fish first), biggest at the bottom.
+        sp_order = [c for c, _ in sorted(sp_rows.items(), key=lambda kv: -sum(x["n"] for x in kv[1]))]
+        top = max(by_m.values(), default=0)
+        months = []
+        for m in months_order:
+            h = max(4, round(by_m[m] / top * 140)) if by_m[m] else 4
+            segs = [{"color": SPECIES_COLOR.get(c, "#5B655F"), "pct": round(by_m_sp[m][c] / by_m[m] * 100, 2)}
+                    for c in reversed(sp_order) if by_m_sp[m][c]] if by_m[m] else []
+            months.append({"name": MONTHS[m - 1], "v": by_m[m], "label": short_num(by_m[m]), "h": h, "segs": segs,
+                           "title": ", ".join(f"{sp_name(c)} {by_m_sp[m][c]:,}" for c in sp_order if by_m_sp[m][c])})
         what_rows = [{"sp": c, "fish_txt": f"{sum(x['n'] for x in rows):,}", "sizes": size_range([x["sz"] for x in rows])}
                      for c, rows in sorted(sp_rows.items(), key=lambda kv: -sum(x["n"] for x in kv[1]))]
         towns_txt = ", ".join(e["towns"][:3])
@@ -381,7 +389,8 @@ def main() -> int:
             "elevation": f"{float(e['elevation_ft']):,.0f}" if e["elevation_ft"] else "",
             "win_fish": w["win_fish"], "win_fish_txt": f"{w['win_fish']:,}",
             "months": months, "what": what_rows,
-            "chart_label": "Fish stocked by month: " + ", ".join(f"{b['name']} {b['v']:,}" for b in months if b["v"]),
+            "chart_label": "Fish stocked by month: " + "; ".join(f"{b['name']} {b['v']:,} ({b['title']})" for b in months if b["v"]),
+            "chart_species": [{"name": sp_name(c), "color": SPECIES_COLOR.get(c, "#5B655F")} for c in sp_order] if len(sp_order) > 1 else [],
             "history": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"], "size": ev["sz"],
                          "qty": f"{ev['n']:,}", "town": ev["town"].title()} for ev in evs],
             "multi_town": len({ev["town"] for ev in evs}) > 1,
