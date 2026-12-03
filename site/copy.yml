@@ -53,6 +53,9 @@ water:
   depth_map_button: "Depth map"
   depth_map_note: "Depth and aerial maps from Lakes of Maine, a volunteer lake monitoring site."
   directions_button: "Directions in Google Maps"
+  launches_heading: "Public boat launches"
+  launch_directions: "Directions"
+  launches_note: "From the Maine Bureau of Parks and Lands list of public launches the state runs or helped fund. Town-only and private launches may be missing, and details can change."
   not_recent: "Not stocked in the last two seasons."
 
 map:

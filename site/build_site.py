@@ -28,6 +28,7 @@ SITE = ROOT / "site"
 sys.path.insert(0, str(ROOT / "scraper"))
 sys.path.insert(0, str(SITE))
 
+import boat_launches  # noqa: E402
 import seasons  # noqa: E402
 from names import SPECIES  # noqa: E402
 
@@ -345,6 +346,14 @@ def main() -> int:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {shapes["w"]} 1000"><path id="outline" d="{shapes["outline"]}"/>'
         + "".join(f'<path id="{county_id(c["name"])}" d="{c["d"]}"/>' for c in shapes["counties"]) + "</svg>")
 
+    # ---- Boat launches (state list), matched to water pages by name + distance/town
+    launch_rows = boat_launches.load()
+    launches_by_path = {}
+    for i, ls in boat_launches.match([w["e"] for w in waters], launch_rows).items():
+        ls = sorted(ls, key=lambda L: ((L.get("S_or_L") or "").lower() != "state", -float(L.get("RIGPARK") or 0)))
+        launches_by_path[waters[i]["path"]] = [boat_launches.describe(L) for L in ls[:6]]
+    print(f"boat launches: {len(launch_rows)} in state list, on {len(launches_by_path)} water pages")
+
     # ---- Water pages
     months_order = [(3 + i - 1) % 12 + 1 for i in range(12)]  # Mar..Feb, the two-season window
     for w in waters:
@@ -401,6 +410,7 @@ def main() -> int:
             "coords": f"{float(lat):.4f}, {float(lon):.4f}" if lat else "",
             "loc": ({"x": round(proj(float(lon), float(lat))[0], 1), "y": round(proj(float(lon), float(lat))[1], 1),
                      "county_id": county_id(e["county"]), "w": shapes["w"]} if lat else None),
+            "launches": launches_by_path.get(w["path"], []),
             "depth_map": f"https://lakesofmaine.org/lake-overview.html?m={e['midas']}" if e.get("midas") and w["kind"] == "lake" else "",
         }
         write(w["path"], "water.html", page=w["page"], nav="report", w=ctx)

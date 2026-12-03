@@ -50,3 +50,11 @@
 {% set slug = path.strip('/').split('/')[-1] %}
 {% if buttondown and not alerts_full %}<button type="button" class="alert-btn pick" data-s="{{ slug }}" data-n="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>{% else %}<a class="alert-btn" href="{{ path }}#alert">Alert me</a>{% endif %}
 {%- endmacro %}
+
+{% macro launch_list(ls, top=18) %}
+<h3 style="font-size:17px;margin:{{ top }}px 0 4px">{{ copy.water.launches_heading }}</h3>
+<div class="list-rows">
+{% for l in ls %}<a href="{{ l.directions }}" rel="noopener"><span><strong style="font-weight:600">{{ l.title }}</strong><span class="sub">{{ l.town }}{% if l.details %} · {{ l.details }}{% endif %}</span></span><span class="faint" style="font-size:14px;white-space:nowrap">{{ copy.water.launch_directions }}</span></a>{% endfor %}
+</div>
+<p class="faint" style="font-size:13px;margin:6px 0 0">{{ copy.water.launches_note }}</p>
+{% endmacro %}

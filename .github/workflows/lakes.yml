@@ -10,6 +10,7 @@ on:
       - "scraper/lakes_ref.py"
       - "scraper/match_waters.py"
       - "scraper/geo.py"
+      - "scraper/boat_launches.py"
       - ".github/workflows/lakes.yml"
 
 permissions:
@@ -35,6 +36,9 @@ jobs:
       - name: Match stocked waters to lakes
         if: hashFiles('scraper/match_waters.py') != ''
         run: python scraper/match_waters.py
+      - name: Download public boat launches
+        continue-on-error: true
+        run: python scraper/boat_launches.py --report
       - name: Rebuild search pages plan, sitemap and crawler files
         if: hashFiles('site/build_seo.py') != ''
         run: python site/build_seo.py

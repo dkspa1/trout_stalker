@@ -21,7 +21,7 @@ Ranked by what people will pay for (Dec 2). Positioning: own "stocked fish" — 
 - [ ] 8. This year vs last year for each water and county
 - [ ] 9. Long-term trends per water: fish per year, species mix, timing
 - [ ] 10. Rules flags per water (kids only, closed to ice fishing, special laws) as flag + link to official rules, never reworded
-- [ ] 11. Zoomable street/satellite map with boat launches and access points (most work; TroutRoutes is strong here). The basic statewide pin map stays FREE.
+- [ ] 11. Zoomable street/satellite map with boat launches and access points (most work; TroutRoutes is strong here). The basic statewide pin map stays FREE. A plain text list of state public boat launches on each lake page is FREE (added Dec 3).
 
 **Before charging:** update privacy policy and terms for payments and phone numbers; EIN, business bank account, MA business certificate (DBA); employer outside-activity check; sales tax question for an accountant.
 

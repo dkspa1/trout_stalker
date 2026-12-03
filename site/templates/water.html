@@ -35,8 +35,11 @@
 {% if w.depth_map %}<a class="btn btn-secondary" href="{{ w.depth_map }}" rel="noopener">{{ copy.water.depth_map_button }}</a>{% endif %}
 </p>
 {% if w.depth_map %}<p class="faint" style="font-size:13px;margin:10px 0 0">{{ copy.water.depth_map_note }}</p>{% endif %}
+{% if w.launches %}{{ m.launch_list(w.launches) }}{% endif %}
 </div>
 </div>
+{% elif w.launches %}
+<div class="card" style="margin-top:12px">{{ m.launch_list(w.launches, 0) }}</div>
 {% endif %}
 </div>
 <div class="h-alert">
