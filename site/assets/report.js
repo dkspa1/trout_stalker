@@ -91,6 +91,7 @@
     $("kinds").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) reset({ kind: b.dataset.kind }); });
     $("county").addEventListener("change", function (e) { reset({ county: e.target.value }); });
     $("q").addEventListener("input", function (e) { reset({ q: e.target.value }); });
+    try { var q0 = new URLSearchParams(location.search).get("q"); if (q0) { $("q").value = q0; S.q = q0; } } catch (e) {}
     $("more").addEventListener("click", function () { S.limit += 25; render(); });
     $("rows").addEventListener("click", function (e) {
       var b = e.target.closest("button.expand"); if (!b) return;

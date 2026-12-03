@@ -4,6 +4,13 @@
 <h1 style="max-width:820px">{{ copy.home.heading }}</h1>
 <p class="lede">{{ copy.home.intro }}</p>
 </div>
+<section class="card home-search" style="margin-top:8px">
+<form role="search" action="/{{ state.slug }}/" autocomplete="off">
+<label for="home-q" class="hs-label">{{ copy.home.search_label }}</label>
+<input id="home-q" name="q" type="search" placeholder="{{ copy.home.search_placeholder }}" autocomplete="off" aria-controls="home-results">
+</form>
+<div id="home-results" aria-live="polite" hidden></div>
+</section>
 <section class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
 <div>
 <h2>{{ state.name }}</h2>
@@ -28,3 +35,4 @@
 <p style="margin-top:18px"><a class="btn btn-accent" href="/{{ state.slug }}/#table">Pick your waters</a></p>
 </section>
 {% endblock %}
+{% block scripts %}<script src="/assets/search.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}"></script>{% endblock %}
