@@ -38,6 +38,11 @@
 
 <div class="controls">
 <div class="field grow"><label for="q">Search</label><input id="q" type="search" placeholder="Lake, pond, river or town" autocomplete="off"></div>
+<div class="m-only m-tools">
+<button type="button" class="btn btn-secondary" id="filters-btn" aria-expanded="false">Filters</button>
+<label class="sr-only" for="sort-m">Sort by</label>
+<select id="sort-m"><option value="last">Newest stocking</option><option value="fish">Most fish</option><option value="n">Most stockings</option><option value="name">Name A–Z</option><option value="town">Town A–Z</option></select>
+</div>
 <div class="field"><label for="county">County</label><select id="county"><option value="">All counties</option>{% for c in counties %}<option>{{ c.name }}</option>{% endfor %}</select></div>
 <div class="seg" role="group" aria-label="Type of water" id="kinds">
 <button type="button" data-kind="" aria-pressed="true">All</button><button type="button" data-kind="lake" aria-pressed="false">Lakes &amp; ponds</button><button type="button" data-kind="river" aria-pressed="false">Rivers &amp; streams</button>
