@@ -147,14 +147,16 @@ def match(entities: list[dict], launches: list[dict]) -> dict[int, list[dict]]:
 def describe(L: dict) -> dict:
     """Plain-language line for one launch."""
     ramp, kind = (L.get("TYPERAMP") or "").strip().lower(), (L.get("TYPE") or "").strip().upper()
-    if kind == "CI" or "carry" in ramp:
+    if kind == "CI":
         title = "Carry-in access (canoes, kayaks)"
     elif kind == "LF" or "landing" in ramp:
         title = "Landing with docks"
-    elif "hard" in ramp or "concrete" in ramp or "paved" in ramp:
-        title = "Paved trailer ramp"
     elif "gravel" in ramp:
         title = "Gravel trailer ramp"
+    elif "hard" in ramp or "concrete" in ramp or "paved" in ramp:
+        title = "Paved trailer ramp"
+    elif "carry" in ramp:
+        title = "Carry-in access (canoes, kayaks)"
     else:
         title = "Boat launch"
     bits = []
