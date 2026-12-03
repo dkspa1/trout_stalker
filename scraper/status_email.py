@@ -1,4 +1,8 @@
-"""Weekly "is everything working?" email to Daniel only.
+"""Weekly "is everything working?" email to Daniel only, in plain English.
+
+Opens with a one-line answer ("All good" or "N things need you"), lists each
+problem with what to do about it, then a short "this week" recap. The raw numbers
+sit in small print at the bottom for troubleshooting.
 
 Sent through Buttondown to subscribers tagged "admin" (add that tag to your own
 subscriber in Buttondown). Run by .github/workflows/status.yml, which passes the
@@ -52,15 +56,17 @@ def main() -> int:
     send_failed = sorted({r["slug"] for r in sent if r["status"] in ("partial", "send_failed")})
     no_subs = sorted({r["slug"] for r in sent if r["status"] == "no_subscribers"})
 
-    # Subscribers and most-followed waters
-    subs, follows, page = 0, Counter(), "/subscribers?type=regular"
+    # Subscribers (and how many joined this week) and most-followed waters
+    subs, new_subs, follows, page, subs_ok = 0, 0, Counter(), "/subscribers?type=regular", True
     try:
         tag_names = {v: k for k, v in alerts.tag_ids().items()}
         while page:
             r = alerts.api("GET", page)
             subs = r.get("count", subs)
-            for s in r.get("results", []):
-                for t in s.get("tags") or []:
+            for sub in r.get("results", []):
+                if (sub.get("creation_date") or "")[:19] >= since[:19]:
+                    new_subs += 1
+                for t in sub.get("tags") or []:
                     name = t if isinstance(t, str) else (t.get("name") or t.get("id"))
                     name = tag_names.get(name, name)
                     if str(name).startswith("water:"):
@@ -68,50 +74,76 @@ def main() -> int:
             nxt = r.get("next")
             page = nxt.replace(alerts.API, "") if nxt else None
     except Exception as ex:
-        subs = f"couldn't read ({ex})"
+        subs_ok = False
+        print(f"Couldn't read subscribers: {ex}")
+    name_of = {i["slug"]: i["name"] for i in alerts.load_waters().values()}
+    nm = lambda slug: name_of.get(slug, slug)  # noqa: E731
 
-    problems = []
-    if checks_broken:
-        problems.append("the latest report check failed")
-    if pubs_broken:
-        problems.append("the latest website publish failed")
-    if send_failed:
-        problems.append(f"alert emails failed to send for {len(send_failed)} water(s): {', '.join(send_failed[:5])}")
+    # ---- What needs Daniel, in plain words, each with what to do
+    todo = []
     if fetch.get("checked_utc", "") < (now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ"):
-        problems.append("no successful report fetch in the last 24 hours")
-    verdict = "All systems normal" if not problems else "Needs a look: " + "; ".join(problems)
+        todo.append(("The site hasn't been able to read the state's stocking report for over a day.",
+                     "New stockings won't show up or trigger alerts until this is fixed. Ask Claude to take a look."))
+    elif checks_broken:
+        todo.append(("The site's last check of the state's stocking report didn't work.",
+                     "It tries again twice a day, so this often fixes itself. If you see this again next week, ask Claude to take a look."))
+    if pubs_broken:
+        todo.append(("The last website update didn't go live.",
+                     "Usually a temporary GitHub glitch that the next update fixes. If it's still here tomorrow, ask Claude to re-run it."))
+    if send_failed:
+        todo.append((f"Alert emails didn't go out for: {', '.join(nm(x) for x in send_failed[:5])}.",
+                     "People who follow those waters may have missed an alert. Ask Claude to check what happened."))
+    cap = int(CFG.get("subscriber_cap") or 0)
+    if subs_ok and cap and isinstance(subs, int) and subs >= 0.8 * cap:
+        todo.append((f"You have {subs:,} of your {cap:,} subscriber spots filled.",
+                     "At the limit, new sign-ups go to a waitlist. Time to decide whether to upgrade your Buttondown plan."))
+    if not subs_ok:
+        todo.append(("Couldn't reach Buttondown to count subscribers this week.",
+                     "Usually temporary. If it happens two weeks in a row, check that your Buttondown account is in good standing."))
 
-    quiet = ""
-    if not new_stockings and now.month in (12, 1, 2, 3):
-        quiet = " That's normal for December to March; Maine stocks almost nothing until April."
+    verdict = "All good" if not todo else (f"{len(todo)} thing needs you" if len(todo) == 1 else f"{len(todo)} things need you")
 
-    def row(k, v):
-        return f'<tr><td style="padding:6px 10px;color:#5B655F">{h(k)}</td><td style="padding:6px 10px"><strong>{h(str(v))}</strong></td></tr>'
+    # ---- This week, in plain words
+    week = []
+    if checks and not checks_broken:
+        week.append("The site checked the state's stocking report every day and updated itself.")
+    if new_stockings:
+        week.append(f"Maine reported {new_stockings:,} new stocking{'s' if new_stockings != 1 else ''}.")
+    elif now.month in (12, 1, 2, 3):
+        week.append("No new stockings. That's normal: Maine stocks almost nothing from December to March.")
+    else:
+        week.append("No new stockings were reported this week.")
+    if emails:
+        people = sum(emails.values())
+        week.append(f"Alert emails went to {people:,} {'person' if people == 1 else 'people'}.")
+    if subs_ok:
+        week.append(f"{subs:,} {'person is' if subs == 1 else 'people are'} signed up for alerts"
+                    + (f" ({new_subs} new this week)." if new_subs else " (no new sign-ups this week)."))
+    if follows:
+        week.append("Most-followed waters: " + ", ".join(f"{nm(s_)} ({n})" for s_, n in follows.most_common(5)) + ".")
 
-    top = "".join(f"<li>{h(s)}: {n}</li>" for s, n in follows.most_common(10)) or "<li>None yet</li>"
+    green, ink, muted = "#1F5C45", "#18211C", "#5B655F"
+    if todo:
+        head = f'<p style="font-size:18px;color:{ink}"><strong>{len(todo)} thing{"s" if len(todo) != 1 else ""} to look at this week.</strong></p>'
+        items = "".join(f'<li style="margin-bottom:10px"><strong>{h(what)}</strong><br>{h(do)}</li>' for what, do in todo)
+        head += f"<ol>{items}</ol>"
+    else:
+        head = f'<p style="font-size:18px;color:{green}"><strong>All good. Nothing needs you this week.</strong></p>'
+    recap = "".join(f"<li>{h(x)}</li>" for x in week)
+    tech = (f"Report checks {checks_ok}/{checks} · publishes {pubs_ok}/{pubs} · state report dated {latest.get('run_date', '?')} "
+            f"({latest.get('rows', '?')} rows) · last read {fetch.get('checked_utc', '?')} · {len(new_versions)} new report versions · "
+            f"{len(emails)} alert emails · {len(no_subs)} stocked waters with no followers · cap {cap}")
     body = f"""<!-- buttondown-editor-mode: fancy -->
-<p><strong>{h(verdict)}.</strong></p>
-<table style="border-collapse:collapse">
-{row("Report checks (7 days)", f"{checks_ok} of {checks} succeeded")}
-{row("Website publishes (7 days)", f"{pubs_ok} of {pubs} succeeded")}
-{row("Latest IFW report", f"{latest.get('run_date', '?')} ({latest.get('rows', '?')} rows, newest stocking {latest.get('latest_stocking_date', '?')})")}
-{row("Last fetched (UTC)", fetch.get("checked_utc", "?"))}
-{row("New report versions (7 days)", len(new_versions))}
-{row("New stockings found (7 days)", new_stockings)}
-{row("Alert emails sent (7 days)", f"{len(emails)} emails to {sum(emails.values())} people")}
-{row("Stocked waters nobody follows yet", len(no_subs))}
-{row("Subscribers", f"{subs} (cap {CFG.get('subscriber_cap')})")}
-</table>
-<p>{h(("No new stockings this week." + quiet) if not new_stockings else "")}</p>
-<p><strong>Most-followed waters</strong></p>
-<ul>{top}</ul>
-<p style="font-size:13px;color:#5B655F">Weekly status for Stocking Reports. Only subscribers tagged "admin" get this.</p>
+{head}
+<p style="margin-top:20px"><strong>This week</strong></p>
+<ul>{recap}</ul>
+<p style="font-size:12px;color:{muted};border-top:1px solid #E2DED4;padding-top:10px;margin-top:24px">For troubleshooting: {h(tech)}.<br>Weekly check-in for Stocking Reports. Only subscribers tagged "admin" get this.</p>
 """
     tid = alerts.tag_ids().get("admin")
     if not tid:
         print("No 'admin' tag in Buttondown yet. Add it to your own subscriber. Status was:\n" + body)
         return 1
-    subject = f"Stocking Reports status: {verdict} ({now:%b} {now.day})"
+    subject = f"Stocking Reports this week: {verdict} ({now:%b} {now.day})"
     r = alerts.api("POST", "/emails", {"subject": subject, "body": body, "status": "about_to_send",
                                        "archival_mode": "disabled", "filters": alerts.tag_filter(tid)}, live=True)
     print(f"Sent {r.get('id')}: {subject}")
