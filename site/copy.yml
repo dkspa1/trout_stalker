@@ -44,7 +44,7 @@ water:
   alerts_full_no_waitlist: "We're keeping free alerts small while we grow. Check back soon."
   history_heading: "Stocking history"
   what_heading: "What went in"
-  chart_heading: "Stockings by month"
+  chart_heading: "Fish stocked by month"
   nearby_heading: "Also stocked in {county} County"
   rules_heading: "Check the rules before you go"
   rules_button: "Official fishing rules"
