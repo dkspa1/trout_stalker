@@ -194,6 +194,48 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .swatch { width: 12px; height: 12px; border-radius: 999px; display: inline-block; border: 1px solid; vertical-align: -1px; margin-right: 8px; }
 
 #waters { min-width: 960px; }
+.m-only { display: none; }
+/* Phones: report table as stacked rows, filters behind a button */
+@media (max-width: 640px) {
+  .m-only { display: flex; }
+  .m-tools { gap: 10px; width: 100%; }
+  .m-tools .btn { flex: 1 1 0; min-height: 44px; }
+  .m-tools select { flex: 1 1 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }
+  .controls { gap: 10px; }
+  .controls .field.grow { flex-basis: 100%; }
+  #table:not(.show-filters) #seasons, #table:not(.show-filters) .controls .field:not(.grow),
+  #table:not(.show-filters) #kinds, #table:not(.show-filters) #species { display: none; }
+  #table .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .table-box { overflow-x: visible; }
+  #waters, #rows { display: block; min-width: 0; }
+  #waters thead { display: none; }
+  #rows > tr:not(.detail) { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 4px; align-items: start; padding: 12px 10px; border-top: 1px solid var(--line-2); }
+  #rows > tr:first-child { border-top: 0; }
+  #rows > tr:not(.detail) > td { display: block; padding: 0; border: 0; }
+  #rows > tr:not(.detail) > td:first-child { grid-column: 1; grid-row: 1 / span 2; }
+  #rows > tr:not(.detail) > td:nth-child(2) { grid-column: 2; grid-row: 1; }
+  #rows > tr:not(.detail) > td.c-last { grid-column: 2; grid-row: 2; font-size: 15px; }
+  #rows > tr:not(.detail) > td.c-alert { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  #waters td.c-last::before { content: "Last stocked "; color: var(--muted); }
+  #waters td.c-last .sub { display: inline; color: var(--muted); font-size: 15px; }
+  #waters td.c-last .sub::before { content: " · "; }
+  #waters .alert-btn.pick .lbl { display: inline; }
+  #waters .alert-btn.pick { padding: 0 10px; min-height: 40px; }
+  #rows > tr.detail { display: block; padding: 0 10px 12px; }
+  #rows > tr.detail > td:first-child { display: none; }
+  #rows > tr.detail > td { display: block; padding: 0; border: 0; }
+  .log { padding: 10px 12px; }
+  .log table, .log tbody { display: block; width: 100%; }
+  .log thead { display: none; }
+  .log tbody tr { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--line-2); }
+  .log tbody tr:first-child { border-top: 0; }
+  .log tbody td { padding: 0; border: 0; text-align: left; white-space: nowrap; }
+  .log td.c-qty::after { content: " fish"; }
+  #rows > tr:not(.detail) > td.c-town, #rows > tr:not(.detail) > td.c-sp, #rows > tr:not(.detail) > td.c-fish, #rows > tr:not(.detail) > td.c-n, .log tbody td.c-season { display: none; }
+  .log tbody td:first-child { flex-basis: 100%; font-weight: 600; }
+  #rows > tr.open:not(.detail) { background: var(--paper); }
+  #rows > tr.open:not(.detail) > td { background: transparent; }
+}
 @media (max-width: 640px) {
   #waters { min-width: 0; }
   #waters .c-town, #waters .c-sp, #waters .c-n, #waters .c-fish,
