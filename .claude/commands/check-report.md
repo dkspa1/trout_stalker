@@ -6,7 +6,7 @@ Use the `report-checker` agent to verify the latest scrape run.
 
 When it's done:
 1. Show Daniel its headline and any "Needs Daniel" items. Keep it short.
-2. Commit only the new file(s) in `ops/runs/` (and `ops/known_issues.md` if the agent proposed something) with the message `ops: report check <date>`, and push to `main`. Don't commit anything else.
+2. Commit only the new file(s) in `ops/runs/report-checker/` (and `ops/known_issues.md` if the agent proposed something) with the message `ops: report check <date>`, and push to `main`. Don't commit anything else.
 3. If there's a "Real problem", offer to fix it, but don't change any code until Daniel says yes.
 
 $ARGUMENTS

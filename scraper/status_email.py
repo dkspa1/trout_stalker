@@ -10,6 +10,8 @@ recent GitHub run list in runs.json.
 """
 import csv
 import json
+import re
+import subprocess
 import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -41,6 +43,7 @@ def main() -> int:
 
     checks, checks_ok, checks_broken = tally("Check Maine stocking report")
     pubs, pubs_ok, pubs_broken = tally("Publish website")
+    verifies, verifies_ok, _ = tally("Verify stocking data")
 
     fetch = json.loads((DATA / "fetch_log.json").read_text())
     versions = list(csv.DictReader((DATA / "report_versions.csv").open()))
@@ -101,6 +104,35 @@ def main() -> int:
         todo.append(("Couldn't reach Buttondown to count subscribers this week.",
                      "Usually temporary. If it happens two weeks in a row, check that your Buttondown account is in good standing."))
 
+    # ---- Free data checks (ops/checks) and each agent's latest log (ops/runs/<agent>/)
+    p = subprocess.run([sys.executable, str(ROOT / "ops" / "checks" / "check_run.py"), "--json"],
+                       capture_output=True, text=True)
+    try:
+        chk = json.loads(p.stdout)
+    except ValueError:
+        chk = None
+    if chk is None:
+        todo.append(("The data checks couldn't run this week.",
+                     "Ask Claude in the project to look at ops/checks/check_run.py."))
+    else:
+        # Freshness is already covered by the "hasn't been able to read" item above.
+        failed = [c["message"] for c in chk["checks"] if c["level"] == "FAIL" and c["id"] != "fetch_fresh"]
+        if failed:
+            todo.append((f"{len(failed)} data check{'s' if len(failed) != 1 else ''} failed: " + "; ".join(failed[:3]) + ".",
+                         'Ask Claude in the project: "check why the report failed".'))
+    agent_lines = []
+    for folder in sorted(p_ for p_ in (ROOT / "ops" / "runs").glob("*") if p_.is_dir()):
+        logs = sorted(folder.glob("*.md"))
+        if not logs:
+            continue
+        text = logs[-1].read_text()
+        m = re.search(r"\*\*Headline:\*\*\s*(.+)", text)
+        when = logs[-1].stem[:10]
+        agent_lines.append(f"{folder.name} last ran {when}: {m.group(1).strip() if m else 'no headline'}")
+        if when >= since[:10]:
+            for item in re.findall(r"^- \*\*Needs Daniel:\*\*\s*(.+)$", text, flags=re.M):
+                todo.append((f"From {folder.name}: {item.strip()}", f"Details in ops/runs/{folder.name}/{logs[-1].name}."))
+
     verdict = "All good" if not todo else (f"{len(todo)} thing needs you" if len(todo) == 1 else f"{len(todo)} things need you")
 
     # ---- This week, in plain words
@@ -119,6 +151,11 @@ def main() -> int:
     if subs_ok:
         week.append(f"{subs:,} {'person is' if subs == 1 else 'people are'} signed up for alerts"
                     + (f" ({new_subs} new this week)." if new_subs else " (no new sign-ups this week)."))
+    if chk and not chk["fail"]:
+        week.append(f"All {chk['pass'] + chk['warn']} data checks ran"
+                    + (f"; {chk['warn']} warning{'s' if chk['warn'] != 1 else ''}, none serious." if chk["warn"] else " and passed."))
+    for line in agent_lines:
+        week.append("Agent " + line + ".")
     if follows:
         week.append("Most-followed waters: " + ", ".join(f"{nm(s_)} ({n})" for s_, n in follows.most_common(5)) + ".")
 
@@ -132,7 +169,8 @@ def main() -> int:
     recap = "".join(f"<li>{h(x)}</li>" for x in week)
     tech = (f"Report checks {checks_ok}/{checks} · publishes {pubs_ok}/{pubs} · state report dated {latest.get('run_date', '?')} "
             f"({latest.get('rows', '?')} rows) · last read {fetch.get('checked_utc', '?')} · {len(new_versions)} new report versions · "
-            f"{len(emails)} alert emails · {len(no_subs)} stocked waters with no followers · cap {cap}")
+            f"{len(emails)} alert emails · {len(no_subs)} stocked waters with no followers · cap {cap} · "
+            f"verify runs {verifies_ok}/{verifies}" + (f" · checks {chk['pass']}/{chk['warn']}/{chk['fail']} pass/warn/fail" if chk else ""))
     body = f"""<!-- buttondown-editor-mode: fancy -->
 {head}
 <p style="margin-top:20px"><strong>This week</strong></p>

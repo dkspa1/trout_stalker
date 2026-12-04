@@ -1,0 +1,39 @@
+name: Verify stocking data
+
+# Runs the free checks (no AI, no cost) right after every scrape.
+# It's a separate workflow on purpose: if a check fails, this run fails and
+# GitHub emails you, but the scrape itself still counts as a success, so the
+# website keeps publishing. When you get the email, ask Claude in the project:
+# "check why the report failed" (that starts the report-checker agent).
+
+on:
+  workflow_run:
+    workflows: ["Check Maine stocking report"]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # the data the scrape just committed
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Hard checks on the latest run
+        run: python ops/checks/check_run.py
+
+      - name: Confirm rows against the state's PDF
+        if: always()
+        run: python ops/checks/spot_check.py

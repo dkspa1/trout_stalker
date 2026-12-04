@@ -10,6 +10,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 2. `scraper/match_waters.py` matches each water to a DEP lake (MIDAS id) and writes `data/waters.csv`.
 3. `site/build_seo.py` plans the pages. `scraper/alerts.py` emails subscribers through Buttondown.
 4. `.github/workflows/pages.yml` builds the site (`site/build_site.py`) and publishes it to GitHub Pages.
+5. `.github/workflows/verify.yml` runs the free checks in `ops/checks/` after every scrape. A failure emails Daniel but doesn't block publishing.
 
 ## Where things live
 | Path | What | Who edits |
@@ -37,7 +38,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 
 ## Agents
 How the agent setup works: `ops/README.md`.
-- `report-checker` (`.claude/agents/report-checker.md`) verifies the latest scrape run and writes `ops/runs/<date>.md`. Start it with `/check-report`.
+- `report-checker` (`.claude/agents/report-checker.md`) verifies the latest scrape run and writes `ops/runs/report-checker/<date>.md`. Start it with `/check-report`.
 
 ## Known quirks
 See `ops/known_issues.md` before reporting anything as a problem.

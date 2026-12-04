@@ -1,44 +1,46 @@
 # How the agents work
 
-The scraper, matcher, site build and alerts are plain code on a schedule. That's on purpose: anything with one right answer should be code, because code does the same thing every time and costs nothing to run.
-
-Agents sit **on top** of that code and handle the parts that need judgment: is this run actually right, is this odd number a real problem or a known quirk, and what does Daniel need to hear about?
+**Code does anything with one right answer** (scraping, matching, alerts, the status email, forecasts). It's cheap and does the same thing every time. **Agents handle judgment**: why did a check fail, is this a real problem, what does Daniel need to hear? Agents only run when Daniel starts them or a failed check calls for one.
 
 ## The four layers
-
-| Layer | File(s) | What it's for |
+| Layer | Where | Purpose |
 |---|---|---|
-| **Context** | `CLAUDE.md` | The briefing every session and agent reads first: what the project is, where things live, hard rules. |
-| **Roles** | `.claude/agents/*.md` | One file per agent: a narrow job, the tools it may use, what it must never touch, and the exact format of what it hands back. |
-| **Verification** | `ops/checks/*.py` | Scripts that give a hard pass or fail. Agents must run them and can't override them. An agent can explain a failure but can't declare success. |
-| **Memory and audit** | `ops/runs/`, `ops/known_issues.md` | Every run leaves a log. Known quirks are written down so the next run doesn't raise the same false alarm. |
+| Context | `CLAUDE.md` | Briefing every session reads first. Keep it short. |
+| Roles | `.claude/agents/<name>.md` (+ a command in `.claude/commands/`) | One narrow job, allowed tools, what it may write, output template. |
+| Verification | `ops/checks/` | Scripts that decide pass/fail. Agents run them and can't override them. |
+| Memory and audit | `ops/runs/<agent>/`, `ops/known_issues.md` | One log per run. Known quirks, which only Daniel confirms. |
 
-Entry points (`.claude/commands/*.md`) are the buttons: `/check-report` starts the report checker, then commits its log.
+## How Daniel hears about things
+1. After every scrape, `.github/workflows/verify.yml` runs the checks (free, no AI). If one fails, that run fails and GitHub emails Daniel. The website keeps publishing either way.
+2. When that happens, Daniel asks Claude in the project: "check why the report failed". That starts `report-checker`.
+3. The Monday status email (`scraper/status_email.py`) runs the checks again and rolls up each agent's latest headline and any "Needs Daniel" items. There's no boss agent: Daniel is the CEO, and files and schedules do the coordinating.
 
-## Agents
+## Team chart
+| Area | Agent | Job | Builds when |
+|---|---|---|---|
+| Data | **report-checker** | Verify runs; explain why a check failed | Built |
+| Data | data-steward | Review uncertain lake matches, write overrides, flag stale reference data | Next |
+| Site | site-qa | Broken links, page counts, design rules, regs never reworded, no Pro mentions | Before spring |
+| Growth | content-drafter | Weekly post drafts from new stockings, using the playbook | Winter (social loop) |
+| Growth | outreach | Target lists (bait shops, camps, guides, papers, clubs, FB groups), drafts, tracking; later sponsor pitches. Daniel sends. | Winter |
+| Growth | growth-analyst | Sign-ups by source across all channels, search, email health, ad cost per sign-up; owns the playbook | With content-drafter |
+| Subscribers | inbox-triager | Sort hello@ email, feedback and waitlist; draft replies, never send | Spring 2027 |
+| Expansion | state-researcher | One per state, run in parallel: source brief for each new state | Fall 2027 |
 
-### report-checker
-- **Job:** verify the latest scrape run.
-- **Runs:** `ops/checks/check_run.py` (14 checks: freshness, parser completeness, row validity, history never loses rows, alert sends, and more) and `ops/checks/spot_check.py` (re-reads the state's PDF a different way and confirms our rows match it).
-- **May write:** `ops/runs/`, plus proposals in `ops/known_issues.md`.
-- **Output:** `ops/runs/<date>-<time>.md`, plus a 3–5 line summary.
+Not agents: the scraper, alerts, status email and Pro forecasts (all code); costs and revenue (a spreadsheet); business setup (Daniel).
 
 ## Rules every agent follows
-1. **Narrow job, narrow permissions.** Each agent's file lists what it may write. Everything else is read-only.
-2. **Scripts decide, agents explain.** Pass and fail come from `ops/checks/`. If a check seems wrong, the agent proposes a fix and doesn't work around it.
-3. **Verify against the source.** The state's PDF in `data/raw/` is the truth. Our CSVs are derived from it.
-4. **Humans approve memory.** Agents propose new known issues, and Daniel confirms them. This stops an agent from teaching itself to ignore real problems.
-5. **Anything public needs Daniel's OK** (emails, posts, published site changes).
+1. **Split a job only when it differs** in what it produces, when it runs, what it may touch, or whether it makes the work or judges it.
+2. **Write the check script before the agent.** The script decides pass/fail; the agent explains.
+3. **Each agent writes only to its own folder** (`ops/runs/<agent>/`, plus its workspace, e.g. `content/`). Everything else is read-only.
+4. **Hand off through files, not chat.** One agent writes a file, the next one reads it.
+5. **Verify against the source.** The state's PDF in `data/raw/` is the truth.
+6. **Agents propose memory; Daniel confirms it** (`ops/known_issues.md`).
+7. **Anything public or sent needs Daniel's OK.**
+8. **Monthly, Daniel spends 15 minutes on the logs:** are agents finding real things, or noise?
 
 ## Testing the checks
-A check that has never failed hasn't been tested. When you add or change a check, break a copy of the data on purpose and confirm the check catches it:
-```
-python ops/checks/check_run.py --data /tmp/broken-copy --now 2026-12-06T12:00:00Z
-```
+`python ops/checks/test_checks.py` plants one problem at a time in a copy of `data/` and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested.
 
 ## Adding an agent
-1. Write the check script first (what does "correct" mean?).
-2. Write `.claude/agents/<name>.md`: job, procedure, what it may write, output template.
-3. Add a command in `.claude/commands/` if you'll start it by hand.
-4. Run it once by hand and read the log before scheduling it.
-5. Add it to the list above and to `CLAUDE.md`.
+Check script → planted-problem tests → role file → command → one manual run, then read the log → add it to the team chart and `CLAUDE.md` → only then schedule it.
