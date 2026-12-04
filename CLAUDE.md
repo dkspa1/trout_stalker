@@ -22,6 +22,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `data/report_versions.csv` | One row per distinct report version | Scraper only |
 | `data/raw/<run-date>.pdf` | The state's PDF for each version (the source of truth) | Scraper only |
 | `data/waters.csv`, `data/waters_review.csv` | Lake matches; uncertain matches for review | Matcher only |
+| `scraper/overrides/water_matches.csv` | Lake-match decisions Daniel approved | Claude, after Daniel's OK |
 | `data/alerts_sent.csv` | Every stocking the alert step handled | Alerts only |
 | `site/copy.yml` | All site wording | Daniel / Claude |
 | `TODO.md` | Open items and the parked Pro list | Daniel / Claude |
@@ -39,6 +40,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 ## Agents
 How the agent setup works: `ops/README.md`.
 - `report-checker` (`.claude/agents/report-checker.md`) verifies the latest scrape run and writes `ops/runs/report-checker/<date>.md`. Start it with `/check-report`.
+- `data-steward` (`.claude/agents/data-steward.md`) proposes fixes for uncertain lake matches; Daniel approves; approved ones go in `scraper/overrides/water_matches.csv`. Start it with `/review-waters`.
 
 ## Known quirks
 See `ops/known_issues.md` before reporting anything as a problem.

@@ -1,5 +1,7 @@
 """Test the checks: plant one known problem at a time and make sure it gets caught.
 
+Covers check_run.py, spot_check.py and check_waters.py.
+
 A check that always says PASS might mean the data is fine, or that the check is
 broken and seeing nothing. This script tells the two apart. For each case it
 copies data/ to a temp folder, breaks one thing on purpose, runs the checks on
@@ -92,6 +94,46 @@ CASES = [
 ]
 
 
+# Lake-matching checks (check_waters.py). Each case writes one small file and
+# expects a given level from one check.
+OV_HEAD = "water,town,decision,midas,reason,approved_on\n"
+PR_HEAD = "water,town,county,decision,midas,dep_name,agent_confidence,evidence\n"
+WATERS_CASES = [
+    # (name, "overrides" or "proposals", file body, check id, expected level)
+    ("good proposal passes",            "proposals", "DEEP L #1,LITTLETON,Aroostook,match,1052,Deep Lake,high,DEP Deep Lake is in Littleton\n", "proposals", "PASS"),
+    ("proposal for a row not in review", "proposals", "SEBAGO L,STANDISH,Cumberland,match,5786,Sebago Lake,high,big lake\n", "proposals", "FAIL"),
+    ("proposal with a made-up lake id",  "proposals", "COFFIN P,BRUNSWICK,Cumberland,match,999999,Coffin Pond,high,made up\n", "proposals", "FAIL"),
+    ("proposal for a lake far away",     "proposals", "COFFIN P,BRUNSWICK,Cumberland,match,1682,Long Lake,high,wrong lake\n", "proposals", "FAIL"),
+    ("proposal with no evidence",        "proposals", "DEEP L #1,LITTLETON,Aroostook,match,1052,Deep Lake,high,\n", "proposals", "FAIL"),
+    ("proposal sharing no name word",    "proposals", "WILDLIFE PARK P,GRAY,Cumberland,match,3706,Notched Pond,low,nearest pond\n", "proposals", "WARN"),
+    ("override with a made-up lake id",  "overrides", "COFFIN P,BRUNSWICK,match,999999,test,2026-12-04\n", "overrides_valid", "FAIL"),
+    ("override listed twice",            "overrides", "WILDLIFE PARK P,GRAY,none,,test,2026-12-04\nWILDLIFE PARK P,GRAY,none,,test,2026-12-04\n", "overrides_valid", "FAIL"),
+    ("override the matcher didn't apply", "overrides", "COFFIN P,BRUNSWICK,match,541,test,2026-12-04\n", "overrides_applied", "FAIL"),
+]
+
+
+# A small fixed sample of the matcher's output, so these tests don't depend on
+# what happens to be waiting for review today.
+FIXTURE_COLS = "water,town,county,water_kind,midas,dep_name,match,confidence\n"
+FIXTURE_REVIEW = (FIXTURE_COLS
+                  + "DEEP L #1,LITTLETON,Aroostook,lake/pond,1052,Deep Lake,word-overlap(0.50),low\n"
+                  + "COFFIN P,BRUNSWICK,Cumberland,lake/pond,541,Coffin Pond,name+closest-of-2,low\n"
+                  + "WILDLIFE PARK P,GRAY,Cumberland,lake/pond,,,UNMATCHED,\n")
+FIXTURE_WATERS = FIXTURE_REVIEW + "SEBAGO L,STANDISH,Cumberland,lake/pond,5786,Sebago Lake,name,high\n"
+
+
+def run_waters_case(kind: str, body: str, tmp: Path) -> dict:
+    data = tmp / "waters_fixture"
+    data.mkdir(exist_ok=True)
+    (data / "waters.csv").write_text(FIXTURE_WATERS)
+    (data / "waters_review.csv").write_text(FIXTURE_REVIEW)
+    f = tmp / f"{kind}.csv"
+    f.write_text((OV_HEAD if kind == "overrides" else PR_HEAD) + body)
+    cmd = [sys.executable, str(CHECKS / "check_waters.py"), "--json", "--data", str(data), f"--{kind}", str(f)]
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    return json.loads(p.stdout) if p.stdout.strip().startswith("{") else {}
+
+
 def run_checks(script: str, data: Path, now: str | None):
     if script == "run":
         cmd = [sys.executable, str(CHECKS / "check_run.py"), "--json", "--data", str(data)] + (["--now", now] if now else [])
@@ -138,7 +180,16 @@ def main() -> int:
             failures += not ok
             print(f"[{'ok  ' if ok else 'MISS'}] {name}: {cid or 'spot_check'} -> {got} (expected {want})")
 
-    total = len(CASES) + 2
+        code = subprocess.run([sys.executable, str(CHECKS / "check_waters.py")], capture_output=True).returncode
+        failures += code != 0
+        print(f"[{'ok  ' if code == 0 else 'BAD '}] current overrides pass check_waters")
+        for name, kind, body, cid, want in WATERS_CASES:
+            got = level_of(run_waters_case(kind, body, Path(tmp)), cid)
+            ok = got == want
+            failures += not ok
+            print(f"[{'ok  ' if ok else 'MISS'}] {name}: {cid} -> {got} (expected {want})")
+
+    total = len(CASES) + 3 + len(WATERS_CASES)
     print(f"\n{total - failures} of {total} tests passed")
     return 1 if failures else 0
 

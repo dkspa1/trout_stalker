@@ -37,3 +37,7 @@ jobs:
       - name: Confirm rows against the state's PDF
         if: always()
         run: python ops/checks/spot_check.py
+
+      - name: Check approved lake-match overrides
+        if: always()
+        run: python ops/checks/check_waters.py

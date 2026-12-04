@@ -9,6 +9,11 @@ Output:
   data/waters.csv            one row per (water, town) in the stocking data,
                              with lake attributes and stocking totals
   data/waters_review.csv     ponds/lakes we couldn't match confidently
+
+Approved fixes in scraper/overrides/water_matches.csv win over the automatic
+matching: decision "match" pins a water to a MIDAS lake, "none" records that
+the water isn't in DEP's lake data (club, school and park ponds), so it stops
+coming back for review after every weekly refresh.
 Rivers, brooks and streams have no MIDAS/acreage and are labeled as such.
 """
 
@@ -30,6 +35,7 @@ from geo import bbox, km, km_to_polygon
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 REF = DATA / "reference"
+OVERRIDES = Path(__file__).resolve().parent / "overrides" / "water_matches.csv"
 
 ABBREV = {
     "P": "POND", "PD": "POND", "L": "LAKE", "LK": "LAKE", "LKS": "LAKES",
@@ -224,6 +230,8 @@ def main() -> int:
             if n.strip():
                 by_key[name_key(tokens(n))].append((lk, rank))
     all_keys = list(by_key)
+    lake_by_midas = {lk["midas"]: lk for lk in lakes}
+    overrides = {(o["water"].strip(), o["town"].strip()): o for o in load_csv(OVERRIDES)}
 
     # Totals over the rolling window of the last two seasons (see seasons.py).
     # Every water ever stocked keeps a row; waters with nothing in the window
@@ -271,7 +279,14 @@ def main() -> int:
             "lat": "", "lon": "", "match": "", "confidence": "",
         }
         best, how, conf = None, "", ""
-        if kind in ("standing", "unknown"):
+        ov = overrides.get((water, town))
+        if ov and ov["decision"] == "match":
+            if ov["midas"] in lake_by_midas:
+                best, how, conf = lake_by_midas[ov["midas"]], "override", "high"
+            else:
+                print(f"override for {water}, {town}: MIDAS {ov['midas']} isn't in DEP data; ignored")
+                ov = None
+        if not ov and kind in ("standing", "unknown"):
             for key, method in variants:
                 cands = by_key.get(key, [])
                 if not cands:
@@ -364,6 +379,8 @@ def main() -> int:
             )
             if conf == "low":
                 review.append(row)
+        elif ov:
+            row["match"] = "none (confirmed: not in DEP lake data)"
         elif kind in ("standing", "unknown"):
             row["match"] = "UNMATCHED" + ("" if tkind else " (town not found)")
             review.append(row)

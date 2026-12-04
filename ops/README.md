@@ -8,6 +8,7 @@
 | Context | `CLAUDE.md` | Briefing every session reads first. Keep it short. |
 | Roles | `.claude/agents/<name>.md` (+ a command in `.claude/commands/`) | One narrow job, allowed tools, what it may write, output template. |
 | Verification | `ops/checks/` | Scripts that decide pass/fail. Agents run them and can't override them. |
+| Tools | `ops/tools/` | Helper scripts that gather evidence for an agent in one call (cheaper and more reliable than searching by hand). |
 | Memory and audit | `ops/runs/<agent>/`, `ops/known_issues.md` | One log per run. Known quirks, which only Daniel confirms. |
 
 ## How Daniel hears about things
@@ -19,8 +20,8 @@
 | Area | Agent | Job | Builds when |
 |---|---|---|---|
 | Data | **report-checker** | Verify runs; explain why a check failed | Built |
-| Data | data-steward | Review uncertain lake matches, write overrides, flag stale reference data | Next |
-| Site | site-qa | Broken links, page counts, design rules, regs never reworded, no Pro mentions | Before spring |
+| Data | **data-steward** | Propose fixes for uncertain lake matches (Daniel approves); later, flag stale reference data | Built |
+| Site | site-qa | Broken links, page counts, design rules, regs never reworded, no Pro mentions | Next |
 | Growth | content-drafter | Weekly post drafts from new stockings, using the playbook | Winter (social loop) |
 | Growth | outreach | Target lists (bait shops, camps, guides, papers, clubs, FB groups), drafts, tracking; later sponsor pitches. Daniel sends. | Winter |
 | Growth | growth-analyst | Sign-ups by source across all channels, search, email health, ad cost per sign-up; owns the playbook | With content-drafter |
@@ -40,7 +41,7 @@ Not agents: the scraper, alerts, status email and Pro forecasts (all code); cost
 8. **Monthly, Daniel spends 15 minutes on the logs:** are agents finding real things, or noise?
 
 ## Testing the checks
-`python ops/checks/test_checks.py` plants one problem at a time in a copy of `data/` and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested.
+`python ops/checks/test_checks.py` plants one problem at a time (in a copy of `data/`, or a small fixed sample) and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested.
 
 ## Adding an agent
 Check script → planted-problem tests → role file → command → one manual run, then read the log → add it to the team chart and `CLAUDE.md` → only then schedule it.
