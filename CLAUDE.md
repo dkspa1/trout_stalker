@@ -41,3 +41,6 @@ How the agent setup works: `ops/README.md`.
 
 ## Known quirks
 See `ops/known_issues.md` before reporting anything as a problem.
+
+## Keeping this file useful
+Every session and agent reads this file, so every extra line costs tokens and attention. Keep it under ~60 lines. Point to other files instead of copying details in. When you edit it, rewrite what's here so it stays short; don't just add to the end. The same goes for agent role files.
