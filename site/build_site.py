@@ -463,8 +463,8 @@ def main() -> int:
     # ---- Map
     cur = win[1]
     cats = [["Stocked in the last 30 days", "#16201B", "#FFFFFF"],
-            [f"Earlier this {'spring/summer' if cur[0] == 'spring' else 'fall/winter'}", "#7D8781", "#FFFFFF"],
-            [f"{seasons.label(win[0])} only", "#E4E2DB", "#8F9892"]]
+            [f"Stocked earlier this {'spring/summer' if cur[0] == 'spring' else 'fall/winter'}", "#7D8781", "#FFFFFF"],
+            [f"Stocked in {seasons.label(win[0]).lower()}", "#E4E2DB", "#8F9892"]]
     pins = []
     for w in waters:
         e = w["e"]
