@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stockingreports.com/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/map/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://stockingreports.com/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/map/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://stockingreports.com/maine/abol-pond-t2-r9-wels/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://stockingreports.com/maine/ackley-pond-cutler/</loc><lastmod>2026-10-27</lastmod></url>
   <url><loc>https://stockingreports.com/maine/adams-pond-boothbay/</loc><lastmod>2026-04-09</lastmod></url>
@@ -66,7 +66,7 @@
   <url><loc>https://stockingreports.com/maine/black-pond-saint-john-plt/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stockingreports.com/maine/black-stream-piscataquis-county/</loc><lastmod>2026-05-13</lastmod></url>
   <url><loc>https://stockingreports.com/maine/blanchard-pond-alder-stream-twp/</loc><lastmod>2026-10-28</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/bog-lake-northfield/</loc><lastmod>2026-10-05</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/bog-lake-northfield/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/booth-quarry-vinalhaven/</loc><lastmod>2026-05-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/boundary-pond-beattie-twp/</loc><lastmod>2026-05-28</lastmod></url>
   <url><loc>https://stockingreports.com/maine/bowler-pond-palermo/</loc><lastmod>2026-05-07</lastmod></url>
@@ -106,7 +106,7 @@
   <url><loc>https://stockingreports.com/maine/chandler-brook-cumberland-county/</loc><lastmod>2026-05-12</lastmod></url>
   <url><loc>https://stockingreports.com/maine/chandler-brook-east-branch-cumberland-county/</loc><lastmod>2026-04-14</lastmod></url>
   <url><loc>https://stockingreports.com/maine/chapman-pond-porter/</loc><lastmod>2026-04-27</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/charles-pond-georgetown/</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/charles-pond-georgetown/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/chase-pond-moscow/</loc><lastmod>2026-05-28</lastmod></url>
   <url><loc>https://stockingreports.com/maine/chesuncook-pond-t3-r11-wels/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://stockingreports.com/maine/chickawaukie-pond-rockland/</loc><lastmod>2026-11-05</lastmod></url>
@@ -152,7 +152,7 @@
   <url><loc>https://stockingreports.com/maine/cushman-pond-lovell/</loc><lastmod>2026-05-12</lastmod></url>
   <url><loc>https://stockingreports.com/maine/cushman-pond-sumner/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stockingreports.com/maine/daigle-pond-new-canada/</loc><lastmod>2026-10-07</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/damariscotta-lake-jefferson/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/damariscotta-lake-jefferson/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://stockingreports.com/maine/davis-pond-t5-r7-wels/</loc><lastmod>2026-05-06</lastmod></url>
   <url><loc>https://stockingreports.com/maine/daymond-pond-moose-river/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://stockingreports.com/maine/dead-river-north-branch-franklin-county/</loc><lastmod>2026-05-26</lastmod></url>
@@ -318,7 +318,7 @@
   <url><loc>https://stockingreports.com/maine/kittery-club-pond-kittery/</loc><lastmod>2026-05-07</lastmod></url>
   <url><loc>https://stockingreports.com/maine/knickerbocker-ponds-boothbay/</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://stockingreports.com/maine/knight-pond-northport/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/knight-pond-west-south-berwick/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/knight-pond-west-south-berwick/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://stockingreports.com/maine/lake-anasagunticook-canton/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://stockingreports.com/maine/lake-george-canaan/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://stockingreports.com/maine/lake-hebron-monson/</loc><lastmod>2026-11-03</lastmod></url>
@@ -409,7 +409,7 @@
   <url><loc>https://stockingreports.com/maine/lower-east-richardson-pond-adamstown-twp/</loc><lastmod>2026-05-12</lastmod></url>
   <url><loc>https://stockingreports.com/maine/lower-hadlock-pond-mount-desert/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://stockingreports.com/maine/lower-hinkley-pond-south-portland/</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/lower-narrows-pond-winthrop/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/lower-narrows-pond-winthrop/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://stockingreports.com/maine/lower-patten-pond-surry/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://stockingreports.com/maine/lower-range-pond-poland/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://stockingreports.com/maine/lower-shaw-pond-t3-r4-bkp-wkr/</loc><lastmod>2026-10-13</lastmod></url>
@@ -426,7 +426,7 @@
   <url><loc>https://stockingreports.com/maine/madawaska-lake-t16-r4-wels/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://stockingreports.com/maine/manhancock-pond-sangerville/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://stockingreports.com/maine/mantle-lake-presque-isle/</loc><lastmod>2026-05-28</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/maranacook-lake-winthrop/</loc><lastmod>2026-11-02</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/maranacook-lake-winthrop/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/mathews-mill-pond-berwick/</loc><lastmod>2026-04-15</lastmod></url>
   <url><loc>https://stockingreports.com/maine/mattagodus-stream-penobscot-county/</loc><lastmod>2026-04-28</lastmod></url>
   <url><loc>https://stockingreports.com/maine/mattawamkeag-lake-t4-r3-wels/</loc><lastmod>2026-10-07</lastmod></url>
@@ -446,7 +446,7 @@
   <url><loc>https://stockingreports.com/maine/megunticook-lake-lincolnville/</loc><lastmod>2026-10-16</lastmod></url>
   <url><loc>https://stockingreports.com/maine/megunticook-river-knox-county/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://stockingreports.com/maine/merriland-river-york-county/</loc><lastmod>2026-05-05</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/messalonskee-lake-sidney/</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/messalonskee-lake-sidney/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/messalonskee-stream-kennebec-county/</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/mic-mac-pond-deblois/</loc><lastmod>2026-10-28</lastmod></url>
   <url><loc>https://stockingreports.com/maine/michaud-pond-fort-kent/</loc><lastmod>2026-05-14</lastmod></url>
@@ -462,9 +462,9 @@
   <url><loc>https://stockingreports.com/maine/millinocket-lake-t1-r8-wels/</loc><lastmod>2026-05-06</lastmod></url>
   <url><loc>https://stockingreports.com/maine/millinocket-stream-penobscot-county/</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://stockingreports.com/maine/milo-farm-pond-harris-milo/</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/minnehonk-lake-mount-vernon/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/minnehonk-lake-mount-vernon/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://stockingreports.com/maine/mitchell-pond-t7-r9-wels/</loc><lastmod>2026-11-02</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/molasses-pond-eastbrook/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/molasses-pond-eastbrook/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/molunkus-lake-molunkus-twp/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://stockingreports.com/maine/moneymaker-lake-robbinston/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://stockingreports.com/maine/monmouth-sportsman-club-pond-monmouth/</loc><lastmod>2026-04-21</lastmod></url>
@@ -479,7 +479,7 @@
   <url><loc>https://stockingreports.com/maine/moose-pond-bridgton/</loc><lastmod>2026-04-27</lastmod></url>
   <url><loc>https://stockingreports.com/maine/moose-pond-waterford/</loc><lastmod>2026-05-21</lastmod></url>
   <url><loc>https://stockingreports.com/maine/moosehead-lake-greenville/</loc><lastmod>2026-05-20</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/mopang-lake-devereaux-twp/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/mopang-lake-devereaux-twp/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/morrill-pond-hartland/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://stockingreports.com/maine/mosquito-pond-albany-twp/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://stockingreports.com/maine/mount-blue-high-school-pond-farmington/</loc><lastmod>2026-06-02</lastmod></url>
@@ -496,7 +496,7 @@
   <url><loc>https://stockingreports.com/maine/muddy-brook-franklin-county/</loc><lastmod>2026-06-18</lastmod></url>
   <url><loc>https://stockingreports.com/maine/muddy-river-cumberland-county/</loc><lastmod>2026-06-10</lastmod></url>
   <url><loc>https://stockingreports.com/maine/nahmakanta-lake-t1-r11-wels/</loc><lastmod>2026-05-11</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/nashs-lake-calais/</loc><lastmod>2026-10-13</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/nashs-lake-calais/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/natanis-pond-chain-of-ponds-twp/</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://stockingreports.com/maine/neoutaquet-river-york-county/</loc><lastmod>2026-04-28</lastmod></url>
   <url><loc>https://stockingreports.com/maine/nequassett-lake-woolwich/</loc><lastmod>2026-10-14</lastmod></url>
@@ -566,7 +566,7 @@
   <url><loc>https://stockingreports.com/maine/pleasant-lake-otisfield/</loc><lastmod>2026-04-27</lastmod></url>
   <url><loc>https://stockingreports.com/maine/pleasant-pond-turner/</loc><lastmod>2026-10-27</lastmod></url>
   <url><loc>https://stockingreports.com/maine/pleasant-river-cumberland-county/</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/pleasant-river-lake-beddington/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/pleasant-river-lake-beddington/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/pleasant-river-piscataquis-county/</loc><lastmod>2026-05-04</lastmod></url>
   <url><loc>https://stockingreports.com/maine/pocumcus-lake-t6-nd-bpp/</loc><lastmod>2026-05-20</lastmod></url>
   <url><loc>https://stockingreports.com/maine/poly-clark-brook-lincoln-county/</loc><lastmod>2026-04-30</lastmod></url>
@@ -608,7 +608,7 @@
   <url><loc>https://stockingreports.com/maine/rowe-lake-t11-r8-wels/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stockingreports.com/maine/rowe-pond-pleasant-ridge-plt/</loc><lastmod>2026-05-07</lastmod></url>
   <url><loc>https://stockingreports.com/maine/royal-river-androscoggin-county/</loc><lastmod>2026-05-04</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/royal-river-cumberland-county/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/royal-river-cumberland-county/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://stockingreports.com/maine/sabbathday-lake-new-gloucester/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://stockingreports.com/maine/saco-river-cumberland-county/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://stockingreports.com/maine/saco-river-oxford-county/</loc><lastmod>2026-10-13</lastmod></url>
@@ -658,6 +658,7 @@
   <url><loc>https://stockingreports.com/maine/shirley-pond-shirley/</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://stockingreports.com/maine/side-pistol-lake-t3-nd/</loc><lastmod>2026-05-27</lastmod></url>
   <url><loc>https://stockingreports.com/maine/silver-lake-lee/</loc><lastmod>2026-10-07</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/silver-lake-phippsburg/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/silver-lake-sidney/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://stockingreports.com/maine/simmons-pond-hancock/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://stockingreports.com/maine/simpson-pond-roque-bluffs/</loc><lastmod>2026-10-07</lastmod></url>
@@ -693,7 +694,7 @@
   <url><loc>https://stockingreports.com/maine/sprague-pond-phippsburg/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://stockingreports.com/maine/spring-lake-t3-nd/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/spring-lake-t3-r4-bkp-wkr/</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/spring-river-lake-t10-sd/</loc><lastmod>2026-10-14</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/spring-river-lake-t10-sd/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/spruce-pond-lexington-twp/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://stockingreports.com/maine/square-pond-shapleigh/</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://stockingreports.com/maine/st-froid-lake-winterville-plt/</loc><lastmod>2026-05-26</lastmod></url>
@@ -816,7 +817,7 @@
   <url><loc>https://stockingreports.com/maine/worster-brook-york-county/</loc><lastmod>2026-04-28</lastmod></url>
   <url><loc>https://stockingreports.com/maine/worthley-pond-peru/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://stockingreports.com/maine/worthley-pond-poland/</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/wyman-lake-moscow/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/wyman-lake-moscow/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://stockingreports.com/maine/york-pond-eliot/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://stockingreports.com/maine/york-river-york-county/</loc><lastmod>2026-04-28</lastmod></url>
   <url><loc>https://stockingreports.com/maine/youngs-pond-otis/</loc><lastmod>2026-10-21</lastmod></url>
@@ -824,17 +825,17 @@
   <url><loc>https://stockingreports.com/maine/aroostook-county/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://stockingreports.com/maine/cumberland-county/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://stockingreports.com/maine/franklin-county/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/hancock-county/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/kennebec-county/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/hancock-county/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/kennebec-county/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/knox-county/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/lincoln-county/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/lincoln-county/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://stockingreports.com/maine/oxford-county/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://stockingreports.com/maine/penobscot-county/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://stockingreports.com/maine/piscataquis-county/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/sagadahoc-county/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/sagadahoc-county/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/somerset-county/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://stockingreports.com/maine/waldo-county/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/washington-county/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/washington-county/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/york-county/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/abbot/</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/acton/</loc><lastmod>2026-11-13</lastmod></url>
@@ -850,7 +851,7 @@
   <url><loc>https://stockingreports.com/maine/towns/augusta/</loc><lastmod>2026-10-16</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/bald-mountain-twp-t2/</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/bar-harbor/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/beddington/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/beddington/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/belgrade/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/berwick/</loc><lastmod>2026-05-07</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/biddeford/</loc><lastmod>2026-05-12</lastmod></url>
@@ -866,7 +867,7 @@
   <url><loc>https://stockingreports.com/maine/towns/bucksport/</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/buxton/</loc><lastmod>2026-10-14</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/byron/</loc><lastmod>2026-09-30</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/calais/</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/calais/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/camden/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/canaan/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/canton/</loc><lastmod>2026-11-11</lastmod></url>
@@ -950,21 +951,21 @@
   <url><loc>https://stockingreports.com/maine/towns/moose-river/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/moosehead-junction/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/moro-plt/</loc><lastmod>2026-09-30</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/moscow/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/moscow/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/mount-chase/</loc><lastmod>2026-10-14</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/mount-desert/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/mount-vernon/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/mount-vernon/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/naples/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/new-canada/</loc><lastmod>2026-10-07</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/new-gloucester/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/new-gloucester/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/new-sharon/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/newfield/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/north-berwick/</loc><lastmod>2026-06-08</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/north-yarmouth/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/northfield/</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/north-yarmouth/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/northfield/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/norway/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/oakfield/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/oakland/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/oakland/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/old-town/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/oqiton-twp/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/orland/</loc><lastmod>2026-11-04</lastmod></url>
@@ -979,7 +980,7 @@
   <url><loc>https://stockingreports.com/maine/towns/patten/</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/peru/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/phillips/</loc><lastmod>2026-10-28</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/phippsburg/</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/phippsburg/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/pierce-pond-twp/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/pleasant-ridge-plt/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/poland/</loc><lastmod>2026-11-24</lastmod></url>
@@ -1005,10 +1006,10 @@
   <url><loc>https://stockingreports.com/maine/towns/shapleigh/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/shawtown-twp/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/shirley/</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/sidney/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/sidney/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/skowhegan/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/solon/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/south-berwick/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/south-berwick/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/south-portland/</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/standish/</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/stoneham/</loc><lastmod>2026-11-02</lastmod></url>
@@ -1021,7 +1022,7 @@
   <url><loc>https://stockingreports.com/maine/towns/t1-r11-wels/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/t1-r8-wels/</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/t10-r10-wels/</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/t10-sd/</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/t10-sd/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/t18-md-bpp/</loc><lastmod>2026-10-09</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/t19-ed-bpp/</loc><lastmod>2026-10-14</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/t2-r12-wels/</loc><lastmod>2026-10-19</lastmod></url>
@@ -1061,14 +1062,14 @@
   <url><loc>https://stockingreports.com/maine/towns/willimantic/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/wilton/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/windham/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/towns/winthrop/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/towns/winthrop/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/wiscasset/</loc><lastmod>2026-04-30</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/woodstock/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stockingreports.com/maine/towns/york/</loc><lastmod>2026-04-28</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/brook-trout/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/brown-trout/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/landlocked-salmon/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/lake-trout/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/brook-trout/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/brown-trout/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/landlocked-salmon/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/lake-trout/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://stockingreports.com/maine/rainbow-trout/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://stockingreports.com/maine/splake/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://stockingreports.com/maine/splake/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

@@ -2,24 +2,24 @@
 
 > Searchable fish stocking reports. Covers Maine today: every trout and salmon stocking reported by the Maine Department of Inland Fisheries and Wildlife, checked twice a day and published within hours of each new state report.
 
-Data last updated from the state's report of Dec 2, 2026. Totals on the site cover the last two stocking seasons (Spring/Summer 2026 + Fall/Winter 2026–27); spring runs March to August, fall/winter September to February.
+Data last updated from the state's report of Dec 4, 2026. Totals on the site cover the last two stocking seasons (Spring/Summer 2026 + Fall/Winter 2026–27); spring runs March to August, fall/winter September to February.
 
 ## Key pages
 - [Maine stocking report](https://stockingreports.com/maine/): every stocked water, searchable by species, county and town
 - [This year's stockings as CSV](https://stockingreports.com/data/maine-stocking.csv): date, water, town, county, species, number of fish, length in inches
-- Each water has its own page, e.g. [Crystal Lake](https://stockingreports.com/maine/crystal-lake-gray/), with every stocking, lake size and depth
+- Each water has its own page, e.g. [Molasses Pond](https://stockingreports.com/maine/molasses-pond-eastbrook/), with every stocking, lake size and depth
 
 ## Most recently stocked
-- [Crystal Lake, Gray](https://stockingreports.com/maine/crystal-lake-gray/): Nov 30, 2026, 25 rainbow trout (21 in)
-- [Little Sebago Lake, Windham](https://stockingreports.com/maine/little-sebago-lake-windham/): Nov 30, 2026, 50 rainbow trout (21 in)
-- [Pennesseewassee Lake, Norway](https://stockingreports.com/maine/pennesseewassee-lake-norway/): Nov 30, 2026, 50 rainbow trout (21 in)
-- [Tripp Pond, Poland](https://stockingreports.com/maine/tripp-pond-poland/): Nov 24, 2026, 50 brown trout (17 in)
-- [Coffee Pond, Casco](https://stockingreports.com/maine/coffee-pond-casco/): Nov 24, 2026, 300 brook trout (13 in)
-- [Presumpscot River, Windham](https://stockingreports.com/maine/presumpscot-river-cumberland-county/): Nov 24, 2026, 75 brown trout (17 in)
-- [Tricky Pond, Naples](https://stockingreports.com/maine/tricky-pond-naples/): Nov 24, 2026, 50 brook trout (13 in)
-- [Clays Pond, Fryeburg](https://stockingreports.com/maine/clays-pond-fryeburg/): Nov 24, 2026, 100 brook trout (13 in)
-- [Bartlett Pond, Livermore](https://stockingreports.com/maine/bartlett-pond-livermore/): Nov 23, 2026, 50 brook trout (18 in)
-- [Round Pond, Livermore](https://stockingreports.com/maine/round-pond-livermore/): Nov 23, 2026, 100 brook trout (21 in)
+- [Molasses Pond, Eastbrook](https://stockingreports.com/maine/molasses-pond-eastbrook/): Dec 2, 2026, 50 landlocked salmon (15 in)
+- [Spring River Lake, T10 SD](https://stockingreports.com/maine/spring-river-lake-t10-sd/): Dec 2, 2026, 50 landlocked salmon (15 in)
+- [Bog Lake, Northfield](https://stockingreports.com/maine/bog-lake-northfield/): Dec 2, 2026, 50 landlocked salmon (18 in)
+- [Mopang Lake, Devereaux Twp](https://stockingreports.com/maine/mopang-lake-devereaux-twp/): Dec 2, 2026, 50 landlocked salmon (18 in)
+- [Nashs Lake, Calais](https://stockingreports.com/maine/nashs-lake-calais/): Dec 2, 2026, 50 landlocked salmon (15 in)
+- [Pleasant River Lake, Beddington](https://stockingreports.com/maine/pleasant-river-lake-beddington/): Dec 2, 2026, 50 landlocked salmon (15 in)
+- [Maranacook Lake, Winthrop](https://stockingreports.com/maine/maranacook-lake-winthrop/): Dec 1, 2026, 70 lake trout (32 in)
+- [Messalonskee Lake, Sidney](https://stockingreports.com/maine/messalonskee-lake-sidney/): Dec 1, 2026, 47 lake trout (32 in)
+- [Charles Pond, Georgetown](https://stockingreports.com/maine/charles-pond-georgetown/): Dec 1, 2026, 50 brook trout (18 in)
+- [Silver Lake, Phippsburg](https://stockingreports.com/maine/silver-lake-phippsburg/): Dec 1, 2026, 600 brook trout (10 in)
 
 ## Source
 - Official report: https://www.maine.gov/ifw/docs/current_stocking_report.pdf (Maine Department of Inland Fisheries and Wildlife)

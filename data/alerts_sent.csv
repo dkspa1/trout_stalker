@@ -1789,3 +1789,27 @@ YORK R|ELIOT|BROOK TROUT|2026-04-28|10.0,york-river-york-county,baseline,2026-12
 CRYSTAL L (DRY P)|GRAY|RAINBOW TROUT|2026-11-30|21.0,crystal-lake-gray,baseline,2026-12-02T14:21:08Z,,
 SEBAGO L (LITTLE)|WINDHAM|RAINBOW TROUT|2026-11-30|21.0,little-sebago-lake-windham,baseline,2026-12-02T14:21:08Z,,
 PENNESSEEWASSEE L|NORWAY|RAINBOW TROUT|2026-11-30|21.0,pennesseewassee-lake-norway,baseline,2026-12-02T14:21:08Z,,
+PRESUMPSCOT R|WINDHAM|BROOK TROUT|2026-11-09|13.0,presumpscot-river-cumberland-county,no_subscribers,2026-12-04T23:02:26Z,,0
+ROYAL R|YARMOUTH|BROOK TROUT|2026-11-22|13.0,royal-river-cumberland-county,no_subscribers,2026-12-04T23:02:26Z,,0
+MOLASSES P|EASTBROOK|L.L. SALMON|2026-12-02|15.0,molasses-pond-eastbrook,no_subscribers,2026-12-04T23:02:26Z,,0
+MOLASSES P|EASTBROOK|L.L. SALMON|2026-12-02|18.0,molasses-pond-eastbrook,no_subscribers,2026-12-04T23:02:26Z,,0
+SPRING RIVER L|T10 SD|L.L. SALMON|2026-12-02|15.0,spring-river-lake-t10-sd,no_subscribers,2026-12-04T23:02:26Z,,0
+MARANACOOK L|WINTHROP|LAKE TROUT|2026-12-01|32.0,maranacook-lake-winthrop,no_subscribers,2026-12-04T23:02:26Z,,0
+MESSALONSKEE L|SIDNEY|SPLAKE|2026-11-23|14.0,messalonskee-lake-sidney,no_subscribers,2026-12-04T23:02:26Z,,0
+MESSALONSKEE L|OAKLAND|SPLAKE|2026-11-24|14.0,messalonskee-lake-sidney,no_subscribers,2026-12-04T23:02:26Z,,0
+MESSALONSKEE L|OAKLAND|LAKE TROUT|2026-12-01|32.0,messalonskee-lake-sidney,no_subscribers,2026-12-04T23:02:26Z,,0
+MINNEHONK L|MOUNT VERNON|SPLAKE|2026-11-24|14.0,minnehonk-lake-mount-vernon,no_subscribers,2026-12-04T23:02:26Z,,0
+NARROWS P (LOWER)|WINTHROP|BROOK TROUT|2026-11-16|13.0,lower-narrows-pond-winthrop,no_subscribers,2026-12-04T23:02:26Z,,0
+DAMARISCOTTA L|JEFFERSON|LAKE TROUT|2026-11-23|32.0,damariscotta-lake-jefferson,sent,2026-12-04T23:02:26Z,em_44r2e3qd1d97erc0fad08hk64c;em_1hwx54d3dc9cfv3tx2a5b675p9,2
+HALLS P|PARIS|BROOK TROUT|2026-11-09|18.0,hall-pond-paris,no_subscribers,2026-12-04T23:02:26Z,,0
+CHARLES P|GEORGETOWN|BROOK TROUT|2026-12-01|18.0,charles-pond-georgetown,no_subscribers,2026-12-04T23:02:26Z,,0
+SILVER L|PHIPPSBURG|BROOK TROUT|2026-12-01|10.0,silver-lake-phippsburg,no_subscribers,2026-12-04T23:02:26Z,,0
+SILVER L|PHIPPSBURG|BROOK TROUT|2026-12-01|21.0,silver-lake-phippsburg,no_subscribers,2026-12-04T23:02:26Z,,0
+SILVER L|PHIPPSBURG|BROOK TROUT|2026-12-01|13.0,silver-lake-phippsburg,no_subscribers,2026-12-04T23:02:26Z,,0
+WYMAN L|MOSCOW|SPLAKE|2026-11-17|13.0,wyman-lake-moscow,no_subscribers,2026-12-04T23:02:26Z,,0
+BOG L|NORTHFIELD|L.L. SALMON|2026-12-02|18.0,bog-lake-northfield,no_subscribers,2026-12-04T23:02:26Z,,0
+BOG L|NORTHFIELD|L.L. SALMON|2026-12-02|15.0,bog-lake-northfield,no_subscribers,2026-12-04T23:02:26Z,,0
+MOPANG L|DEVEREAUX|L.L. SALMON|2026-12-02|18.0,mopang-lake-devereaux-twp,no_subscribers,2026-12-04T23:02:26Z,,0
+NASHS L|CALAIS|L.L. SALMON|2026-12-02|15.0,nashs-lake-calais,no_subscribers,2026-12-04T23:02:26Z,,0
+PLEASANT RIVER L|BEDDINGTON|L.L. SALMON|2026-12-02|15.0,pleasant-river-lake-beddington,no_subscribers,2026-12-04T23:02:26Z,,0
+KNIGHT P|SOUTH BERWICK|BROOK TROUT|2026-11-09|18.0,knight-pond-west-south-berwick,sent,2026-12-04T23:02:26Z,em_1hwx54d3dc9cfv3tx2a5b675p9,1
