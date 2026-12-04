@@ -1,0 +1,16 @@
+# Known issues and quirks
+
+Things that look like problems but aren't. Agents read this before reporting anything.
+Agents may add entries under **Proposed**. Only Daniel moves them to **Confirmed**.
+
+## Confirmed
+- **January reset.** The state starts a new report every January, so the row count drops sharply. `row_count_change` shows a WARN instead of a FAIL in Jan–Feb. History in `stocking_events.csv` keeps all past rows.
+- **Fish-count corrections.** The state sometimes revises a count for a stocking already in the report. The same water/town/species/date/size counts as the same stocking (`scraper/run.py: event_key`), so a correction is not a new stocking and doesn't trigger an alert.
+- **Truncated town names.** The PDF cuts long town names, and the cut point shifts between versions (e.g. "RICHARDSONTOWN TW" vs "RICHARDSONTOWN TWP"). This is handled by `town_key`. It's not a new water.
+- **Several hosts, different versions.** maine.gov hostnames sometimes serve different report versions. The scraper keeps the newest and never goes backwards, so a host serving an older version is not a problem.
+- **Big counts of small fish.** Fry and fingerling stockings (about 3–6 inches) can be thousands of fish, e.g. 16,000 brown trout at 3 inches in the Little Androscoggin. That's real.
+- **The report doesn't change every day.** The state updates it on its own schedule (often a few times a week in season, rarely in winter). "0 new stockings" on most runs is normal.
+- **Unmatched lakes.** About 2% of stocked lakes/ponds have no DEP match (mostly small club ponds). They're listed in `data/waters_review.csv`, waiting for Daniel's review (see TODO.md).
+
+## Proposed
+(none yet)

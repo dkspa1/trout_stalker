@@ -1,0 +1,43 @@
+# Stocking Reports (trout_stalker)
+
+Read this first. It's the briefing for any Claude session or agent working in this repo.
+
+## What this is
+stockingreports.com: Maine fish stocking reports, with a page for every stocked water and free email alerts when a water gets stocked. Owner: Daniel (not a developer). Explain things in plain English, keep it short, and give a clear recommendation over a menu of options.
+
+## How the pipeline works
+1. `.github/workflows/scrape.yml` runs twice daily (~6:17am and ~5:17pm ET). `scraper/run.py` downloads Maine IFW's `current_stocking_report.pdf`, parses it and records new stockings.
+2. `scraper/match_waters.py` matches each water to a DEP lake (MIDAS id) and writes `data/waters.csv`.
+3. `site/build_seo.py` plans the pages. `scraper/alerts.py` emails subscribers through Buttondown.
+4. `.github/workflows/pages.yml` builds the site (`site/build_site.py`) and publishes it to GitHub Pages.
+
+## Where things live
+| Path | What | Who edits |
+|---|---|---|
+| `data/stockings_current.csv` | Every row in the state's current report | Scraper only |
+| `data/stocking_events.csv` | Full history. **Rows are only ever added.** | Scraper only |
+| `data/new_stockings.json` | Stockings first seen on the latest run (feeds alerts) | Scraper only |
+| `data/fetch_log.json`, `data/state.json` | What the latest run fetched | Scraper only |
+| `data/report_versions.csv` | One row per distinct report version | Scraper only |
+| `data/raw/<run-date>.pdf` | The state's PDF for each version (the source of truth) | Scraper only |
+| `data/waters.csv`, `data/waters_review.csv` | Lake matches; uncertain matches for review | Matcher only |
+| `data/alerts_sent.csv` | Every stocking the alert step handled | Alerts only |
+| `site/copy.yml` | All site wording | Daniel / Claude |
+| `TODO.md` | Open items and the parked Pro list | Daniel / Claude |
+| `ops/` | Agent checks, run logs, known issues | Agents |
+
+## Hard rules
+- Never hand-edit anything under `data/`. It's generated. Fix the code or add an overrides file.
+- Never send emails, post publicly or change what's published without Daniel's explicit OK in chat.
+- Regulations: link to the official rules only. Never reword them (liability).
+- Don't mention or tease Pro anywhere on the site.
+- Recency is shown by shade only; colors are reserved for species. Sentence case; 5–8px corners.
+- The repo is public. No secrets, API keys or subscriber emails in files or logs.
+- Daniel prefers changes pushed straight to `main` (no pull requests) once they're tested.
+
+## Agents
+How the agent setup works: `ops/README.md`.
+- `report-checker` (`.claude/agents/report-checker.md`) verifies the latest scrape run and writes `ops/runs/<date>.md`. Start it with `/check-report`.
+
+## Known quirks
+See `ops/known_issues.md` before reporting anything as a problem.
