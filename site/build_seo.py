@@ -93,7 +93,11 @@ def main() -> int:
         good = w["midas"] and w["confidence"] in ("high", "medium")
         if good:
             key = ("lake", w["midas"])
-            name = w["dep_name"].strip()
+            # A lake Daniel pinned by hand (scraper/overrides/) keeps the report's name,
+            # the one anglers search for, and its page address stays the same. It
+            # gains DEP's data (acres, depth, depth map) but not DEP's sometimes odd
+            # name ("Harmone Fire Pond", "Cobscook BSP Hdqtrs Pd").
+            name = water_name(w["water"]) if w["match"] == "override" else w["dep_name"].strip()
         elif w["water_kind"] == "river/stream":
             key = ("river", w["water"], w["county"])
             name = water_name(w["water"])
