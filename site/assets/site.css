@@ -74,6 +74,7 @@ section { margin-top: 44px; }
 .badge.quiet { background: var(--sand); color: var(--muted); }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; flex: none; }
 .sp { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sp-list { display: flex; flex-direction: column; gap: 3px; }  /* one species per line, so none is left alone on a line */
 
 /* Controls */
 .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-top: 18px; }

@@ -10,7 +10,8 @@
   var DEFAULT_DIR = { name: "asc", town: "asc", fish: "desc", n: "desc", last: "desc" };
   var D, S = { view: 0, species: -1, county: "", kind: "", q: "", limit: 25, key: "last", dir: "desc", open: {} };
 
-  function dot(sp) { return '<span class="dot" style="background:' + D.species[sp][1] + '"></span>'; }
+  // Species mark: a small fish in the species colour, same as the server-built pages (macros.html fish()).
+  function dot(sp) { return '<svg class="fish" viewBox="0 0 18 9" aria-hidden="true"><path d="M1 4.5C4 .5 10 .5 13 4l4-3v7l-4-3c-3 3.5-9 3.5-12-.5z" fill="' + D.species[sp][1] + '"/></svg>'; }
 
   function compute() {
     var v = D.views[S.view], q = S.q.trim().toLowerCase(), out = [];
@@ -56,7 +57,7 @@
         '<td><button class="expand" type="button" data-i="' + m.i + '" aria-expanded="' + open + '" aria-label="' + label + '"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></td>' +
         '<td><a class="water-link" href="' + w[5] + '">' + esc(w[0]) + "</a>" + (w[6] ? ' <span class="kids">Under 16 only</span>' : "") + '<span class="sub">' + sub + "</span></td>" +
         '<td class="muted c-town">' + esc(w[1]) + "</td>" +
-        '<td class="c-sp"><span style="display:flex;flex-wrap:wrap;gap:4px 12px">' + m.sp.map(function (s) { return '<span class="sp">' + dot(s) + D.species[s][0] + "</span>"; }).join("") + "</span></td>" +
+        '<td class="c-sp"><span class="sp-list">' + m.sp.map(function (s) { return '<span class="sp">' + dot(s) + D.species[s][0] + "</span>"; }).join("") + "</span></td>" +
         '<td class="r num c-fish">' + num(m.fish) + "</td>" +
         '<td class="r num muted c-n">' + m.n + "</td>" +
         '<td class="c-last"><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + "\u00a0in</span></td>" +

@@ -32,7 +32,7 @@
 <td><button class="expand" type="button" aria-expanded="false" aria-label="Show stockings for {{ r.name }}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></td>
 <td><a class="water-link" href="{{ r.path }}">{{ r.name }}</a>{% if r.kids %} <span class="kids">Under 16 only</span>{% endif %}<span class="sub">{{ r.sub }}</span></td>
 <td class="muted c-town" data-check="row-town">{{ r.town }}</td>
-<td class="c-sp"><span style="display:flex;flex-wrap:wrap;gap:4px 12px">{% for s in r.species %}{{ m.sp(s) }}{% endfor %}</span></td>
+<td class="c-sp"><span class="sp-list">{% for s in r.species %}{{ m.sp(s) }}{% endfor %}</span></td>
 <td class="r num c-fish" data-check="row-fish">{{ r.fish }}</td>
 <td class="r num muted c-n" data-check="row-n">{{ r.n }}</td>
 <td><span class="num">{{ r.last }}</span><span class="sub">{{ r.last_what }}</span></td>

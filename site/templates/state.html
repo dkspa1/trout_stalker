@@ -20,7 +20,7 @@
 <span class="faint num" style="font-size:13px">{{ n.date }}</span>
 <span class="name">{{ n.name }}</span>
 <span class="muted" style="font-size:14px">{{ n.town }}</span>
-<span class="sp" style="font-size:14px;margin-top:4px"><span class="dot" style="background:{{ species_color[n.sp] }}"></span>{{ n.what }}</span>
+<span class="sp" style="font-size:14px;margin-top:4px">{{ m.fish(n.sp) }}{{ n.what }}</span>
 </a>
 {% endfor %}
 </div>
