@@ -1641,8 +1641,8 @@
   {
    "type": "water",
    "path": "/maine/austin-pond-bald-mountain-twp-t2/",
-   "title": "Austin Pond Trout Stocking 2026 \u00b7 Bald Mountain Twp T2, ME",
-   "description": "Austin Pond (Bald Mountain Twp T2, Maine) was last stocked Sep 29, 2026 with 400 brook trout (12 in). 1,700 fish in 3 stockings since March 2026.",
+   "title": "Austin Pond Trout Stocking 2026 \u00b7 Bald Mountain Twp T2 R3, ME",
+   "description": "Austin Pond (Bald Mountain Twp T2 R3, Maine) was last stocked Sep 29, 2026 with 400 brook trout (12 in). 1,700 fish in 3 stockings since March 2026.",
    "h1": "Austin Pond",
    "lastmod": "2026-09-29",
    "entity": {
@@ -1650,7 +1650,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Bald Mountain Twp T2"
+     "Bald Mountain Twp T2 R3"
     ],
     "midas": "278",
     "acres": "657.4",
@@ -1679,7 +1679,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Bald Mountain Twp T2, Maine"
+        "name": "Bald Mountain Twp T2 R3, Maine"
        }
       ],
       "geo": {
@@ -4023,7 +4023,7 @@
    "type": "water",
    "path": "/maine/berrypatch-pond-t31-md-bpp-day-bloc/",
    "title": "Berrypatch Pond Trout Stocking 2026",
-   "description": "Berrypatch Pond (T31 MD BPP - Day Bloc, Maine) was last stocked Oct 8, 2026 with 150 brook trout (8 in). 175 fish in 2 stockings since March 2026.",
+   "description": "Berrypatch Pond (T31 MD BPP - Day Block Twp, Maine) was last stocked Oct 8, 2026 with 150 brook trout (8 in). 175 fish in 2 stockings since March 2026.",
    "h1": "Berrypatch Pond",
    "lastmod": "2026-10-08",
    "entity": {
@@ -4031,7 +4031,7 @@
     "kind": "lake/pond",
     "county": "Washington",
     "towns": [
-     "T31 MD BPP - Day Bloc"
+     "T31 MD BPP - Day Block Twp"
     ],
     "midas": "9815",
     "acres": "4.4",
@@ -4060,7 +4060,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "T31 MD BPP - Day Bloc, Maine"
+        "name": "T31 MD BPP - Day Block Twp, Maine"
        }
       ],
       "geo": {
@@ -5020,8 +5020,8 @@
   {
    "type": "water",
    "path": "/maine/big-lake-grand-lake-stream-p/",
-   "title": "Big Lake Salmon Stocking 2026 \u00b7 Grand Lake Stream P, ME",
-   "description": "Big Lake (Grand Lake Stream P, Maine) was last stocked May 13, 2026 with 1,500 landlocked salmon (6 in). 1,500 fish in 1 stocking since March 2026.",
+   "title": "Big Lake Salmon Stocking 2026 \u00b7 Grand Lake Stream Plt, ME",
+   "description": "Big Lake (Grand Lake Stream Plt, Maine) was last stocked May 13, 2026 with 1,500 landlocked salmon (6 in). 1,500 fish in 1 stocking since March 2026.",
    "h1": "Big Lake",
    "lastmod": "2026-05-13",
    "entity": {
@@ -5029,7 +5029,7 @@
     "kind": "lake/pond",
     "county": "Washington",
     "towns": [
-     "Grand Lake Stream P"
+     "Grand Lake Stream Plt"
     ],
     "midas": "1288",
     "acres": "17619.4",
@@ -5058,7 +5058,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Grand Lake Stream P, Maine"
+        "name": "Grand Lake Stream Plt, Maine"
        }
       ],
       "geo": {
@@ -7075,8 +7075,8 @@
   {
    "type": "water",
    "path": "/maine/brassua-lake-taunton-and-raynham-a/",
-   "title": "Brassua Lake Salmon Stocking 2026 \u00b7 Taunton & Raynham A, ME",
-   "description": "Brassua Lake (Taunton & Raynham A, Maine) was last stocked May 20, 2026 with 500 landlocked salmon (6 in). 500 fish in 1 stocking since March 2026.",
+   "title": "Brassua Lake Salmon Stocking 2026",
+   "description": "Brassua Lake (Taunton & Raynham Academy Grant, Maine) was last stocked May 20, 2026 with 500 landlocked salmon (6 in). 500 fish in 1 stocking since March 2026.",
    "h1": "Brassua Lake",
    "lastmod": "2026-05-20",
    "entity": {
@@ -7084,7 +7084,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Taunton & Raynham A"
+     "Taunton & Raynham Academy Grant"
     ],
     "midas": "4120",
     "acres": "9569.6",
@@ -7113,7 +7113,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Taunton & Raynham A, Maine"
+        "name": "Taunton & Raynham Academy Grant, Maine"
        }
       ],
       "geo": {
@@ -8617,7 +8617,7 @@
     "county": "Franklin",
     "towns": [
      "Kingfield",
-     "Carrabasset Valley"
+     "Carrabassett Valley"
     ],
     "midas": "",
     "acres": "",
@@ -8654,7 +8654,7 @@
        },
        {
         "@type": "Place",
-        "name": "Carrabasset Valley, Maine"
+        "name": "Carrabassett Valley, Maine"
        }
       ]
      },
@@ -9227,8 +9227,8 @@
   {
    "type": "water",
    "path": "/maine/cathance-lake-no-14-twp-cathance/",
-   "title": "Cathance Lake Salmon Stocking 2026 \u00b7 No 14 Twp - Cathance, ME",
-   "description": "Cathance Lake (No 14 Twp - Cathance, Maine) was last stocked May 6, 2026 with 800 landlocked salmon (6 in). 800 fish in 1 stocking since March 2026.",
+   "title": "Cathance Lake Salmon Stocking 2026",
+   "description": "Cathance Lake (No 14 Twp - Cathance Twp, Maine) was last stocked May 6, 2026 with 800 landlocked salmon (6 in). 800 fish in 1 stocking since March 2026.",
    "h1": "Cathance Lake",
    "lastmod": "2026-05-06",
    "entity": {
@@ -9236,7 +9236,7 @@
     "kind": "lake/pond",
     "county": "Washington",
     "towns": [
-     "No 14 Twp - Cathance"
+     "No 14 Twp - Cathance Twp"
     ],
     "midas": "9661",
     "acres": "3226.8",
@@ -9265,7 +9265,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "No 14 Twp - Cathance, Maine"
+        "name": "No 14 Twp - Cathance Twp, Maine"
        }
       ],
       "geo": {
@@ -11152,7 +11152,7 @@
    "type": "water",
    "path": "/maine/clearwater-pond-prentiss-twp-t4-r4-nb/",
    "title": "Clearwater Pond Trout Stocking 2026",
-   "description": "Clearwater Pond (Prentiss Twp T4 R4 Nb, Maine) was last stocked Oct 19, 2026 with 75 brook trout (7 in). 75 fish in 1 stocking since March 2026.",
+   "description": "Clearwater Pond (Prentiss Twp T4 R4 NBKP, Maine) was last stocked Oct 19, 2026 with 75 brook trout (7 in). 75 fish in 1 stocking since March 2026.",
    "h1": "Clearwater Pond",
    "lastmod": "2026-10-19",
    "entity": {
@@ -11160,7 +11160,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Prentiss Twp T4 R4 Nb"
+     "Prentiss Twp T4 R4 NBKP"
     ],
     "midas": "2476",
     "acres": "11.5",
@@ -11189,7 +11189,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Prentiss Twp T4 R4 Nb, Maine"
+        "name": "Prentiss Twp T4 R4 NBKP, Maine"
        }
       ],
       "geo": {
@@ -15337,8 +15337,8 @@
   {
    "type": "water",
    "path": "/maine/demo-pond-rockwood-strip-t1-r/",
-   "title": "Demo Pond Trout Stocking 2026 \u00b7 Rockwood Strip T1 R, ME",
-   "description": "Demo Pond (Rockwood Strip T1 R, Maine) was last stocked Oct 1, 2026 with 3,800 brook trout (7 in). 3,800 fish in 1 stocking since March 2026.",
+   "title": "Demo Pond Trout Stocking 2026 \u00b7 Rockwood Strip T1 R1 NBKP, ME",
+   "description": "Demo Pond (Rockwood Strip T1 R1 NBKP, Maine) was last stocked Oct 1, 2026 with 3,800 brook trout (7 in). 3,800 fish in 1 stocking since March 2026.",
    "h1": "Demo Pond",
    "lastmod": "2026-10-01",
    "entity": {
@@ -15346,7 +15346,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Rockwood Strip T1 R"
+     "Rockwood Strip T1 R1 NBKP"
     ],
     "midas": "4114",
     "acres": "169.0",
@@ -15375,7 +15375,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Rockwood Strip T1 R, Maine"
+        "name": "Rockwood Strip T1 R1 NBKP, Maine"
        }
       ],
       "geo": {
@@ -21470,7 +21470,7 @@
    "type": "water",
    "path": "/maine/grand-lake-stream-canal-washington-county/",
    "title": "Grand Lake Stream Canal Trout Stocking 2026",
-   "description": "Grand Lake Stream Canal (Grand Lake Stream P, Maine) was last stocked May 27, 2026 with 107 brook trout (9 in). 400 fish in 3 stockings since March 2026.",
+   "description": "Grand Lake Stream Canal (Grand Lake Stream Plt, Maine) was last stocked May 27, 2026 with 107 brook trout (9 in). 400 fish in 3 stockings since March 2026.",
    "h1": "Grand Lake Stream Canal",
    "lastmod": "2026-05-27",
    "entity": {
@@ -21478,7 +21478,7 @@
     "kind": "river/stream",
     "county": "Washington",
     "towns": [
-     "Grand Lake Stream P"
+     "Grand Lake Stream Plt"
     ],
     "midas": "",
     "acres": "",
@@ -21507,7 +21507,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Grand Lake Stream P, Maine"
+        "name": "Grand Lake Stream Plt, Maine"
        }
       ]
      },
@@ -21547,7 +21547,7 @@
    "type": "water",
    "path": "/maine/grand-lake-stream-washington-county/",
    "title": "Grand Lake Stream Trout & Salmon Stocking 2026",
-   "description": "Grand Lake Stream (Grand Lake Stream P, Maine) was last stocked May 27, 2026 with 108 brook trout (9 in). 650 fish in 6 stockings since March 2026.",
+   "description": "Grand Lake Stream (Grand Lake Stream Plt, Maine) was last stocked May 27, 2026 with 108 brook trout (9 in). 650 fish in 6 stockings since March 2026.",
    "h1": "Grand Lake Stream",
    "lastmod": "2026-05-27",
    "entity": {
@@ -21555,7 +21555,7 @@
     "kind": "river/stream",
     "county": "Washington",
     "towns": [
-     "Grand Lake Stream P"
+     "Grand Lake Stream Plt"
     ],
     "midas": "",
     "acres": "",
@@ -21584,7 +21584,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Grand Lake Stream P, Maine"
+        "name": "Grand Lake Stream Plt, Maine"
        }
       ]
      },
@@ -21623,8 +21623,8 @@
   {
    "type": "water",
    "path": "/maine/gravel-pit-pond-moosehead-junction/",
-   "title": "Gravel Pit Pond Trout Stocking 2026 \u00b7 Moosehead Junction, ME",
-   "description": "Gravel Pit Pond (Moosehead Junction, Maine) was last stocked Oct 15, 2026 with 250 brook trout (13 in). 1,000 fish in 4 stockings since March 2026.",
+   "title": "Gravel Pit Pond Trout Stocking 2026",
+   "description": "Gravel Pit Pond (Moosehead Junction Twp, Maine) was last stocked Oct 15, 2026 with 250 brook trout (13 in). 1,000 fish in 4 stockings since March 2026.",
    "h1": "Gravel Pit Pond",
    "lastmod": "2026-10-15",
    "entity": {
@@ -21632,7 +21632,7 @@
     "kind": "lake/pond",
     "county": "Piscataquis",
     "towns": [
-     "Moosehead Junction"
+     "Moosehead Junction Twp"
     ],
     "midas": "337",
     "acres": "1.8",
@@ -21661,7 +21661,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Moosehead Junction, Maine"
+        "name": "Moosehead Junction Twp, Maine"
        }
       ],
       "geo": {
@@ -32717,7 +32717,7 @@
    "type": "water",
    "path": "/maine/little-austin-pond-bald-mountain-twp-t2/",
    "title": "Little Austin Pond Trout Stocking 2026",
-   "description": "Little Austin Pond (Bald Mountain Twp T2, Maine) was last stocked Sep 29, 2026 with 3,800 brook trout (6 in). 3,800 fish in 1 stocking since March 2026.",
+   "description": "Little Austin Pond (Bald Mountain Twp T2 R3, Maine) was last stocked Sep 29, 2026 with 3,800 brook trout (6 in). 3,800 fish in 1 stocking since March 2026.",
    "h1": "Little Austin Pond",
    "lastmod": "2026-09-29",
    "entity": {
@@ -32725,7 +32725,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Bald Mountain Twp T2"
+     "Bald Mountain Twp T2 R3"
     ],
     "midas": "244",
     "acres": "127.9",
@@ -32754,7 +32754,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Bald Mountain Twp T2, Maine"
+        "name": "Bald Mountain Twp T2 R3, Maine"
        }
       ],
       "geo": {
@@ -34519,8 +34519,8 @@
   {
    "type": "water",
    "path": "/maine/little-otter-pond-sandwich-academy-g/",
-   "title": "Little Otter Pond Trout Stocking 2026 \u00b7 Sandwich Academy G, ME",
-   "description": "Little Otter Pond (Sandwich Academy G, Maine) was last stocked Oct 7, 2026 with 200 brook trout (7 in). 200 fish in 1 stocking since March 2026.",
+   "title": "Little Otter Pond Trout Stocking 2026",
+   "description": "Little Otter Pond (Sandwich Academy Grant Twp, Maine) was last stocked Oct 7, 2026 with 200 brook trout (7 in). 200 fish in 1 stocking since March 2026.",
    "h1": "Little Otter Pond",
    "lastmod": "2026-10-07",
    "entity": {
@@ -34528,7 +34528,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Sandwich Academy G"
+     "Sandwich Academy Grant Twp"
     ],
     "midas": "4112",
     "acres": "9.1",
@@ -34557,7 +34557,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Sandwich Academy G, Maine"
+        "name": "Sandwich Academy Grant Twp, Maine"
        }
       ],
       "geo": {
@@ -37640,8 +37640,8 @@
   {
    "type": "water",
    "path": "/maine/long-pond-taunton-and-raynham-a/",
-   "title": "Long Pond Trout Stocking 2026 \u00b7 Taunton & Raynham A, ME",
-   "description": "Long Pond (Taunton & Raynham A, Maine) was last stocked May 13, 2026 with 1,800 brook trout (9 in). 1,800 fish in 1 stocking since March 2026.",
+   "title": "Long Pond Trout Stocking 2026",
+   "description": "Long Pond (Taunton & Raynham Academy Grant, Maine) was last stocked May 13, 2026 with 1,800 brook trout (9 in). 1,800 fish in 1 stocking since March 2026.",
    "h1": "Long Pond",
    "lastmod": "2026-05-13",
    "entity": {
@@ -37649,7 +37649,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Taunton & Raynham A"
+     "Taunton & Raynham Academy Grant"
     ],
     "midas": "4118",
     "acres": "149.4",
@@ -37678,7 +37678,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Taunton & Raynham A, Maine"
+        "name": "Taunton & Raynham Academy Grant, Maine"
        }
       ],
       "geo": {
@@ -45726,7 +45726,7 @@
     "towns": [
      "Greenville",
      "Lily Bay Twp",
-     "Rockwood Strip T1 R"
+     "Rockwood Strip T1 R1 NBKP"
     ],
     "midas": "390",
     "acres": "75472.9",
@@ -45771,7 +45771,7 @@
        },
        {
         "@type": "Place",
-        "name": "Rockwood Strip T1 R, Maine"
+        "name": "Rockwood Strip T1 R1 NBKP, Maine"
        }
       ],
       "geo": {
@@ -47099,8 +47099,8 @@
   {
    "type": "water",
    "path": "/maine/mud-pond-township-6-north-of/",
-   "title": "Mud Pond Trout Stocking 2026 \u00b7 Township 6 North Of, ME",
-   "description": "Mud Pond (Township 6 North Of, Maine) was last stocked May 26, 2026 with 450 brook trout (3 in). 450 fish in 1 stocking since March 2026.",
+   "title": "Mud Pond Trout Stocking 2026 \u00b7 Township 6 North of Weld, ME",
+   "description": "Mud Pond (Township 6 North of Weld, Maine) was last stocked May 26, 2026 with 450 brook trout (3 in). 450 fish in 1 stocking since March 2026.",
    "h1": "Mud Pond",
    "lastmod": "2026-05-26",
    "entity": {
@@ -47108,7 +47108,7 @@
     "kind": "lake/pond",
     "county": "Franklin",
     "towns": [
-     "Township 6 North Of"
+     "Township 6 North of Weld"
     ],
     "midas": "2340",
     "acres": "8.3",
@@ -47137,7 +47137,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Township 6 North Of, Maine"
+        "name": "Township 6 North of Weld, Maine"
        }
       ],
       "geo": {
@@ -50206,8 +50206,8 @@
   {
    "type": "water",
    "path": "/maine/otter-pond-sandwich-academy-g/",
-   "title": "Otter Pond Trout Stocking 2026 \u00b7 Sandwich Academy G, ME",
-   "description": "Otter Pond (Sandwich Academy G, Maine) was last stocked Oct 7, 2026 with 475 brook trout (7 in). 475 fish in 1 stocking since March 2026.",
+   "title": "Otter Pond Trout Stocking 2026",
+   "description": "Otter Pond (Sandwich Academy Grant Twp, Maine) was last stocked Oct 7, 2026 with 475 brook trout (7 in). 475 fish in 1 stocking since March 2026.",
    "h1": "Otter Pond",
    "lastmod": "2026-10-07",
    "entity": {
@@ -50215,7 +50215,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Sandwich Academy G"
+     "Sandwich Academy Grant Twp"
     ],
     "midas": "4110",
     "acres": "13.6",
@@ -50244,7 +50244,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Sandwich Academy G, Maine"
+        "name": "Sandwich Academy Grant Twp, Maine"
        }
       ],
       "geo": {
@@ -51392,7 +51392,7 @@
     "county": "Penobscot",
     "towns": [
      "T1 R9 WELS",
-     "T4 Indian Purchase T"
+     "T4 Indian Purchase Twp"
     ],
     "midas": "982",
     "acres": "18651.7",
@@ -51429,7 +51429,7 @@
        },
        {
         "@type": "Place",
-        "name": "T4 Indian Purchase T, Maine"
+        "name": "T4 Indian Purchase Twp, Maine"
        }
       ],
       "geo": {
@@ -54612,8 +54612,8 @@
   {
    "type": "water",
    "path": "/maine/power-trout-pond-moosehead-junction/",
-   "title": "Power Trout Pond Trout Stocking 2026 \u00b7 Moosehead Junction, ME",
-   "description": "Power Trout Pond (Moosehead Junction, Maine) was last stocked May 22, 2026 with 500 brook trout (10 in). 500 fish in 1 stocking since March 2026.",
+   "title": "Power Trout Pond Trout Stocking 2026",
+   "description": "Power Trout Pond (Moosehead Junction Twp, Maine) was last stocked May 22, 2026 with 500 brook trout (10 in). 500 fish in 1 stocking since March 2026.",
    "h1": "Power Trout Pond",
    "lastmod": "2026-05-22",
    "entity": {
@@ -54621,7 +54621,7 @@
     "kind": "lake/pond",
     "county": "Piscataquis",
     "towns": [
-     "Moosehead Junction"
+     "Moosehead Junction Twp"
     ],
     "midas": "341",
     "acres": "1.4",
@@ -54650,7 +54650,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Moosehead Junction, Maine"
+        "name": "Moosehead Junction Twp, Maine"
        }
       ],
       "geo": {
@@ -55958,7 +55958,7 @@
    "type": "water",
    "path": "/maine/richardson-lakes-richardsontown-tw/",
    "title": "Richardson Lakes Trout & Salmon Stocking 2026",
-   "description": "Richardson Lakes (Richardsontown Tw, ME) was last stocked Nov 3, 2026 with 600 landlocked salmon (11 in). 6,400 fish in 4 stockings since March 2026.",
+   "description": "Richardson Lakes (Richardsontown Twp, ME) was last stocked Nov 3, 2026 with 600 landlocked salmon (11 in). 6,400 fish in 4 stockings since March 2026.",
    "h1": "Richardson Lakes",
    "lastmod": "2026-11-03",
    "entity": {
@@ -55966,7 +55966,7 @@
     "kind": "lake/pond",
     "county": "Oxford",
     "towns": [
-     "Richardsontown Tw",
+     "Richardsontown Twp",
      "Township C"
     ],
     "midas": "3308",
@@ -56000,7 +56000,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Richardsontown Tw, Maine"
+        "name": "Richardsontown Twp, Maine"
        },
        {
         "@type": "Place",
@@ -56833,8 +56833,8 @@
   {
    "type": "water",
    "path": "/maine/roderique-pond-rockwood-strip-t2-r/",
-   "title": "Roderique Pond Trout Stocking 2026 \u00b7 Rockwood Strip T2 R, ME",
-   "description": "Roderique Pond (Rockwood Strip T2 R, Maine) was last stocked Oct 19, 2026 with 450 brook trout (8 in). 450 fish in 1 stocking since March 2026.",
+   "title": "Roderique Pond Trout Stocking 2026",
+   "description": "Roderique Pond (Rockwood Strip T2 R1 NBKP, Maine) was last stocked Oct 19, 2026 with 450 brook trout (8 in). 450 fish in 1 stocking since March 2026.",
    "h1": "Roderique Pond",
    "lastmod": "2026-10-19",
    "entity": {
@@ -56842,7 +56842,7 @@
     "kind": "lake/pond",
     "county": "Somerset",
     "towns": [
-     "Rockwood Strip T2 R"
+     "Rockwood Strip T2 R1 NBKP"
     ],
     "midas": "317",
     "acres": "36.4",
@@ -56871,7 +56871,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Rockwood Strip T2 R, Maine"
+        "name": "Rockwood Strip T2 R1 NBKP, Maine"
        }
       ],
       "geo": {
@@ -62123,8 +62123,8 @@
   {
    "type": "water",
    "path": "/maine/shadow-pond-moosehead-junction/",
-   "title": "Shadow Pond Trout Stocking 2026 \u00b7 Moosehead Junction, ME",
-   "description": "Shadow Pond (Moosehead Junction, Maine) was last stocked Nov 4, 2026 with 200 splake (7 in). 550 fish in 3 stockings since March 2026.",
+   "title": "Shadow Pond Trout Stocking 2026 \u00b7 Moosehead Junction Twp, ME",
+   "description": "Shadow Pond (Moosehead Junction Twp, Maine) was last stocked Nov 4, 2026 with 200 splake (7 in). 550 fish in 3 stockings since March 2026.",
    "h1": "Shadow Pond",
    "lastmod": "2026-11-04",
    "entity": {
@@ -62132,7 +62132,7 @@
     "kind": "lake/pond",
     "county": "Piscataquis",
     "towns": [
-     "Moosehead Junction"
+     "Moosehead Junction Twp"
     ],
     "midas": "331",
     "acres": "15.5",
@@ -62161,7 +62161,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Moosehead Junction, Maine"
+        "name": "Moosehead Junction Twp, Maine"
        }
       ],
       "geo": {
@@ -63810,8 +63810,8 @@
   {
    "type": "water",
    "path": "/maine/smith-pond-t3-indian-purchase-t/",
-   "title": "Smith Pond Trout Stocking 2026 \u00b7 T3 Indian Purchase T, ME",
-   "description": "Smith Pond (T3 Indian Purchase T, Maine) was last stocked Nov 2, 2026 with 275 brook trout (13 in). 275 fish in 1 stocking since March 2026.",
+   "title": "Smith Pond Trout Stocking 2026 \u00b7 T3 Indian Purchase Twp, ME",
+   "description": "Smith Pond (T3 Indian Purchase Twp, Maine) was last stocked Nov 2, 2026 with 275 brook trout (13 in). 275 fish in 1 stocking since March 2026.",
    "h1": "Smith Pond",
    "lastmod": "2026-11-02",
    "entity": {
@@ -63819,7 +63819,7 @@
     "kind": "lake/pond",
     "county": "Penobscot",
     "towns": [
-     "T3 Indian Purchase T"
+     "T3 Indian Purchase Twp"
     ],
     "midas": "2012",
     "acres": "197.5",
@@ -63848,7 +63848,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "T3 Indian Purchase T, Maine"
+        "name": "T3 Indian Purchase Twp, Maine"
        }
       ],
       "geo": {
@@ -65677,8 +65677,8 @@
   {
    "type": "water",
    "path": "/maine/spencer-pond-east-middlesex-cana/",
-   "title": "Spencer Pond Trout Stocking 2026 \u00b7 East Middlesex Cana, ME",
-   "description": "Spencer Pond (East Middlesex Cana, Maine) was last stocked Jun 3, 2026 with 900 brook trout (9 in). 900 fish in 1 stocking since March 2026.",
+   "title": "Spencer Pond Trout Stocking 2026",
+   "description": "Spencer Pond (East Middlesex Canal Grant Twp, Maine) was last stocked Jun 3, 2026 with 900 brook trout (9 in). 900 fish in 1 stocking since March 2026.",
    "h1": "Spencer Pond",
    "lastmod": "2026-06-03",
    "entity": {
@@ -65686,7 +65686,7 @@
     "kind": "lake/pond",
     "county": "Piscataquis",
     "towns": [
-     "East Middlesex Cana"
+     "East Middlesex Canal Grant Twp"
     ],
     "midas": "404",
     "acres": "1064.6",
@@ -65715,7 +65715,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "East Middlesex Cana, Maine"
+        "name": "East Middlesex Canal Grant Twp, Maine"
        }
       ],
       "geo": {
@@ -71259,8 +71259,8 @@
   {
    "type": "water",
    "path": "/maine/trout-pond-soldiertown-twp-t2/",
-   "title": "Trout Pond Trout Stocking 2026 \u00b7 Soldiertown Twp T2, ME",
-   "description": "Trout Pond (Soldiertown Twp T2, Maine) was last stocked May 15, 2026 with 350 brook trout (10 in). 350 fish in 1 stocking since March 2026.",
+   "title": "Trout Pond Trout Stocking 2026",
+   "description": "Trout Pond (Soldiertown Twp T2 R7 WELS, Maine) was last stocked May 15, 2026 with 350 brook trout (10 in). 350 fish in 1 stocking since March 2026.",
    "h1": "Trout Pond",
    "lastmod": "2026-05-15",
    "entity": {
@@ -71268,7 +71268,7 @@
     "kind": "lake/pond",
     "county": "Penobscot",
     "towns": [
-     "Soldiertown Twp T2"
+     "Soldiertown Twp T2 R7 WELS"
     ],
     "midas": "2316",
     "acres": "14.6",
@@ -71297,7 +71297,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Soldiertown Twp T2, Maine"
+        "name": "Soldiertown Twp T2 R7 WELS, Maine"
        }
       ],
       "geo": {
@@ -71461,8 +71461,8 @@
   {
    "type": "water",
    "path": "/maine/tumbledown-pond-township-6-north-of/",
-   "title": "Tumbledown Pond Trout Stocking 2026 \u00b7 Township 6 North Of, ME",
-   "description": "Tumbledown Pond (Township 6 North Of, Maine) was last stocked Oct 28, 2026 with 450 brook trout (7 in). 450 fish in 1 stocking since March 2026.",
+   "title": "Tumbledown Pond Trout Stocking 2026",
+   "description": "Tumbledown Pond (Township 6 North of Weld, Maine) was last stocked Oct 28, 2026 with 450 brook trout (7 in). 450 fish in 1 stocking since March 2026.",
    "h1": "Tumbledown Pond",
    "lastmod": "2026-10-28",
    "entity": {
@@ -71470,7 +71470,7 @@
     "kind": "lake/pond",
     "county": "Franklin",
     "towns": [
-     "Township 6 North Of"
+     "Township 6 North of Weld"
     ],
     "midas": "3512",
     "acres": "8.0",
@@ -71499,7 +71499,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Township 6 North Of, Maine"
+        "name": "Township 6 North of Weld, Maine"
        }
       ],
       "geo": {
@@ -75838,7 +75838,7 @@
    "type": "water",
    "path": "/maine/west-outlet-moosehead-lake-somerset-county/",
    "title": "West Outlet (Moosehead Lake) Trout & Salmon Stocking 2026",
-   "description": "West Outlet (Moosehead Lake) (Taunton & Raynham A, ME) was last stocked Sep 24, 2026 with 400 brook trout (12 in). 2,800 fish in 6 stockings since March 2026.",
+   "description": "West Outlet (Moosehead Lake) (Taunton & Raynham Academy Grant, ME) was last stocked Sep 24, 2026 with 400 brook trout (12 in).",
    "h1": "West Outlet (Moosehead Lake)",
    "lastmod": "2026-09-24",
    "entity": {
@@ -75846,7 +75846,7 @@
     "kind": "river/stream",
     "county": "Somerset",
     "towns": [
-     "Taunton & Raynham A"
+     "Taunton & Raynham Academy Grant"
     ],
     "midas": "",
     "acres": "",
@@ -75875,7 +75875,7 @@
       "containedInPlace": [
        {
         "@type": "Place",
-        "name": "Taunton & Raynham A, Maine"
+        "name": "Taunton & Raynham Academy Grant, Maine"
        }
       ]
      },
@@ -76390,7 +76390,7 @@
    "type": "water",
    "path": "/maine/wild-river-oxford-county/",
    "title": "Wild River Trout Stocking 2026 \u00b7 Oxford County, ME",
-   "description": "Wild River (Gilead, Batchelders Grant T, Maine) was last stocked Jun 1, 2026 with 666 brook trout (9 in). 1,998 fish in 4 stockings since March 2026.",
+   "description": "Wild River (Gilead, Batchelders Grant Twp, Maine) was last stocked Jun 1, 2026 with 666 brook trout (9 in). 1,998 fish in 4 stockings since March 2026.",
    "h1": "Wild River",
    "lastmod": "2026-06-01",
    "entity": {
@@ -76399,7 +76399,7 @@
     "county": "Oxford",
     "towns": [
      "Gilead",
-     "Batchelders Grant T"
+     "Batchelders Grant Twp"
     ],
     "midas": "",
     "acres": "",
@@ -76436,7 +76436,7 @@
        },
        {
         "@type": "Place",
-        "name": "Batchelders Grant T, Maine"
+        "name": "Batchelders Grant Twp, Maine"
        }
       ]
      },
@@ -80416,12 +80416,12 @@
   {
    "type": "town",
    "path": "/maine/towns/bald-mountain-twp-t2/",
-   "title": "Stocked Ponds and Streams in Bald Mountain Twp T2, ME (2026)",
-   "description": "2 stocked waters in Bald Mountain Twp T2, Maine, including Austin Pond, Little Austin Pond. Latest dates, species and sizes.",
-   "h1": "Stocked waters in Bald Mountain Twp T2",
+   "title": "Stocked Waters in Bald Mountain Twp T2 R3, ME (2026)",
+   "description": "2 stocked waters in Bald Mountain Twp T2 R3, Maine, including Austin Pond, Little Austin Pond. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Bald Mountain Twp T2 R3",
    "lastmod": "2026-09-29",
    "entity": {
-    "town": "Bald Mountain Twp T2",
+    "town": "Bald Mountain Twp T2 R3",
     "county": "Somerset",
     "members": [
      "/maine/austin-pond-bald-mountain-twp-t2/",
@@ -80455,7 +80455,7 @@
        {
         "@type": "ListItem",
         "position": 4,
-        "name": "Bald Mountain Twp T2",
+        "name": "Bald Mountain Twp T2 R3",
         "item": "https://stockingreports.com/maine/towns/bald-mountain-twp-t2/"
        }
       ]
@@ -83170,12 +83170,12 @@
   {
    "type": "town",
    "path": "/maine/towns/grand-lake-stream-p/",
-   "title": "Stocked Ponds and Streams in Grand Lake Stream P, ME (2026)",
-   "description": "3 stocked waters in Grand Lake Stream P, Maine, including Grand Lake Stream, Grand Lake Stream Canal, Big Lake. Latest dates, species and sizes.",
-   "h1": "Stocked waters in Grand Lake Stream P",
+   "title": "Stocked Ponds and Streams in Grand Lake Stream Plt, ME (2026)",
+   "description": "3 stocked waters in Grand Lake Stream Plt, Maine, including Grand Lake Stream, Grand Lake Stream Canal, Big Lake. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Grand Lake Stream Plt",
    "lastmod": "2026-05-27",
    "entity": {
-    "town": "Grand Lake Stream P",
+    "town": "Grand Lake Stream Plt",
     "county": "Washington",
     "members": [
      "/maine/big-lake-grand-lake-stream-p/",
@@ -83210,7 +83210,7 @@
        {
         "@type": "ListItem",
         "position": 4,
-        "name": "Grand Lake Stream P",
+        "name": "Grand Lake Stream Plt",
         "item": "https://stockingreports.com/maine/towns/grand-lake-stream-p/"
        }
       ]
@@ -85620,12 +85620,12 @@
   {
    "type": "town",
    "path": "/maine/towns/moosehead-junction/",
-   "title": "Stocked Ponds and Streams in Moosehead Junction, ME (2026)",
-   "description": "3 stocked waters in Moosehead Junction, Maine, including Shadow Pond, Gravel Pit Pond, Power Trout Pond. Latest dates, species and sizes.",
-   "h1": "Stocked waters in Moosehead Junction",
+   "title": "Stocked Ponds and Streams in Moosehead Junction Twp, ME (2026)",
+   "description": "3 stocked waters in Moosehead Junction Twp, Maine, including Shadow Pond, Gravel Pit Pond, Power Trout Pond. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Moosehead Junction Twp",
    "lastmod": "2026-11-04",
    "entity": {
-    "town": "Moosehead Junction",
+    "town": "Moosehead Junction Twp",
     "county": "Piscataquis",
     "members": [
      "/maine/gravel-pit-pond-moosehead-junction/",
@@ -85660,7 +85660,7 @@
        {
         "@type": "ListItem",
         "position": 4,
-        "name": "Moosehead Junction",
+        "name": "Moosehead Junction Twp",
         "item": "https://stockingreports.com/maine/towns/moosehead-junction/"
        }
       ]
@@ -87821,12 +87821,12 @@
   {
    "type": "town",
    "path": "/maine/towns/rockwood-strip-t1-r/",
-   "title": "Stocked Ponds and Streams in Rockwood Strip T1 R, ME (2026)",
-   "description": "2 stocked waters in Rockwood Strip T1 R, Maine, including Demo Pond, Moosehead Lake. Latest dates, species and sizes.",
-   "h1": "Stocked waters in Rockwood Strip T1 R",
+   "title": "Stocked Waters in Rockwood Strip T1 R1 NBKP, ME (2026)",
+   "description": "2 stocked waters in Rockwood Strip T1 R1 NBKP, Maine, including Demo Pond, Moosehead Lake. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Rockwood Strip T1 R1 NBKP",
    "lastmod": "2026-10-01",
    "entity": {
-    "town": "Rockwood Strip T1 R",
+    "town": "Rockwood Strip T1 R1 NBKP",
     "county": "Somerset",
     "members": [
      "/maine/demo-pond-rockwood-strip-t1-r/",
@@ -87860,7 +87860,7 @@
        {
         "@type": "ListItem",
         "position": 4,
-        "name": "Rockwood Strip T1 R",
+        "name": "Rockwood Strip T1 R1 NBKP",
         "item": "https://stockingreports.com/maine/towns/rockwood-strip-t1-r/"
        }
       ]
@@ -88072,12 +88072,12 @@
   {
    "type": "town",
    "path": "/maine/towns/sandwich-academy-g/",
-   "title": "Stocked Ponds and Streams in Sandwich Academy G, ME (2026)",
-   "description": "2 stocked waters in Sandwich Academy G, Maine, including Otter Pond, Little Otter Pond. Latest dates, species and sizes.",
-   "h1": "Stocked waters in Sandwich Academy G",
+   "title": "Stocked Waters in Sandwich Academy Grant Twp, ME (2026)",
+   "description": "2 stocked waters in Sandwich Academy Grant Twp, Maine, including Otter Pond, Little Otter Pond. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Sandwich Academy Grant Twp",
    "lastmod": "2026-10-07",
    "entity": {
-    "town": "Sandwich Academy G",
+    "town": "Sandwich Academy Grant Twp",
     "county": "Somerset",
     "members": [
      "/maine/little-otter-pond-sandwich-academy-g/",
@@ -88111,7 +88111,7 @@
        {
         "@type": "ListItem",
         "position": 4,
-        "name": "Sandwich Academy G",
+        "name": "Sandwich Academy Grant Twp",
         "item": "https://stockingreports.com/maine/towns/sandwich-academy-g/"
        }
       ]
@@ -90311,12 +90311,12 @@
   {
    "type": "town",
    "path": "/maine/towns/taunton-and-raynham-a/",
-   "title": "Stocked Ponds and Streams in Taunton & Raynham A, ME (2026)",
-   "description": "3 stocked waters in Taunton & Raynham A, Maine, including West Outlet (Moosehead Lake), Brassua Lake, Long Pond. Latest dates, species and sizes.",
-   "h1": "Stocked waters in Taunton & Raynham A",
+   "title": "Stocked Waters in Taunton & Raynham Academy Grant, ME (2026)",
+   "description": "3 stocked waters in Taunton & Raynham Academy Grant, Maine, including West Outlet (Moosehead Lake), Brassua Lake, Long Pond. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Taunton & Raynham Academy Grant",
    "lastmod": "2026-09-24",
    "entity": {
-    "town": "Taunton & Raynham A",
+    "town": "Taunton & Raynham Academy Grant",
     "county": "Somerset",
     "members": [
      "/maine/brassua-lake-taunton-and-raynham-a/",
@@ -90351,7 +90351,7 @@
        {
         "@type": "ListItem",
         "position": 4,
-        "name": "Taunton & Raynham A",
+        "name": "Taunton & Raynham Academy Grant",
         "item": "https://stockingreports.com/maine/towns/taunton-and-raynham-a/"
        }
       ]
@@ -90512,12 +90512,12 @@
   {
    "type": "town",
    "path": "/maine/towns/township-6-north-of/",
-   "title": "Stocked Ponds and Streams in Township 6 North Of, ME (2026)",
-   "description": "2 stocked waters in Township 6 North Of, Maine, including Tumbledown Pond, Mud Pond. Latest dates, species and sizes.",
-   "h1": "Stocked waters in Township 6 North Of",
+   "title": "Stocked Waters in Township 6 North of Weld, ME (2026)",
+   "description": "2 stocked waters in Township 6 North of Weld, Maine, including Tumbledown Pond, Mud Pond. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Township 6 North of Weld",
    "lastmod": "2026-10-28",
    "entity": {
-    "town": "Township 6 North Of",
+    "town": "Township 6 North of Weld",
     "county": "Franklin",
     "members": [
      "/maine/mud-pond-township-6-north-of/",
@@ -90551,7 +90551,7 @@
        {
         "@type": "ListItem",
         "position": 4,
-        "name": "Township 6 North Of",
+        "name": "Township 6 North of Weld",
         "item": "https://stockingreports.com/maine/towns/township-6-north-of/"
        }
       ]

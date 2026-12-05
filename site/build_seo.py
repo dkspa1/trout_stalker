@@ -298,7 +298,8 @@ def main() -> int:
             names_ = recent[0]
         pages.append({
             "type": "town", "path": p,
-            "title": f"Stocked Ponds and Streams in {t}, {ST['abbr']} ({year})",
+            "title": (lambda long: long if len(long) <= 62 else f"Stocked Waters in {t}, {ST['abbr']} ({year})")(
+                f"Stocked Ponds and Streams in {t}, {ST['abbr']} ({year})"),
             "description": fit(f"{len(es)} stocked waters in {t}, {ST['name']}, including {names_}. Latest dates, species and sizes.", 160),
             "h1": f"Stocked waters in {t}", "lastmod": max(e["events"][0]["date"] for e in es),
             "entity": {"town": t, "county": county, "members": sorted(e["path"] for e in es)},
