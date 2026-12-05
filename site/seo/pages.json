@@ -82042,6 +82042,56 @@
   },
   {
    "type": "town",
+   "path": "/maine/towns/danforth/",
+   "title": "Stocked Ponds and Streams in Danforth, ME (2026)",
+   "description": "2 stocked waters in Danforth, Maine, including East Grand Lake, Little Greenland Pond. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Danforth",
+   "lastmod": "2026-10-20",
+   "entity": {
+    "town": "Danforth",
+    "county": "Washington",
+    "members": [
+     "/maine/east-grand-lake-danforth/",
+     "/maine/little-greenland-pond-danforth/"
+    ]
+   },
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Stocking Reports",
+        "item": "https://stockingreports.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Maine",
+        "item": "https://stockingreports.com/maine/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Washington County",
+        "item": "https://stockingreports.com/maine/washington-county/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Danforth",
+        "item": "https://stockingreports.com/maine/towns/danforth/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "town",
    "path": "/maine/towns/dayton/",
    "title": "Stocked Ponds and Streams in Dayton, ME (2026)",
    "description": "3 stocked waters in Dayton, Maine, including Saco River, Cooks Brook, Swan Pond Brook. Latest dates, species and sizes.",
@@ -82803,6 +82853,56 @@
         "position": 4,
         "name": "Farmington",
         "item": "https://stockingreports.com/maine/towns/farmington/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "town",
+   "path": "/maine/towns/forest-city-twp/",
+   "title": "Stocked Ponds and Streams in Forest City Twp, ME (2026)",
+   "description": "2 stocked waters in Forest City Twp, Maine, including East Grand Lake, Spednic Lake. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Forest City Twp",
+   "lastmod": "2026-10-20",
+   "entity": {
+    "town": "Forest City Twp",
+    "county": "Washington",
+    "members": [
+     "/maine/east-grand-lake-danforth/",
+     "/maine/spednic-lake-forest-city-twp/"
+    ]
+   },
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Stocking Reports",
+        "item": "https://stockingreports.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Maine",
+        "item": "https://stockingreports.com/maine/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Washington County",
+        "item": "https://stockingreports.com/maine/washington-county/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Forest City Twp",
+        "item": "https://stockingreports.com/maine/towns/forest-city-twp/"
        }
       ]
      }
@@ -86586,7 +86686,7 @@
    "type": "town",
    "path": "/maine/towns/otisfield/",
    "title": "Stocked Ponds and Streams in Otisfield, ME (2026)",
-   "description": "2 stocked waters in Otisfield, Maine, including Greeley Brook, Pleasant Lake. Latest dates, species and sizes.",
+   "description": "3 stocked waters in Otisfield, Maine, including Greeley Brook, Thompson Lake, Pleasant Lake. Latest dates, species and sizes.",
    "h1": "Stocked waters in Otisfield",
    "lastmod": "2026-05-20",
    "entity": {
@@ -86594,7 +86694,8 @@
     "county": "Oxford",
     "members": [
      "/maine/greeley-brook-oxford-county/",
-     "/maine/pleasant-lake-otisfield/"
+     "/maine/pleasant-lake-otisfield/",
+     "/maine/thompson-lake-poland/"
     ]
    },
    "jsonld": {
@@ -87707,6 +87808,56 @@
         "position": 4,
         "name": "Rockport",
         "item": "https://stockingreports.com/maine/towns/rockport/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "town",
+   "path": "/maine/towns/rockwood-strip-t1-r/",
+   "title": "Stocked Ponds and Streams in Rockwood Strip T1 R, ME (2026)",
+   "description": "2 stocked waters in Rockwood Strip T1 R, Maine, including Demo Pond, Moosehead Lake. Latest dates, species and sizes.",
+   "h1": "Stocked waters in Rockwood Strip T1 R",
+   "lastmod": "2026-10-01",
+   "entity": {
+    "town": "Rockwood Strip T1 R",
+    "county": "Somerset",
+    "members": [
+     "/maine/demo-pond-rockwood-strip-t1-r/",
+     "/maine/moosehead-lake-greenville/"
+    ]
+   },
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Stocking Reports",
+        "item": "https://stockingreports.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Maine",
+        "item": "https://stockingreports.com/maine/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Somerset County",
+        "item": "https://stockingreports.com/maine/somerset-county/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Rockwood Strip T1 R",
+        "item": "https://stockingreports.com/maine/towns/rockwood-strip-t1-r/"
        }
       ]
      }
