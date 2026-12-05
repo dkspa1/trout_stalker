@@ -94,6 +94,7 @@ section { margin-top: 44px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th { text-align: left; font-size: 14px; font-weight: 600; color: var(--faint); padding: 10px 16px; white-space: nowrap; }
 thead th { vertical-align: top; }
+td .num, td.num { white-space: nowrap; }  /* never split a date or count */
 table.sortable .c-x { width: 48px; }
 .th-label { display: inline-flex; align-items: center; min-height: 32px; }
 .th-group th { padding: 10px 16px 0; }
@@ -172,7 +173,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 /* Layout pieces */
 .grid-2 { display: flex; flex-wrap: wrap; gap: 20px; }
 .grid-2 > .main { flex: 999 1 560px; min-width: 0; }
-.grid-2 > .side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px; }
+.grid-2 > .side { flex: 1 1 min(320px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .new-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .new-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 3px; }
 .new-card .name { font-weight: 600; color: var(--green); }
@@ -189,8 +190,10 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .steps { display: flex; flex-wrap: wrap; gap: 16px; }
 .steps .card { flex: 1 1 240px; }
 .step-n { width: 32px; height: 32px; border-radius: 999px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: var(--head); }
-.county-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-.county-links a { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 16px; min-height: 50px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--ink); font-weight: 500; }
+.county-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }  /* room for name + gap + count */
+.county-links a { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 16px; min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: var(--ink); font-weight: 500; }
+/* Name leads; the count is quieter and never splits ("27 / waters"). */
+.county-links a .n { flex: none; white-space: nowrap; font-weight: 400; font-size: 15px; }
 .list-rows a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line-2); text-decoration: none; color: var(--ink); min-height: 44px; }
 .list-rows a:first-child { border-top: 0; }
 .bars { display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 1px solid var(--field); margin-top: 18px; }
@@ -229,7 +232,6 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   table.sortable th { white-space: normal; }
   table.sortable .c-x { width: 34px; }
   table.sortable .water-link { overflow-wrap: anywhere; }
-  table.sortable td .num { white-space: nowrap; }  /* never split a date */
   .m-tools { gap: 10px; width: 100%; }
   .m-tools .btn { flex: 1 1 0; min-height: 44px; }
   .m-tools select { flex: 1 1 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }
@@ -282,6 +284,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   .expand { width: 32px; }
   .wrap { padding: 0 16px; }
   .site-nav { gap: 6px 16px; font-size: 14px; }
+  .site-nav a { min-height: 44px; display: inline-flex; align-items: center; }  /* thumb-sized tap targets */
   .stats > div { border-right: 0; border-bottom: 1px solid var(--line-2); }
 }
 @media (max-width: 480px) { .bars, .bar-labels { gap: 3px; } .bar-labels span { font-size: 11px; } .bars .bar span { font-size: 11px; } }
@@ -357,3 +360,12 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   .seasons-table tr[data-check="hist"] td:nth-child(4) { grid-area: fish; font-size: 18px; text-align: right; }
   .seasons-table tr[data-check="hist"] td:nth-child(5) { grid-area: town; font-size: 13px; }
 }
+
+/* Small phones (iPhone SE, zoomed text): tighter tables so nothing scrolls sideways. */
+@media (max-width: 360px) {
+  table.sortable td, table.sortable th { padding-left: 4px; padding-right: 4px; }
+  table.sortable .expand { width: 28px; }
+  table.sortable .alert-btn.pick { padding: 0 6px; }
+  table.sortable td .num { font-size: 14px; }
+}
+

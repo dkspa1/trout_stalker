@@ -16,8 +16,8 @@
   function compute() {
     var v = D.views[S.view], q = S.q.trim().toLowerCase(), out = [];
     D.waters.forEach(function (w, i) {
-      // w = [name, town, county, kind, acres, path, kids, [[sp, date, qty, size, season], ...]]
-      if (S.county && w[2] !== S.county) return;
+      // w = [name, town, county, kind, acres, path, kids, [[sp, date, qty, size, season], ...], [counties stocked in]]
+      if (S.county && (w[8] || [w[2]]).indexOf(S.county) < 0) return;
       if (S.kind && w[3] !== S.kind) return;
       if (q && w[0].toLowerCase().indexOf(q) < 0 && w[1].toLowerCase().indexOf(q) < 0) return;
       var inView = w[7].filter(function (e) { return v.seasons.indexOf(e[4]) >= 0; });
@@ -51,7 +51,8 @@
     var html = "";
     rows.slice(0, S.limit).forEach(function (m) {
       var w = m.w, open = !!S.open[m.i], e0 = m.ev[0];
-      var sub = esc(w[2]) + " County" + (w[4] ? " · " + num(w[4]) + "\u00a0acres" : "");
+      var cs = w[8] && w[8].length > 1 ? w[8] : [w[2]];
+      var sub = (cs.length > 1 ? esc(cs.join(" and ")) + " counties" : esc(cs[0]) + " County") + (w[4] ? " · " + num(w[4]) + "\u00a0acres" : "");
       var label = (open ? "Hide" : "Show") + " stockings for " + esc(w[0]);
       html += '<tr class="' + (open ? "open" : "") + '">' +
         '<td><button class="expand" type="button" data-i="' + m.i + '" aria-expanded="' + open + '" aria-label="' + label + '"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></td>' +

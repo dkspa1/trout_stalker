@@ -350,7 +350,9 @@ def main() -> int:
         f.write_text(external_new_tab(html, common["base_url"]))
 
     state_slug = ST["slug"]
-    counties = sorted(({"name": c, "path": p, "n": sum(1 for w in waters if w["county"] == c and w["win"])}
+    # Count the way the county page does: a lake on a county line counts in each county
+    # it was stocked in, so the tile always matches the page it links to.
+    counties = sorted(({"name": c, "path": p, "n": sum(1 for w in waters if any(ev["county"] == c for ev in w["win"]))}
                        for c, p in county_path.items()), key=lambda x: x["name"])
     species_pages = [{"name": p["entity"]["label"], "path": p["path"]}
                      for p in sorted((p for p in pages if p["type"] == "species"), key=lambda p: SPECIES_ORDER.index(p["entity"]["species"]) if p["entity"]["species"] in SPECIES_ORDER else 99)]
@@ -411,7 +413,9 @@ def main() -> int:
              "seasons": [seasons.label(s) for s in season_list], "views": views,
              "waters": [[w["name"], w["town"], w["county"], w["kind"],
                          round(float(w["e"]["acres"])) if w["e"]["acres"] else 0, w["path"], 0,
-                         [[sp_idx[ev["species"]], ev["date"], ev["n"], ev["sz"], s_idx[ev["season"]]] for ev in w["events"]]]
+                         [[sp_idx[ev["species"]], ev["date"], ev["n"], ev["sz"], s_idx[ev["season"]]] for ev in w["events"]],
+                         # Every county it was stocked in this window, so the county filter matches the tiles and county pages.
+                         sorted({ev["county"] for ev in w["win"]} or {w["county"]})]
                         for w in waters if w["events"]]}
     (OUT / state_slug / "waters.json").write_text(json.dumps(table, separators=(",", ":")))
 
@@ -553,7 +557,10 @@ def main() -> int:
         if p["type"] == "county":
             intro = COPY["listing"]["county_intro"].format(county=ent["county"])
             crumbs.append((f"{ent['county']} County", p["path"]))
-            towns = sorted(({"name": q["entity"]["town"], "path": q["path"], "n": len(q["entity"]["members"])}
+            # Same count the town page shows: waters stocked in that town within the window.
+            towns = sorted(({"name": q["entity"]["town"], "path": q["path"],
+                             "n": sum(1 for m in q["entity"]["members"] if m in w_by_path
+                                      and any(town_name(ev["town"]) == q["entity"]["town"] for ev in w_by_path[m]["win"]))}
                             for q in pages if q["type"] == "town" and q["entity"]["county"] == ent["county"]), key=lambda t: t["name"])
         elif p["type"] == "town":
             intro = COPY["listing"]["town_intro"].format(town=ent["town"])

@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 site/build/
 site/subscriber_count.json
+ops/runs/site-qa/*/shots/

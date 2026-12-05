@@ -78,7 +78,8 @@
 
 <section id="counties">
 <h2 style="margin-bottom:14px">{{ copy.state.counties_heading }}</h2>
-<div class="county-links">{% for c in counties %}<a href="{{ c.path }}">{{ c.name }}<span class="faint num">{{ c.n }} waters</span></a>{% endfor %}</div>
+<div class="county-links">{% for c in counties %}<a href="{{ c.path }}"><span class="nm">{{ c.name }}</span><span class="n faint num" data-check="tile-waters">{{ c.n }} water{{ "" if c.n == 1 else "s" }}</span></a>{% endfor %}</div>
+<p class="muted" style="margin-top:10px;font-size:14px">{{ copy.state.counties_note | replace("{waters}", stats.waters) }}</p>
 <p style="margin-top:14px">By species: {% for s in species_pages %}<a href="{{ s.path }}">{{ s.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 </section>
 

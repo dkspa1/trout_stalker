@@ -227,7 +227,9 @@ def main() -> int:
             bb, ab = build(tmp / "before"), build(tmp / "after")
             compare(bb, ab, tmp / "before/site/seo/pages.json", tmp / "after/site/seo/pages.json")
             if a.keep:
-                print(f"Builds kept in {tmp}/before/site/build and {tmp}/after/site/build", file=sys.stderr)
+                # The "before" worktree is removed below, so copy its build out first.
+                shutil.copytree(bb, tmp / "kept-before")
+                print(f"Builds kept in {tmp}/kept-before and {tmp}/after/site/build", file=sys.stderr)
         finally:
             subprocess.run(["git", "worktree", "remove", "--force", str(tmp / "before")], cwd=ROOT, capture_output=True)
             if not a.keep:

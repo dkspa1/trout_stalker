@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "site" / "build"
-WIDTHS = {"desktop": 1280, "laptop": 1024, "phone": 390}
+WIDTHS = {"desktop": 1280, "laptop": 1024, "phone": 390, "small": 320}  # small = iPhone SE / zoomed text
 
 # Runs inside the page. Returns a list of problems.
 FIND_SPILLS = r"""
@@ -56,6 +56,51 @@ FIND_SPILLS = r"""
       }
       out.push({kind: 'spill', box: label(box), px: over,
                 text: culprit || box.textContent.trim().replace(/\s+/g, ' ').slice(0, 60)});
+    }
+  }
+  // Number labels split across lines ("27 / waters", "Nov 24, / 2026"): nothing spills,
+  // but it reads as broken. Looks at the smallest elements holding just text.
+  const seen = new Set();
+  for (const el of document.querySelectorAll('body span, body a, body td, body th, body button, body label, body div, body p, body li')) {
+    if (el.closest('svg, .sr-only, [aria-hidden="true"]')) continue;
+    if ([...el.children].some(c => getComputedStyle(c).display !== 'inline' || c.textContent.trim())) continue;
+    const txt = el.textContent.trim().replace(/\s+/g, ' ');
+    const words = txt.split(' ').length;
+    // Only counts and dates ("27 waters", "Dec 2, 2026"); township codes like "T16 R5 WELS" are names. Names wrapping in a narrow column is
+    // normal typesetting; whether it looks bad is a judgment call for the site-qa agent.
+    if (!txt || words < 2 || words > 3 || txt.length > 24 || !/^[\d,.]+\s|^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d/.test(txt)) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const r = document.createRange(); r.selectNodeContents(el);
+    const tops = new Set([...r.getClientRects()].filter(x => x.width > 0).map(x => Math.round(x.top)));
+    if (tops.size > 1) {
+      const key = label(el) + '|' + txt;
+      if (seen.has(key)) continue; seen.add(key);
+      out.push({kind: 'label-split-across-lines', box: label(el), px: 0, text: txt});
+    }
+  }
+  // Text colliding inside a row ("Androscoggin27 waters"): side-by-side items in a
+  // flex row whose text sits closer than 4px. Nothing spills out of the box, so the
+  // spill rule can't see it.
+  const textRects = el => { const r = document.createRange(); r.selectNodeContents(el);
+    return [...r.getClientRects()].filter(x => x.width > 0 && x.height > 0); };
+  for (const row of document.querySelectorAll('body *')) {
+    const cs = getComputedStyle(row);
+    if (!cs.display.includes('flex') || cs.flexDirection.startsWith('column') || cs.visibility === 'hidden') continue;
+    if (row.closest('svg, [aria-hidden="true"]')) continue;
+    const kids = [...row.children].filter(k => k.textContent.trim() && getComputedStyle(k).display !== 'none' && !k.classList.contains('sr-only'));
+    for (let i = 0; i + 1 < kids.length; i++) {
+      const A = textRects(kids[i]), B = textRects(kids[i + 1]);
+      let hit = false;
+      for (const a of A) for (const b of B) {
+        const sameLine = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+        if (sameLine && b.left - a.right < 4 && a.left < b.right) hit = true;
+      }
+      if (hit) {
+        const txt = (kids[i].textContent.trim() + ' | ' + kids[i + 1].textContent.trim()).replace(/\s+/g, ' ').slice(0, 60);
+        const key = 'col|' + label(row) + '|' + txt;
+        if (!seen.has(key)) { seen.add(key); out.push({kind: 'text-collides', box: label(row), px: 0, text: txt}); }
+      }
     }
   }
   const doc = document.scrollingElement;
@@ -96,7 +141,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def serve():
-    handler = functools.partial(QuietHandler, directory=str(BUILD))
+    handler = functools.partial(QuietHandler, directory=str(BUILD))  # BUILD may be set by --build
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
@@ -106,8 +151,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="check every page, not a sample")
     ap.add_argument("--json", help="also write results to this file")
-    ap.add_argument("--widths", default="desktop,laptop,phone", help="comma list of: desktop, laptop, phone")
+    ap.add_argument("--build", help="check this built site folder instead of site/build")
+    ap.add_argument("--widths", default="desktop,laptop,phone,small", help="comma list of: desktop, laptop, phone, small")
     args = ap.parse_args()
+    global BUILD
+    if args.build:
+        BUILD = Path(args.build).resolve()
     if not BUILD.exists():
         print("No site/build. Run python site/build_site.py first.")
         return 2

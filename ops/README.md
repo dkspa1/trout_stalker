@@ -21,7 +21,7 @@
 |---|---|---|---|
 | Data | **report-checker** | Verify runs; explain why a check failed | Built |
 | Data | **data-steward** | Propose fixes for uncertain lake matches (Daniel approves); later, flag stale reference data | Built |
-| Site | site-qa | Broken links, page counts, design rules, regs never reworded, no Pro mentions, labels that say what a number covers (examples in `ops/backlog/site-qa.md`). Its scripts are built: `check_site.py`, `compare_builds.py`, `check_layout.py` | Next |
+| Site | **site-qa** | Reviews the built site from screenshots (`ops/tools/screenshots.py`) and page text against the rubric (`ops/backlog/site-qa.md`) before any template/CSS/JS/copy change goes live; scripts decide pass/fail first (`check_site.py`, `check_layout.py`, `compare_builds.py`). Start with `/qa-site`. | Built |
 | Growth | content-drafter | Weekly post drafts from new stockings, using the playbook | Winter (social loop) |
 | Growth | outreach | Target lists (bait shops, camps, guides, papers, clubs, FB groups), drafts, tracking; later sponsor pitches. Daniel sends. | Winter |
 | Growth | growth-analyst | Sign-ups by source across all channels, search, email health, ad cost per sign-up; owns the playbook | With content-drafter |

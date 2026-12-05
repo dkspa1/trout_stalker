@@ -55,7 +55,7 @@
 {% if towns %}
 <section>
 <h2 style="margin-bottom:14px">Towns in {{ county }} County</h2>
-<div class="county-links">{% for t in towns %}<a href="{{ t.path }}">{{ t.name }}<span class="faint num">{{ t.n }}</span></a>{% endfor %}</div>
+<div class="county-links">{% for t in towns %}<a href="{{ t.path }}"><span class="nm">{{ t.name }}</span><span class="n faint num" data-check="tile-waters">{{ t.n }} water{{ "" if t.n == 1 else "s" }}</span></a>{% endfor %}</div>
 </section>
 {% endif %}
 {% endblock %}

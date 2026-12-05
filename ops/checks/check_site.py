@@ -23,6 +23,7 @@ Checks:
   town_pages      each town page counts only stockings in that town; no overcount
   species_pages   each species page matches the data; species add to the state
   listing_rows    each table row: its stockings add up, it sorts by what it shows
+  tiles_match_pages  each county/town tile's "N waters" equals the page it links to
   seo_numbers     numbers in each page's search description match the page
   source_tie      our totals vs the state report; any gap must be explained
 
@@ -193,8 +194,8 @@ def main() -> int:
     if wj_file.exists():
         wj = json.loads(wj_file.read_text())
         in_win = {i for i, lbl in enumerate(wj["seasons"]) if lbl in {seasons.label(s) for s in win}}
-        fish = sum(r[2] for w in wj["waters"] for r in w[-1] if r[4] in in_win)  # [species, date, fish, inches, season]
-        cnt = sum(1 for w in wj["waters"] for r in w[-1] if r[4] in in_win)
+        fish = sum(r[2] for w in wj["waters"] for r in w[7] if r[4] in in_win)  # [species, date, fish, inches, season]
+        cnt = sum(1 for w in wj["waters"] for r in w[7] if r[4] in in_win)
         paths = Counter(w[5] for w in wj["waters"])
         dup = [p for p, c in paths.items() if c > 1]
         gone = [p["path"] for p in stocked_pages if p["path"] not in paths]
@@ -313,6 +314,30 @@ def main() -> int:
     check("listing_rows", "FAIL" if probs else "PASS",
           f"{len(probs)} table rows disagree with themselves" if probs else f"all {nrows:,} listing rows foot and sort by what they show",
           **({"examples": probs[:SHOW]} if probs else {}))
+
+    # ---- Link tiles ("Somerset · 93 waters") say the same count as the page they link to
+    tiles = []
+    for pg in loaded.values():
+        for t in pg.tags("tile-waters"):
+            link = t.find_parent("a")
+            href = link.get("href", "") if link else ""
+            target = loaded.get(href)
+            tiles.append((f"{pg.path} tile -> {href}", num(t.get_text()), target.val("waters") if target else None))
+    # The report table's county filter must list the same waters as that county's tile.
+    if wj_file.exists() and "/maine/" in loaded:
+        shown = {}
+        for w in wj["waters"]:
+            if any(r[4] in in_win for r in w[7]):
+                for c in (w[8] if len(w) > 8 else [w[2]]):
+                    shown[c] = shown.get(c, 0) + 1
+        for t in loaded["/maine/"].tags("tile-waters"):
+            link = t.find_parent("a")
+            name = link.find(class_="nm").get_text(strip=True) if link and link.find(class_="nm") else "?"
+            tiles.append((f"/maine/ county filter '{name}' vs its tile", shown.get(name, 0), num(t.get_text())))
+    if tiles:
+        foot("tiles_match_pages", "county and town tiles (and the county filter)", tiles)
+    else:
+        check("tiles_match_pages", "FAIL", 'no county or town tiles found (data-check="tile-waters" missing?)')
 
     # ---- Search descriptions (what Google shows) say the same numbers as the page
     rows = []
