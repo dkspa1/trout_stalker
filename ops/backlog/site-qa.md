@@ -19,10 +19,25 @@ How each check runs:
 | Check | How | Severity |
 |---|---|---|
 | The same fact shows the same number everywhere on a page (summary sentence, stat tile, chart, "What went in", history) | Script | Blocker |
-| Parts add up to the whole: counties = state; legend counts = pins; chart bars = total; species split = total | Script | Blocker |
-| A page about a place only counts what happened in that place (a town page doesn't show a river's whole total) | Script | Blocker |
+| **Every cut adds back to the total:** counties = state, species = state, seasons = state, waters = state; legend counts = pins; chart bars = total | Script | Blocker |
+| **No overcount or undercount across places:** a town page only counts stockings in that town; a water in several towns splits by town, and the splits add to the water's total; town pages added together equal the state total, not more | Script | Blocker |
+| **Ties to the source:** our stockings and fish equal the state report's, or the difference is explained on the page (e.g. stockings outside the season window) | Script | Major |
 | Home page, report and footer agree on totals and "updated" dates | Script | Major |
 | Percentages add to 100 (if we ever show them) | Script | Major |
+
+### 1b. Gut checks: does the number make sense? (the second-year associate pass)
+Before trusting a total, ask whether it's plausible, and whether a reader would ask "really?". Anything surprising that's real should be explained on the page; anything that isn't real is a bug.
+| Check | How | Severity |
+|---|---|---|
+| **Order of magnitude:** state and season totals land in the range of past seasons (once 2010–2025 history is loaded); a season that's 3x or 1/3 of normal needs a reason | Script | Major |
+| **Build-over-build swings:** totals, page counts and water counts move the expected way between builds (history only grows within a season); flag any total that moves more than 5% in one run, or any drop outside the January reset | Script | Major |
+| **Per-stocking sanity:** fish per stocking and length by species sit in normal ranges; outliers (20,000 fry at 1 in, 32 in lake trout broodstock) are real but should read as real on the page (e.g. "fry", "broodstock") | Script flags, eyes judge | Minor |
+| **Lake sanity:** acres, depth and elevation plausible together (no 0.5 ac pond 90 ft deep); fish per acre outliers are tiny ponds, not data errors | Script | Major |
+| **Top-10 smell test:** the waters, towns and counties with the most fish make sense to an angler; a surprise at the top is checked against the source PDF | Eyes | Major |
+| **Coverage:** every water in the report has a page and every page has a water; no county or species silently missing | Script | Blocker |
+| **Duplicates and gaps:** the same stocking never counts twice (merged pages, multi-town rivers), and none drop out | Script | Blocker |
+| **Dates:** nothing after the report date; "New this week" matches the dates it shows; the season window on the page matches the data used | Script | Major |
+| **Units:** inches vs feet vs acres never mixed up; rounding consistent between tile and table | Script | Major |
 
 ### 2. Every number says what it is
 | Check | How | Severity |
@@ -107,7 +122,7 @@ How each check runs:
 
 ## Audit findings, Dec 5, 2026 (13 page types, desktop and phone)
 
-Clean: no overflow on phones, no console errors, no broken internal links. All 817 lake and river pages foot across five places. Counties foot to the state total exactly.
+Clean: no overflow on phones, no console errors, no broken internal links. All 817 lake and river pages foot across five places. Counties foot to the state total exactly. The two seasons foot to the state total exactly. No implausible lake geometry.
 
 | # | Finding | Where | Severity |
 |---|---|---|---|
@@ -126,6 +141,8 @@ Clean: no overflow on phones, no console errors, no broken internal links. All 8
 | 13 | County name repeated on every row of a county page | County pages | Minor |
 | 14 | Map labels collide (Cumberland/Sagadahoc) and sit under pins (Penobscot) | Map | Minor |
 | 15 | Brook trout page is 64,000 px tall: every row and button rendered at once | Species pages | Minor |
+| 16 | **Doesn't tie to the source, unexplained:** the state report has 1,814 stockings, the site shows 1,812. The 2 missing (440 fish, Jan 29, 2026) belong to Fall/Winter 2025–26, outside the window. Correct, but a reader comparing with the state PDF can't tell why. | Report, home | Major |
+| 17 | Real outliers read as errors: 20,000 brook trout at 1 in (fry, Cold Stream, Enfield); 32 in lake trout (broodstock, Messalonskee, Maranacook); 1,333 fish per acre (0.3 ac ice pond). Worth a word on the page ("fry", "broodstock") | Lake pages, tables | Minor |
 
 ## Earlier examples (from Daniel)
 - **Totals that read like a single stocking (Dec 4).** "Fish" beside "Last stocked" looked like all the fish went in on that date. Fixed with "Total fish" and a period label. Follow-up (Dec 5): three per-column period lines made the header uneven and repetitive, so it became one group label over the three columns. Lessons: a label must name its period, a note under a table is easy to skip, say it once where it groups the columns, and check headers in a screenshot.
@@ -133,7 +150,7 @@ Clean: no overflow on phones, no console errors, no broken internal links. All 8
 ---
 
 ## Design (proposed)
-1. **Scripts first** (`ops/checks/check_site.py`): tie-outs, label and term lint, unit breaks, accessibility scan, links, liability. They run free on every build in `verify.yml`. A Blocker fails the run and emails Daniel.
+1. **Scripts first** (`ops/checks/check_site.py`): tie-outs (every cut adds back; town splits; source tie), gut checks (ranges, outliers, swings vs the last build), label and term lint, unit breaks, accessibility scan, links, liability. They run free on every build in `verify.yml`. A Blocker fails the run and emails Daniel.
 2. **A fixed sample of edge-case pages** (`ops/checks/site_sample.json`): every page type, plus the hard cases: a multi-town river, a "likely" match, a kids-only pond, a water with no lake data, a pond with no boat launch, the biggest and smallest totals, a town with one water.
 3. **The agent** (`site-qa`): renders that sample on desktop and phone, reads it with the rubric and the first-time-angler test, and writes findings with screenshots and severity to `ops/runs/site-qa/`. It proposes fixes and never edits the site. It runs after any `site/**` change, and does a full sweep monthly.
 4. **Every confirmed finding becomes a test**, like the Fish column example, so it can't come back.
