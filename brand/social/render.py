@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-jobs=[("avatar-fish",1080,1080),("avatar-monogram",1080,1080),("fb-cover",1640,924),("kofi-cover",2400,800)]
+jobs=[("avatar-fish",1080,1080),("avatar-monogram",1080,1080),("fb-cover",1640,924),("kofi-cover",2400,800),("og",1200,630)]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
     for n,w,h in jobs:
