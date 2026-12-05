@@ -26,12 +26,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Two jobs, as GitHub's own Pages template does: build and upload first, deploy
+  # only once that job has finished and the upload is saved. With both in one job,
+  # deploy-pages often failed with "Fetching artifact metadata failed" (4 of 7 runs
+  # on Dec 5, 2026), leaving the live site stale.
+  build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,15 +58,33 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/placeholder
-      - id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Ping search engines about changed pages (IndexNow)
-        if: vars.SITE_LIVE == 'true'
-        run: python scraper/indexnow.py
-      # After publishing, so it never gets mixed up with the Pages upload.
       - name: Keep a downloadable copy of the build (private)
         uses: actions/upload-artifact@v4
         with:
           name: site-build
           path: site/build
           retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # One retry after a pause if GitHub's artifact service hiccups. If this fails
+      # too, the run fails and GitHub emails Daniel; the next scrape republishes.
+      - name: Wait before retrying
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        if: vars.SITE_LIVE == 'true'
+      - name: Ping search engines about changed pages (IndexNow)
+        if: vars.SITE_LIVE == 'true'
+        run: python3 scraper/indexnow.py
