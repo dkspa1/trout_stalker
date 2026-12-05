@@ -41,13 +41,13 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 - Don't mention or tease Pro anywhere on the site.
 - Recency is shown by shade only; colors are reserved for species. Sentence case; 5–8px corners.
 - The repo is public. No secrets, API keys or subscriber emails in files or logs.
-- Daniel prefers changes pushed straight to `main` (no pull requests) once they're tested. For any `site/` change, "tested" means `ops/checks/check_site.py`, `check_layout.py` and `compare_builds.py` pass, every difference compare_builds lists is explained, and `/qa-site` (a fresh agent, not the session that made the change) finds no Blocker or Major. Keep the `data-check` tags on numbers.
+- Daniel prefers changes pushed straight to `main` (no pull requests) once they're tested. For any `site/` change, "tested" means `ops/checks/check_site.py`, `check_layout.py` and `compare_builds.py` pass, and every difference compare_builds lists is explained. Keep the `data-check` tags on numbers.
 
 ## Agents
 How the agent setup works: `ops/README.md`.
 - `report-checker` (`.claude/agents/report-checker.md`) verifies the latest scrape run and writes `ops/runs/report-checker/<date>.md`. Start it with `/check-report`.
 - `data-steward` (`.claude/agents/data-steward.md`) proposes fixes for uncertain lake matches; Daniel approves; approved ones go in `scraper/overrides/water_matches.csv`. Start it with `/review-waters`.
-- `site-qa` (`.claude/agents/site-qa.md`) reviews the built site from screenshots and page text before a site change goes live. Start it with `/qa-site`.
+- `site-qa` (`.claude/agents/site-qa.md`) reviews the built site from screenshots and page text. **Paused (Dec 5, usage cost): run it only when Daniel asks** (`/qa-site`).
 
 ## Known quirks
 See `ops/known_issues.md` before reporting anything as a problem.
