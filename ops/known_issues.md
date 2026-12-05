@@ -12,5 +12,7 @@ Agents may add entries under **Proposed**. Only Daniel moves them to **Confirmed
 - **The report doesn't change every day.** The state updates it on its own schedule (often a few times a week in season, rarely in winter). "0 new stockings" on most runs is normal.
 - **Unmatched lakes.** About 2% of stocked lakes/ponds have no DEP match (mostly small club ponds). They're listed in `data/waters_review.csv`, waiting for Daniel's review (see TODO.md).
 
+- **Demo Pond and Long Lake (T17 R4) show an `overrides_nearby` WARN.** Daniel approved them on Dec 4 as `likely`, knowing the check can't measure them: the report cuts off the township name (Rockwood Strip T1 R vs T2 R1), or the township isn't in the boundary data. Their pages carry the best-guess note.
+
 ## Proposed
 (none yet)

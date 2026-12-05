@@ -40,6 +40,11 @@ Not agents: the scraper, alerts, status email and Pro forecasts (all code); cost
 7. **Anything public or sent needs Daniel's OK.**
 8. **Monthly, Daniel spends 15 minutes on the logs:** are agents finding real things, or noise?
 
+## How agents get better
+1. Every run's log ends with **Role file feedback**: what was unclear, missing or costly in its instructions.
+2. **Daniel's decisions are the score.** His Approve or Skip goes next to each proposal (`daniel_decision`), and the agent reads them before its next run. Approval rate is the number to watch.
+3. **Monthly:** read the month's logs, feedback, approval rates and token costs, and propose edits to role files and tools. The tests must still pass, and Daniel approves. Agents never rewrite their own instructions.
+
 ## Testing the checks
 `python ops/checks/test_checks.py` plants one problem at a time (in a copy of `data/`, or a small fixed sample) and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested.
 

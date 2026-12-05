@@ -16,6 +16,7 @@ on:
       - "site/build_seo.py"
       - "site/names.py"
       - "site/config.json"
+      - "scraper/overrides/**"
       - ".github/workflows/scrape.yml"
 
 permissions:

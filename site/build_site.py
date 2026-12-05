@@ -15,6 +15,7 @@ import hashlib
 import json
 import shutil
 import sys
+from urllib.parse import quote
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from math import cos, radians
@@ -412,6 +413,9 @@ def main() -> int:
                      "county_id": county_id(e["county"]), "w": shapes["w"]} if lat else None),
             "launches": launches_by_path.get(w["path"], []),
             "depth_map": f"https://lakesofmaine.org/lake-overview.html?m={e['midas']}" if e.get("midas") and w["kind"] == "lake" else "",
+            "best_guess": bool(e.get("best_guess")) and bool(lat),
+            "best_guess_link": CFG.get("feedback_url") or ("mailto:" + CFG.get("contact_email", "") + "?subject="
+                                + quote(f"Lake match: {w['name']} ({w['path']})")),
         }
         write(w["path"], "water.html", page=w["page"], nav="report", w=ctx)
 

@@ -54,4 +54,7 @@ Rows confirmed: <x> of <y> sampled (<z> were new stockings)
 
 ## Suggested fixes
 <changes to code or checks you'd propose, or "None">
+
+## Role file feedback
+<anything in these instructions that was unclear, missing, or made the job slower or costlier, or "None">
 ```

@@ -238,6 +238,7 @@ def main() -> int:
                 "name": e["name"], "kind": e["kind"], "county": e["county"], "towns": e["towns"], "midas": e["midas"],
                 "acres": e["acres"], "max_depth_ft": e["max_depth_ft"], "elevation_ft": e["elevation_ft"],
                 "lat": e["lat"], "lon": e["lon"], "report_names": sorted({r["water"] for r in e["rows"]}),
+                "best_guess": any(r["match"] == "override" and r["confidence"] == "medium" for r in e["rows"]),
                 "row_keys": sorted([r["water"], r["town"]] for r in e["rows"]),
             },
             "jsonld": {"@context": "https://schema.org", "@graph": [

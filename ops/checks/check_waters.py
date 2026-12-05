@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "scraper"))
 from match_waters import NEAR_KM, OVERRIDES, REF, Towns, distinctive, fnum, lake_radius_km, tokens  # noqa: E402
 
 FAR_KM = 5.0
-OV_FIELDS = ["water", "town", "decision", "midas", "reason", "approved_on"]
+OV_FIELDS = ["water", "town", "decision", "midas", "certainty", "reason", "approved_on"]
 PR_FIELDS = ["water", "town", "county", "decision", "midas", "dep_name", "agent_confidence", "evidence"]
 
 results: list[dict] = []
@@ -92,6 +92,8 @@ def check_overrides(data: Path, ov_path: Path, lakes: dict):
             bad.append(f"{tag}: MIDAS {r['midas']!r} isn't a current DEP lake")
         elif r["decision"] == "none" and r["midas"].strip():
             bad.append(f"{tag}: a 'none' decision shouldn't have a MIDAS id")
+        if r["decision"] == "match" and (r.get("certainty") or "").strip() not in ("confirmed", "likely"):
+            bad.append(f"{tag}: certainty must be confirmed or likely, not {r.get('certainty')!r}")
         if not r.get("reason", "").strip():
             bad.append(f"{tag}: no reason given")
         if keys[k] > 1:

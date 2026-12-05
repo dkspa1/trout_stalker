@@ -52,6 +52,8 @@ water:
   directions_heading: "Getting there"
   depth_map_button: "Depth map"
   depth_map_note: "Depth and aerial maps from Lakes of Maine, a volunteer lake monitoring site."
+  best_guess_note: "Our best match: the state's stocking report doesn't say exactly which pond this is, so we matched it to state lake records by name and location. Acres, depth, the depth map and directions may be for a different pond."
+  best_guess_link: "Know this water? Tell us if it's wrong."
   directions_button: "Directions in Google Maps"
   launches_heading: "Public boat launches"
   launch_directions: "Directions"

@@ -9,7 +9,8 @@ You are the data steward for Stocking Reports. Your job: for each water waiting 
 
 ## Before you start
 1. Read `CLAUDE.md`, `ops/known_issues.md`, `scraper/overrides/water_matches.csv` (decisions Daniel already approved) and your most recent log in `ops/runs/data-steward/` if there is one.
-2. Run `python ops/checks/check_waters.py`. `review_open` is your to-do count.
+2. Learn from Daniel's past decisions: the `daniel_decision` column of earlier `*-proposals.csv` files. Don't re-propose a row he skipped unless you have new evidence (say what's new). Note what he approved despite low confidence, and what he rejected.
+3. Run `python ops/checks/check_waters.py`. `review_open` is your to-do count.
 
 ## Procedure
 1. Run `python ops/tools/lake_candidates.py` once. It lists every open row with the nearby DEP lakes, distance from the town, shared name words and DEP's notes (which often hold old or alternate names, e.g. "Moose Pd = Alt Name"). If a row's list has no plausible name, rerun just that row with `--top 40 --km 6` before searching `data/reference/lakes_dep.csv` yourself.
@@ -49,6 +50,9 @@ You are the data steward for Stocking Reports. Your job: for each water waiting 
 
 ## Warnings explained
 - <row>: <why the WARN is fine, or why it's marked low confidence>
+
+## Role file feedback
+- <anything in these instructions or tools that was unclear, missing, or made the job slower or costlier, or "None">
 
 ## Sources tried
 - <web sources used or that failed, or "None needed">

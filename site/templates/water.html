@@ -35,6 +35,7 @@
 {% if w.depth_map %}<a class="btn btn-secondary" href="{{ w.depth_map }}" rel="noopener">{{ copy.water.depth_map_button }}</a>{% endif %}
 </p>
 {% if w.depth_map %}<p class="faint" style="font-size:13px;margin:10px 0 0">{{ copy.water.depth_map_note }}</p>{% endif %}
+{% if w.best_guess %}<p class="faint" style="font-size:13px;margin:10px 0 0">{{ copy.water.best_guess_note }} <a href="{{ w.best_guess_link }}">{{ copy.water.best_guess_link }}</a></p>{% endif %}
 {% if w.launches %}{{ m.launch_list(w.launches) }}{% endif %}
 </div>
 </div>

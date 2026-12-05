@@ -96,7 +96,7 @@ CASES = [
 
 # Lake-matching checks (check_waters.py). Each case writes one small file and
 # expects a given level from one check.
-OV_HEAD = "water,town,decision,midas,reason,approved_on\n"
+OV_HEAD = "water,town,decision,midas,certainty,reason,approved_on\n"
 PR_HEAD = "water,town,county,decision,midas,dep_name,agent_confidence,evidence\n"
 WATERS_CASES = [
     # (name, "overrides" or "proposals", file body, check id, expected level)
@@ -106,9 +106,10 @@ WATERS_CASES = [
     ("proposal for a lake far away",     "proposals", "COFFIN P,BRUNSWICK,Cumberland,match,1682,Long Lake,high,wrong lake\n", "proposals", "FAIL"),
     ("proposal with no evidence",        "proposals", "DEEP L #1,LITTLETON,Aroostook,match,1052,Deep Lake,high,\n", "proposals", "FAIL"),
     ("proposal sharing no name word",    "proposals", "WILDLIFE PARK P,GRAY,Cumberland,match,3706,Notched Pond,low,nearest pond\n", "proposals", "WARN"),
-    ("override with a made-up lake id",  "overrides", "COFFIN P,BRUNSWICK,match,999999,test,2026-12-04\n", "overrides_valid", "FAIL"),
-    ("override listed twice",            "overrides", "WILDLIFE PARK P,GRAY,none,,test,2026-12-04\nWILDLIFE PARK P,GRAY,none,,test,2026-12-04\n", "overrides_valid", "FAIL"),
-    ("override the matcher didn't apply", "overrides", "COFFIN P,BRUNSWICK,match,541,test,2026-12-04\n", "overrides_applied", "FAIL"),
+    ("override with a made-up lake id",  "overrides", "COFFIN P,BRUNSWICK,match,999999,confirmed,test,2026-12-04\n", "overrides_valid", "FAIL"),
+    ("override listed twice",            "overrides", "WILDLIFE PARK P,GRAY,none,,,test,2026-12-04\nWILDLIFE PARK P,GRAY,none,,,test,2026-12-04\n", "overrides_valid", "FAIL"),
+    ("override with no certainty",       "overrides", "COFFIN P,BRUNSWICK,match,541,,test,2026-12-04\n", "overrides_valid", "FAIL"),
+    ("override the matcher didn't apply", "overrides", "COFFIN P,BRUNSWICK,match,541,likely,test,2026-12-04\n", "overrides_applied", "FAIL"),
 ]
 
 

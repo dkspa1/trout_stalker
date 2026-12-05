@@ -13,7 +13,8 @@ Output:
 Approved fixes in scraper/overrides/water_matches.csv win over the automatic
 matching: decision "match" pins a water to a MIDAS lake, "none" records that
 the water isn't in DEP's lake data (club, school and park ponds), so it stops
-coming back for review after every weekly refresh.
+coming back for review after every weekly refresh. certainty "likely" marks a
+best guess: the lake page shows its data with a note saying it isn't confirmed.
 Rivers, brooks and streams have no MIDAS/acreage and are labeled as such.
 """
 
@@ -282,7 +283,9 @@ def main() -> int:
         ov = overrides.get((water, town))
         if ov and ov["decision"] == "match":
             if ov["midas"] in lake_by_midas:
-                best, how, conf = lake_by_midas[ov["midas"]], "override", "high"
+                # "likely" = Daniel's best-guess approval: still shown, but the page says so.
+                certain = (ov.get("certainty") or "confirmed").strip() != "likely"
+                best, how, conf = lake_by_midas[ov["midas"]], "override", ("high" if certain else "medium")
             else:
                 print(f"override for {water}, {town}: MIDAS {ov['midas']} isn't in DEP data; ignored")
                 ov = None
