@@ -42,7 +42,7 @@ state:
 
 water:
   alert_heading: "Get an email when {name} is stocked"
-  alert_note: "Free. We email as soon as the state posts a new stocking, which can be days or weeks after the fish go in. If several of your waters are in the same update, you'll get one email that covers them all."
+  alert_note: "Free. One email per state update, which can come days or weeks after the fish go in."
   alerts_pending: "Email alerts are being set up. Check back soon."
   alerts_full: "Alerts are full right now"
   waitlist_text: "We're keeping free alerts small while we grow. Join the waitlist and we'll email you when a spot opens."
