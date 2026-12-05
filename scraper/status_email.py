@@ -26,6 +26,35 @@ DATA = ROOT / "data"
 CFG = json.loads((ROOT / "site" / "config.json").read_text())
 
 
+
+def still_open(item: str) -> bool:
+    """Is an agent's "Needs Daniel" item still waiting on Daniel?
+
+    Agent logs are never edited after a run, so without this the Monday email kept
+    repeating questions Daniel had already answered (Dec 5). An item is settled when:
+      - it asks him to decide a proposals file, and every row now has a daniel_decision; or
+      - it's about a lake match that's no longer waiting in data/waters_review.csv
+        and now has an approved override.
+    Anything we can't judge stays on the list: better repeated than dropped.
+    """
+    low = item.lower()
+    for path in re.findall(r"`([^`]+proposals\.csv)`", item):
+        f = ROOT / path
+        if f.exists():
+            rows = list(csv.DictReader(f.open(newline="")))
+            return any(not (r.get("daniel_decision") or "").strip() for r in rows)
+    def names(f):
+        if not f.exists():
+            return []
+        return [(r["water"].lower(), r["town"].lower()) for r in csv.DictReader(f.open(newline=""))]
+    review = names(ROOT / "data" / "waters_review.csv")
+    if any(w in low for w, _ in review):
+        return True
+    overrides = names(ROOT / "scraper" / "overrides" / "water_matches.csv")
+    if any(f"{w}, {t}" in low for w, t in overrides):
+        return False
+    return True
+
 def main() -> int:
     now = datetime.now(timezone.utc)
     since = (now - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -143,7 +172,8 @@ def main() -> int:
         agent_lines.append(f"{folder.name} last ran {when}: {m.group(1).strip() if m else 'no headline'}")
         if when >= since[:10]:
             for item in re.findall(r"^- \*\*Needs Daniel:\*\*\s*(.+)$", text, flags=re.M):
-                todo.append((f"From {folder.name}: {item.strip()}", f"Details in ops/runs/{folder.name}/{logs[-1].name}."))
+                if still_open(item):
+                    todo.append((f"From {folder.name}: {item.strip()}", f"Details in ops/runs/{folder.name}/{logs[-1].name}."))
 
     verdict = "All good" if not todo else (f"{len(todo)} thing needs you" if len(todo) == 1 else f"{len(todo)} things need you")
 
