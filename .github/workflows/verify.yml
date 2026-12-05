@@ -1,6 +1,7 @@
 name: Verify stocking data
 
-# Runs the free checks (no AI, no cost) right after every scrape.
+# Runs the free checks (no AI, no cost) right after every scrape, and the site
+# tie-out checks (ops/checks/check_site.py) right after every publish.
 # It's a separate workflow on purpose: if a check fails, this run fails and
 # GitHub emails you, but the scrape itself still counts as a success, so the
 # website keeps publishing. When you get the email, ask Claude in the project:
@@ -8,7 +9,7 @@ name: Verify stocking data
 
 on:
   workflow_run:
-    workflows: ["Check Maine stocking report"]
+    workflows: ["Check Maine stocking report", "Publish website"]
     types: [completed]
   workflow_dispatch: {}
 
@@ -17,6 +18,7 @@ permissions:
 
 jobs:
   verify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.name == 'Check Maine stocking report'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -41,3 +43,23 @@ jobs:
       - name: Check approved lake-match overrides
         if: always()
         run: python ops/checks/check_waters.py
+
+  # Do the numbers on the published pages foot? Rebuilds the site from main
+  # (about 5 seconds) and checks every page against the raw data.
+  site:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.name == 'Publish website' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build the site
+        run: python site/build_site.py
+      - name: Numbers on every page foot to the data
+        run: python ops/checks/check_site.py

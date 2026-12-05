@@ -427,11 +427,14 @@ def main() -> int:
         ent = p["entity"]
         members = [w_by_path[m] for m in ent["members"] if m in w_by_path and w_by_path[m]["events"]]
         only = ent.get("species")
-        # A town page counts only stockings made in that town. A river through
-        # several towns would otherwise show its whole total on every town's page.
+        # A town page counts only stockings made in that town, and a county page only
+        # those made in that county. A river through several towns, or a lake on a
+        # county line, would otherwise show its whole total on every page it's on.
         here = ent["town"] if p["type"] == "town" else None
+        in_county = ent["county"] if p["type"] == "county" else None
         def keep(ev):
-            return (not only or ev["species"] == only) and (not here or town_name(ev["town"]) == here)
+            return ((not only or ev["species"] == only) and (not here or town_name(ev["town"]) == here)
+                    and (not in_county or ev["county"] == in_county))
         rows, all_ev, latest = [], [], []
         for w in members:
             evs = [ev for ev in w["events"] if keep(ev)]
@@ -441,19 +444,23 @@ def main() -> int:
             if not evs:
                 continue
             fish = sum(ev["n"] for ev in wev)
-            sp_pool = (wev or evs) if here else (w["win"] or w["events"])
+            part = here or in_county  # this page shows only part of the water's stockings
+            sp_pool = (wev or evs) if part else (w["win"] or w["events"])
             sp_set = [c for c in sp_codes if any(ev["species"] == c for ev in sp_pool)]
             acres = w["e"]["acres"]
-            elsewhere = here and any(not keep(ev) for ev in w["events"] if not only or ev["species"] == only)
-            rows.append({"path": w["path"], "name": w["name"], "town": here or w["town"], "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
+            elsewhere = part and any(not keep(ev) for ev in w["events"] if not only or ev["species"] == only)
+            # On a county page, a county-line lake shows its town in this county (Rockwood, not Greenville).
+            town = here or (town_name(evs[0]["town"]) if in_county and w["county"] != in_county else w["town"])
+            rows.append({"path": w["path"], "name": w["name"], "town": town, "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
                          "last": d_long(evs[0]["date"]), "last_what": what(evs[0]),
                          "sub": f"{w['county']} County" + (f" · {float(acres):,.0f}\u00a0acres" if acres and float(acres) >= 1 else ""),
-                         "sortkeys": [w["name"].lower(), w["town"].lower(), 0, fish, len(wev), evs[0]["date"]],
+                         "sortkeys": [w["name"].lower(), town.lower(), 0, fish, len(wev), evs[0]["date"]],  # sort by the town shown
                          "log": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"],
                                   "size": ev["sz"], "qty": f"{ev['n']:,}"} for ev in (wev or evs[:1])],
                          "log_sum": (f"{len(wev)} stocking{'s' if len(wev) != 1 else ''} · {fish:,} fish · "
                                      f"{size_range([ev['sz'] for ev in wev])} in · last two seasons"
-                                     + (f" · in {here} only; open the water's page for every town" if elsewhere else "")) if wev else "Not stocked in the last two seasons"})
+                                     + ((f" · in {here} only; open the water's page for every town" if here else
+                                         f" · in {in_county} County only; open the water's page for the whole lake") if elsewhere else "")) if wev else "Not stocked in the last two seasons"})
         rows.sort(key=lambda r: r["sortkeys"][5], reverse=True)
         st = {"waters": f"{sum(1 for r in rows if r['n']):,}", "fish": f"{sum(ev['n'] for ev in all_ev):,}",
               "fish_label": f"{ent['label'].lower()} stocked" if only else "fish stocked",

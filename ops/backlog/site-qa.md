@@ -156,6 +156,8 @@ Layout items (#10 look, #11, #12, #13, #14, #15) are left for the planned redesi
 | 15 | Brook trout page is 64,000 px tall: every row and button rendered at once | Species pages | Minor |
 | 16 | **Doesn't tie to the source, unexplained:** the state report has 1,814 stockings, the site shows 1,812. The 2 missing (440 fish, Jan 29, 2026) belong to Fall/Winter 2025–26, outside the window. Correct, but a reader comparing with the state PDF can't tell why. | Report, home | Major |
 | 18 | **FIXED Dec 5. Lakes on a county line fell off a town page.** Thompson Lake (Poland, Androscoggin / Otisfield, Oxford) was filed under one county, so its 750 fish at Otisfield were missing from Otisfield's page. Found by footing town pages against the raw data after fix #1. Towns now foot exactly: town pages 694,049 + towns without a page 257,502 = 951,551. | Town pages | Blocker |
+| 19 | **FIXED Dec 5, found by `check_site.py`. County pages filed county-line lakes in one county.** Counties added to the state total, but 11,150 fish sat in the wrong county: Moosehead (1,500 at Rockwood, Somerset) wasn't on the Somerset page at all; also East Grand (Washington), Pemadumcook Chain (Piscataquis), Thompson (Oxford). The hand audit's "counties foot" missed it because the errors cancel out. Lesson: foot every cut against the raw data, not only the sum. Fixed the same way as towns. | County pages and their search descriptions | Blocker |
+| 20 | FIXED Dec 5, found by `check_site.py`. Kennebec row on Solon's page showed "Solon" but sorted as "anson" | Town pages | Minor |
 | 17 | Real outliers read as errors: 20,000 brook trout at 1 in (fry, Cold Stream, Enfield); 32 in lake trout (broodstock, Messalonskee, Maranacook); 1,333 fish per acre (0.3 ac ice pond). Worth a word on the page ("fry", "broodstock") | Lake pages, tables | Minor |
 
 ## Earlier examples (from Daniel)
@@ -164,6 +166,7 @@ Layout items (#10 look, #11, #12, #13, #14, #15) are left for the planned redesi
 ---
 
 ## Design (proposed)
+**Built Dec 5:** `check_site.py` (the tie-outs in section 1 that compare pages with the data, plus search descriptions and the source tie) and `compare_builds.py` (section 10: addresses, subscriber tags, totals, search text, new failures), with planted-problem tests. Not built yet: gut checks (1b), label/term lint, units, accessibility scan, links, liability.
 1. **Scripts first** (`ops/checks/check_site.py`): tie-outs (every cut adds back; town splits; source tie), gut checks (ranges, outliers, swings vs the last build), label and term lint, unit breaks, accessibility scan, links, liability. They run free on every build in `verify.yml`. A Blocker fails the run and emails Daniel.
 2. **A fixed sample of edge-case pages** (`ops/checks/site_sample.json`): every page type, plus the hard cases: a multi-town river, a "likely" match, a kids-only pond, a water with no lake data, a pond with no boat launch, the biggest and smallest totals, a town with one water.
 3. **The agent** (`site-qa`): renders that sample on desktop and phone, reads it with the rubric and the first-time-angler test, and writes findings with screenshots and severity to `ops/runs/site-qa/`. It proposes fixes and never edits the site. It runs after any `site/**` change, and does a full sweep monthly.

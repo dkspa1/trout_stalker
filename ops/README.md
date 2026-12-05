@@ -12,7 +12,7 @@
 | Memory and audit | `ops/runs/<agent>/`, `ops/known_issues.md` | One log per run. Known quirks, which only Daniel confirms. |
 
 ## How Daniel hears about things
-1. After every scrape, `.github/workflows/verify.yml` runs the checks (free, no AI). If one fails, that run fails and GitHub emails Daniel. The website keeps publishing either way.
+1. After every scrape, `.github/workflows/verify.yml` runs the data checks, and after every publish it runs the site tie-outs (`check_site.py`). Both are free, no AI. If one fails, that run fails and GitHub emails Daniel. The website keeps publishing either way.
 2. When that happens, Daniel asks Claude in the project: "check why the report failed". That starts `report-checker`.
 3. The Monday status email (`scraper/status_email.py`) runs the checks again and rolls up each agent's latest headline and any "Needs Daniel" items. There's no boss agent: Daniel is the CEO, and files and schedules do the coordinating.
 
@@ -21,7 +21,7 @@
 |---|---|---|---|
 | Data | **report-checker** | Verify runs; explain why a check failed | Built |
 | Data | **data-steward** | Propose fixes for uncertain lake matches (Daniel approves); later, flag stale reference data | Built |
-| Site | site-qa | Broken links, page counts, design rules, regs never reworded, no Pro mentions, labels that say what a number covers (examples in `ops/backlog/site-qa.md`) | Next |
+| Site | site-qa | Broken links, page counts, design rules, regs never reworded, no Pro mentions, labels that say what a number covers (examples in `ops/backlog/site-qa.md`). Its tie-out scripts are built: `check_site.py`, `compare_builds.py` | Next |
 | Growth | content-drafter | Weekly post drafts from new stockings, using the playbook | Winter (social loop) |
 | Growth | outreach | Target lists (bait shops, camps, guides, papers, clubs, FB groups), drafts, tracking; later sponsor pitches. Daniel sends. | Winter |
 | Growth | growth-analyst | Sign-ups by source across all channels, search, email health, ad cost per sign-up; owns the playbook | With content-drafter |
@@ -46,8 +46,12 @@ Not agents: the scraper, alerts, status email and Pro forecasts (all code); cost
 3. **Monthly:** read the month's logs, feedback, approval rates and token costs, and propose edits to role files and tools. The tests must still pass, and Daniel approves. Agents never rewrite their own instructions.
 4. **Watch item (Dec 5 decision): no lessons file for now.** Lessons become tool fixes, check fixes, role-file edits or tests instead. In the monthly review, look for an agent rediscovering the same thing in two separate runs. If that happens, add a "Lessons" section of 5 lines at most to that agent's role file, with Daniel's OK.
 
+## Site checks
+- `check_site.py`: every number on the built site foots to the raw data (state, report table, each water, county, town and species page, rows, search descriptions, the state's report). Templates tag the numbers with `data-check="..."`; a redesign must keep those tags, or the check fails.
+- `compare_builds.py`: before any site change goes live, builds main and the working copy from the same data and lists what moved: page addresses (and the alerts tied to them), totals, titles and search text, and any new check failures.
+
 ## Testing the checks
-`python ops/checks/test_checks.py` plants one problem at a time (in a copy of `data/`, or a small fixed sample) and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested.
+`python ops/checks/test_checks.py` plants one problem at a time (in a copy of `data/`, a small fixed sample, or a copy of the built site) and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested.
 
 ## Adding an agent
 Check script → planted-problem tests → role file → command → one manual run, then read the log → add it to the team chart and `CLAUDE.md` → only then schedule it.

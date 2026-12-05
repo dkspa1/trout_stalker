@@ -120,6 +120,18 @@ def main() -> int:
         if failed:
             todo.append((f"{len(failed)} data check{'s' if len(failed) != 1 else ''} failed: " + "; ".join(failed[:3]) + ".",
                          'Ask Claude in the project: "check why the report failed".'))
+    # Site tie-outs (needs site/build; status.yml builds it first)
+    if (ROOT / "site" / "build" / "index.html").exists():
+        p = subprocess.run([sys.executable, str(ROOT / "ops" / "checks" / "check_site.py"), "--json"],
+                           capture_output=True, text=True)
+        try:
+            site_failed = [c["message"] for c in json.loads(p.stdout)["checks"] if c["level"] == "FAIL"]
+        except (ValueError, KeyError):
+            site_failed = ["the site checks couldn't run"]
+        if site_failed:
+            todo.append((f"Numbers on the website don't add up ({len(site_failed)} check{'s' if len(site_failed) != 1 else ''}): "
+                         + "; ".join(site_failed[:3]) + ".",
+                         "Ask Claude in the project to run ops/checks/check_site.py and fix what it finds."))
     agent_lines = []
     for folder in sorted(p_ for p_ in (ROOT / "ops" / "runs").glob("*") if p_.is_dir()):
         logs = sorted(folder.glob("*.md"))

@@ -1,6 +1,9 @@
 """Test the checks: plant one known problem at a time and make sure it gets caught.
 
-Covers check_run.py, spot_check.py and check_waters.py.
+Covers check_run.py, spot_check.py, check_waters.py, check_site.py and
+compare_builds.py. The site cases plant real bugs we've had (Solon's river
+overcount, Thompson Lake falling off Otisfield, Moosehead's county offset)
+into a copy of site/build/, so run python site/build_site.py first.
 
 A check that always says PASS might mean the data is fine, or that the check is
 broken and seeing nothing. This script tells the two apart. For each case it
@@ -148,6 +151,149 @@ def level_of(result: dict, cid: str) -> str:
     return next((c["level"] for c in result.get("checks", []) if c["id"] == cid), "MISSING")
 
 
+# ---- Site checks: plant a problem in a copy of the built site
+import re  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+
+BUILD = ROOT / "site" / "build"
+
+
+def page(build: Path, path: str) -> Path:
+    return build / path.strip("/") / "index.html"
+
+
+def edit(build, path, pattern, repl, count=1, flags=re.S):
+    f = page(build, path)
+    s, n = re.subn(pattern, repl, f.read_text(), count=count, flags=flags)
+    assert n, f"planting failed: {pattern[:60]} on {path}"
+    f.write_text(s)
+
+
+def set_tile(build, path, hook, delta):
+    def bump(m):
+        v = int(m.group(2).replace(",", "")) + delta
+        return f"{m.group(1)}{v:,}"
+    edit(build, path, rf'(data-check="{hook}">)([\d,]+)', bump)
+
+
+def solon_overcount(b):
+    # Dec 5 bug: a town page showed the whole Kennebec total instead of Solon's share.
+    edit(b, "/maine/towns/solon/", r'(Kennebec River.*?data-check="row-fish">)1,575', r"\g<1>10,750")
+    set_tile(b, "/maine/towns/solon/", "fish", 10750 - 1575)
+
+
+def thompson_dropped(b):
+    # Dec 5 bug: a county-line lake fell off a town page (row and its 750 fish gone).
+    edit(b, "/maine/towns/otisfield/", r'<tr data-check="row"[^>]*>(?:(?!<tr data-check="row").)*?Thompson Lake.*?</tr>\s*<tr class="detail".*?</td></tr>', "")
+    set_tile(b, "/maine/towns/otisfield/", "fish", -750)
+
+
+def moosehead_offset(b):
+    # Found Dec 5 by these checks: counties added up, but 1,500 fish sat in the wrong one.
+    set_tile(b, "/maine/piscataquis-county/", "fish", 1500)
+    set_tile(b, "/maine/somerset-county/", "fish", -1500)
+
+
+def state_tile(b):
+    set_tile(b, "/maine/", "fish", 1000)
+
+
+def table_dup(b):
+    f = b / "maine" / "waters.json"
+    d = json.loads(f.read_text())
+    d["waters"].append(d["waters"][0])
+    f.write_text(json.dumps(d))
+
+
+def hook_lost(b):
+    # A redesign that drops the tag must fail loudly, not quietly stop checking.
+    edit(b, "/maine/moosehead-lake-greenville/", r' data-check="fish"', "")
+
+
+def sort_key(b):
+    # The row shows Solon but sorts as Anson (fixed Dec 5).
+    edit(b, "/maine/towns/solon/", r'data-sort=\'\["kennebec river", "solon"', 'data-sort=\'["kennebec river", "anson"')
+
+
+def summary_off(b):
+    edit(b, "/maine/moosehead-lake-greenville/", r'(data-check="summary">.*?with )([\d,]+)( fish)', r"\g<1>1\g<3>")
+
+
+def seo_off(b):
+    edit(b, "/maine/somerset-county/", r'(<meta name="description" content="[^"]*?)\d[\d,]* fish', r"\g<1>1 fish")
+
+
+SITE_CASES = [
+    # (name, breaker, check id, expected level)
+    ("solon river overcount", solon_overcount, "town_pages", "FAIL"),
+    ("thompson lake dropped", thompson_dropped, "town_pages", "FAIL"),
+    ("moosehead county offset", moosehead_offset, "county_pages", "FAIL"),
+    ("state tile wrong", state_tile, "state_totals", "FAIL"),
+    ("water listed twice in table", table_dup, "report_table", "FAIL"),
+    ("data-check tag removed", hook_lost, "hooks_present", "FAIL"),
+    ("row sorts by another town", sort_key, "listing_rows", "FAIL"),
+    ("summary sentence total wrong", summary_off, "water_pages", "FAIL"),
+    ("search description total wrong", seo_off, "seo_numbers", "FAIL"),
+]
+
+
+def worst(result: dict, cid: str) -> str:
+    lv = [c["level"] for c in result.get("checks", []) if c["id"] == cid]
+    return "FAIL" if "FAIL" in lv else ("WARN" if "WARN" in lv else (lv[0] if lv else "MISSING"))
+
+
+def run_site_case(tmp: Path, name, breaker):
+    b = tmp / re.sub(r"\W+", "-", name)
+    shutil.copytree(BUILD, b)
+    if breaker:
+        breaker(b)
+    p = subprocess.run([sys.executable, str(CHECKS / "check_site.py"), "--json", "--build", str(b)], capture_output=True, text=True)
+    return p.returncode, (json.loads(p.stdout) if p.stdout.strip().startswith("{") else {}), b
+
+
+def run_compare(before: Path, after: Path) -> dict:
+    p = subprocess.run([sys.executable, str(CHECKS / "compare_builds.py"), "--json", "--before", str(before), "--after", str(after)],
+                       capture_output=True, text=True)
+    return json.loads(p.stdout) if p.stdout.strip().startswith("{") else {}
+
+
+def site_tests(tmp: Path) -> tuple[int, int]:
+    if not (BUILD / "index.html").exists():
+        print("[BAD ] no site/build: run python site/build_site.py first")
+        return 1, 1
+    failures = 0
+    jobs = [("clean build", None, None, None)] + SITE_CASES
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        outs = list(ex.map(lambda j: run_site_case(tmp, j[0], j[1]), jobs))
+    for (name, _, cid, want), (code, res, _) in zip(jobs, outs):
+        if cid is None:
+            ok = code == 0
+            print(f"[{'ok  ' if ok else 'BAD '}] clean build passes check_site")
+        else:
+            got = worst(res, cid)
+            ok = got == want
+            print(f"[{'ok  ' if ok else 'MISS'}] {name}: {cid} -> {got} (expected {want})")
+        failures += not ok
+
+    clean = outs[0][2]
+    same = run_compare(clean, clean)
+    gone = tmp / "address-removed"
+    shutil.copytree(clean, gone)
+    shutil.rmtree(gone / "maine" / "moosehead-lake-greenville")
+    removed = run_compare(clean, gone)
+    for name, res, cid, want in [
+        ("same build twice", same, "addresses_kept", "PASS"),
+        ("same build twice", same, "totals_unchanged", "PASS"),
+        ("water page address removed", removed, "addresses_kept", "FAIL"),
+        ("water page address removed", removed, "subscribers_kept", "FAIL"),
+    ]:
+        got = worst(res, cid)
+        ok = got == want
+        failures += not ok
+        print(f"[{'ok  ' if ok else 'MISS'}] {name}: {cid} -> {got} (expected {want})")
+    return failures, len(jobs) + 4
+
+
 def main() -> int:
     fetched = json.loads((ROOT / "data" / "fetch_log.json").read_text())["checked_utc"]
     # Judge everything as if we're one hour after the last fetch, so the real data counts as fresh.
@@ -190,7 +336,10 @@ def main() -> int:
             failures += not ok
             print(f"[{'ok  ' if ok else 'MISS'}] {name}: {cid} -> {got} (expected {want})")
 
-    total = len(CASES) + 3 + len(WATERS_CASES)
+        site_failures, site_total = site_tests(Path(tmp))
+        failures += site_failures
+
+    total = len(CASES) + 3 + len(WATERS_CASES) + site_total
     print(f"\n{total - failures} of {total} tests passed")
     return 1 if failures else 0
 

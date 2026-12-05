@@ -248,13 +248,18 @@ def main() -> int:
         })
 
     # ---- County pages
+    # A lake on a county line (Moosehead: Greenville in Piscataquis, Rockwood in
+    # Somerset) is listed on every county it was stocked in, counting only the
+    # stockings made in that county. Same rule as town pages.
     by_county = defaultdict(list)
     for e in entities.values():
-        by_county[e["county"]].append(e)
+        for c in sorted({r["county"] for r in e["rows"]} | {e["county"]}):
+            by_county[c].append(e)
     for county, es in sorted(by_county.items()):
         p = f"/{ST['slug']}/{slug(county + ' county')}/"
-        wf = sum(e["win_fish"] for e in es)
-        nw = sum(1 for e in es if e["win_events"])
+        here = [ev for e in es for ev in e["win_events"] if ev["county"] == county]
+        wf = sum(int(ev["qty"]) for ev in here)
+        nw = sum(1 for e in es if any(ev["county"] == county for ev in e["win_events"]))
         pages.append({
             "type": "county", "path": p,
             "title": f"{county} County, {ST['name']} Fish Stocking {year}",
