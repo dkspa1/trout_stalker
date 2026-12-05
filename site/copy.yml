@@ -17,7 +17,7 @@ home:
   search_placeholder: "Water name or town, like Sebago or Rangeley"
 
 state:
-  intro: "Every lake, pond and stream Maine stocked in the last two seasons. Search by water or town, filter by species and county, and open any row to see each stocking."
+  intro: "Every lake, pond and stream Maine stocked since {since} ({seasons}). Search by water or town, filter by species and county, and open any row to see each stocking."
   new_heading: "New this week"
   recent_heading: "Most recent stockings"
   table_heading: "Every stocked water"
@@ -27,7 +27,7 @@ state:
   seasons_note: "Spring/Summer runs March to August. Fall/Winter runs September to February."
   col_species: "Species"
   col_fish: "Total fish"
-  period_all: "Last 2 seasons"
+  period_all: "Since {since_short}"
   table_note: "Species, total fish and stockings add up every stocking in the period shown above them. Last stocked is the most recent one. Open a row to see each stocking."
   counties_heading: "Browse by county"
   how_heading: "How it works"
@@ -66,14 +66,14 @@ water:
   launches_heading: "Public boat launches"
   launch_directions: "Directions"
   launches_note: "From the Maine Bureau of Parks and Lands list of public launches the state runs or helped fund. Town-only and private launches may be missing, and details can change."
-  not_recent: "Not stocked in the last two seasons."
+  not_recent: "Not stocked since {since}."
 
 map:
-  intro: "Every lake and pond stocked in the last two seasons. Darker pins were stocked more recently. Click a pin for details, or a county name to highlight it."
+  intro: "Every lake and pond stocked since {since}. Darker pins were stocked more recently. Click a pin for details, or a county name to highlight it."
   rivers_note: "Lakes and ponds only. Rivers and streams are in the list view."
   county_note: "County lines are approximate, drawn from town boundaries. Lake locations come from the Maine Department of Environmental Protection. Not for navigation."
 
 listing:
-  county_intro: "Every lake, pond and stream stocked in {county} County in the last two seasons."
+  county_intro: "Every lake, pond and stream stocked in {county} County since {since}."
   town_intro: "Stocked waters in and around {town}."
-  species_intro: "Every Maine water stocked with {species} in the last two seasons."
+  species_intro: "Every Maine water stocked with {species} since {since}."

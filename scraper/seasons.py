@@ -34,6 +34,24 @@ def previous(season: tuple[str, int]) -> tuple[str, int]:
     return ("fallwinter", y - 1) if kind == "spring" else ("spring", y)
 
 
+def start(season: tuple[str, int]) -> date:
+    """First day of a season: Mar 1 or Sep 1."""
+    kind, y = season
+    return date(y, 3, 1) if kind == "spring" else date(y, 9, 1)
+
+
+def since(win: list[tuple[str, int]], short: bool = False) -> str:
+    """When the rolling window starts: 'March 2026' (or 'Mar 2026'). Pages say
+    'since March 2026', never a bare 'last two seasons', so a reader knows the
+    period and isn't surprised when totals drop as the window moves on Mar 1 / Sep 1."""
+    return start(win[0]).strftime("%b %Y" if short else "%B %Y")
+
+
+def named(win: list[tuple[str, int]]) -> str:
+    """'Spring/Summer 2026 and Fall/Winter 2026–27'."""
+    return f"{label(win[0])} and {label(win[1])}"
+
+
 def window(today: date | None = None) -> list[tuple[str, int]]:
     """The last two seasons, oldest first."""
     cur = season_of(today or date.today())

@@ -36,6 +36,19 @@ from names import SPECIES, town_name  # noqa: E402
 CFG = json.loads((SITE / "config.json").read_text())
 ST = CFG["state"]
 COPY = yaml.safe_load((SITE / "copy.yml").read_text())
+SINCE = SINCE_SHORT = ""  # set in main() from the season window
+
+
+def fill_period(node, win):
+    """Fill {since}, {since_short} and {seasons} in copy.yml from the season window, so the dates roll on their own."""
+    if isinstance(node, dict):
+        return {k: fill_period(v, win) for k, v in node.items()}
+    if isinstance(node, list):
+        return [fill_period(v, win) for v in node]
+    if isinstance(node, str):
+        return (node.replace("{since_short}", seasons.since(win, short=True))
+                .replace("{since}", seasons.since(win)).replace("{seasons}", seasons.named(win)))
+    return node
 OUT = SITE / "build"
 
 # Species colors are reserved: nothing else on the site uses these hues.
@@ -170,7 +183,7 @@ def lake_summary(w: dict, e: dict) -> str:
         mix = ", ".join(f"{n:,} {sp_name(c).lower()}" for c, n in by.most_common())
         times = len(win_evs)
         times_txt = {1: "once", 2: "twice"}.get(times, f"{times} times")
-        parts.append(f"{w['name']} was stocked {times_txt} in the last two seasons with {w['win_fish']:,} fish: {mix}.")
+        parts.append(f"{w['name']} was stocked {times_txt} since {SINCE} with {w['win_fish']:,} fish: {mix}.")
     parts.append(f"The most recent stocking was {d_long(last['date'])}: {last['n']:,} {sp_name(last['species']).lower()} about {last['sz']} inches long.")
     if e.get("acres") and e.get("max_depth_ft"):
         parts.append(f"It covers about {float(e['acres']):,.0f} acres and is up to {float(e['max_depth_ft']):.0f} feet deep.")
@@ -256,7 +269,10 @@ def main() -> int:
     upd = date.fromisoformat(updated)
     events = list(csv.DictReader((ROOT / "data" / "stocking_events.csv").open()))
     win = seasons.window(upd)
-    win_label = f"Last two seasons: {seasons.label(win[0])} and {seasons.label(win[1])}"
+    COPY.update(fill_period(COPY, win))
+    global SINCE, SINCE_SHORT
+    SINCE, SINCE_SHORT = seasons.since(win), seasons.since(win, short=True)
+    win_label = f"Since {SINCE}: {seasons.named(win)}"
 
     ev_by_row = defaultdict(list)
     for ev in events:
@@ -321,7 +337,7 @@ def main() -> int:
     common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
-              "window_label": win_label, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False}
+              "window_label": win_label, "since": SINCE, "since_short": SINCE_SHORT, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -358,14 +374,14 @@ def main() -> int:
     w0, w1 = seasons.label(win[0]), seasons.label(win[1])
     faq = [
         (f"When does {ST['name']} stock trout?",
-         f"In two waves. Over the last two seasons ({w0} and {w1}), {pct(spring)} of fish went in between March and August, mostly in "
+         f"In two waves. Since {SINCE} ({w0} and {w1}), {pct(spring)} of fish went in between March and August, mostly in "
          f"{' and '.join(MONTH_NAMES[m - 1] for m, _ in spring_top)}, and {pct(tot - spring)} between September and February, "
          f"mostly in {MONTH_NAMES[fall_top[0] - 1]}. Almost nothing is stocked in the middle of winter."),
         ("How often is the stocking report updated?",
          f"The {ST['agency']} updates its stocking report about every business day during stocking season, usually a day after the fish go in. "
          "We check it twice a day and send alerts as soon as a new stocking appears."),
         (f"What fish does {ST['name']} stock?",
-         f"By number of fish over the last two seasons: {sp_txt}."),
+         f"By number of fish since {SINCE}: {sp_txt}."),
         ("How big are stocked trout?",
          f"Most are catchable size: {pct(mid)} of fish were 6 to 13 inches long, and about {pct(big)} were 14 inches or bigger. "
          "Each water's page lists the length of every stocking."),
@@ -525,9 +541,9 @@ def main() -> int:
                          "log": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"],
                                   "size": ev["sz"], "qty": f"{ev['n']:,}"} for ev in (wev or evs[:1])],
                          "log_sum": (f"{len(wev)} stocking{'s' if len(wev) != 1 else ''} · {fish:,} fish · "
-                                     f"{size_range([ev['sz'] for ev in wev])} in · last two seasons"
+                                     f"{size_range([ev['sz'] for ev in wev])} in · since {SINCE_SHORT}"
                                      + ((f" · in {here} only; open the water's page for every town" if here else
-                                         f" · in {in_county} County only; open the water's page for the whole lake") if elsewhere else "")) if wev else "Not stocked in the last two seasons"})
+                                         f" · in {in_county} County only; open the water's page for the whole lake") if elsewhere else "")) if wev else f"Not stocked since {SINCE}"})
         rows.sort(key=lambda r: r["sortkeys"][5], reverse=True)
         st = {"waters": f"{sum(1 for r in rows if r['n']):,}", "fish": f"{sum(ev['n'] for ev in all_ev):,}",
               "fish_label": f"{ent['label'].lower()} stocked" if only else "fish stocked",
@@ -568,7 +584,7 @@ def main() -> int:
     pins.sort(key=lambda p: -p[5])  # draw older first so recent pins sit on top
     (OUT / state_slug / "map").mkdir(parents=True, exist_ok=True)
     (OUT / state_slug / "map.json").write_text(json.dumps(
-        {"species": table["species"], "cats": cats, "pins": pins, "counties": labels}, separators=(",", ":")))
+        {"species": table["species"], "cats": cats, "pins": pins, "counties": labels, "since": SINCE}, separators=(",", ":")))
     write(f"/{state_slug}/map/", "map.html", page=by_path[f"/{state_slug}/map/"], nav="map", map=shapes)
 
     # ---- Privacy policy and terms of use (text lives in site/legal.py)

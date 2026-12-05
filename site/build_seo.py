@@ -85,6 +85,7 @@ def main() -> int:
     year = date.today().year
     win = seasons.window()
     win_label = f"{seasons.label(win[0])} + {seasons.label(win[1])}"
+    since = seasons.since(win)
 
     # ---- Group report rows into real-world waters (one page each).
     w_by_key = {(w["water"], w["town"]): w for w in waters}
@@ -159,7 +160,7 @@ def main() -> int:
     pages.append({
         "type": "state", "path": state_path,
         "title": f"{ST['name']} Fish Stocking Report {year} · Updated {fmt_date(updated, False)}",
-        "description": fit(f"Every water {ST['name']} stocked in the last two seasons: {n_waters} waters, {total_fish:,} fish. Search by lake, town, county or species. Updated {fmt_date(updated)}.", 160),
+        "description": fit(f"Every water {ST['name']} stocked since {since}: {n_waters} waters, {total_fish:,} fish. Search by lake, town, county or species. Updated {fmt_date(updated)}.", 160),
         "h1": f"{ST['name']} fish stocking report",
         "lastmod": updated,
         "jsonld": {"@context": "https://schema.org", "@graph": [
@@ -186,7 +187,7 @@ def main() -> int:
     pages.append({
         "type": "map", "path": map_path,
         "title": f"{ST['name']} Trout Stocking Map {year}",
-        "description": fit(f"Map of every lake and pond {ST['name']} stocked in the last two seasons, shaded by how recently. Click a pin for the latest stocking date, species and size.", 160),
+        "description": fit(f"Map of every lake and pond {ST['name']} stocked since {since}, shaded by how recently. Click a pin for the latest stocking date, species and size.", 160),
         "h1": f"{ST['name']} stocking map", "lastmod": updated,
         "jsonld": {"@context": "https://schema.org", "@graph": [
             crumbs([(CFG["brand"], "/"), (ST["name"], state_path), ("Map", map_path)])]},
@@ -206,11 +207,13 @@ def main() -> int:
         desc = (f"{e['name']} ({towns_txt}, {ST['name']}) was last stocked {fmt_date(last['date'])} with "
                 f"{int(last['qty']):,} {sp_name.lower()} ({size_txt(float(last['size_in']))} in).")
         if e["win_events"]:
-            desc += f" {e['win_fish']:,} fish in {len(e['win_events'])} stockings over the last two seasons."
+            n_st = len(e['win_events'])
+            n_txt = "1 stocking" if n_st == 1 else f"{n_st} stockings"
+            desc += f" {e['win_fish']:,} fish in {n_txt} since {since}."
         if len(desc) > 160:
-            desc = desc.replace(f"({towns_txt}, {ST['name']})", f"({main_town or e['county'] + ' County'}, {ST['abbr']})").replace(" over the last two seasons", " in the last two seasons")
+            desc = desc.replace(f"({towns_txt}, {ST['name']})", f"({main_town or e['county'] + ' County'}, {ST['abbr']})")
         if len(desc) > 160 and e["win_events"]:
-            desc = desc.replace(f" in {len(e['win_events'])} stockings in the last two seasons.", f" in {len(e['win_events'])} stockings recently.")
+            desc = desc.replace(f" in {n_txt} since {since}.", f" in {n_txt} since {seasons.since(win, short=True)}.")
         if len(desc) > 160:
             desc = desc.split(". ")[0] + "."
         body = {
@@ -263,7 +266,7 @@ def main() -> int:
         pages.append({
             "type": "county", "path": p,
             "title": f"{county} County, {ST['name']} Fish Stocking {year}",
-            "description": fit(f"Every stocked lake, pond and stream in {county} County, {ST['name']}: {nw} waters and {wf:,} fish in the last two seasons, with dates, species and sizes.", 160),
+            "description": fit(f"Every stocked lake, pond and stream in {county} County, {ST['name']}: {nw} waters and {wf:,} fish since {since}, with dates, species and sizes.", 160),
             "h1": f"{county} County", "lastmod": max(e["events"][0]["date"] for e in es),
             "entity": {"county": county, "members": sorted(e["path"] for e in es)},
             "jsonld": {"@context": "https://schema.org", "@graph": [
