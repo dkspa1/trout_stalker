@@ -462,7 +462,7 @@ def main() -> int:
             intro = COPY["listing"]["species_intro"].format(species=ent["label"].lower())
             crumbs.append((ent["label"], p["path"]))
         write(p["path"], "listing.html", page=p, nav="report", crumbs=crumbs, intro=intro, stats=st, rows=rows,
-              fish_head=f"{ent['label']}" if only else "Fish", towns=towns, county=ent.get("county", ""))
+              fish_head=f"Total {ent['label'].lower()}" if only else COPY["state"]["col_fish"], towns=towns, county=ent.get("county", ""))
 
     # ---- Map
     cur = win[1]

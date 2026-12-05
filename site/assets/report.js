@@ -43,7 +43,8 @@
     rows.forEach(function (m) { fish += m.fish; n += m.n; });
     var sp = S.species < 0 ? "" : " stocked with " + D.species[S.species][0].toLowerCase();
     $("summary").textContent = v.summary + ": " + num(rows.length) + " waters" + sp + ", " + num(n) + " stockings, " + num(fish) + " fish";
-    $("fish-head").textContent = S.species < 0 ? "Fish" : D.species[S.species][0];
+    // "Total fish" (or "Total brook trout"): the column adds up every stocking in the view, not just the last one.
+    $("fish-head").textContent = S.species < 0 ? $("fish-head").dataset.label : "Total " + D.species[S.species][0].toLowerCase();
     var html = "";
     rows.slice(0, S.limit).forEach(function (m) {
       var w = m.w, open = !!S.open[m.i], e0 = m.ev[0];

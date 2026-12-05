@@ -31,6 +31,7 @@
 <div>
 <h2 style="font-size:32px">{{ copy.state.table_heading }}</h2>
 <p class="muted" id="summary" style="margin:8px 0 0" aria-live="polite">{{ stats.waters }} waters, {{ stats.stockings }} stockings, {{ stats.fish }} fish</p>
+<p class="faint" style="margin:4px 0 0;font-size:14px;max-width:640px">{{ copy.state.table_note }}</p>
 <div class="seg" role="group" aria-label="View" style="margin-top:12px"><span aria-current="page">List</span><a href="/{{ state.slug }}/map/">Map</a></div>
 </div>
 <div class="seg" role="group" aria-label="Season" id="seasons"></div>
@@ -56,8 +57,8 @@
 <th style="width:48px"><span class="sr-only">Details</span></th>
 <th aria-sort="none" data-key="name"><button class="sort" type="button">Water</button></th>
 <th class="c-town" aria-sort="none" data-key="town"><button class="sort" type="button">Town</button></th>
-<th class="c-sp">Species stocked</th>
-<th class="r c-fish" aria-sort="none" data-key="fish"><button class="sort" type="button" id="fish-head">Fish</button></th>
+<th class="c-sp">{{ copy.state.col_species }}</th>
+<th class="r c-fish" aria-sort="none" data-key="fish"><button class="sort" type="button" id="fish-head" data-label="{{ copy.state.col_fish }}">{{ copy.state.col_fish }}</button></th>
 <th class="r c-n" aria-sort="none" data-key="n"><button class="sort" type="button">Stockings</button></th>
 <th aria-sort="descending" data-key="last"><button class="sort" type="button">Last stocked</button></th>
 <th class="c-alert">Alert</th>
