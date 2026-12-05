@@ -86,6 +86,9 @@ section { margin-top: 44px; }
 .table-box { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; margin-top: 18px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th { text-align: left; font-size: 14px; font-weight: 600; color: var(--faint); padding: 10px 16px; white-space: nowrap; }
+thead th { vertical-align: top; }
+.th-label { display: inline-flex; align-items: center; min-height: 32px; }
+.th-period { display: block; font-size: 12px; font-weight: 400; color: var(--faint); margin-top: -4px; }
 td { padding: 11px 16px; border-top: 1px solid var(--line-2); vertical-align: top; }
 td.r, th.r { text-align: right; }
 .sub { display: block; font-size: 14px; color: var(--faint); }

@@ -57,11 +57,11 @@
 <th style="width:48px"><span class="sr-only">Details</span></th>
 <th aria-sort="none" data-key="name"><button class="sort" type="button">Water</button></th>
 <th class="c-town" aria-sort="none" data-key="town"><button class="sort" type="button">Town</button></th>
-<th class="c-sp">{{ copy.state.col_species }}</th>
-<th class="r c-fish" aria-sort="none" data-key="fish"><button class="sort" type="button" id="fish-head" data-label="{{ copy.state.col_fish }}">{{ copy.state.col_fish }}</button></th>
-<th class="r c-n" aria-sort="none" data-key="n"><button class="sort" type="button">Stockings</button></th>
+<th class="c-sp"><span class="th-label">{{ copy.state.col_species }}</span><span class="th-period">{{ copy.state.period_all }}</span></th>
+<th class="r c-fish" aria-sort="none" data-key="fish"><button class="sort" type="button" id="fish-head" data-label="{{ copy.state.col_fish }}">{{ copy.state.col_fish }}</button><span class="th-period">{{ copy.state.period_all }}</span></th>
+<th class="r c-n" aria-sort="none" data-key="n"><button class="sort" type="button">Stockings</button><span class="th-period">{{ copy.state.period_all }}</span></th>
 <th aria-sort="descending" data-key="last"><button class="sort" type="button">Last stocked</button></th>
-<th class="c-alert">Alert</th>
+<th class="c-alert"><span class="th-label">Alert</span></th>
 </tr></thead>
 <tbody id="rows"><tr><td colspan="8" class="muted">Loading every stocked water…</td></tr></tbody>
 </table>

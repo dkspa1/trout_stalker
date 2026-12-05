@@ -322,7 +322,7 @@ def main() -> int:
           stats=stats, counties=counties, species_pages=species_pages)
 
     # ---- waters.json for the report table
-    views = [{"label": "Last 2 seasons", "summary": f"{seasons.label(win[0])} + {seasons.label(win[1])}", "seasons": [s_idx[win[0]], s_idx[win[1]]]}]
+    views = [{"label": COPY["state"]["period_all"], "summary": f"{seasons.label(win[0])} + {seasons.label(win[1])}", "seasons": [s_idx[win[0]], s_idx[win[1]]]}]
     for s in reversed(win):  # only the two seasons in the window; older ones are incomplete
         if any(ev["season"] == s for ev in events):
             views.append({"label": seasons.label(s), "summary": seasons.label(s), "seasons": [s_idx[s]]})
