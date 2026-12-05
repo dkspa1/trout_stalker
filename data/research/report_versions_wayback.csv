@@ -14,7 +14,7 @@ capture_ts,url,digest,run_date,pages,rows,min_stock_date,max_stock_date,error
 20141021022818,http://www.maine.gov:80/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,BCBXB5XASQ7EF4POMF5RUPQFGEWQ5EV3,2014-10-20,39,1599,2014-01-14,2014-10-17,
 20150221153411,http://www.maine.gov:80/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,NE2TM5MWTM54GR754A5DKMUEPV7AKO5Z,2015-02-21,5,6,2015-01-16,2015-02-19,
 20150327115902,http://www.maine.gov/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,TOZK4HPAPOMEX3ZC43GA7HPVNONC5454,,,,,,download failed
-20150405112438,http://www.maine.gov:80/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,WZMW2JJBMVJFMSTYARKV6BH3OYWABMNW,,,,,,download failed
+20150405112438,http://www.maine.gov:80/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,WZMW2JJBMVJFMSTYARKV6BH3OYWABMNW,2015-04-05,7,8,2015-01-16,2015-03-22,
 20150513191919,http://www.maine.gov:80/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,GBYRCBCSYPLA5K4Z3R4IL3WGHW2KG2SI,2015-05-13,19,425,2015-01-16,2015-05-12,
 20150905082417,http://www.maine.gov/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,HK62I72CXNFPGUMR76WBFG76EZPYMMQT,2015-09-04,30,960,2015-01-16,2015-06-25,
 20150909142050,https://www1.maine.gov/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,JJSXVSSWNT6SB6QEBRJAED6GYZCN7ANF,2015-09-09,30,960,2015-01-16,2015-06-25,
@@ -34,9 +34,9 @@ capture_ts,url,digest,run_date,pages,rows,min_stock_date,max_stock_date,error
 20170706183348,http://www.maine.gov/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,QYSHLFMXGD2L5AH4ZBOVYRS6UCHJKMSC,2017-07-06,28,944,2017-01-20,2017-06-26,
 20170721125139,http://www.maine.gov:80/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,5RVXAA6KB2XD2Q4XIUILRHEMGIBVOW4T,2017-07-21,28,945,2017-01-20,2017-06-26,
 20171011080518,http://www.maine.gov:80/ifw/fishing/reports/stocking/currentseason/current_stocking_report.pdf,H7PGVNJCEFVNQNWNNBEUH6ZJFFCQ7ROR,2017-09-15,28,949,2017-01-20,2017-09-13,
-20180413080716,http://www.maine.gov:80/ifw/docs/current_stocking_report.pdf,TVK3PF5BUETXEY6WSZL7SS2XUK2MLLY5,2018-04-12,5,11,2018-01-19,2018-04-10,
-20180417042233,http://www.maine.gov:80/ifw/docs/current_stocking_report.pdf,NNTBHAYQBJLFIDNLOHD5C5L7FOCTUC27,,,,,,download failed
-20180620001201,http://www.maine.gov:80/ifw/docs/current_stocking_report.pdf,RVQDUIASYFPGRLJM447EWGX3OZ2LTYMM,,,,,,download failed
+20180413080716,http://www.maine.gov:80/ifw/docs/current_stocking_report.pdf,TVK3PF5BUETXEY6WSZL7SS2XUK2MLLY5,,,,,,download failed
+20180417042233,http://www.maine.gov:80/ifw/docs/current_stocking_report.pdf,NNTBHAYQBJLFIDNLOHD5C5L7FOCTUC27,2018-04-16,8,15,2018-01-19,2018-04-12,
+20180620001201,http://www.maine.gov:80/ifw/docs/current_stocking_report.pdf,RVQDUIASYFPGRLJM447EWGX3OZ2LTYMM,2018-06-19,27,909,2018-01-19,2018-06-14,
 20190626000739,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,I3SADPCRJKWZM5AKZOFTKPFLXJLLUDDF,2019-06-21,29,907,2019-01-12,2019-06-20,
 20200724132204,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,5JCPGWBOD3D637JHV4IMQCQHFABS3M3Z,2020-07-14,25,880,2020-01-10,2020-07-08,
 20200922220046,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,J4SQ2IQ3K3OIJTHMY5VEZ2WVJYSVGT67,2020-09-21,26,889,2020-01-10,2020-09-18,
@@ -57,8 +57,8 @@ capture_ts,url,digest,run_date,pages,rows,min_stock_date,max_stock_date,error
 20241209082314,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,L4A36DRYLS5YR7DRQW2VZPTW6ENTPBNV,2024-12-03,45,1780,2024-01-02,2024-11-29,
 20250208060333,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,MN5D4FFAKPYHVDPCLB3ZBDJQPGQV3HUJ,2025-02-07,1,0,,,
 20250317041150,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,6YQKIAGVHIT74ZV5TT5W5AI5IP4S3NJJ,2025-03-11,1,1,2025-02-11,2025-02-11,
-20250430191705,https://www.maine.gov/IFW/docs/current_stocking_report.pdf,CICEAVUBXIEETJIFTRVMDH5IP2WH2RXQ,,,,,,download failed
-20250611035059,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,QJCUQ7Y7KE2A6642YPY6KP3FTIJFV5BO,,,,,,download failed
+20250430191705,https://www.maine.gov/IFW/docs/current_stocking_report.pdf,CICEAVUBXIEETJIFTRVMDH5IP2WH2RXQ,2025-04-29,14,225,2025-02-11,2025-04-28,
+20250611035059,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,QJCUQ7Y7KE2A6642YPY6KP3FTIJFV5BO,2025-06-10,27,898,2025-02-11,2025-06-08,
 20250617083544,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,WOFDENGX2T3HAB3H2W5WOVCRPXQP6KMU,2025-06-16,27,935,2025-02-11,2025-06-12,
 20250708074930,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,F7M4QXNLXBGCYXR4GNLL6WUPFHNYH3J4,2025-07-07,27,956,2025-02-11,2025-07-02,
 20250719194311,https://www11.maine.gov/ifw/docs/current_stocking_report.pdf,FXWZEA3KSUBSEA3KRD4M2XL3G5Y4WGS4,2025-07-15,27,957,2025-02-11,2025-07-03,
@@ -71,4 +71,4 @@ capture_ts,url,digest,run_date,pages,rows,min_stock_date,max_stock_date,error
 20260420191724,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,BULOPMJZW6P4GHIJN7USEKED5EPTQOVH,2026-04-17,10,69,2026-01-29,2026-04-16,
 20260518165043,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,GRWSUDBKFTDO4TXHOL2ISVWWOA5QCQA2,2026-05-16,19,610,2026-01-29,2026-06-08,
 20260808031015,https://www.maine.gov/ifw/docs/current_stocking_report.pdf,WEQYCADKX5ZXLCMQ5PGXO5XYS6DL3PIB,2026-08-05,27,893,2026-01-29,2026-07-02,
-20261108181315,https://www1.maine.gov/ifw/docs/current_stocking_report.pdf,46F4XOOJQPLPY26TEKK4XZRS4HVRGJCW,2026-11-06,39,1624,2026-01-29,2026-11-05,
+20261108181315,https://www1.maine.gov/ifw/docs/current_stocking_report.pdf,46F4XOOJQPLPY26TEKK4XZRS4HVRGJCW,,,,,,download failed
