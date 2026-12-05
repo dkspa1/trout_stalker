@@ -43,6 +43,7 @@
 <button class="btn btn-accent" type="submit">Alert me</button>
 <p class="note">{{ note }} By signing up you agree to our <a href="/privacy/">privacy policy</a>.</p>
 {% if slug %}<p class="note"><a href="/{{ state.slug }}/#table">+ Add more waters</a></p>{% endif %}
+<p class="note fine">{{ copy.water.alert_footnote }}</p>
 </form>
 {% else %}
 <p class="note" style="margin-top:10px">{{ copy.water.alerts_pending }}</p>

@@ -186,6 +186,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .alert-box input[type=email] { min-height: 46px; border: 1px solid var(--field); background: #FFFFFF; border-radius: 5px; padding: 0 12px; font-size: 16px; }
 .alert-box .note { font-size: 13px; color: var(--muted); margin: 0; }
 .alert-box .note a { color: var(--green); }
+.alert-box .note.fine { font-size: 12px; }
 .mint { background: var(--mint); border-radius: var(--radius-lg); padding: 24px; }
 .steps { display: flex; flex-wrap: wrap; gap: 16px; }
 .steps .card { flex: 1 1 240px; }
