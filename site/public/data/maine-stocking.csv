@@ -213,7 +213,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-11-04,Endless Lake,T3 R9 NWP,Penobscot,Splake,400,14,Fall/Winter 2026–27,ENDLESS L,https://stockingreports.com/maine/endless-lake-t3-r9-nwp/
 2026-11-04,Garland Pond,Dover-Foxcroft,Piscataquis,Splake,100,7,Fall/Winter 2026–27,GARLAND P,https://stockingreports.com/maine/garland-pond-dover-foxcroft/
 2026-11-04,Little Greenwood Pond,Elliottsville Twp,Piscataquis,Splake,150,7,Fall/Winter 2026–27,GREENWOOD P (LITTLE),https://stockingreports.com/maine/little-greenwood-pond-elliottsville-twp/
-2026-11-04,Shadow Pond,Moosehead Junction,Piscataquis,Splake,200,7,Fall/Winter 2026–27,SHADOW P,https://stockingreports.com/maine/shadow-pond-moosehead-junction/
+2026-11-04,Shadow Pond,Moosehead Junction Twp,Piscataquis,Splake,200,7,Fall/Winter 2026–27,SHADOW P,https://stockingreports.com/maine/shadow-pond-moosehead-junction/
 2026-11-04,Baker Pond,Solon,Somerset,Brown trout,75,14,Fall/Winter 2026–27,BAKER P,https://stockingreports.com/maine/baker-pond-solon/
 2026-11-04,Wentworth Pond,Solon,Somerset,Brown trout,150,14,Fall/Winter 2026–27,WENTWORTH P,https://stockingreports.com/maine/wentworth-pond-solon/
 2026-11-03,Black Pond,Saint John Plt,Aroostook,Brook trout,400,8,Fall/Winter 2026–27,BLACK P,https://stockingreports.com/maine/black-pond-saint-john-plt/
@@ -244,8 +244,8 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-11-02,Pennesseewassee Lake,Norway,Oxford,Landlocked salmon,200,11,Fall/Winter 2026–27,PENNESSEEWASSEE L,https://stockingreports.com/maine/pennesseewassee-lake-norway/
 2026-11-02,Hay Lake,T6 R8 WELS,Penobscot,Brook trout,100,13,Fall/Winter 2026–27,HAY L,https://stockingreports.com/maine/hay-lake-t6-r8-wels/
 2026-11-02,Jerry Pond,Millinocket,Penobscot,Brook trout,50,13,Fall/Winter 2026–27,JERRY P,https://stockingreports.com/maine/jerry-pond-millinocket/
-2026-11-02,Pemadumcook Chain Lake,T4 Indian Purchase T,Penobscot,Brook trout,80,13,Fall/Winter 2026–27,PEMADUMCOOK CHAIN L,https://stockingreports.com/maine/pemadumcook-chain-lake-t1-r9-wels/
-2026-11-02,Smith Pond,T3 Indian Purchase T,Penobscot,Brook trout,275,13,Fall/Winter 2026–27,SMITH P,https://stockingreports.com/maine/smith-pond-t3-indian-purchase-t/
+2026-11-02,Pemadumcook Chain Lake,T4 Indian Purchase Twp,Penobscot,Brook trout,80,13,Fall/Winter 2026–27,PEMADUMCOOK CHAIN L,https://stockingreports.com/maine/pemadumcook-chain-lake-t1-r9-wels/
+2026-11-02,Smith Pond,T3 Indian Purchase Twp,Penobscot,Brook trout,275,13,Fall/Winter 2026–27,SMITH P,https://stockingreports.com/maine/smith-pond-t3-indian-purchase-t/
 2026-11-02,Jo-Mary Pond,Tb R10 WELS,Piscataquis,Brook trout,300,8,Fall/Winter 2026–27,JO-MARY P,https://stockingreports.com/maine/jo-mary-pond-tb-r10-wels/
 2026-11-02,Mitchell Pond,T7 R9 WELS,Piscataquis,Brook trout,300,8,Fall/Winter 2026–27,MITCHELL P,https://stockingreports.com/maine/mitchell-pond-t7-r9-wels/
 2026-11-02,Mitchell Pond,T7 R9 WELS,Piscataquis,Brook trout,100,13,Fall/Winter 2026–27,MITCHELL P,https://stockingreports.com/maine/mitchell-pond-t7-r9-wels/
@@ -300,7 +300,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-10-28,Spencer Pond,Township D,Franklin,Brook trout,800,6,Fall/Winter 2026–27,SPENCER P,https://stockingreports.com/maine/spencer-pond-township-d/
 2026-10-28,Stetson Pond,Phillips,Franklin,Brook trout,800,7,Fall/Winter 2026–27,STETSON P,https://stockingreports.com/maine/stetson-pond-phillips/
 2026-10-28,Swift River Pond,Township E,Franklin,Brook trout,450,6,Fall/Winter 2026–27,SWIFT RIVER P,https://stockingreports.com/maine/swift-river-pond-township-e/
-2026-10-28,Tumbledown Pond,Township 6 North Of,Franklin,Brook trout,450,7,Fall/Winter 2026–27,TUMBLEDOWN P,https://stockingreports.com/maine/tumbledown-pond-township-6-north-of/
+2026-10-28,Tumbledown Pond,Township 6 North of Weld,Franklin,Brook trout,450,7,Fall/Winter 2026–27,TUMBLEDOWN P,https://stockingreports.com/maine/tumbledown-pond-township-6-north-of/
 2026-10-28,Flanders Pond,Sullivan,Hancock,Rainbow trout,1050,14,Fall/Winter 2026–27,FLANDERS P,https://stockingreports.com/maine/flanders-pond-sullivan/
 2026-10-28,Fox Pond,T10 SD,Hancock,Brook trout,800,8,Fall/Winter 2026–27,FOX P,https://stockingreports.com/maine/fox-pond-t10-sd/
 2026-10-28,Fox Pond,T10 SD,Hancock,Brown trout,125,12,Fall/Winter 2026–27,FOX P,https://stockingreports.com/maine/fox-pond-t10-sd/
@@ -516,7 +516,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-10-19,Ten-Forty Pond,T2 R12 WELS,Piscataquis,Brook trout,450,8,Fall/Winter 2026–27,TEN-FORTY P,https://stockingreports.com/maine/ten-forty-pond-t2-r12-wels/
 2026-10-19,Beaver Pond,Forsyth Twp,Somerset,Brook trout,150,7,Fall/Winter 2026–27,BEAVER P,https://stockingreports.com/maine/beaver-pond-forsyth-twp/
 2026-10-19,Clearwater Pond,Attean Twp,Somerset,Brook trout,350,7,Fall/Winter 2026–27,CLEARWATER P,https://stockingreports.com/maine/clearwater-pond-attean-twp/
-2026-10-19,Clearwater Pond,Prentiss Twp T4 R4 Nb,Somerset,Brook trout,75,7,Fall/Winter 2026–27,CLEARWATER P,https://stockingreports.com/maine/clearwater-pond-prentiss-twp-t4-r4-nb/
+2026-10-19,Clearwater Pond,Prentiss Twp T4 R4 NBKP,Somerset,Brook trout,75,7,Fall/Winter 2026–27,CLEARWATER P,https://stockingreports.com/maine/clearwater-pond-prentiss-twp-t4-r4-nb/
 2026-10-19,Daymond Pond,Moose River,Somerset,Brook trout,200,7,Fall/Winter 2026–27,DAYMOND P,https://stockingreports.com/maine/daymond-pond-moose-river/
 2026-10-19,Kennebec River,Skowhegan,Somerset,Brown trout,800,12,Fall/Winter 2026–27,KENNEBEC R,https://stockingreports.com/maine/kennebec-river-somerset-county/
 2026-10-19,Kennebec River,Fairfield,Somerset,Brown trout,2000,12,Fall/Winter 2026–27,KENNEBEC R,https://stockingreports.com/maine/kennebec-river-somerset-county/
@@ -526,7 +526,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-10-19,Moore Pond,Bradstreet Twp,Somerset,Brook trout,850,7,Fall/Winter 2026–27,MOORE P,https://stockingreports.com/maine/moore-pond-bradstreet-twp/
 2026-10-19,Upper Paradise Pond,Parlin Pond Twp,Somerset,Brook trout,75,7,Fall/Winter 2026–27,PARADISE P (UPPER),https://stockingreports.com/maine/upper-paradise-pond-parlin-pond-twp/
 2026-10-19,Rancourt Pond,Dennistown Plt,Somerset,Brook trout,450,7,Fall/Winter 2026–27,RANCOURT P,https://stockingreports.com/maine/rancourt-pond-dennistown-plt/
-2026-10-19,Roderique Pond,Rockwood Strip T2 R,Somerset,Brook trout,450,8,Fall/Winter 2026–27,RODERIQUE P,https://stockingreports.com/maine/roderique-pond-rockwood-strip-t2-r/
+2026-10-19,Roderique Pond,Rockwood Strip T2 R1 NBKP,Somerset,Brook trout,450,8,Fall/Winter 2026–27,RODERIQUE P,https://stockingreports.com/maine/roderique-pond-rockwood-strip-t2-r/
 2026-10-19,Sugar Berth Pond,Dennistown Plt,Somerset,Brook trout,900,8,Fall/Winter 2026–27,SUGAR BERTH P,https://stockingreports.com/maine/sugar-berth-pond-dennistown-plt/
 2026-10-19,Big Trickey Pond,Alder Brook Twp,Somerset,Brook trout,450,7,Fall/Winter 2026–27,TRICKEY P,https://stockingreports.com/maine/big-trickey-pond-alder-brook-twp/
 2026-10-19,Adams Pond,Newfield,York,Brook trout,250,14,Fall/Winter 2026–27,ADAMS P (ROCK HAVEN),https://stockingreports.com/maine/adams-pond-newfield/
@@ -581,7 +581,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-10-15,Edwards Family Kids Fishing Pond,Lincoln,Penobscot,Brook trout,125,13,Fall/Winter 2026–27,EDWARDS FAMILY KIDS FISHING P,https://stockingreports.com/maine/edwards-family-kids-fishing-pond-lincoln/
 2026-10-15,Millinocket Stream,T1 R8 WELS,Penobscot,Brook trout,300,13,Fall/Winter 2026–27,MILLINOCKET STREAM,https://stockingreports.com/maine/millinocket-stream-penobscot-county/
 2026-10-15,Doe Pond,Monson,Piscataquis,Brook trout,200,13,Fall/Winter 2026–27,DOE P,https://stockingreports.com/maine/doe-pond-monson/
-2026-10-15,Gravel Pit Pond,Moosehead Junction,Piscataquis,Brook trout,250,13,Fall/Winter 2026–27,GRAVEL PIT P,https://stockingreports.com/maine/gravel-pit-pond-moosehead-junction/
+2026-10-15,Gravel Pit Pond,Moosehead Junction Twp,Piscataquis,Brook trout,250,13,Fall/Winter 2026–27,GRAVEL PIT P,https://stockingreports.com/maine/gravel-pit-pond-moosehead-junction/
 2026-10-15,Little Pillsbury Pond,T8 R11 WELS,Piscataquis,Brook trout,1350,7,Fall/Winter 2026–27,PILLSBURY P (LITTLE),https://stockingreports.com/maine/little-pillsbury-pond-t8-r11-wels/
 2026-10-15,Piscataquis River,Guilford,Piscataquis,Brook trout,1000,13,Fall/Winter 2026–27,PISCATAQUIS R,https://stockingreports.com/maine/piscataquis-river-piscataquis-county/
 2026-10-15,Shirley Pond,Shirley,Piscataquis,Brook trout,300,13,Fall/Winter 2026–27,SHIRLEY P,https://stockingreports.com/maine/shirley-pond-shirley/
@@ -739,8 +739,8 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-10-08,Wentworth Pond,Solon,Somerset,Brook trout,400,13,Fall/Winter 2026–27,WENTWORTH P,https://stockingreports.com/maine/wentworth-pond-solon/
 2026-10-08,Wentworth Pond,Solon,Somerset,Splake,300,13,Fall/Winter 2026–27,WENTWORTH P,https://stockingreports.com/maine/wentworth-pond-solon/
 2026-10-08,Wesserunsett Lake,Madison,Somerset,Brown trout,2000,12,Fall/Winter 2026–27,WESSERUNSETT L,https://stockingreports.com/maine/wesserunsett-lake-madison/
-2026-10-08,Berrypatch Pond,T31 MD BPP - Day Bloc,Washington,Brook trout,25,14,Fall/Winter 2026–27,BERRYPATCH P,https://stockingreports.com/maine/berrypatch-pond-t31-md-bpp-day-bloc/
-2026-10-08,Berrypatch Pond,T31 MD BPP - Day Bloc,Washington,Brook trout,150,8,Fall/Winter 2026–27,BERRYPATCH P,https://stockingreports.com/maine/berrypatch-pond-t31-md-bpp-day-bloc/
+2026-10-08,Berrypatch Pond,T31 MD BPP - Day Block Twp,Washington,Brook trout,25,14,Fall/Winter 2026–27,BERRYPATCH P,https://stockingreports.com/maine/berrypatch-pond-t31-md-bpp-day-bloc/
+2026-10-08,Berrypatch Pond,T31 MD BPP - Day Block Twp,Washington,Brook trout,150,8,Fall/Winter 2026–27,BERRYPATCH P,https://stockingreports.com/maine/berrypatch-pond-t31-md-bpp-day-bloc/
 2026-10-08,Love Lake,T19 ED BPP,Washington,Landlocked salmon,200,11,Fall/Winter 2026–27,LOVE L,https://stockingreports.com/maine/love-lake-t19-ed-bpp/
 2026-10-08,Mopang Lake,Devereaux Twp,Washington,Landlocked salmon,300,11,Fall/Winter 2026–27,MOPANG L,https://stockingreports.com/maine/mopang-lake-devereaux-twp/
 2026-10-08,Peep Lake,T30 MD BPP,Washington,Brook trout,1300,8,Fall/Winter 2026–27,PEEP L,https://stockingreports.com/maine/peep-lake-t30-md-bpp/
@@ -792,8 +792,8 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-10-07,South Pond,Monson,Piscataquis,Brook trout,360,6,Fall/Winter 2026–27,SOUTH P,https://stockingreports.com/maine/south-pond-monson/
 2026-10-07,Nequassett Lake,Woolwich,Sagadahoc,Rainbow trout,200,13,Fall/Winter 2026–27,NEQUASSET L,https://stockingreports.com/maine/nequassett-lake-woolwich/
 2026-10-07,Little Indian Pond,Squaretown Twp,Somerset,Brook trout,1250,7,Fall/Winter 2026–27,INDIAN P (LITTLE),https://stockingreports.com/maine/little-indian-pond-squaretown-twp/
-2026-10-07,Otter Pond,Sandwich Academy G,Somerset,Brook trout,475,7,Fall/Winter 2026–27,OTTER P,https://stockingreports.com/maine/otter-pond-sandwich-academy-g/
-2026-10-07,Little Otter Pond,Sandwich Academy G,Somerset,Brook trout,200,7,Fall/Winter 2026–27,OTTER P (LITTLE),https://stockingreports.com/maine/little-otter-pond-sandwich-academy-g/
+2026-10-07,Otter Pond,Sandwich Academy Grant Twp,Somerset,Brook trout,475,7,Fall/Winter 2026–27,OTTER P,https://stockingreports.com/maine/otter-pond-sandwich-academy-g/
+2026-10-07,Little Otter Pond,Sandwich Academy Grant Twp,Somerset,Brook trout,200,7,Fall/Winter 2026–27,OTTER P (LITTLE),https://stockingreports.com/maine/little-otter-pond-sandwich-academy-g/
 2026-10-07,Sandy Pond,Embden,Somerset,Brown trout,200,12,Fall/Winter 2026–27,SANDY P,https://stockingreports.com/maine/sandy-pond-embden/
 2026-10-07,Smith Pond,Brighton Plt,Somerset,Brown trout,350,12,Fall/Winter 2026–27,SMITH (WEEKS) P,https://stockingreports.com/maine/smith-pond-brighton-plt/
 2026-10-07,Pennamaquan Lake,Charlotte,Washington,Brown trout,1200,12,Fall/Winter 2026–27,PENNAMAQUAN L,https://stockingreports.com/maine/pennamaquan-lake-charlotte/
@@ -812,7 +812,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-10-06,Echo Lake,Fayette,Kennebec,Brook trout,400,13,Fall/Winter 2026–27,ECHO L (CROTCHED P),https://stockingreports.com/maine/echo-lake-fayette/
 2026-10-06,Upper Narrows Pond,Winthrop,Kennebec,Brook trout,400,13,Fall/Winter 2026–27,NARROWS P (UPPER),https://stockingreports.com/maine/upper-narrows-pond-winthrop/
 2026-10-06,Parker Pond,Mount Vernon,Kennebec,Brook trout,500,13,Fall/Winter 2026–27,PARKER P,https://stockingreports.com/maine/parker-pond-mount-vernon/
-2026-10-06,Pemadumcook Chain Lake,T4 Indian Purchase T,Penobscot,Brook trout,800,13,Fall/Winter 2026–27,PEMADUMCOOK CHAIN L,https://stockingreports.com/maine/pemadumcook-chain-lake-t1-r9-wels/
+2026-10-06,Pemadumcook Chain Lake,T4 Indian Purchase Twp,Penobscot,Brook trout,800,13,Fall/Winter 2026–27,PEMADUMCOOK CHAIN L,https://stockingreports.com/maine/pemadumcook-chain-lake-t1-r9-wels/
 2026-10-06,Pemadumcook Chain Lake,T1 R9 WELS,Piscataquis,Brook trout,800,13,Fall/Winter 2026–27,PEMADUMCOOK CHAIN L,https://stockingreports.com/maine/pemadumcook-chain-lake-t1-r9-wels/
 2026-10-06,Great Moose Lake,Hartland,Somerset,Brown trout,800,12,Fall/Winter 2026–27,GREAT MOOSE L,https://stockingreports.com/maine/great-moose-lake-hartland/
 2026-10-06,Morrill Pond,Hartland,Somerset,Brown trout,200,12,Fall/Winter 2026–27,MORRILL P,https://stockingreports.com/maine/morrill-pond-hartland/
@@ -847,7 +847,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-10-01,Webb Lake,Weld,Franklin,Landlocked salmon,200,13,Fall/Winter 2026–27,WEBB L,https://stockingreports.com/maine/webb-lake-weld/
 2026-10-01,Upper Oxhead Pond,T40 MD,Hancock,Brook trout,450,7,Fall/Winter 2026–27,OXHEAD P (UPPER),https://stockingreports.com/maine/upper-oxhead-pond-t40-md/
 2026-10-01,Spring Lake,T3 ND,Hancock,Brook trout,750,7,Fall/Winter 2026–27,SPRING L,https://stockingreports.com/maine/spring-lake-t3-nd/
-2026-10-01,Demo Pond,Rockwood Strip T1 R,Somerset,Brook trout,3800,7,Fall/Winter 2026–27,DEMO P,https://stockingreports.com/maine/demo-pond-rockwood-strip-t1-r/
+2026-10-01,Demo Pond,Rockwood Strip T1 R1 NBKP,Somerset,Brook trout,3800,7,Fall/Winter 2026–27,DEMO P,https://stockingreports.com/maine/demo-pond-rockwood-strip-t1-r/
 2026-10-01,Big Dimmock Pond,Caratunk,Somerset,Brook trout,2600,6,Fall/Winter 2026–27,DIMMICK P (BIG),https://stockingreports.com/maine/big-dimmock-pond-caratunk/
 2026-10-01,Embden Pond,Embden,Somerset,Brook trout,750,13,Fall/Winter 2026–27,EMBDEN P,https://stockingreports.com/maine/embden-pond-embden/
 2026-10-01,Embden Pond,Embden,Somerset,Landlocked salmon,525,13,Fall/Winter 2026–27,EMBDEN P,https://stockingreports.com/maine/embden-pond-embden/
@@ -874,9 +874,9 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-09-29,Presumpscot River,Windham,Cumberland,Landlocked salmon,200,11,Fall/Winter 2026–27,PRESUMPSCOT R,https://stockingreports.com/maine/presumpscot-river-cumberland-county/
 2026-09-29,Hiills Pond,Perkins Twp,Franklin,Brook trout,2200,7,Fall/Winter 2026–27,HILLS P,https://stockingreports.com/maine/hiills-pond-perkins-twp/
 2026-09-29,Pickerel Pond,T32 MD,Hancock,Brook trout,700,13,Fall/Winter 2026–27,PICKEREL P,https://stockingreports.com/maine/pickerel-pond-t32-md/
-2026-09-29,Austin Pond,Bald Mountain Twp T2,Somerset,Brook trout,100,12,Fall/Winter 2026–27,AUSTIN P,https://stockingreports.com/maine/austin-pond-bald-mountain-twp-t2/
-2026-09-29,Austin Pond,Bald Mountain Twp T2,Somerset,Brook trout,400,12,Fall/Winter 2026–27,AUSTIN P,https://stockingreports.com/maine/austin-pond-bald-mountain-twp-t2/
-2026-09-29,Little Austin Pond,Bald Mountain Twp T2,Somerset,Brook trout,3800,6,Fall/Winter 2026–27,AUSTIN P (LITTLE),https://stockingreports.com/maine/little-austin-pond-bald-mountain-twp-t2/
+2026-09-29,Austin Pond,Bald Mountain Twp T2 R3,Somerset,Brook trout,100,12,Fall/Winter 2026–27,AUSTIN P,https://stockingreports.com/maine/austin-pond-bald-mountain-twp-t2/
+2026-09-29,Austin Pond,Bald Mountain Twp T2 R3,Somerset,Brook trout,400,12,Fall/Winter 2026–27,AUSTIN P,https://stockingreports.com/maine/austin-pond-bald-mountain-twp-t2/
+2026-09-29,Little Austin Pond,Bald Mountain Twp T2 R3,Somerset,Brook trout,3800,6,Fall/Winter 2026–27,AUSTIN P (LITTLE),https://stockingreports.com/maine/little-austin-pond-bald-mountain-twp-t2/
 2026-09-29,Lake George,Canaan,Somerset,Rainbow trout,250,13,Fall/Winter 2026–27,LAKE GEORGE,https://stockingreports.com/maine/lake-george-canaan/
 2026-09-28,Clearwater Lake,Industry,Franklin,Brook trout,1000,12,Fall/Winter 2026–27,CLEARWATER P,https://stockingreports.com/maine/clearwater-lake-industry/
 2026-09-28,Clearwater Lake,Industry,Franklin,Landlocked salmon,250,13,Fall/Winter 2026–27,CLEARWATER P,https://stockingreports.com/maine/clearwater-lake-industry/
@@ -884,7 +884,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-09-28,Toothaker Pond,Phillips,Franklin,Brook trout,200,12,Fall/Winter 2026–27,TOOTHAKER P,https://stockingreports.com/maine/toothaker-pond-phillips/
 2026-09-28,Toothaker Pond,Phillips,Franklin,Brook trout,200,6,Fall/Winter 2026–27,TOOTHAKER P,https://stockingreports.com/maine/toothaker-pond-phillips/
 2026-09-28,Pepperpot Pond,Adamstown Twp,Oxford,Brook trout,100,13,Fall/Winter 2026–27,PEPPERPOT P,https://stockingreports.com/maine/pepperpot-pond-adamstown-twp/
-2026-09-28,Richardson Lakes,Richardsontown Tw,Oxford,Landlocked salmon,600,13,Fall/Winter 2026–27,RICHARDSON LAKES,https://stockingreports.com/maine/richardson-lakes-richardsontown-tw/
+2026-09-28,Richardson Lakes,Richardsontown Twp,Oxford,Landlocked salmon,600,13,Fall/Winter 2026–27,RICHARDSON LAKES,https://stockingreports.com/maine/richardson-lakes-richardsontown-tw/
 2026-09-28,Sturtevant Pond,Magalloway Plt,Oxford,Landlocked salmon,200,13,Fall/Winter 2026–27,STURTEVANT P,https://stockingreports.com/maine/sturtevant-pond-magalloway-plt/
 2026-09-25,Upper Cold Stream Pond (west),Lincoln,Penobscot,Brook trout,400,13,Fall/Winter 2026–27,COLD STREAM P (UPPER),https://stockingreports.com/maine/upper-cold-stream-pond-west-lincoln/
 2026-09-24,Carry Lake,Littleton,Aroostook,Brook trout,1500,8,Fall/Winter 2026–27,CARRY L,https://stockingreports.com/maine/carry-lake-littleton/
@@ -893,8 +893,8 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-09-24,Timoney Lake,Oakfield,Aroostook,Brook trout,3000,8,Fall/Winter 2026–27,TIMONEY L,https://stockingreports.com/maine/timoney-lake-oakfield/
 2026-09-24,Loon Lake,Dallas Plt,Franklin,Brook trout,350,12,Fall/Winter 2026–27,LOON L,https://stockingreports.com/maine/loon-lake-dallas-plt/
 2026-09-24,MacDougall Pond,Caratunk,Somerset,Brook trout,100,12,Fall/Winter 2026–27,MACDOUGALL P,https://stockingreports.com/maine/macdougall-pond-caratunk/
-2026-09-24,West Outlet (Moosehead Lake),Taunton & Raynham A,Somerset,Brook trout,100,12,Fall/Winter 2026–27,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
-2026-09-24,West Outlet (Moosehead Lake),Taunton & Raynham A,Somerset,Brook trout,400,12,Fall/Winter 2026–27,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
+2026-09-24,West Outlet (Moosehead Lake),Taunton & Raynham Academy Grant,Somerset,Brook trout,100,12,Fall/Winter 2026–27,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
+2026-09-24,West Outlet (Moosehead Lake),Taunton & Raynham Academy Grant,Somerset,Brook trout,400,12,Fall/Winter 2026–27,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
 2026-09-24,Wood Pond,Attean Twp,Somerset,Brook trout,200,12,Fall/Winter 2026–27,WOOD P (BIG),https://stockingreports.com/maine/wood-pond-attean-twp/
 2026-09-23,Echo Lake,Presque Isle,Aroostook,Brook trout,6000,8,Fall/Winter 2026–27,ECHO L,https://stockingreports.com/maine/echo-lake-presque-isle/
 2026-09-23,Hanson Brook Lake,Mapleton,Aroostook,Brook trout,2500,8,Fall/Winter 2026–27,HANSON BROOK L,https://stockingreports.com/maine/hanson-brook-lake-mapleton/
@@ -962,7 +962,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-06-03,Carrabassett River,Kingfield,Franklin,Rainbow trout,200,11,Spring/Summer 2026,CARRABASSETT R,https://stockingreports.com/maine/carrabassett-river-franklin-county/
 2026-06-03,Little Androscoggin River,West Paris,Oxford,Brook trout,4000,3,Spring/Summer 2026,ANDROSCOGGIN R (LITTLE),https://stockingreports.com/maine/little-androscoggin-river-oxford-county/
 2026-06-03,Little Androscoggin River,Greenwood,Oxford,Brook trout,8000,3,Spring/Summer 2026,ANDROSCOGGIN R (LITTLE),https://stockingreports.com/maine/little-androscoggin-river-oxford-county/
-2026-06-03,Spencer Pond,East Middlesex Cana,Piscataquis,Brook trout,900,9,Spring/Summer 2026,SPENCER P (BIG),https://stockingreports.com/maine/spencer-pond-east-middlesex-cana/
+2026-06-03,Spencer Pond,East Middlesex Canal Grant Twp,Piscataquis,Brook trout,900,9,Spring/Summer 2026,SPENCER P (BIG),https://stockingreports.com/maine/spencer-pond-east-middlesex-cana/
 2026-06-03,Carrabassett River,New Portland,Somerset,Rainbow trout,200,11,Spring/Summer 2026,CARRABASSETT R,https://stockingreports.com/maine/carrabassett-river-somerset-county/
 2026-06-03,Mountain Dimmock Pond,Caratunk,Somerset,Brook trout,2400,3,Spring/Summer 2026,MOUNTAIN DIMMICK P,https://stockingreports.com/maine/mountain-dimmock-pond-caratunk/
 2026-06-02,Long Lake,T17 R4 WELS,Aroostook,Landlocked salmon,2800,7,Spring/Summer 2026,LONG L,https://stockingreports.com/maine/long-lake-t17-r4-wels/
@@ -990,18 +990,18 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-06-01,Chickawaukie Pond,Rockland,Knox,Brook trout,350,9,Spring/Summer 2026,CHICKAWAUKIE P,https://stockingreports.com/maine/chickawaukie-pond-rockland/
 2026-06-01,Conservation Camp Pond,Woodstock,Oxford,Brook trout,100,10,Spring/Summer 2026,CONSERVATION CAMP P,https://stockingreports.com/maine/conservation-camp-pond-woodstock/
 2026-06-01,Wild River,Gilead,Oxford,Brook trout,666,9,Spring/Summer 2026,WILD R,https://stockingreports.com/maine/wild-river-oxford-county/
-2026-06-01,Wild River,Batchelders Grant T,Oxford,Brook trout,333,9,Spring/Summer 2026,WILD R,https://stockingreports.com/maine/wild-river-oxford-county/
+2026-06-01,Wild River,Batchelders Grant Twp,Oxford,Brook trout,333,9,Spring/Summer 2026,WILD R,https://stockingreports.com/maine/wild-river-oxford-county/
 2026-06-01,Upper Cold Stream Pond (west),Lincoln,Penobscot,Brook trout,200,10,Spring/Summer 2026,COLD STREAM P (UPPER),https://stockingreports.com/maine/upper-cold-stream-pond-west-lincoln/
 2026-06-01,Seboeis Stream,Seboeis Plt,Penobscot,Brook trout,400,10,Spring/Summer 2026,SEBOEIS STREAM,https://stockingreports.com/maine/seboeis-stream-penobscot-county/
 2026-06-01,Big Bunker Pond,Shirley,Piscataquis,Brook trout,200,9,Spring/Summer 2026,BUNKER P (BIG),https://stockingreports.com/maine/big-bunker-pond-shirley/
 2026-06-01,Doe Pond,Monson,Piscataquis,Brook trout,550,10,Spring/Summer 2026,DOE P,https://stockingreports.com/maine/doe-pond-monson/
 2026-06-01,Drummond Pond,Abbot,Piscataquis,Brook trout,250,10,Spring/Summer 2026,DRUMMOND P,https://stockingreports.com/maine/drummond-pond-abbot/
 2026-06-01,Dunham Brook,Dover-Foxcroft,Piscataquis,Brook trout,200,10,Spring/Summer 2026,DUNHAM B,https://stockingreports.com/maine/dunham-brook-piscataquis-county/
-2026-06-01,Gravel Pit Pond,Moosehead Junction,Piscataquis,Brook trout,250,10,Spring/Summer 2026,GRAVEL PIT P,https://stockingreports.com/maine/gravel-pit-pond-moosehead-junction/
+2026-06-01,Gravel Pit Pond,Moosehead Junction Twp,Piscataquis,Brook trout,250,10,Spring/Summer 2026,GRAVEL PIT P,https://stockingreports.com/maine/gravel-pit-pond-moosehead-junction/
 2026-06-01,Lower Wilson Pond,Greenville,Piscataquis,Landlocked salmon,500,6,Spring/Summer 2026,WILSON P (LOWER),https://stockingreports.com/maine/lower-wilson-pond-greenville/
 2026-06-01,Chub Pond,Hobbstown Twp,Somerset,Brook trout,250,10,Spring/Summer 2026,CHUB P,https://stockingreports.com/maine/chub-pond-hobbstown-twp/
 2026-06-01,Spencer Lake,Hobbstown Twp,Somerset,Landlocked salmon,500,6,Spring/Summer 2026,SPENCER L,https://stockingreports.com/maine/spencer-lake-hobbstown-twp/
-2026-06-01,West Outlet (Moosehead Lake),Taunton & Raynham A,Somerset,Brook trout,600,10,Spring/Summer 2026,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
+2026-06-01,West Outlet (Moosehead Lake),Taunton & Raynham Academy Grant,Somerset,Brook trout,600,10,Spring/Summer 2026,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
 2026-06-01,Goose River,Swanville,Waldo,Brook trout,350,9,Spring/Summer 2026,GOOSE RIVER,https://stockingreports.com/maine/goose-river-waldo-county/
 2026-05-31,Megunticook River,Camden,Knox,Rainbow trout,150,11,Spring/Summer 2026,MEGUNTICOOK R,https://stockingreports.com/maine/megunticook-river-knox-county/
 2026-05-31,Horseshoe Pond,Lovell,Oxford,Brook trout,200,11,Spring/Summer 2026,HORSESHOE P,https://stockingreports.com/maine/horseshoe-pond-lovell/
@@ -1064,14 +1064,14 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-27,Spring Lake,T3 R4 BKP WKR,Somerset,Brook trout,1200,8,Spring/Summer 2026,SPRING L,https://stockingreports.com/maine/spring-lake-t3-r4-bkp-wkr/
 2026-05-27,Wood Pond,Attean Twp,Somerset,Splake,300,9,Spring/Summer 2026,WOOD P (BIG),https://stockingreports.com/maine/wood-pond-attean-twp/
 2026-05-27,Little Big Wood Pond,Dennistown Plt,Somerset,Splake,500,9,Spring/Summer 2026,WOOD P (LITTLE BIG),https://stockingreports.com/maine/little-big-wood-pond-dennistown-plt/
-2026-05-27,Grand Lake Stream,Grand Lake Stream P,Washington,Brook trout,108,9,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
-2026-05-27,Grand Lake Stream,Grand Lake Stream P,Washington,Landlocked salmon,50,12,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
-2026-05-27,Grand Lake Stream Canal,Grand Lake Stream P,Washington,Brook trout,107,9,Spring/Summer 2026,GRAND LAKE STREAM CANAL,https://stockingreports.com/maine/grand-lake-stream-canal-washington-county/
+2026-05-27,Grand Lake Stream,Grand Lake Stream Plt,Washington,Brook trout,108,9,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
+2026-05-27,Grand Lake Stream,Grand Lake Stream Plt,Washington,Landlocked salmon,50,12,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
+2026-05-27,Grand Lake Stream Canal,Grand Lake Stream Plt,Washington,Brook trout,107,9,Spring/Summer 2026,GRAND LAKE STREAM CANAL,https://stockingreports.com/maine/grand-lake-stream-canal-washington-county/
 2026-05-26,Glazier Lake,T18 R10 WELS,Aroostook,Lake trout,1037,7,Spring/Summer 2026,GLAZIER L,https://stockingreports.com/maine/glazier-lake-t18-r10-wels/
 2026-05-26,St Froid Lake,Winterville Plt,Aroostook,Lake trout,1037,7,Spring/Summer 2026,SAINT FROID L,https://stockingreports.com/maine/st-froid-lake-winterville-plt/
 2026-05-26,Dead River (North Branch),Alder Stream Twp,Franklin,Brook trout,750,10,Spring/Summer 2026,DEAD R (NORTH BRANCH),https://stockingreports.com/maine/dead-river-north-branch-franklin-county/
 2026-05-26,Flagstaff Lake,Eustis,Franklin,Landlocked salmon,1000,6,Spring/Summer 2026,FLAGSTAFF L,https://stockingreports.com/maine/flagstaff-lake-eustis/
-2026-05-26,Mud Pond,Township 6 North Of,Franklin,Brook trout,450,3,Spring/Summer 2026,MUD POND,https://stockingreports.com/maine/mud-pond-township-6-north-of/
+2026-05-26,Mud Pond,Township 6 North of Weld,Franklin,Brook trout,450,3,Spring/Summer 2026,MUD POND,https://stockingreports.com/maine/mud-pond-township-6-north-of/
 2026-05-26,Rangeley Guides Pond,Rangeley,Franklin,Brook trout,75,10,Spring/Summer 2026,RANGELEY GUIDES P,https://stockingreports.com/maine/rangeley-guides-pond-rangeley/
 2026-05-26,Saddleback Lake,Dallas Plt,Franklin,Brook trout,1000,10,Spring/Summer 2026,SADDLEBACK L,https://stockingreports.com/maine/saddleback-lake-dallas-plt/
 2026-05-26,Sandy River,New Sharon,Franklin,Brown trout,800,8,Spring/Summer 2026,SANDY R,https://stockingreports.com/maine/sandy-river-franklin-county/
@@ -1082,7 +1082,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-22,East Grand Lake,Weston,Aroostook,Landlocked salmon,2000,6,Spring/Summer 2026,GRAND L (EAST),https://stockingreports.com/maine/east-grand-lake-danforth/
 2026-05-22,Tyler Pond,Manchester,Kennebec,Brook trout,110,10,Spring/Summer 2026,TYLER P,https://stockingreports.com/maine/tyler-pond-manchester/
 2026-05-22,Kingsbury Pond,Kingsbury Plt,Piscataquis,Landlocked salmon,750,6,Spring/Summer 2026,KINGSBURY P,https://stockingreports.com/maine/kingsbury-pond-kingsbury-plt/
-2026-05-22,Power Trout Pond,Moosehead Junction,Piscataquis,Brook trout,500,10,Spring/Summer 2026,POWER TROUT P,https://stockingreports.com/maine/power-trout-pond-moosehead-junction/
+2026-05-22,Power Trout Pond,Moosehead Junction Twp,Piscataquis,Brook trout,500,10,Spring/Summer 2026,POWER TROUT P,https://stockingreports.com/maine/power-trout-pond-moosehead-junction/
 2026-05-22,Prong Pond,Beaver Cove,Piscataquis,Brook trout,2100,9,Spring/Summer 2026,PRONG P,https://stockingreports.com/maine/prong-pond-beaver-cove/
 2026-05-22,First Roach Pond,Frenchtown Twp,Piscataquis,Landlocked salmon,1800,6,Spring/Summer 2026,ROACH P (FIRST),https://stockingreports.com/maine/first-roach-pond-frenchtown-twp/
 2026-05-21,Island Pond,Harrison,Cumberland,Brook trout,300,11,Spring/Summer 2026,ISLAND P,https://stockingreports.com/maine/island-pond-harrison/
@@ -1128,13 +1128,13 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-20,First Davis Pond,Guilford,Piscataquis,Splake,250,9,Spring/Summer 2026,DAVIS P (FIRST),https://stockingreports.com/maine/first-davis-pond-guilford/
 2026-05-20,Doe Pond,Monson,Piscataquis,Brook trout,550,9,Spring/Summer 2026,DOE P,https://stockingreports.com/maine/doe-pond-monson/
 2026-05-20,Drummond Pond,Abbot,Piscataquis,Brook trout,250,10,Spring/Summer 2026,DRUMMOND P,https://stockingreports.com/maine/drummond-pond-abbot/
-2026-05-20,Gravel Pit Pond,Moosehead Junction,Piscataquis,Brook trout,250,10,Spring/Summer 2026,GRAVEL PIT P,https://stockingreports.com/maine/gravel-pit-pond-moosehead-junction/
+2026-05-20,Gravel Pit Pond,Moosehead Junction Twp,Piscataquis,Brook trout,250,10,Spring/Summer 2026,GRAVEL PIT P,https://stockingreports.com/maine/gravel-pit-pond-moosehead-junction/
 2026-05-20,Moosehead Lake,Lily Bay Twp,Piscataquis,Landlocked salmon,1500,6,Spring/Summer 2026,MOOSEHEAD L,https://stockingreports.com/maine/moosehead-lake-greenville/
 2026-05-20,Moosehead Lake,Greenville,Piscataquis,Landlocked salmon,2000,6,Spring/Summer 2026,MOOSEHEAD L,https://stockingreports.com/maine/moosehead-lake-greenville/
-2026-05-20,Shadow Pond,Moosehead Junction,Piscataquis,Brook trout,175,10,Spring/Summer 2026,SHADOW P,https://stockingreports.com/maine/shadow-pond-moosehead-junction/
+2026-05-20,Shadow Pond,Moosehead Junction Twp,Piscataquis,Brook trout,175,10,Spring/Summer 2026,SHADOW P,https://stockingreports.com/maine/shadow-pond-moosehead-junction/
 2026-05-20,Nequassett Lake,Woolwich,Sagadahoc,Rainbow trout,850,11,Spring/Summer 2026,NEQUASSET L,https://stockingreports.com/maine/nequassett-lake-woolwich/
-2026-05-20,Brassua Lake,Taunton & Raynham A,Somerset,Landlocked salmon,500,6,Spring/Summer 2026,BRASSUA L,https://stockingreports.com/maine/brassua-lake-taunton-and-raynham-a/
-2026-05-20,Moosehead Lake,Rockwood Strip T1 R,Somerset,Landlocked salmon,1500,6,Spring/Summer 2026,MOOSEHEAD L,https://stockingreports.com/maine/moosehead-lake-greenville/
+2026-05-20,Brassua Lake,Taunton & Raynham Academy Grant,Somerset,Landlocked salmon,500,6,Spring/Summer 2026,BRASSUA L,https://stockingreports.com/maine/brassua-lake-taunton-and-raynham-a/
+2026-05-20,Moosehead Lake,Rockwood Strip T1 R1 NBKP,Somerset,Landlocked salmon,1500,6,Spring/Summer 2026,MOOSEHEAD L,https://stockingreports.com/maine/moosehead-lake-greenville/
 2026-05-20,Pug Lake (West Grand Lake),T6 ND BPP,Washington,Landlocked salmon,9000,6,Spring/Summer 2026,GRAND L (WEST),https://stockingreports.com/maine/pug-lake-west-grand-lake-t6-nd-bpp/
 2026-05-20,Pocumcus Lake,T6 ND BPP,Washington,Landlocked salmon,500,6,Spring/Summer 2026,POCUMCUS L,https://stockingreports.com/maine/pocumcus-lake-t6-nd-bpp/
 2026-05-19,East Grand Lake,Orient,Aroostook,Landlocked salmon,2100,6,Spring/Summer 2026,GRAND L (EAST),https://stockingreports.com/maine/east-grand-lake-danforth/
@@ -1149,7 +1149,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-19,Ellis River (West Branch),Andover,Oxford,Brook trout,400,11,Spring/Summer 2026,ELLIS R (WEST BRANCH),https://stockingreports.com/maine/ellis-river-west-branch-oxford-county/
 2026-05-19,Whitney Brook,Canton,Oxford,Brook trout,100,11,Spring/Summer 2026,WHITNEY B,https://stockingreports.com/maine/whitney-brook-oxford-county/
 2026-05-19,Wild River,Gilead,Oxford,Brook trout,666,9,Spring/Summer 2026,WILD R,https://stockingreports.com/maine/wild-river-oxford-county/
-2026-05-19,Wild River,Batchelders Grant T,Oxford,Brook trout,333,9,Spring/Summer 2026,WILD R,https://stockingreports.com/maine/wild-river-oxford-county/
+2026-05-19,Wild River,Batchelders Grant Twp,Oxford,Brook trout,333,9,Spring/Summer 2026,WILD R,https://stockingreports.com/maine/wild-river-oxford-county/
 2026-05-19,Lake Wassookeag,Dexter,Penobscot,Landlocked salmon,500,7,Spring/Summer 2026,WASSOOKEAG L,https://stockingreports.com/maine/lake-wassookeag-dexter/
 2026-05-19,Piscataquis River,Monson,Piscataquis,Brook trout,400,11,Spring/Summer 2026,PISCATAQUIS R,https://stockingreports.com/maine/piscataquis-river-piscataquis-county/
 2026-05-19,Piscataquis River,Blanchard Twp,Piscataquis,Brook trout,400,11,Spring/Summer 2026,PISCATAQUIS R,https://stockingreports.com/maine/piscataquis-river-piscataquis-county/
@@ -1158,7 +1158,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-19,Piscataquis River,Guilford,Piscataquis,Brook trout,1500,11,Spring/Summer 2026,PISCATAQUIS R,https://stockingreports.com/maine/piscataquis-river-piscataquis-county/
 2026-05-19,Piscataquis River,Guilford,Piscataquis,Brook trout,750,10,Spring/Summer 2026,PISCATAQUIS R,https://stockingreports.com/maine/piscataquis-river-piscataquis-county/
 2026-05-19,Sawyer Pond,Greenville,Piscataquis,Brook trout,700,9,Spring/Summer 2026,SAWYER P,https://stockingreports.com/maine/sawyer-pond-greenville/
-2026-05-19,Austin Pond,Bald Mountain Twp T2,Somerset,Brook trout,1200,9,Spring/Summer 2026,AUSTIN P,https://stockingreports.com/maine/austin-pond-bald-mountain-twp-t2/
+2026-05-19,Austin Pond,Bald Mountain Twp T2 R3,Somerset,Brook trout,1200,9,Spring/Summer 2026,AUSTIN P,https://stockingreports.com/maine/austin-pond-bald-mountain-twp-t2/
 2026-05-19,Long Pond,Long Pond Twp,Somerset,Brook trout,3000,10,Spring/Summer 2026,LONG P,https://stockingreports.com/maine/long-pond-long-pond-twp/
 2026-05-19,St George Lake,Liberty,Waldo,Landlocked salmon,1000,7,Spring/Summer 2026,SAINT GEORGE L,https://stockingreports.com/maine/st-george-lake-liberty/
 2026-05-19,Saint George River,Searsmont,Waldo,Brook trout,300,9,Spring/Summer 2026,SAINT GEORGE R,https://stockingreports.com/maine/saint-george-river-waldo-county/
@@ -1209,7 +1209,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-15,Edwards Family Kids Fishing Pond,Lincoln,Penobscot,Brook trout,150,10,Spring/Summer 2026,EDWARDS FAMILY KIDS FISHING P,https://stockingreports.com/maine/edwards-family-kids-fishing-pond-lincoln/
 2026-05-15,Millinocket Stream,T1 R8 WELS,Penobscot,Brook trout,700,10,Spring/Summer 2026,MILLINOCKET STREAM,https://stockingreports.com/maine/millinocket-stream-penobscot-county/
 2026-05-15,Rocky Brook,Lincoln,Penobscot,Brook trout,150,10,Spring/Summer 2026,ROCKY B,https://stockingreports.com/maine/rocky-brook-penobscot-county/
-2026-05-15,Trout Pond,Soldiertown Twp T2,Penobscot,Brook trout,350,10,Spring/Summer 2026,TROUT P,https://stockingreports.com/maine/trout-pond-soldiertown-twp-t2/
+2026-05-15,Trout Pond,Soldiertown Twp T2 R7 WELS,Penobscot,Brook trout,350,10,Spring/Summer 2026,TROUT P,https://stockingreports.com/maine/trout-pond-soldiertown-twp-t2/
 2026-05-15,Sebec Lake,Dover-Foxcroft,Piscataquis,Lake trout,2000,7,Spring/Summer 2026,SEBEC L,https://stockingreports.com/maine/sebec-lake-dover-foxcroft/
 2026-05-15,Saint George River,Searsmont,Waldo,Brook trout,600,9,Spring/Summer 2026,SAINT GEORGE R,https://stockingreports.com/maine/saint-george-river-waldo-county/
 2026-05-15,East Grand Lake,Danforth,Washington,Brook trout,1070,9,Spring/Summer 2026,GRAND L (EAST),https://stockingreports.com/maine/east-grand-lake-danforth/
@@ -1261,10 +1261,10 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-13,Snow's Pond,Dover-Foxcroft,Piscataquis,Brook trout,250,10,Spring/Summer 2026,SNOWS P,https://stockingreports.com/maine/snows-pond-dover-foxcroft/
 2026-05-13,Hancock Pond,Embden,Somerset,Brook trout,250,9,Spring/Summer 2026,HANCOCK P,https://stockingreports.com/maine/hancock-pond-embden/
 2026-05-13,Harmony Fire Pond,Harmony,Somerset,Brook trout,100,9,Spring/Summer 2026,HARMONY FIRE P,https://stockingreports.com/maine/harmony-fire-pond-harmony/
-2026-05-13,Long Pond,Taunton & Raynham A,Somerset,Brook trout,1800,9,Spring/Summer 2026,LONG P,https://stockingreports.com/maine/long-pond-taunton-and-raynham-a/
-2026-05-13,West Outlet (Moosehead Lake),Taunton & Raynham A,Somerset,Brook trout,800,9,Spring/Summer 2026,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
-2026-05-13,West Outlet (Moosehead Lake),Taunton & Raynham A,Somerset,Landlocked salmon,500,6,Spring/Summer 2026,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
-2026-05-13,Big Lake,Grand Lake Stream P,Washington,Landlocked salmon,1500,6,Spring/Summer 2026,BIG L,https://stockingreports.com/maine/big-lake-grand-lake-stream-p/
+2026-05-13,Long Pond,Taunton & Raynham Academy Grant,Somerset,Brook trout,1800,9,Spring/Summer 2026,LONG P,https://stockingreports.com/maine/long-pond-taunton-and-raynham-a/
+2026-05-13,West Outlet (Moosehead Lake),Taunton & Raynham Academy Grant,Somerset,Brook trout,800,9,Spring/Summer 2026,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
+2026-05-13,West Outlet (Moosehead Lake),Taunton & Raynham Academy Grant,Somerset,Landlocked salmon,500,6,Spring/Summer 2026,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
+2026-05-13,Big Lake,Grand Lake Stream Plt,Washington,Landlocked salmon,1500,6,Spring/Summer 2026,BIG L,https://stockingreports.com/maine/big-lake-grand-lake-stream-p/
 2026-05-13,North Meyers Pond,Columbia,Washington,Brook trout,150,9,Spring/Summer 2026,MEYERS P (NORTH),https://stockingreports.com/maine/north-meyers-pond-columbia/
 2026-05-13,South Meyers Pond,Columbia,Washington,Brook trout,100,9,Spring/Summer 2026,MEYERS P (SOUTH),https://stockingreports.com/maine/south-meyers-pond-columbia/
 2026-05-13,Schoodic Lake,Cherryfield,Washington,Landlocked salmon,200,6,Spring/Summer 2026,SCHOODIC L,https://stockingreports.com/maine/schoodic-lake-cherryfield/
@@ -1306,9 +1306,9 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-12,First Roach Pond,Frenchtown Twp,Piscataquis,Brook trout,1815,10,Spring/Summer 2026,ROACH P (FIRST),https://stockingreports.com/maine/first-roach-pond-frenchtown-twp/
 2026-05-12,Pierce Pond,Pierce Pond Twp,Somerset,Landlocked salmon,600,6,Spring/Summer 2026,PIERCE P,https://stockingreports.com/maine/pierce-pond-pierce-pond-twp/
 2026-05-12,Wesserunsett Stream,Athens,Somerset,Brown trout,400,8,Spring/Summer 2026,WESSERUNSETT STREAM,https://stockingreports.com/maine/wesserunsett-stream-somerset-county/
-2026-05-12,Grand Lake Stream,Grand Lake Stream P,Washington,Brook trout,160,9,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
-2026-05-12,Grand Lake Stream,Grand Lake Stream P,Washington,Landlocked salmon,120,12,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
-2026-05-12,Grand Lake Stream Canal,Grand Lake Stream P,Washington,Brook trout,160,9,Spring/Summer 2026,GRAND LAKE STREAM CANAL,https://stockingreports.com/maine/grand-lake-stream-canal-washington-county/
+2026-05-12,Grand Lake Stream,Grand Lake Stream Plt,Washington,Brook trout,160,9,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
+2026-05-12,Grand Lake Stream,Grand Lake Stream Plt,Washington,Landlocked salmon,120,12,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
+2026-05-12,Grand Lake Stream Canal,Grand Lake Stream Plt,Washington,Brook trout,160,9,Spring/Summer 2026,GRAND LAKE STREAM CANAL,https://stockingreports.com/maine/grand-lake-stream-canal-washington-county/
 2026-05-12,Cooks Brook,Dayton,York,Brook trout,200,10,Spring/Summer 2026,COOKS B,https://stockingreports.com/maine/cooks-brook-york-county/
 2026-05-12,Swan Pond Brook,Dayton,York,Brook trout,400,10,Spring/Summer 2026,SWAN POND B,https://stockingreports.com/maine/swan-pond-brook-york-county/
 2026-05-12,Town Office Pond,Hollis,York,Brook trout,100,10,Spring/Summer 2026,TOWN OFFICE (MEMORIAL) P,https://stockingreports.com/maine/town-office-pond-hollis/
@@ -1421,7 +1421,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-06,Kennebec River,Anson,Somerset,Brown trout,1000,13,Spring/Summer 2026,KENNEBEC R,https://stockingreports.com/maine/kennebec-river-somerset-county/
 2026-05-06,Kennebec River,Embden,Somerset,Brown trout,325,13,Spring/Summer 2026,KENNEBEC R,https://stockingreports.com/maine/kennebec-river-somerset-county/
 2026-05-06,Kennebec River,Solon,Somerset,Brown trout,375,13,Spring/Summer 2026,KENNEBEC R,https://stockingreports.com/maine/kennebec-river-somerset-county/
-2026-05-06,Cathance Lake,No 14 Twp - Cathance,Washington,Landlocked salmon,800,6,Spring/Summer 2026,CATHANCE L,https://stockingreports.com/maine/cathance-lake-no-14-twp-cathance/
+2026-05-06,Cathance Lake,No 14 Twp - Cathance Twp,Washington,Landlocked salmon,800,6,Spring/Summer 2026,CATHANCE L,https://stockingreports.com/maine/cathance-lake-no-14-twp-cathance/
 2026-05-06,Gardner Lake,East Machias,Washington,Landlocked salmon,1500,6,Spring/Summer 2026,GARDNER L,https://stockingreports.com/maine/gardner-lake-east-machias/
 2026-05-06,Meddybemps Lake,Baileyville,Washington,Landlocked salmon,600,6,Spring/Summer 2026,MEDDYBEMPS L,https://stockingreports.com/maine/meddybemps-lake-baileyville/
 2026-05-06,Pleasant Lake,Alexander,Washington,Landlocked salmon,175,6,Spring/Summer 2026,PLEASANT L,https://stockingreports.com/maine/pleasant-lake-alexander/
@@ -1461,7 +1461,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-04,Little Androscoggin River,Oxford,Oxford,Brown trout,300,8,Spring/Summer 2026,ANDROSCOGGIN R (LITTLE),https://stockingreports.com/maine/little-androscoggin-river-oxford-county/
 2026-05-04,Little Androscoggin River,Paris,Oxford,Brown trout,300,8,Spring/Summer 2026,ANDROSCOGGIN R (LITTLE),https://stockingreports.com/maine/little-androscoggin-river-oxford-county/
 2026-05-04,Little Androscoggin River,West Paris,Oxford,Brown trout,750,8,Spring/Summer 2026,ANDROSCOGGIN R (LITTLE),https://stockingreports.com/maine/little-androscoggin-river-oxford-county/
-2026-05-04,Richardson Lakes,Richardsontown Tw,Oxford,Brook trout,2880,9,Spring/Summer 2026,RICHARDSON LAKES,https://stockingreports.com/maine/richardson-lakes-richardsontown-tw/
+2026-05-04,Richardson Lakes,Richardsontown Twp,Oxford,Brook trout,2880,9,Spring/Summer 2026,RICHARDSON LAKES,https://stockingreports.com/maine/richardson-lakes-richardsontown-tw/
 2026-05-04,West Richardson Pond,Adamstown Twp,Oxford,Brook trout,675,9,Spring/Summer 2026,RICHARDSON P (WEST),https://stockingreports.com/maine/west-richardson-pond-adamstown-twp/
 2026-05-04,Twitchell Brook,Greenwood,Oxford,Brown trout,600,8,Spring/Summer 2026,TWITCHELL B,https://stockingreports.com/maine/twitchell-brook-oxford-county/
 2026-05-04,Seboeis Stream,Seboeis Plt,Penobscot,Brook trout,450,10,Spring/Summer 2026,SEBOEIS STREAM,https://stockingreports.com/maine/seboeis-stream-penobscot-county/
@@ -1549,12 +1549,12 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-04-28,Black Stream,Sangerville,Piscataquis,Brook trout,250,10,Spring/Summer 2026,BLACK STREAM,https://stockingreports.com/maine/black-stream-piscataquis-county/
 2026-04-28,Drummond Pond,Abbot,Piscataquis,Brook trout,250,9,Spring/Summer 2026,DRUMMOND P,https://stockingreports.com/maine/drummond-pond-abbot/
 2026-04-28,Dunham Brook,Dover-Foxcroft,Piscataquis,Brook trout,200,10,Spring/Summer 2026,DUNHAM B,https://stockingreports.com/maine/dunham-brook-piscataquis-county/
-2026-04-28,Gravel Pit Pond,Moosehead Junction,Piscataquis,Brook trout,250,9,Spring/Summer 2026,GRAVEL PIT P,https://stockingreports.com/maine/gravel-pit-pond-moosehead-junction/
-2026-04-28,Shadow Pond,Moosehead Junction,Piscataquis,Brook trout,175,9,Spring/Summer 2026,SHADOW P,https://stockingreports.com/maine/shadow-pond-moosehead-junction/
+2026-04-28,Gravel Pit Pond,Moosehead Junction Twp,Piscataquis,Brook trout,250,9,Spring/Summer 2026,GRAVEL PIT P,https://stockingreports.com/maine/gravel-pit-pond-moosehead-junction/
+2026-04-28,Shadow Pond,Moosehead Junction Twp,Piscataquis,Brook trout,175,9,Spring/Summer 2026,SHADOW P,https://stockingreports.com/maine/shadow-pond-moosehead-junction/
 2026-04-28,Spectacle Ponds (east),Monson,Piscataquis,Brook trout,900,10,Spring/Summer 2026,SPECTACLE P,https://stockingreports.com/maine/spectacle-ponds-east-monson/
 2026-04-28,Spectacle Ponds (east),Monson,Piscataquis,Splake,150,10,Spring/Summer 2026,SPECTACLE P,https://stockingreports.com/maine/spectacle-ponds-east-monson/
 2026-04-28,Kennebec River,Sapling Twp,Somerset,Brook trout,1500,9,Spring/Summer 2026,KENNEBEC R,https://stockingreports.com/maine/kennebec-river-somerset-county/
-2026-04-28,West Outlet (Moosehead Lake),Taunton & Raynham A,Somerset,Brook trout,400,9,Spring/Summer 2026,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
+2026-04-28,West Outlet (Moosehead Lake),Taunton & Raynham Academy Grant,Somerset,Brook trout,400,9,Spring/Summer 2026,WEST OUTLET (MOOSEHEAD L),https://stockingreports.com/maine/west-outlet-moosehead-lake-somerset-county/
 2026-04-28,Sandy Stream,Unity,Waldo,Brook trout,500,9,Spring/Summer 2026,SANDY STREAM,https://stockingreports.com/maine/sandy-stream-waldo-county/
 2026-04-28,Cascade Falls Brook,Saco,York,Brook trout,200,10,Spring/Summer 2026,CASCADE FALLS B,https://stockingreports.com/maine/cascade-falls-brook-york-county/
 2026-04-28,Great Brook,Lebanon,York,Brook trout,100,10,Spring/Summer 2026,GREAT B,https://stockingreports.com/maine/great-brook-york-county/
@@ -1668,9 +1668,9 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-04-22,Spears Stream,Peru,Oxford,Brook trout,200,11,Spring/Summer 2026,SPEARS STREAM,https://stockingreports.com/maine/spears-stream-oxford-county/
 2026-04-22,Spears Stream,Peru,Oxford,Brown trout,600,9,Spring/Summer 2026,SPEARS STREAM,https://stockingreports.com/maine/spears-stream-oxford-county/
 2026-04-22,Carrabassett River,New Portland,Somerset,Brook trout,300,9,Spring/Summer 2026,CARRABASSETT R,https://stockingreports.com/maine/carrabassett-river-somerset-county/
-2026-04-22,Grand Lake Stream,Grand Lake Stream P,Washington,Brook trout,132,9,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
-2026-04-22,Grand Lake Stream,Grand Lake Stream P,Washington,Landlocked salmon,80,12,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
-2026-04-22,Grand Lake Stream Canal,Grand Lake Stream P,Washington,Brook trout,133,9,Spring/Summer 2026,GRAND LAKE STREAM CANAL,https://stockingreports.com/maine/grand-lake-stream-canal-washington-county/
+2026-04-22,Grand Lake Stream,Grand Lake Stream Plt,Washington,Brook trout,132,9,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
+2026-04-22,Grand Lake Stream,Grand Lake Stream Plt,Washington,Landlocked salmon,80,12,Spring/Summer 2026,GRAND LAKE STREAM,https://stockingreports.com/maine/grand-lake-stream-washington-county/
+2026-04-22,Grand Lake Stream Canal,Grand Lake Stream Plt,Washington,Brook trout,133,9,Spring/Summer 2026,GRAND LAKE STREAM CANAL,https://stockingreports.com/maine/grand-lake-stream-canal-washington-county/
 2026-04-21,Androscoggin River,Lisbon,Androscoggin,Brook trout,300,10,Spring/Summer 2026,ANDROSCOGGIN R,https://stockingreports.com/maine/androscoggin-river-androscoggin-county/
 2026-04-21,Bartlett Pond,Livermore,Androscoggin,Brook trout,400,9,Spring/Summer 2026,BARTLETT P,https://stockingreports.com/maine/bartlett-pond-livermore/
 2026-04-21,Basin Brook,Auburn,Androscoggin,Brook trout,300,10,Spring/Summer 2026,BASIN B,https://stockingreports.com/maine/basin-brook-androscoggin-county/
@@ -1753,7 +1753,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-04-16,Pendexter Brook,Parsonsfield,York,Brook trout,150,9,Spring/Summer 2026,PENDEXTER B,https://stockingreports.com/maine/pendexter-brook-york-county/
 2026-04-16,South River,Parsonsfield,York,Brook trout,150,9,Spring/Summer 2026,SOUTH R,https://stockingreports.com/maine/south-river-york-county/
 2026-04-15,Carrabassett River,Kingfield,Franklin,Brook trout,250,9,Spring/Summer 2026,CARRABASSETT R,https://stockingreports.com/maine/carrabassett-river-franklin-county/
-2026-04-15,Carrabassett River,Carrabasset Valley,Franklin,Brook trout,250,9,Spring/Summer 2026,CARRABASSETT R,https://stockingreports.com/maine/carrabassett-river-franklin-county/
+2026-04-15,Carrabassett River,Carrabassett Valley,Franklin,Brook trout,250,9,Spring/Summer 2026,CARRABASSETT R,https://stockingreports.com/maine/carrabassett-river-franklin-county/
 2026-04-15,Dead River (South Branch),Dallas Plt,Franklin,Brook trout,400,9,Spring/Summer 2026,DEAD R (SOUTH BRANCH),https://stockingreports.com/maine/dead-river-south-branch-franklin-county/
 2026-04-15,Dead River (South Branch),Coplin Plt,Franklin,Brook trout,200,9,Spring/Summer 2026,DEAD R (SOUTH BRANCH),https://stockingreports.com/maine/dead-river-south-branch-franklin-county/
 2026-04-15,Dead River (South Branch),Lang Twp,Franklin,Brook trout,200,9,Spring/Summer 2026,DEAD R (SOUTH BRANCH),https://stockingreports.com/maine/dead-river-south-branch-franklin-county/

@@ -24,6 +24,7 @@ Checks:
   species_pages   each species page matches the data; species add to the state
   listing_rows    each table row: its stockings add up, it sorts by what it shows
   tiles_match_pages  each county/town tile's "N waters" equals the page it links to
+  town_names      long town names are official or have a full name in site/town_names.csv
   seo_numbers     numbers in each page's search description match the page
   source_tie      our totals vs the state report; any gap must be explained
 
@@ -338,6 +339,18 @@ def main() -> int:
         foot("tiles_match_pages", "county and town tiles (and the county filter)", tiles)
     else:
         check("tiles_match_pages", "FAIL", 'no county or town tiles found (data-check="tile-waters" missing?)')
+
+    # ---- Town names cut off by the state's PDF ("SANDWICH ACADEMY G") need a full name in site/town_names.csv
+    towns_geo = ROOT / "data" / "reference" / "towns.geojson"
+    if towns_geo.exists():
+        import names as _names
+        official = {f["properties"]["TOWN"].upper() for f in json.loads(towns_geo.read_text())["features"] if f["properties"].get("TOWN")}
+        long_raw = {ev["town"].strip().upper() for ev in events if len(ev["town"].strip()) >= 17}
+        cut = sorted(t for t in long_raw if t not in official and t not in _names.FULL_TOWN)
+        check("town_names", "WARN" if cut else "PASS",
+              f"{len(cut)} long town names aren't on the Maine towns map and may be cut off; add the full name to site/town_names.csv"
+              if cut else "no cut-off town names (long names are official or have a full name in site/town_names.csv)",
+              **({"examples": cut[:SHOW]} if cut else {}))
 
     # ---- Search descriptions (what Google shows) say the same numbers as the page
     rows = []
