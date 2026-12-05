@@ -182,29 +182,29 @@ def compose(items: list[tuple[dict, list[dict]]], run_date: str) -> tuple[str, s
     def lines(evs: list[dict]) -> str:
         evs = sorted(evs, key=lambda e: e["date"], reverse=True)
         return "<br>".join(
-            f"{h(d_short(e['date']))} · {h(sp(e['species']))} · {h(size(e['size_in']))} in · {int(e['qty']):,} fish"
+            f"Stocked {h(d_short(e['date']))} · {h(sp(e['species']))} · {h(size(e['size_in']))} in · {int(e['qty']):,} fish"
             for e in evs)
 
     if n == 1:
         info, evs = items[0]
-        subject = f"{info['name']} was just stocked"
+        subject = f"New stocking reported at {info['name']}"
         url = f"{BASE}{info['path']}"
-        main = f"""<p><strong>{h(info['name'])}</strong> ({h(where(info))}) was just stocked.</p>
+        main = f"""<p>The state just reported a new stocking at <strong>{h(info['name'])}</strong> ({h(where(info))}).</p>
 <p>{lines(evs)}</p>
 <p><a href="{h(url)}" style="display:inline-block;background:#1F5C45;color:#FFFFFF !important;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:600"><span style="color:#FFFFFF !important">See {h(possessive(info['name']))} stocking history</span></a></p>"""
         these = "this water"
     else:
         if n == 2:
-            subject = f"2 of your waters were just stocked: {names[0]} and {names[1]}"
+            subject = f"New stockings reported at 2 of your waters: {names[0]} and {names[1]}"
         else:
-            subject = f"{n} of your waters were just stocked: {names[0]}, {names[1]} and {n - 2} more"
+            subject = f"New stockings reported at {n} of your waters: {names[0]}, {names[1]} and {n - 2} more"
         count = NUM[n] if n < len(NUM) else str(n)
         sections = "\n".join(
             f"""<p style="margin:18px 0 0"><strong>{h(i['name'])}</strong> ({h(where(i))})<br>
 {lines(evs)}<br>
 <a href="{h(BASE + i['path'])}" style="{link}">See {h(possessive(i['name']))} stocking history</a></p>"""
             for i, evs in items)
-        main = f"<p>{count} of the waters you follow were just stocked.</p>\n{sections}"
+        main = f"<p>The state just reported new stockings at {count.lower()} of the waters you follow.</p>\n{sections}"
         these = "these waters"
 
     support = ""
@@ -214,7 +214,7 @@ def compose(items: list[tuple[dict, list[dict]]], run_date: str) -> tuple[str, s
     body = f"""<!-- buttondown-editor-mode: fancy -->
 {main}
 <p style="margin-top:18px">Check the <a href="{h(ST['rules_page'])}">special fishing laws</a> for {these} before you go.</p>
-<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this because you asked for alerts on {these}. Details come from the state's stocking report dated {h(d_long(run_date))}. Always confirm in the <a href="{h(ST['source_report'])}">official report</a>. {h(CFG['brand'])} isn't affiliated with the State of {h(ST['name'])}.{support}</p>
+<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this because you asked for alerts on {these}. We email as soon as the state posts a stocking to its report, which can be days or weeks after the fish go in. Details come from the state's stocking report dated {h(d_long(run_date))}. Always confirm in the <a href="{h(ST['source_report'])}">official report</a>. {h(CFG['brand'])} isn't affiliated with the State of {h(ST['name'])}.{support}</p>
 """
     return subject, body
 
