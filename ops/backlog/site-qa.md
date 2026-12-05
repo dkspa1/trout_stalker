@@ -1,10 +1,139 @@
-# site-qa: examples to build from
+# site-qa: rubric, audit findings and design
 
-Real problems Daniel found on the live site. When we build the site-qa agent, each one becomes a check script plus a planted-problem test, so it can't come back.
+The bar: review every page like a second-year banking associate checking a client deck the night before it goes out. Every number foots. Every label says what, where and when. Nothing is misaligned, cut off or ambiguous. Then read it again as a first-time angler and ask: **what would I wrongly assume?**
 
-## 1. Totals that read like a single stocking (Dec 4, 2026)
-- **What happened:** the "Every stocked water" table had a **Fish** column beside **Last stocked**. Reading across a row ("Last stocked Nov 11 … Fish 580"), it looked like all 580 fish went in on Nov 11. Really, 580 was the total for every stocking in the seasons shown. **Species stocked** had the same problem.
-- **Fix:** headers renamed to "All species stocked" and "Total fish" ("Total brook trout" when filtered), plus a note under the table summary (`table_note` in `site/copy.yml`). Same on county, town and species pages.
-- **Rule for site-qa:** any number that adds up more than one stocking must say so in its label ("Total …"), and a page that shows totals next to a single date must explain the difference.
-- **Follow-up (Dec 5):** "Total fish" alone still read like the latest stocking. Fix: Species, Total fish and Stockings each show the period under the heading ("Last 2 seasons", or the season picked), updated live when the season view changes. Lesson: a label has to name the period, and a note under a table is easy to skip. Second try: one period line under each of the three headers made the row uneven and repeated itself, so it became one group label ("Last 2 seasons") over the three columns, with a line under it. Lesson: say it once, where it groups the columns, and check the header row in a screenshot, not just the text.
-- **How to check:** after a build, read every table header on the report and listing pages, and every stat label. Flag a number column whose label has no "Total", "last 2 seasons" or other period word.
+Severity:
+- **Blocker:** a wrong or misleading fact on a public page, or a broken core flow (sign-up, search). Fix before anything else.
+- **Major:** likely to mislead or confuse, or fails accessibility for some readers.
+- **Minor:** polish (alignment, wording, consistency).
+
+How each check runs:
+- **Script:** free and deterministic, runs on every build.
+- **Eyes:** judgment, done by the agent from screenshots and page text.
+
+---
+
+## The rubric: what's often wrong
+
+### 1. Numbers foot (tie-outs)
+| Check | How | Severity |
+|---|---|---|
+| The same fact shows the same number everywhere on a page (summary sentence, stat tile, chart, "What went in", history) | Script | Blocker |
+| Parts add up to the whole: counties = state; legend counts = pins; chart bars = total; species split = total | Script | Blocker |
+| A page about a place only counts what happened in that place (a town page doesn't show a river's whole total) | Script | Blocker |
+| Home page, report and footer agree on totals and "updated" dates | Script | Major |
+| Percentages add to 100 (if we ever show them) | Script | Major |
+
+### 2. Every number says what it is
+| Check | How | Severity |
+|---|---|---|
+| Unit on every number (fish, in, ac, ft) | Script | Major |
+| Period on every total ("last 2 seasons", or the season picked); a total never sits next to a single date unlabeled | Script + eyes | Major |
+| Scope is clear: whose total is it (this water? this town? the whole river?) | Eyes | Major |
+| Dates carry a year wherever the year isn't obvious | Script | Minor |
+| "Updated" says *what* was updated: our check, or the state's report | Eyes | Major |
+| Counts that differ between views explain why (map shows 655 lakes, list shows 817 waters) | Eyes | Minor |
+
+### 3. Words
+| Check | How | Severity |
+|---|---|---|
+| One term for one thing: "Last 2 seasons" vs "last two seasons", "+" vs "and", "Fall/Winter" vs "fall/winter" | Script (term list) | Minor |
+| Plain grammar: "stocked once", not "stocked 1 time"; "1 stocking" vs "2 stockings" | Script | Minor |
+| US English for a Maine audience: "Check a water", not "Tick a water" | Script | Minor |
+| Copy fits where it's used (no "the table above" on a page with no table) | Eyes | Major |
+| Claims are literally true ("updated daily" when we check twice a day and the state updates irregularly) | Eyes | Major |
+| Sentence case, no all-caps labels, no jargon (MIDAS, CI, S-9) without explanation | Script + eyes | Minor |
+
+### 4. Charts and maps
+| Check | How | Severity |
+|---|---|---|
+| Title names the metric and the period | Script | Major |
+| Bars start at zero; direct labels sit on their own bar; month order is intentional and labeled | Eyes | Major |
+| Legend matches the colors actually drawn; legend counts foot | Script | Major |
+| Color is never the only signal (species always have a text label too) | Eyes | Major |
+| Labels don't collide or sit under pins (Cumberland / Sagadahoc overlap) | Eyes | Minor |
+| Charts compared side by side share a scale | Eyes | Major |
+| Screen-reader text for each chart matches what it shows (aria-label totals foot) | Script | Major |
+
+### 5. Typography and layout
+| Check | How | Severity |
+|---|---|---|
+| A number never breaks from its unit ("17 / in", "664 / acres"): use a non-breaking space | Script | Minor |
+| Numbers right-aligned, text left; headers aligned with their columns | Script + eyes | Minor |
+| Header rows are even (one line each, or grouped) | Eyes | Minor |
+| No ragged grids or orphans (8 cards in a 5-column grid leaves a gap) | Eyes | Minor |
+| Balanced white space (the small map in a large empty card) | Eyes | Minor |
+| Same component looks the same on every page; nothing cut off or overlapping | Eyes | Minor |
+| Redundant text removed (every row on the Androscoggin County page saying "Androscoggin County") | Eyes | Minor |
+| Date formats consistent (Nov 19 vs Nov 19, 2026) within a page | Script | Minor |
+
+### 6. Accessibility
+| Check | How | Severity |
+|---|---|---|
+| Automated scan (axe-core) on every page type: zero serious issues | Script | Major |
+| Button and link names match their visible text, so voice control works ("Alert me") | Script | Major |
+| No empty table headers | Script | Minor |
+| Contrast at least 4.5:1 for text, including disabled buttons and faint notes | Script | Major |
+| Visible keyboard focus; everything reachable by Tab | Script + eyes | Major |
+| Tap targets at least 44 px on phones | Script | Major |
+| Species colors still tell apart under red-green color blindness (brook green vs rainbow red) | Script (simulate) | Major |
+| Page still works at 200% zoom | Script | Minor |
+
+### 7. Phone
+| Check | How | Severity |
+|---|---|---|
+| Nothing wider than the screen | Script | Major |
+| Hidden columns don't hide meaning (if Total fish is hidden, is the period still clear?) | Eyes | Minor |
+| Sign-up form usable one-handed | Eyes | Minor |
+
+### 8. Trust and liability
+| Check | How | Severity |
+|---|---|---|
+| Regulations are only linked, never reworded | Script | Blocker |
+| No mention or tease of Pro | Script | Blocker |
+| Sources credited on every page with data | Script | Major |
+| Best-guess note on every "likely" lake match | Script | Major |
+| Not-affiliated-with-the-state disclaimer present | Script | Major |
+
+### 9. Plumbing
+| Check | How | Severity |
+|---|---|---|
+| No broken internal links; external links answer | Script | Major |
+| No script errors in the browser console | Script | Major |
+| Unique page title and description on every page, right length | Script | Minor |
+| Sign-up form submits (to a test address, never a real one) | Script | Blocker |
+
+---
+
+## Audit findings, Dec 5, 2026 (13 page types, desktop and phone)
+
+Clean: no overflow on phones, no console errors, no broken internal links. All 817 lake and river pages foot across five places. Counties foot to the state total exactly.
+
+| # | Finding | Where | Severity |
+|---|---|---|---|
+| 1 | **Town pages count a river's whole total.** Solon's page lists the Kennebec River with 10,750 fish; only 1,575 went in at Solon. The row's town says "Anson". Town pages added up show 1,077,368 fish, 13% more than the state stocked. | 229 town pages | **Blocker** |
+| 2 | "Alert me" buttons announce a different name than their visible text, which breaks voice control | Every page with the button (687 on the brook trout page) | Major |
+| 3 | Map page sign-up says "Tap Alert me on any water in the table above"; there's no table on the map page | Map | Major |
+| 4 | "Updated Dec 4, 2026 from the … report" reads as the state's report date; the state report is dated Dec 2 | Report, home, footer | Major |
+| 5 | Home headline says "updated daily", the steps say "twice a day", and the state updates on its own schedule | Home, report | Major |
+| 6 | "was stocked 1 time" | 435 lake pages | Minor |
+| 7 | Numbers break from their units ("17 / in", "664 / acres") | Report and listing tables | Minor |
+| 8 | "Last 2 seasons" vs "last two seasons"; "+" vs "and" in the same page | Report, lake pages | Minor |
+| 9 | Empty table headers in the new group row (introduced Dec 5) | Report and listing tables | Minor |
+| 10 | Disabled sign-up button: "Tick a water above first", brown on brown, looks clickable; on a lake page the lake should already be ticked | Lake pages, map | Minor (UX) |
+| 11 | Small map inside a wide card leaves a large empty area | Lake pages | Minor |
+| 12 | "New this week": 8 cards in a 5-column grid leaves a ragged second row | Home, report | Minor |
+| 13 | County name repeated on every row of a county page | County pages | Minor |
+| 14 | Map labels collide (Cumberland/Sagadahoc) and sit under pins (Penobscot) | Map | Minor |
+| 15 | Brook trout page is 64,000 px tall: every row and button rendered at once | Species pages | Minor |
+
+## Earlier examples (from Daniel)
+- **Totals that read like a single stocking (Dec 4).** "Fish" beside "Last stocked" looked like all the fish went in on that date. Fixed with "Total fish" and a period label. Follow-up (Dec 5): three per-column period lines made the header uneven and repetitive, so it became one group label over the three columns. Lessons: a label must name its period, a note under a table is easy to skip, say it once where it groups the columns, and check headers in a screenshot.
+
+---
+
+## Design (proposed)
+1. **Scripts first** (`ops/checks/check_site.py`): tie-outs, label and term lint, unit breaks, accessibility scan, links, liability. They run free on every build in `verify.yml`. A Blocker fails the run and emails Daniel.
+2. **A fixed sample of edge-case pages** (`ops/checks/site_sample.json`): every page type, plus the hard cases: a multi-town river, a "likely" match, a kids-only pond, a water with no lake data, a pond with no boat launch, the biggest and smallest totals, a town with one water.
+3. **The agent** (`site-qa`): renders that sample on desktop and phone, reads it with the rubric and the first-time-angler test, and writes findings with screenshots and severity to `ops/runs/site-qa/`. It proposes fixes and never edits the site. It runs after any `site/**` change, and does a full sweep monthly.
+4. **Every confirmed finding becomes a test**, like the Fish column example, so it can't come back.
