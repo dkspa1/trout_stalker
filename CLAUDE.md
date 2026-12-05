@@ -28,6 +28,12 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `TODO.md` | Open items and the parked Pro list | Daniel / Claude |
 | `ops/` | Agent checks, run logs, known issues | Agents |
 
+## How to work with Daniel
+- Act like a sharp, trusted colleague: give your own opinion, disagree when something's off, then help fix it.
+- Before building an idea (his or yours): does it fix a real problem, is there a cheaper way, what does it cost over time?
+- Trace knock-on effects beyond the obvious: page addresses, subscriber tags, other pages or files that share the same data, names or copy keys.
+- Label guesses and give confidence. Change an answer only for a new fact or argument, not because of pushback.
+
 ## Hard rules
 - Never hand-edit anything under `data/`. It's generated. Fix the code or add an overrides file.
 - Never send emails, post publicly or change what's published without Daniel's explicit OK in chat.

@@ -118,6 +118,19 @@ Before trusting a total, ask whether it's plausible, and whether a reader would 
 | Unique page title and description on every page, right length | Script | Minor |
 | Sign-up form submits (to a test address, never a real one) | Script | Blocker |
 
+### 10. Knock-on effects of a change (second and third order)
+A change can be right where it's made and break something somewhere else. Before any site change goes live, compare the new build with the last one.
+| Check | How | Severity |
+|---|---|---|
+| **Page addresses stay the same:** list every address that disappears or appears; a removed address needs a reason (e.g. two pages for one lake merging) | Script (diff vs last build) | Blocker |
+| **Subscriptions still map:** every water a subscriber follows (`water:<slug>` tag) still has a page | Script | Blocker |
+| **A fix didn't create a new problem:** check results before vs after; any new failure anywhere on the site, not just on the page changed | Script | Major |
+| **A copy change lands everywhere it's used:** list every page that uses the edited `copy.yml` key, and read it in each context (the "table above" on the map page) | Script lists, eyes read | Major |
+| **Totals and counts move only where expected:** a change to matching or layout shouldn't move fish totals; if it does, explain why | Script | Major |
+| **Things outside the site:** sitemap, search listings, email alert wording, the Monday status email, the agents' checks | Eyes | Major |
+
+Examples from Dec 4–5: approving lake matches would have changed 26 page addresses (and the subscriptions tied to them); editing the overrides file didn't re-run the matcher, which would have caused a false-alarm email; the grouped-header fix left empty table headers (an accessibility error).
+
 ---
 
 ## Audit findings, Dec 5, 2026 (13 page types, desktop and phone)
@@ -154,3 +167,4 @@ Clean: no overflow on phones, no console errors, no broken internal links. All 8
 2. **A fixed sample of edge-case pages** (`ops/checks/site_sample.json`): every page type, plus the hard cases: a multi-town river, a "likely" match, a kids-only pond, a water with no lake data, a pond with no boat launch, the biggest and smallest totals, a town with one water.
 3. **The agent** (`site-qa`): renders that sample on desktop and phone, reads it with the rubric and the first-time-angler test, and writes findings with screenshots and severity to `ops/runs/site-qa/`. It proposes fixes and never edits the site. It runs after any `site/**` change, and does a full sweep monthly.
 4. **Every confirmed finding becomes a test**, like the Fish column example, so it can't come back.
+5. **How it reports:** like a sharp colleague, not a cheerleader. Lead with what's wrong, rank by severity, label guesses with a confidence level, and say plainly when something isn't worth fixing.
