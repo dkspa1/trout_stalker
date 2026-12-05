@@ -12,7 +12,7 @@
 | Memory and audit | `ops/runs/<agent>/`, `ops/known_issues.md` | One log per run. Known quirks, which only Daniel confirms. |
 
 ## How Daniel hears about things
-1. After every scrape, `.github/workflows/verify.yml` runs the data checks, and after every publish it runs the site tie-outs (`check_site.py`). Both are free, no AI. If one fails, that run fails and GitHub emails Daniel. The website keeps publishing either way.
+1. After every scrape, `.github/workflows/verify.yml` runs the data checks, and after every publish it runs the site tie-outs (`check_site.py`) and the layout check (`check_layout.py`). Both are free, no AI. If one fails, that run fails and GitHub emails Daniel. The website keeps publishing either way.
 2. When that happens, Daniel asks Claude in the project: "check why the report failed". That starts `report-checker`.
 3. The Monday status email (`scraper/status_email.py`) runs the checks again and rolls up each agent's latest headline and any "Needs Daniel" items. There's no boss agent: Daniel is the CEO, and files and schedules do the coordinating.
 
@@ -21,7 +21,7 @@
 |---|---|---|---|
 | Data | **report-checker** | Verify runs; explain why a check failed | Built |
 | Data | **data-steward** | Propose fixes for uncertain lake matches (Daniel approves); later, flag stale reference data | Built |
-| Site | site-qa | Broken links, page counts, design rules, regs never reworded, no Pro mentions, labels that say what a number covers (examples in `ops/backlog/site-qa.md`). Its tie-out scripts are built: `check_site.py`, `compare_builds.py` | Next |
+| Site | site-qa | Broken links, page counts, design rules, regs never reworded, no Pro mentions, labels that say what a number covers (examples in `ops/backlog/site-qa.md`). Its scripts are built: `check_site.py`, `compare_builds.py`, `check_layout.py` | Next |
 | Growth | content-drafter | Weekly post drafts from new stockings, using the playbook | Winter (social loop) |
 | Growth | outreach | Target lists (bait shops, camps, guides, papers, clubs, FB groups), drafts, tracking; later sponsor pitches. Daniel sends. | Winter |
 | Growth | growth-analyst | Sign-ups by source across all channels, search, email health, ad cost per sign-up; owns the playbook | With content-drafter |
@@ -48,6 +48,7 @@ Not agents: the scraper, alerts, status email and Pro forecasts (all code); cost
 
 ## Site checks
 - `check_site.py`: every number on the built site foots to the raw data (state, report table, each water, county, town and species page, rows, search descriptions, the state's report). Templates tag the numbers with `data-check="..."`; a redesign must keep those tags, or the check fails.
+- `check_layout.py`: opens a sample of built pages (every page type, plus the longest water and town names) in a headless browser at desktop, laptop and phone widths, and fails if text runs past a box's edge or a page scrolls sideways. `--all` checks every page (~25 min). The text-based checks can't see this.
 - `compare_builds.py`: before any site change goes live, builds main and the working copy from the same data and lists what moved: page addresses (and the alerts tied to them), totals, titles and search text, and any new check failures.
 
 ## Testing the checks

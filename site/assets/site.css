@@ -94,6 +94,7 @@ section { margin-top: 44px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th { text-align: left; font-size: 14px; font-weight: 600; color: var(--faint); padding: 10px 16px; white-space: nowrap; }
 thead th { vertical-align: top; }
+table.sortable .c-x { width: 48px; }
 .th-label { display: inline-flex; align-items: center; min-height: 32px; }
 .th-group th { padding: 10px 16px 0; }
 .th-group td { padding: 0; border: 0; }
@@ -129,6 +130,8 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .alert-btn.pick[aria-pressed="true"] .box { background: #FFFFFF; border-color: #FFFFFF; }
 .alert-btn.pick[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 4px; top: 0; width: 4px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .alert-btn.pick.on-dark { background: var(--card); color: var(--ink); border-color: var(--field); min-height: 44px; justify-content: flex-start; align-self: flex-start; }
+/* Long water names ("Clark Brook (Magurrewock Stream)") wrap inside the alert box instead of running out of it. */
+.alert-btn.pick.on-dark { white-space: normal; text-align: left; max-width: 100%; padding-top: 8px; padding-bottom: 8px; }
 .alert-btn.pick.on-dark[aria-pressed="true"] { background: var(--pick); color: var(--ink); border-color: var(--field); }
 .alert-btn.pick.on-dark[aria-pressed="true"] .box { background: var(--ink); border-color: var(--ink); }
 .alert-btn.pick.on-dark[aria-pressed="true"] .box::after { border-color: #FFFFFF; }
@@ -170,9 +173,12 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .grid-2 { display: flex; flex-wrap: wrap; gap: 20px; }
 .grid-2 > .main { flex: 999 1 560px; min-width: 0; }
 .grid-2 > .side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px; }
-.new-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.new-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .new-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 3px; }
 .new-card .name { font-weight: 600; color: var(--green); }
+/* Cards are narrow: let "50 landlocked salmon, 15 in" wrap instead of running past the border (tables keep .sp on one line). */
+.new-card .sp { white-space: normal; align-items: flex-start; }
+.new-card .sp .fish { margin-top: 0.4em; }
 .alert-box { background: var(--card); color: var(--ink); border: 1px solid var(--field); border-radius: var(--radius); padding: 18px 20px; }
 .alert-box h2 { font-size: 19px; line-height: 1.25; }
 .alert-box form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
@@ -216,6 +222,14 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 /* Phones: report table as stacked rows, filters behind a button */
 @media (max-width: 640px) {
   .m-only { display: flex; }
+  /* Phone columns are narrow: species lines may wrap (desktop tables keep them on one line). */
+  .sp { white-space: normal; align-items: flex-start; }
+  .sp .fish { margin-top: 0.4em; }
+  /* County/town/species tables on phones: headers may wrap, slimmer details column, long names break. */
+  table.sortable th { white-space: normal; }
+  table.sortable .c-x { width: 34px; }
+  table.sortable .water-link { overflow-wrap: anywhere; }
+  table.sortable td .num { white-space: nowrap; }  /* never split a date */
   .m-tools { gap: 10px; width: 100%; }
   .m-tools .btn { flex: 1 1 0; min-height: 44px; }
   .m-tools select { flex: 1 1 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }

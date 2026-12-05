@@ -41,7 +41,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 - Don't mention or tease Pro anywhere on the site.
 - Recency is shown by shade only; colors are reserved for species. Sentence case; 5–8px corners.
 - The repo is public. No secrets, API keys or subscriber emails in files or logs.
-- Daniel prefers changes pushed straight to `main` (no pull requests) once they're tested. For any `site/` change, "tested" means `ops/checks/check_site.py` and `ops/checks/compare_builds.py` pass, and every difference compare_builds lists is explained. Keep the `data-check` tags on numbers.
+- Daniel prefers changes pushed straight to `main` (no pull requests) once they're tested. For any `site/` change, "tested" means `ops/checks/check_site.py`, `check_layout.py` and `compare_builds.py` pass, and every difference compare_builds lists is explained. Keep the `data-check` tags on numbers.
 
 ## Agents
 How the agent setup works: `ops/README.md`.

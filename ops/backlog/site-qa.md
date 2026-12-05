@@ -79,6 +79,7 @@ Before trusting a total, ask whether it's plausible, and whether a reader would 
 | No ragged grids or orphans (8 cards in a 5-column grid leaves a gap) | Eyes | Minor |
 | Balanced white space (the small map in a large empty card) | Eyes | Minor |
 | Same component looks the same on every page; nothing cut off or overlapping | Eyes | Minor |
+| **Nothing runs past its box** (cards, alert box, tables) and no page scrolls sideways, at desktop, laptop and phone widths; long names ("Clark Brook (Magurrewock Stream)") and the longest species ("landlocked salmon") are the stress cases | Script (`check_layout.py`) | Major |
 | Redundant text removed (every row on the Androscoggin County page saying "Androscoggin County") | Eyes | Minor |
 | Date formats consistent (Nov 19 vs Nov 19, 2026) within a page | Script | Minor |
 
@@ -158,6 +159,7 @@ Layout items (#10 look, #11, #12, #13, #14, #15) are left for the planned redesi
 | 18 | **FIXED Dec 5. Lakes on a county line fell off a town page.** Thompson Lake (Poland, Androscoggin / Otisfield, Oxford) was filed under one county, so its 750 fish at Otisfield were missing from Otisfield's page. Found by footing town pages against the raw data after fix #1. Towns now foot exactly: town pages 694,049 + towns without a page 257,502 = 951,551. | Town pages | Blocker |
 | 19 | **FIXED Dec 5, found by `check_site.py`. County pages filed county-line lakes in one county.** Counties added to the state total, but 11,150 fish sat in the wrong county: Moosehead (1,500 at Rockwood, Somerset) wasn't on the Somerset page at all; also East Grand (Washington), Pemadumcook Chain (Piscataquis), Thompson (Oxford). The hand audit's "counties foot" missed it because the errors cancel out. Lesson: foot every cut against the raw data, not only the sum. Fixed the same way as towns. | County pages and their search descriptions | Blocker |
 | 20 | FIXED Dec 5, found by `check_site.py`. Kennebec row on Solon's page showed "Solon" but sorted as "anson" | Town pages | Minor |
+| 21 | **FIXED Dec 5, found by Daniel, then `check_layout.py`. Text ran past its box after redesign step 1.** "One species per line" (7668186) made species lines never wrap, which is right in tables but pushed "50 landlocked salmon, 15 in" past the home and report cards. The new layout check then found the same cause on species-page tables on phones (17px too wide) and long names in the alert box (one page scrolled sideways at laptop width). The Dec 5 audit's "no overflow on phones" was true before the redesign; nothing re-checked it after. Lesson: the number checks read text and can't see layout, so a style change needs a rendered check. | Home, report, species pages, lake pages | Major |
 | 17 | Real outliers read as errors: 20,000 brook trout at 1 in (fry, Cold Stream, Enfield); 32 in lake trout (broodstock, Messalonskee, Maranacook); 1,333 fish per acre (0.3 ac ice pond). Worth a word on the page ("fry", "broodstock") | Lake pages, tables | Minor |
 
 ## Earlier examples (from Daniel)
