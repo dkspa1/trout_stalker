@@ -5,3 +5,4 @@ __pycache__/
 site/build/
 site/subscriber_count.json
 ops/runs/site-qa/*/shots/
+ops/runs/site-qa/*/changes/

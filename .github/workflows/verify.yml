@@ -67,7 +67,11 @@ jobs:
       # at desktop, laptop and phone widths (~2 minutes). Free, no AI.
       - name: Install headless browser
         if: always()
-        run: pip install playwright && python -m playwright install --with-deps chromium
+        run: pip install playwright && python -m playwright install --with-deps chromium webkit
       - name: Nothing spills out of its box
         if: always()
         run: python ops/checks/check_layout.py
+      # Safari's engine (what iPhones use) at phone widths: catches Safari-only layout quirks.
+      - name: Nothing spills out of its box on iPhone (Safari engine)
+        if: always()
+        run: python ops/checks/check_layout.py --engine webkit --widths phone,small

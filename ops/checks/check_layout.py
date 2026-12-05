@@ -151,6 +151,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="check every page, not a sample")
     ap.add_argument("--json", help="also write results to this file")
+    ap.add_argument("--engine", default="chromium", choices=["chromium", "webkit"],
+                    help="browser engine; webkit is Safari's engine (iPhone), run in CI at phone widths")
     ap.add_argument("--build", help="check this built site folder instead of site/build")
     ap.add_argument("--widths", default="desktop,laptop,phone,small", help="comma list of: desktop, laptop, phone, small")
     args = ap.parse_args()
@@ -169,7 +171,7 @@ def main() -> int:
     widths = {w: WIDTHS[w] for w in args.widths.split(",")}
     problems = []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = getattr(p, args.engine).launch()
         for name, width in widths.items():
             ctx = browser.new_context(viewport={"width": width, "height": 900})
             page = ctx.new_page()
@@ -187,7 +189,7 @@ def main() -> int:
     grouped: dict[tuple, list] = {}
     for pr in problems:
         grouped.setdefault((pr["kind"], pr["box"], pr["width"]), []).append(pr)
-    print(f"Layout check: {len(pages)} pages x {len(widths)} widths ({', '.join(widths)})")
+    print(f"Layout check ({args.engine}): {len(pages)} pages x {len(widths)} widths ({', '.join(widths)})")
     if not grouped:
         print("PASS  nothing spills out of its box; no page scrolls sideways")
     for (kind, box, width), items in sorted(grouped.items(), key=lambda kv: -len(kv[1])):
