@@ -1,40 +1,5 @@
 water,town,county,water_kind,midas,dep_name,acres,max_depth_ft,elevation_ft,lat,lon,match,confidence,window,stockings,fish,fish_10in_plus,fish_per_acre,fish_last_season,fish_this_season,species,last_stocked
-DAIGLE P,NEW CANADA,Aroostook,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,500,0,,0,500,Brook Trout,2026-10-07
-DEEP L #1,LITTLETON,Aroostook,lake/pond,1052,Deep Lake,6.1,52,445,46.21179,-67.86497,word-overlap(0.50),low,Spring/Summer 2026 + Fall/Winter 2026–27,1,600,0,98.4,0,600,Brook Trout,2026-10-07
-LONG L,T17 R4 WELS,Aroostook,lake/pond,,,,,,,,UNMATCHED (town not found),,Spring/Summer 2026 + Fall/Winter 2026–27,1,2800,0,,2800,0,L.L. Salmon,2026-06-02
-COFFIN P,BRUNSWICK,Cumberland,lake/pond,541,Coffin Pond,3.5,13,45,43.89741,-69.95752,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,3,400,400,114.3,400,0,Brook Trout,2026-05-15
-CRESCENT L,RAYMOND,Cumberland,lake/pond,3696,Crescent Lake,703.2,,278,43.97548,-70.45753,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,0.3,0,200,L.L. Salmon,2026-11-06
-CRYSTAL (ANONYMOUS) P,HARRISON,Cumberland,lake/pond,3452,Crystal Lake,446.3,,310,44.1261,-70.67237,name-pond/lake-swapped,low,Spring/Summer 2026 + Fall/Winter 2026–27,2,325,250,0.7,75,250,"Brook Trout, L.L. Salmon",2026-10-06
-WILDLIFE PARK P,GRAY,Cumberland,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,25,25,,0,25,Brook Trout,2026-10-28
-INDIAN P (BIG),LOWELLTOWN TWP,Franklin,lake/pond,5076,Oqim Pond,84.9,14,1437,45.54334,-70.60827,word-overlap(1.00),low,Spring/Summer 2026 + Fall/Winter 2026–27,1,1950,0,23.0,0,1950,Brook Trout,2026-10-19
-MT BLUE HIGH SCHOOL P,FARMINGTON,Franklin,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,50,50,,50,0,Brook Trout,2026-06-02
-RANGELEY GUIDES P,RANGELEY,Franklin,lake/pond,3306,Rangeley Fish Game Pd,0.5,,1560,44.96168,-70.77707,word-overlap(0.50),low,Spring/Summer 2026 + Fall/Winter 2026–27,3,250,175,500.0,250,0,Brook Trout,2026-06-25
-LEAD MTN P (LO & MD),T28 MD,Hancock,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,300,,0,300,Brown Trout,2026-10-27
-LONG (GREAT) P,MOUNT DESERT,Hancock,lake/pond,447,Long Pond,33.8,5,10,44.29939,-68.25699,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,500,500,14.8,0,500,Brook Trout,2026-10-27
 QUARRY P,SULLIVAN,Hancock,lake/pond,8421,Quarry Pond,2.9,,150,44.54503,-68.23231,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,150,0,51.7,0,150,Brook Trout,2026-10-21
-LITCHFIELD SPORTSMAN CLUB P,LITCHFIELD,Kennebec,lake/pond,5247,Litchfield Sports Pond,0.9,,315,44.16483,-69.94372,word-overlap(0.50),low,Spring/Summer 2026 + Fall/Winter 2026–27,2,200,200,222.2,200,0,Brook Trout,2026-05-12
-MONMOUTH SPORTSMAN CLUB P,MONMOUTH,Kennebec,lake/pond,3821,Monmouth Fish Game Pd,1.6,,310,44.25355,-70.06276,word-overlap(1.00),low,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,125.0,200,0,Brook Trout,2026-04-21
-SALMON L (ELLIS P),BELGRADE,Kennebec,lake/pond,5352,Salmon Pond,693.1,,277,44.52753,-69.77965,name-pond/lake-swapped,low,Spring/Summer 2026 + Fall/Winter 2026–27,3,1200,900,1.7,300,900,"Brook Trout, Brown Trout",2026-10-23
-SAM ASSOCIATION P (LOWER SMALL),AUGUSTA,Kennebec,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,4,550,50,,350,200,Brook Trout,2026-10-09
-SAM ASSOCIATION P (UPPER BIG),AUGUSTA,Kennebec,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,4,550,100,,350,200,Brook Trout,2026-10-09
-TOGUS VA HOSPITAL,AUGUSTA,Kennebec,unknown,9932,Togus VA Pond,1.6,,155,44.28128,-69.70274,word-overlap(0.67),low,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,0,187.5,300,0,Brook Trout,2026-04-23
-WALDOBORO QUARRY P,WALDOBORO,Lincoln,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,0,,200,0,Brook Trout,2026-05-11
-BACK P (5 KEZARS),STONEHAM,Oxford,lake/pond,3199,Back Pond Kezar,184.9,,572,44.20992,-70.81385,word-overlap(0.67),low,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,1.1,200,0,Brook Trout,2026-05-12
-MOOSE P,WATERFORD,Oxford,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,500,500,,500,0,Brook Trout,2026-05-21
-RICHARDSON P (LOWER EAST),ADAMSTOWN TWP,Oxford,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,0,,300,0,Brook Trout,2026-05-12
-RICHARDSON P (UPPER EAST),ADAMSTOWN TWP,Oxford,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,500,0,,500,0,Brook Trout,2026-05-12
-EDWARDS FAMILY KIDS FISHING P,LINCOLN,Penobscot,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,5,580,580,,300,280,Brook Trout,2026-11-11
-SYSLADOBSIS L (LO),LAKEVILLE,Penobscot,lake/pond,4730,Sysladobsis Lake,5430.6,66,304,45.24012,-68.02129,name-without-qualifier,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,800,0,0.1,800,0,L.L. Salmon,2026-05-12
-LILY P,MONSON,Piscataquis,lake/pond,384,Lily Pond,11.6,,1127,45.34025,-69.50882,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,0,8.6,0,100,Brook Trout,2026-10-07
 MILO FARM (HARRIS) P,MILO,Piscataquis,lake/pond,949,Milo Pond,0.6,,0,45.26832,-68.99335,word-overlap(0.50),low,Spring/Summer 2026 + Fall/Winter 2026–27,4,355,355,591.7,200,155,Brook Trout,2026-10-29
-EDDY P (BIG),TOPSHAM,Sagadahoc,lake/pond,6449,Big Eddy,4.7,,,43.93402,-69.92099,word-overlap(1.00),low,Spring/Summer 2026 + Fall/Winter 2026–27,3,585,85,124.5,0,585,Brook Trout,2026-11-19
-DEMO P,ROCKWOOD STRIP T1 R,Somerset,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,3800,0,,0,3800,Brook Trout,2026-10-01
-GREAT MOOSE L,HARTLAND,Somerset,lake/pond,2590,Moose Pond,3855.6,50,245,44.93049,-69.52335,name-pond/lake-swapped,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,800,800,0.2,0,800,Brown Trout,2026-10-06
-HARMONY FIRE P,HARMONY,Somerset,lake/pond,2583,Harmone Fire Pond,0.2,,366,44.97804,-69.54684,fuzzy(0.94),low,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,0,500.0,100,0,Brook Trout,2026-05-13
-SHAW P (LOWER),T3 R4 BKP WKR,Somerset,lake/pond,5153,Lower Shaw Pond-North,,,1235,45.28551,-70.26371,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,150,150,,0,150,Brook Trout,2026-10-13
-COBSCOOK BAY STATE PARK P,EDMUNDS TWP,Washington,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,1,400,0,,400,0,Brook Trout,2026-06-09
 FOXHOLE P,DEBLOIS,Washington,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,3,455,205,,150,305,Brook Trout,2026-10-28
-MEYERS P (NORTH),COLUMBIA,Washington,lake/pond,181,North Myers Pond,3.8,29,212,44.67657,-67.83761,fuzzy(0.97),low,Spring/Summer 2026 + Fall/Winter 2026–27,2,450,0,118.4,150,300,Brook Trout,2026-10-09
-MEYERS P (SOUTH),COLUMBIA,Washington,lake/pond,183,South Myers Pond,3.0,12,215,44.67562,-67.83806,fuzzy(0.97),low,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,0,33.3,100,0,Brook Trout,2026-05-13
 SPECTACLE P,DEBLOIS,Washington,lake/pond,7461,Spectacle Pond West,8.1,,205,44.71866,-67.93339,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,850,0,104.9,0,850,Brook Trout,2026-10-09
-MATHEW'S MILL P,BERWICK,York,lake/pond,143,Mathews Millpond,2.3,,185,43.28768,-70.829,fuzzy(0.97),low,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,87.0,200,0,Brook Trout,2026-04-15

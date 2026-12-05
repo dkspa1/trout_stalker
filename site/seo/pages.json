@@ -24,7 +24,7 @@
    "type": "state",
    "path": "/maine/",
    "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 4",
-   "description": "Every water Maine stocked in the last two seasons: 818 waters, 951,551 fish. Search by lake, town, county or species. Updated Dec 4, 2026.",
+   "description": "Every water Maine stocked in the last two seasons: 817 waters, 951,551 fish. Search by lake, town, county or species. Updated Dec 4, 2026.",
    "h1": "Maine fish stocking report",
    "lastmod": "2026-12-04",
    "jsonld": {
@@ -141,6 +141,7 @@
     "report_names": [
      "ABOL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ABOL P",
@@ -241,6 +242,7 @@
     "report_names": [
      "ACKLEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ACKLEY P",
@@ -335,6 +337,7 @@
     "report_names": [
      "ADAMS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ADAMS P",
@@ -435,6 +438,7 @@
     "report_names": [
      "ADAMS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ADAMS P",
@@ -529,6 +533,7 @@
     "report_names": [
      "ADAMS P (ROCK HAVEN)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ADAMS P (ROCK HAVEN)",
@@ -629,6 +634,7 @@
     "report_names": [
      "ALDEN'S P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ALDEN'S P",
@@ -723,6 +729,7 @@
     "report_names": [
      "ALDER STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ALDER STREAM",
@@ -799,6 +806,7 @@
     "report_names": [
      "ALEWIFE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ALEWIFE P",
@@ -893,6 +901,7 @@
     "report_names": [
      "ALFORD L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ALFORD L",
@@ -993,6 +1002,7 @@
     "report_names": [
      "ANDERSON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ANDERSON P",
@@ -1087,6 +1097,7 @@
     "report_names": [
      "ANDROSCOGGIN R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ANDROSCOGGIN R",
@@ -1167,6 +1178,7 @@
     "report_names": [
      "ANDROSCOGGIN R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ANDROSCOGGIN R",
@@ -1275,6 +1287,7 @@
     "report_names": [
      "ARNOLD BROOK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ARNOLD BROOK L",
@@ -1375,6 +1388,7 @@
     "report_names": [
      "ATTEAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ATTEAN P",
@@ -1475,6 +1489,7 @@
     "report_names": [
      "AUBURN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "AUBURN L",
@@ -1569,6 +1584,7 @@
     "report_names": [
      "AUNT HANNAH B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "AUNT HANNAH B",
@@ -1645,6 +1661,7 @@
     "report_names": [
      "AUSTIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "AUSTIN P",
@@ -1745,6 +1762,7 @@
     "report_names": [
      "AZISCOHOS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "AZISCOHOS P",
@@ -1845,6 +1863,7 @@
     "report_names": [
      "B POND"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "B POND",
@@ -1936,15 +1955,16 @@
     "towns": [
      "Stoneham"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "3199",
+    "acres": "184.9",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "572",
+    "lat": "44.20992",
+    "lon": "-70.81385",
     "report_names": [
      "BACK P (5 KEZARS)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BACK P (5 KEZARS)",
@@ -1963,6 +1983,24 @@
        {
         "@type": "Place",
         "name": "Stoneham, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.20992,
+       "longitude": -70.81385
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 184.9,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "3199"
        }
       ]
      },
@@ -2021,6 +2059,7 @@
     "report_names": [
      "BAKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BAKER P",
@@ -2121,6 +2160,7 @@
     "report_names": [
      "BARKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BARKER P",
@@ -2221,6 +2261,7 @@
     "report_names": [
      "BARNARD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BARNARD P",
@@ -2315,6 +2356,7 @@
     "report_names": [
      "BARTLETT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BARTLETT P",
@@ -2409,6 +2451,7 @@
     "report_names": [
      "BASIN B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BASIN B",
@@ -2485,6 +2528,7 @@
     "report_names": [
      "BASIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BASIN P",
@@ -2585,6 +2629,7 @@
     "report_names": [
      "BATSON R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BATSON R",
@@ -2661,6 +2706,7 @@
     "report_names": [
      "BEAL (TROUT) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAL (TROUT) P",
@@ -2761,6 +2807,7 @@
     "report_names": [
      "BEAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAN P",
@@ -2861,6 +2908,7 @@
     "report_names": [
      "BEAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAN P",
@@ -2955,6 +3003,7 @@
     "report_names": [
      "BEAR B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAR B",
@@ -3031,6 +3080,7 @@
     "report_names": [
      "BEAR P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAR P",
@@ -3131,6 +3181,7 @@
     "report_names": [
      "BEAVER PARK P #2"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAVER PARK P #2",
@@ -3225,6 +3276,7 @@
     "report_names": [
      "BEAVER PARK P #3"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAVER PARK P #3",
@@ -3319,6 +3371,7 @@
     "report_names": [
      "BEAVER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAVER P",
@@ -3413,6 +3466,7 @@
     "report_names": [
      "BEAVER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAVER P",
@@ -3513,6 +3567,7 @@
     "report_names": [
      "BEAVER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAVER P",
@@ -3607,6 +3662,7 @@
     "report_names": [
      "BEECH HILL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEECH HILL P",
@@ -3707,6 +3763,7 @@
     "report_names": [
      "BELGRADE STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BELGRADE STREAM",
@@ -3783,6 +3840,7 @@
     "report_names": [
      "BELL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BELL P",
@@ -3883,6 +3941,7 @@
     "report_names": [
      "BENNETT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BENNETT P",
@@ -3983,6 +4042,7 @@
     "report_names": [
      "BERRYPATCH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BERRYPATCH P",
@@ -4083,6 +4143,7 @@
     "report_names": [
      "BICKFORD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BICKFORD P",
@@ -4183,6 +4244,7 @@
     "report_names": [
      "BENNETT P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BENNETT P (BIG)",
@@ -4283,6 +4345,7 @@
     "report_names": [
      "BUNKER P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BUNKER P (BIG)",
@@ -4383,6 +4446,7 @@
     "report_names": [
      "CLEMONS P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLEMONS P (BIG)",
@@ -4483,6 +4547,7 @@
     "report_names": [
      "DIMMICK P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DIMMICK P (BIG)",
@@ -4568,15 +4633,16 @@
     "towns": [
      "Topsham"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "6449",
+    "acres": "4.7",
     "max_depth_ft": "",
     "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "lat": "43.93402",
+    "lon": "-69.92099",
     "report_names": [
      "EDDY P (BIG)"
     ],
+    "best_guess": true,
     "row_keys": [
      [
       "EDDY P (BIG)",
@@ -4595,6 +4661,24 @@
        {
         "@type": "Place",
         "name": "Topsham, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 43.93402,
+       "longitude": -69.92099
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 4.7,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "6449"
        }
       ]
      },
@@ -4653,6 +4737,7 @@
     "report_names": [
      "HOUSTON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HOUSTON P",
@@ -4744,15 +4829,16 @@
     "towns": [
      "Lowelltown Twp"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "5076",
+    "acres": "84.9",
+    "max_depth_ft": "14",
+    "elevation_ft": "1437",
+    "lat": "45.54334",
+    "lon": "-70.60827",
     "report_names": [
      "INDIAN P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "INDIAN P (BIG)",
@@ -4771,6 +4857,30 @@
        {
         "@type": "Place",
         "name": "Lowelltown Twp, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 45.54334,
+       "longitude": -70.60827
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 84.9,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 14,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "5076"
        }
       ]
      },
@@ -4829,6 +4939,7 @@
     "report_names": [
      "INDIAN P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "INDIAN P (BIG)",
@@ -4929,6 +5040,7 @@
     "report_names": [
      "BIG L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BIG L",
@@ -5029,6 +5141,7 @@
     "report_names": [
      "MURPHY P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MURPHY P (BIG)",
@@ -5129,6 +5242,7 @@
     "report_names": [
      "PINE P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PINE P (BIG)",
@@ -5229,6 +5343,7 @@
     "report_names": [
      "TRICKEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TRICKEY P",
@@ -5329,6 +5444,7 @@
     "report_names": [
      "BILL MORRIS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BILL MORRIS P",
@@ -5429,6 +5545,7 @@
     "report_names": [
      "BILLFISH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BILLFISH P",
@@ -5529,6 +5646,7 @@
     "report_names": [
      "BIRCH HARBOR P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BIRCH HARBOR P",
@@ -5629,6 +5747,7 @@
     "report_names": [
      "BISCAY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BISCAY P",
@@ -5729,6 +5848,7 @@
     "report_names": [
      "BLACK HILL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BLACK HILL P",
@@ -5829,6 +5949,7 @@
     "report_names": [
      "BLACK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BLACK P",
@@ -5929,6 +6050,7 @@
     "report_names": [
      "BLACK STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BLACK STREAM",
@@ -6005,6 +6127,7 @@
     "report_names": [
      "BLANCHARD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BLANCHARD P",
@@ -6099,6 +6222,7 @@
     "report_names": [
      "BOG L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BOG L",
@@ -6199,6 +6323,7 @@
     "report_names": [
      "BOOTH QUARRY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BOOTH QUARRY P",
@@ -6293,6 +6418,7 @@
     "report_names": [
      "BOUNDARY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BOUNDARY P",
@@ -6387,6 +6513,7 @@
     "report_names": [
      "BOWLER (BELTON) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BOWLER (BELTON) P",
@@ -6487,6 +6614,7 @@
     "report_names": [
      "BOYDEN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BOYDEN L",
@@ -6587,6 +6715,7 @@
     "report_names": [
      "BRADLEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BRADLEY P",
@@ -6687,6 +6816,7 @@
     "report_names": [
      "BRANCH L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BRANCH L",
@@ -6787,6 +6917,7 @@
     "report_names": [
      "BRANDY B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BRANDY B",
@@ -6863,6 +6994,7 @@
     "report_names": [
      "BRANNS MILL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BRANNS MILL P",
@@ -6963,6 +7095,7 @@
     "report_names": [
      "BRASSUA L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BRASSUA L",
@@ -7063,6 +7196,7 @@
     "report_names": [
      "BRETTUNS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BRETTUNS P",
@@ -7157,6 +7291,7 @@
     "report_names": [
      "BREWER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BREWER L",
@@ -7257,6 +7392,7 @@
     "report_names": [
      "BROKEN BRIDGE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BROKEN BRIDGE P",
@@ -7357,6 +7493,7 @@
     "report_names": [
      "BROWN B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BROWN B",
@@ -7433,6 +7570,7 @@
     "report_names": [
      "BRYANT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BRYANT P",
@@ -7533,6 +7671,7 @@
     "report_names": [
      "BUBBLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BUBBLE P",
@@ -7633,6 +7772,7 @@
     "report_names": [
      "BUG EYE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BUG EYE P",
@@ -7733,6 +7873,7 @@
     "report_names": [
      "BUNGANOCK B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BUNGANOCK B",
@@ -7809,6 +7950,7 @@
     "report_names": [
      "BURLINGTON FIRE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BURLINGTON FIRE P",
@@ -7903,6 +8045,7 @@
     "report_names": [
      "BURNT LAND L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BURNT LAND L",
@@ -8003,6 +8146,7 @@
     "report_names": [
      "BURNT MEADOW P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BURNT MEADOW P",
@@ -8103,6 +8247,7 @@
     "report_names": [
      "CAESAR P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CAESAR P",
@@ -8203,6 +8348,7 @@
     "report_names": [
      "CAPE NEDDICK R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CAPE NEDDICK R",
@@ -8279,6 +8425,7 @@
     "report_names": [
      "CARIBOU BOG"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CARIBOU BOG",
@@ -8379,6 +8526,7 @@
     "report_names": [
      "CARIBOU,EGG,LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CARIBOU,EGG,LONG P",
@@ -8480,6 +8628,7 @@
     "report_names": [
      "CARRABASSETT R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CARRABASSETT R",
@@ -8564,6 +8713,7 @@
     "report_names": [
      "CARRABASSETT R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CARRABASSETT R",
@@ -8640,6 +8790,7 @@
     "report_names": [
      "CARRABASSETT STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CARRABASSETT STREAM",
@@ -8716,6 +8867,7 @@
     "report_names": [
      "CARRY L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CARRY L",
@@ -8816,6 +8968,7 @@
     "report_names": [
      "CARRY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CARRY P",
@@ -8916,6 +9069,7 @@
     "report_names": [
      "CARRY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CARRY P",
@@ -9016,6 +9170,7 @@
     "report_names": [
      "CASCADE FALLS B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CASCADE FALLS B",
@@ -9092,6 +9247,7 @@
     "report_names": [
      "CATHANCE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CATHANCE L",
@@ -9192,6 +9348,7 @@
     "report_names": [
      "CEDAR L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CEDAR L",
@@ -9292,6 +9449,7 @@
     "report_names": [
      "CENTER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CENTER P",
@@ -9392,6 +9550,7 @@
     "report_names": [
      "CENTER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CENTER P",
@@ -9492,6 +9651,7 @@
     "report_names": [
      "CHAFFIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHAFFIN P",
@@ -9587,6 +9747,7 @@
     "report_names": [
      "CHANDLER B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHANDLER B",
@@ -9671,6 +9832,7 @@
     "report_names": [
      "CHANDLER B (EAST BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHANDLER B (EAST BRANCH)",
@@ -9747,6 +9909,7 @@
     "report_names": [
      "CHAPMAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHAPMAN P",
@@ -9847,6 +10010,7 @@
     "report_names": [
      "CHARLES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHARLES P",
@@ -9941,6 +10105,7 @@
     "report_names": [
      "CHASE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHASE P",
@@ -10041,6 +10206,7 @@
     "report_names": [
      "CHESUNCOOK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHESUNCOOK P",
@@ -10141,6 +10307,7 @@
     "report_names": [
      "CHICKAWAUKIE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHICKAWAUKIE P",
@@ -10242,6 +10409,7 @@
     "report_names": [
      "CHINA L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHINA L",
@@ -10350,6 +10518,7 @@
     "report_names": [
      "CHUB P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHUB P",
@@ -10450,6 +10619,7 @@
     "report_names": [
      "CHURCH ON THE HILL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHURCH ON THE HILL P",
@@ -10544,6 +10714,7 @@
     "report_names": [
      "CLARK B (MAGURREWOCK S)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLARK B (MAGURREWOCK S)",
@@ -10620,6 +10791,7 @@
     "report_names": [
      "CLAYS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLAYS P",
@@ -10720,6 +10892,7 @@
     "report_names": [
      "CLAYS P OUTLET"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLAYS P OUTLET",
@@ -10796,6 +10969,7 @@
     "report_names": [
      "CLEARWATER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLEARWATER P",
@@ -10896,6 +11070,7 @@
     "report_names": [
      "CLEARWATER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLEARWATER P",
@@ -10996,6 +11171,7 @@
     "report_names": [
      "CLEARWATER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLEARWATER P",
@@ -11090,6 +11266,7 @@
     "report_names": [
      "CLIFFORD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLIFFORD P",
@@ -11191,6 +11368,7 @@
     "report_names": [
      "COBBOSSEECONTEE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COBBOSSEECONTEE L",
@@ -11299,6 +11477,7 @@
     "report_names": [
      "COBBOSSEECONTEE STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COBBOSSEECONTEE STREAM",
@@ -11366,15 +11545,16 @@
     "towns": [
      "Edmunds Twp"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "2893",
+    "acres": "1.9",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "50",
+    "lat": "44.84948",
+    "lon": "-67.16714",
     "report_names": [
      "COBSCOOK BAY STATE PARK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COBSCOOK BAY STATE PARK P",
@@ -11393,6 +11573,24 @@
        {
         "@type": "Place",
         "name": "Edmunds Twp, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.84948,
+       "longitude": -67.16714
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 1.9,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "2893"
        }
       ]
      },
@@ -11451,6 +11649,7 @@
     "report_names": [
      "COCHNEWAGON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COCHNEWAGON P",
@@ -11545,6 +11744,7 @@
     "report_names": [
      "COFFEE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COFFEE P",
@@ -11630,15 +11830,16 @@
     "towns": [
      "Brunswick"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "541",
+    "acres": "3.5",
+    "max_depth_ft": "13",
+    "elevation_ft": "45",
+    "lat": "43.89741",
+    "lon": "-69.95752",
     "report_names": [
      "COFFIN P"
     ],
+    "best_guess": true,
     "row_keys": [
      [
       "COFFIN P",
@@ -11657,6 +11858,30 @@
        {
         "@type": "Place",
         "name": "Brunswick, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 43.89741,
+       "longitude": -69.95752
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 3.5,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 13,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "541"
        }
       ]
      },
@@ -11715,6 +11940,7 @@
     "report_names": [
      "COLCORD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COLCORD P",
@@ -11815,6 +12041,7 @@
     "report_names": [
      "COLD RAIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COLD RAIN P",
@@ -11909,6 +12136,7 @@
     "report_names": [
      "COLD R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COLD R",
@@ -11985,6 +12213,7 @@
     "report_names": [
      "COLD STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COLD STREAM",
@@ -12061,6 +12290,7 @@
     "report_names": [
      "COLD STREAM P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COLD STREAM P",
@@ -12161,6 +12391,7 @@
     "report_names": [
      "COLLYER B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COLLYER B",
@@ -12238,6 +12469,7 @@
     "report_names": [
      "CONCORD R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CONCORD R",
@@ -12322,6 +12554,7 @@
     "report_names": [
      "CONROY L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CONROY L",
@@ -12422,6 +12655,7 @@
     "report_names": [
      "CONSERVATION CAMP P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CONSERVATION CAMP P",
@@ -12516,6 +12750,7 @@
     "report_names": [
      "COOKS B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COOKS B",
@@ -12592,6 +12827,7 @@
     "report_names": [
      "CORBIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CORBIN P",
@@ -12686,6 +12922,7 @@
     "report_names": [
      "CRAIG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CRAIG P",
@@ -12777,15 +13014,16 @@
     "towns": [
      "Raymond"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "3696",
+    "acres": "703.2",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "278",
+    "lat": "43.97548",
+    "lon": "-70.45753",
     "report_names": [
      "CRESCENT L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CRESCENT L",
@@ -12804,6 +13042,24 @@
        {
         "@type": "Place",
         "name": "Raymond, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 43.97548,
+       "longitude": -70.45753
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 703.2,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "3696"
        }
       ]
      },
@@ -12862,6 +13118,7 @@
     "report_names": [
      "CRESCENT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CRESCENT P",
@@ -12962,6 +13219,7 @@
     "report_names": [
      "CROCKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CROCKER P",
@@ -13056,6 +13314,7 @@
     "report_names": [
      "CROCKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CROCKER P",
@@ -13150,6 +13409,7 @@
     "report_names": [
      "CROSS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CROSS L",
@@ -13250,6 +13510,7 @@
     "report_names": [
      "CROWELL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CROWELL P",
@@ -13350,6 +13611,7 @@
     "report_names": [
      "CRYSTAL L (DRY P)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CRYSTAL L (DRY P)",
@@ -13435,15 +13697,16 @@
     "towns": [
      "Harrison"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "3452",
+    "acres": "446.3",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "310",
+    "lat": "44.1261",
+    "lon": "-70.67237",
     "report_names": [
      "CRYSTAL (ANONYMOUS) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CRYSTAL (ANONYMOUS) P",
@@ -13462,6 +13725,24 @@
        {
         "@type": "Place",
         "name": "Harrison, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.1261,
+       "longitude": -70.67237
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 446.3,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "3452"
        }
       ]
      },
@@ -13520,6 +13801,7 @@
     "report_names": [
      "CRYSTAL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CRYSTAL P",
@@ -13620,6 +13902,7 @@
     "report_names": [
      "CRYSTAL (BEALS) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CRYSTAL (BEALS) P",
@@ -13714,6 +13997,7 @@
     "report_names": [
      "CRYSTAL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CRYSTAL P",
@@ -13814,6 +14098,7 @@
     "report_names": [
      "CUSHMAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CUSHMAN P",
@@ -13914,6 +14199,7 @@
     "report_names": [
      "CUSHMAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CUSHMAN P",
@@ -14005,15 +14291,16 @@
     "towns": [
      "New Canada"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "1665",
+    "acres": "33.9",
+    "max_depth_ft": "12",
+    "elevation_ft": "743",
+    "lat": "47.19211",
+    "lon": "-68.47508",
     "report_names": [
      "DAIGLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DAIGLE P",
@@ -14032,6 +14319,30 @@
        {
         "@type": "Place",
         "name": "New Canada, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 47.19211,
+       "longitude": -68.47508
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 33.9,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 12,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "1665"
        }
       ]
      },
@@ -14090,6 +14401,7 @@
     "report_names": [
      "DAMARISCOTTA L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DAMARISCOTTA L",
@@ -14190,6 +14502,7 @@
     "report_names": [
      "DAVIS (WAPITI) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DAVIS (WAPITI) P",
@@ -14290,6 +14603,7 @@
     "report_names": [
      "DAYMOND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DAYMOND P",
@@ -14390,6 +14704,7 @@
     "report_names": [
      "DEAD R (NORTH BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEAD R (NORTH BRANCH)",
@@ -14466,6 +14781,7 @@
     "report_names": [
      "DEAD RIVER"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEAD RIVER",
@@ -14544,6 +14860,7 @@
     "report_names": [
      "DEAD R (SOUTH BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEAD R (SOUTH BRANCH)",
@@ -14627,15 +14944,16 @@
     "towns": [
      "Littleton"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "1052",
+    "acres": "6.1",
+    "max_depth_ft": "52",
+    "elevation_ft": "445",
+    "lat": "46.21179",
+    "lon": "-67.86497",
     "report_names": [
      "DEEP L #1"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEEP L #1",
@@ -14654,6 +14972,30 @@
        {
         "@type": "Place",
         "name": "Littleton, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 46.21179,
+       "longitude": -67.86497
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 6.1,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 52,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "1052"
        }
       ]
      },
@@ -14712,6 +15054,7 @@
     "report_names": [
      "DEER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEER P",
@@ -14812,6 +15155,7 @@
     "report_names": [
      "DEER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEER P",
@@ -14912,6 +15256,7 @@
     "report_names": [
      "DEERING L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEERING L",
@@ -15003,15 +15348,16 @@
     "towns": [
      "Rockwood Strip T1 R"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "4114",
+    "acres": "169.0",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "1183",
+    "lat": "45.65021",
+    "lon": "-69.96629",
     "report_names": [
      "DEMO P"
     ],
+    "best_guess": true,
     "row_keys": [
      [
       "DEMO P",
@@ -15030,6 +15376,24 @@
        {
         "@type": "Place",
         "name": "Rockwood Strip T1 R, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 45.65021,
+       "longitude": -69.96629
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 169.0,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "4114"
        }
       ]
      },
@@ -15088,6 +15452,7 @@
     "report_names": [
      "DICKWOOD L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DICKWOOD L",
@@ -15188,6 +15553,7 @@
     "report_names": [
      "DODGE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DODGE P",
@@ -15282,6 +15648,7 @@
     "report_names": [
      "DOE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DOE P",
@@ -15382,6 +15749,7 @@
     "report_names": [
      "DONNELL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DONNELL P",
@@ -15482,6 +15850,7 @@
     "report_names": [
      "DRAPER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DRAPER P",
@@ -15582,6 +15951,7 @@
     "report_names": [
      "DRUMMOND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DRUMMOND P",
@@ -15676,6 +16046,7 @@
     "report_names": [
      "DUCK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DUCK L",
@@ -15776,6 +16147,7 @@
     "report_names": [
      "DUCKTAIL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DUCKTAIL P",
@@ -15870,6 +16242,7 @@
     "report_names": [
      "DUNHAM B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DUNHAM B",
@@ -15946,6 +16319,7 @@
     "report_names": [
      "DUREPO L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DUREPO L",
@@ -16040,6 +16414,7 @@
     "report_names": [
      "DUTTON (SHILOH) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DUTTON (SHILOH) P",
@@ -16140,6 +16515,7 @@
     "report_names": [
      "DUTTON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DUTTON P",
@@ -16240,6 +16616,7 @@
     "report_names": [
      "EAGLE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "EAGLE L",
@@ -16343,6 +16720,7 @@
     "report_names": [
      "GRAND L (EAST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GRAND L (EAST)",
@@ -16467,6 +16845,7 @@
     "report_names": [
      "MONROE P (EAST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MONROE P (EAST)",
@@ -16567,6 +16946,7 @@
     "report_names": [
      "MUSQUASH L (EAST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MUSQUASH L (EAST)",
@@ -16661,6 +17041,7 @@
     "report_names": [
      "PIKE BROOK P (EAST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PIKE BROOK P (EAST)",
@@ -16761,6 +17142,7 @@
     "report_names": [
      "ECHO L (CROTCHED P)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ECHO L (CROTCHED P)",
@@ -16861,6 +17243,7 @@
     "report_names": [
      "ECHO L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ECHO L",
@@ -16961,6 +17344,7 @@
     "report_names": [
      "ECHO L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ECHO L",
@@ -17061,6 +17445,7 @@
     "report_names": [
      "EDDY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "EDDY P",
@@ -17152,15 +17537,16 @@
     "towns": [
      "Lincoln"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "2221",
+    "acres": "0.7",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "0",
+    "lat": "45.35695",
+    "lon": "-68.53523",
     "report_names": [
      "EDWARDS FAMILY KIDS FISHING P"
     ],
+    "best_guess": true,
     "row_keys": [
      [
       "EDWARDS FAMILY KIDS FISHING P",
@@ -17179,6 +17565,24 @@
        {
         "@type": "Place",
         "name": "Lincoln, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 45.35695,
+       "longitude": -68.53523
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 0.7,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "2221"
        }
       ]
      },
@@ -17237,6 +17641,7 @@
     "report_names": [
      "EGYPT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "EGYPT P",
@@ -17337,6 +17742,7 @@
     "report_names": [
      "ELLIS (ROXBURY) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ELLIS (ROXBURY) P",
@@ -17438,6 +17844,7 @@
     "report_names": [
      "ELLIS R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ELLIS R",
@@ -17522,6 +17929,7 @@
     "report_names": [
      "ELLIS R (WEST BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ELLIS R (WEST BRANCH)",
@@ -17598,6 +18006,7 @@
     "report_names": [
      "EMBDEN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "EMBDEN P",
@@ -17692,6 +18101,7 @@
     "report_names": [
      "ENDLESS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ENDLESS L",
@@ -17792,6 +18202,7 @@
     "report_names": [
      "ETNA P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ETNA P",
@@ -17892,6 +18303,7 @@
     "report_names": [
      "FAHI P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FAHI P",
@@ -17992,6 +18404,7 @@
     "report_names": [
      "FAIRFIELD REC (PAL) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FAIRFIELD REC (PAL) P",
@@ -18092,6 +18505,7 @@
     "report_names": [
      "FARROW L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FARROW L",
@@ -18192,6 +18606,7 @@
     "report_names": [
      "FAULKNER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FAULKNER L",
@@ -18292,6 +18707,7 @@
     "report_names": [
      "DEBSCONEAG L (5TH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEBSCONEAG L (5TH)",
@@ -18392,6 +18808,7 @@
     "report_names": [
      "CURRIER P (FIRST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CURRIER P (FIRST)",
@@ -18492,6 +18909,7 @@
     "report_names": [
      "DAVIS P (FIRST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DAVIS P (FIRST)",
@@ -18586,6 +19004,7 @@
     "report_names": [
      "ROACH P (FIRST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROACH P (FIRST)",
@@ -18686,6 +19105,7 @@
     "report_names": [
      "FISH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FISH P",
@@ -18786,6 +19206,7 @@
     "report_names": [
      "FISH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FISH P",
@@ -18880,6 +19301,7 @@
     "report_names": [
      "FISH RIVER"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FISH RIVER",
@@ -18956,6 +19378,7 @@
     "report_names": [
      "FITTS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FITTS P",
@@ -19056,6 +19479,7 @@
     "report_names": [
      "FITZGERALD (MTN VIEW) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FITZGERALD (MTN VIEW) P",
@@ -19150,6 +19574,7 @@
     "report_names": [
      "FLAGSTAFF L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FLAGSTAFF L",
@@ -19250,6 +19675,7 @@
     "report_names": [
      "FLANDERS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FLANDERS P",
@@ -19344,6 +19770,7 @@
     "report_names": [
      "FLATIRON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FLATIRON P",
@@ -19444,6 +19871,7 @@
     "report_names": [
      "FLYING P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FLYING P",
@@ -19544,6 +19972,7 @@
     "report_names": [
      "FOREST P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FOREST P",
@@ -19644,6 +20073,7 @@
     "report_names": [
      "ROACH P (FOURTH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROACH P (FOURTH)",
@@ -19744,6 +20174,7 @@
     "report_names": [
      "FOWLER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FOWLER P",
@@ -19844,6 +20275,7 @@
     "report_names": [
      "FOX P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FOX P",
@@ -19944,6 +20376,7 @@
     "report_names": [
      "FOX P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FOX P",
@@ -20044,6 +20477,7 @@
     "report_names": [
      "FOXHOLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FOXHOLE P",
@@ -20120,6 +20554,7 @@
     "report_names": [
      "FROST P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "FROST P",
@@ -20220,6 +20655,7 @@
     "report_names": [
      "GARDNER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GARDNER L",
@@ -20320,6 +20756,7 @@
     "report_names": [
      "GARLAND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GARLAND P",
@@ -20420,6 +20857,7 @@
     "report_names": [
      "GILES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GILES P",
@@ -20514,6 +20952,7 @@
     "report_names": [
      "GLAZIER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GLAZIER L",
@@ -20614,6 +21053,7 @@
     "report_names": [
      "GOFF MILL B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GOFF MILL B",
@@ -20690,6 +21130,7 @@
     "report_names": [
      "GOOSE R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GOOSE R",
@@ -20767,6 +21208,7 @@
     "report_names": [
      "GOOSE RIVER"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GOOSE RIVER",
@@ -20851,6 +21293,7 @@
     "report_names": [
      "GOULD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GOULD P",
@@ -20945,6 +21388,7 @@
     "report_names": [
      "GOULDING L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GOULDING L",
@@ -21045,6 +21489,7 @@
     "report_names": [
      "GRAND LAKE STREAM CANAL"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GRAND LAKE STREAM CANAL",
@@ -21121,6 +21566,7 @@
     "report_names": [
      "GRAND LAKE STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GRAND LAKE STREAM",
@@ -21197,6 +21643,7 @@
     "report_names": [
      "GRAVEL PIT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GRAVEL PIT P",
@@ -21291,6 +21738,7 @@
     "report_names": [
      "GREAT B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREAT B",
@@ -21347,8 +21795,8 @@
   {
    "type": "water",
    "path": "/maine/great-long-pond-mount-desert/",
-   "title": "Great Long Pond Trout Stocking 2026 \u00b7 Mount Desert, ME",
-   "description": "Great Long Pond (Mount Desert, Maine) was last stocked Oct 27, 2026 with 500 brook trout (13 in). 500 fish in 1 stockings over the last two seasons.",
+   "title": "Great Long Pond Trout & Salmon Stocking 2026",
+   "description": "Great Long Pond (Mount Desert, ME) was last stocked Oct 27, 2026 with 500 brook trout (13 in). 725 fish in 2 stockings in the last two seasons.",
    "h1": "Great Long Pond",
    "lastmod": "2026-10-27",
    "entity": {
@@ -21356,21 +21804,27 @@
     "kind": "lake/pond",
     "county": "Hancock",
     "towns": [
-     "Mount Desert"
+     "Mount Desert",
+     "Southwest Harbor"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "4622",
+    "acres": "936.8",
+    "max_depth_ft": "112",
+    "elevation_ft": "61",
+    "lat": "44.3272",
+    "lon": "-68.36167",
     "report_names": [
      "LONG (GREAT) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG (GREAT) P",
       "MOUNT DESERT"
+     ],
+     [
+      "LONG (GREAT) P",
+      "SOUTHWEST HARBOR"
      ]
     ]
    },
@@ -21385,6 +21839,34 @@
        {
         "@type": "Place",
         "name": "Mount Desert, Maine"
+       },
+       {
+        "@type": "Place",
+        "name": "Southwest Harbor, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.3272,
+       "longitude": -68.36167
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 936.8,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 112,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "4622"
        }
       ]
      },
@@ -21434,15 +21916,16 @@
     "towns": [
      "Hartland"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "2590",
+    "acres": "3855.6",
+    "max_depth_ft": "50",
+    "elevation_ft": "245",
+    "lat": "44.93049",
+    "lon": "-69.52335",
     "report_names": [
      "GREAT MOOSE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREAT MOOSE L",
@@ -21461,6 +21944,30 @@
        {
         "@type": "Place",
         "name": "Hartland, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.93049,
+       "longitude": -69.52335
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 3855.6,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 50,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "2590"
        }
       ]
      },
@@ -21519,6 +22026,7 @@
     "report_names": [
      "GREAT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREAT P",
@@ -21613,6 +22121,7 @@
     "report_names": [
      "GREAT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREAT P",
@@ -21715,6 +22224,7 @@
     "report_names": [
      "GREAT WORKS R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREAT WORKS R",
@@ -21808,6 +22318,7 @@
     "report_names": [
      "GREELEY B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREELEY B",
@@ -21892,6 +22403,7 @@
     "report_names": [
      "GREEN B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREEN B",
@@ -21968,6 +22480,7 @@
     "report_names": [
      "GREEN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREEN L",
@@ -22068,6 +22581,7 @@
     "report_names": [
      "GREEN MOUNTAIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREEN MOUNTAIN P",
@@ -22168,6 +22682,7 @@
     "report_names": [
      "GREENBUSH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREENBUSH P",
@@ -22262,6 +22777,7 @@
     "report_names": [
      "GRINDSTONE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GRINDSTONE P",
@@ -22362,6 +22878,7 @@
     "report_names": [
      "GRINDSTONE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GRINDSTONE P",
@@ -22462,6 +22979,7 @@
     "report_names": [
      "GULL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GULL P",
@@ -22556,6 +23074,7 @@
     "report_names": [
      "HALE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HALE P",
@@ -22656,6 +23175,7 @@
     "report_names": [
      "HALE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HALE P",
@@ -22756,6 +23276,7 @@
     "report_names": [
      "HALEY B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HALEY B",
@@ -22832,6 +23353,7 @@
     "report_names": [
      "HALEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HALEY P",
@@ -22926,6 +23448,7 @@
     "report_names": [
      "HALFMOON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HALFMOON P",
@@ -23026,6 +23549,7 @@
     "report_names": [
      "HALFMOON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HALFMOON P",
@@ -23126,6 +23650,7 @@
     "report_names": [
      "HALLS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HALLS P",
@@ -23226,6 +23751,7 @@
     "report_names": [
      "HANCOCK B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HANCOCK B",
@@ -23302,6 +23828,7 @@
     "report_names": [
      "HANCOCK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HANCOCK P",
@@ -23402,6 +23929,7 @@
     "report_names": [
      "HANCOCK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HANCOCK P",
@@ -23502,6 +24030,7 @@
     "report_names": [
      "HANCOCK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HANCOCK P",
@@ -23596,6 +24125,7 @@
     "report_names": [
      "HANNINGTON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HANNINGTON P",
@@ -23690,6 +24220,7 @@
     "report_names": [
      "HANSON BROOK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HANSON BROOK L",
@@ -23790,6 +24321,7 @@
     "report_names": [
      "HARLOW P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HARLOW P",
@@ -23881,15 +24413,16 @@
     "towns": [
      "Harmony"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "2583",
+    "acres": "0.2",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "366",
+    "lat": "44.97804",
+    "lon": "-69.54684",
     "report_names": [
      "HARMONY FIRE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HARMONY FIRE P",
@@ -23908,6 +24441,24 @@
        {
         "@type": "Place",
         "name": "Harmony, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.97804,
+       "longitude": -69.54684
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 0.2,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "2583"
        }
       ]
      },
@@ -23966,6 +24517,7 @@
     "report_names": [
      "HARVEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HARVEY P",
@@ -24066,6 +24618,7 @@
     "report_names": [
      "HAY L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HAY L",
@@ -24166,6 +24719,7 @@
     "report_names": [
      "HAYMOCK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HAYMOCK L",
@@ -24260,6 +24814,7 @@
     "report_names": [
      "HEALD STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HEALD STREAM",
@@ -24336,6 +24891,7 @@
     "report_names": [
      "HEART P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HEART P",
@@ -24436,6 +24992,7 @@
     "report_names": [
      "HERMON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HERMON P",
@@ -24536,6 +25093,7 @@
     "report_names": [
      "HIGGINS B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HIGGINS B",
@@ -24612,6 +25170,7 @@
     "report_names": [
      "HIGHLAND L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HIGHLAND L",
@@ -24712,6 +25271,7 @@
     "report_names": [
      "HIGHT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HIGHT P",
@@ -24806,6 +25366,7 @@
     "report_names": [
      "HILLS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HILLS P",
@@ -24906,6 +25467,7 @@
     "report_names": [
      "HOBBS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HOBBS P",
@@ -25006,6 +25568,7 @@
     "report_names": [
      "HODGDON DEADWATER"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HODGDON DEADWATER",
@@ -25094,6 +25657,7 @@
     "report_names": [
      "HOSEA PUG L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HOSEA PUG L",
@@ -25194,6 +25758,7 @@
     "report_names": [
      "HOLBROOK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HOLBROOK P",
@@ -25294,6 +25859,7 @@
     "report_names": [
      "HOLEB P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HOLEB P",
@@ -25388,6 +25954,7 @@
     "report_names": [
      "HOPKINS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HOPKINS P",
@@ -25488,6 +26055,7 @@
     "report_names": [
      "HORNE (PEQUAWKET) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HORNE (PEQUAWKET) P",
@@ -25582,6 +26150,7 @@
     "report_names": [
      "HORSESHOE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HORSESHOE P",
@@ -25676,6 +26245,7 @@
     "report_names": [
      "HORSESHOE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HORSESHOE P",
@@ -25776,6 +26346,7 @@
     "report_names": [
      "HOSMER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HOSMER P",
@@ -25876,6 +26447,7 @@
     "report_names": [
      "HURRICANE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HURRICANE P",
@@ -25976,6 +26548,7 @@
     "report_names": [
      "HUTCHINSON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HUTCHINSON P",
@@ -26076,6 +26649,7 @@
     "report_names": [
      "INDIAN & DAM PONDS"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "INDIAN & DAM PONDS",
@@ -26152,6 +26726,7 @@
     "report_names": [
      "INDIAN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "INDIAN L",
@@ -26252,6 +26827,7 @@
     "report_names": [
      "INDIAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "INDIAN P",
@@ -26352,6 +26928,7 @@
     "report_names": [
      "INDIAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "INDIAN P",
@@ -26452,6 +27029,7 @@
     "report_names": [
      "INDIAN STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "INDIAN STREAM",
@@ -26528,6 +27106,7 @@
     "report_names": [
      "IRELAND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "IRELAND P",
@@ -26628,6 +27207,7 @@
     "report_names": [
      "ISINGLASS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ISINGLASS P",
@@ -26728,6 +27308,7 @@
     "report_names": [
      "ISLAND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ISLAND P",
@@ -26828,6 +27409,7 @@
     "report_names": [
      "ISLAND (CHASE) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ISLAND (CHASE) P",
@@ -26922,6 +27504,7 @@
     "report_names": [
      "ISLAND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ISLAND P",
@@ -27022,6 +27605,7 @@
     "report_names": [
      "JACOB BUCK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JACOB BUCK P",
@@ -27122,6 +27706,7 @@
     "report_names": [
      "JAMES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JAMES P",
@@ -27222,6 +27807,7 @@
     "report_names": [
      "JAMIES (JIMMIE) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JAMIES (JIMMIE) P",
@@ -27316,6 +27902,7 @@
     "report_names": [
      "JERRY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JERRY P",
@@ -27416,6 +28003,7 @@
     "report_names": [
      "JIM P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JIM P (BIG)",
@@ -27510,6 +28098,7 @@
     "report_names": [
      "JO-MARY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JO-MARY P",
@@ -27610,6 +28199,7 @@
     "report_names": [
      "JONES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JONES P",
@@ -27710,6 +28300,7 @@
     "report_names": [
      "JORDAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JORDAN P",
@@ -27810,6 +28401,7 @@
     "report_names": [
      "JORDAN R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JORDAN R",
@@ -27886,6 +28478,7 @@
     "report_names": [
      "JOSIAS R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JOSIAS R",
@@ -27962,6 +28555,7 @@
     "report_names": [
      "JUG STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JUG STREAM",
@@ -28038,6 +28632,7 @@
     "report_names": [
      "KALERS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KALERS P",
@@ -28138,6 +28733,7 @@
     "report_names": [
      "KEAY B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KEAY B",
@@ -28214,6 +28810,7 @@
     "report_names": [
      "KEENE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KEENE L",
@@ -28314,6 +28911,7 @@
     "report_names": [
      "KEEWAYDIN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KEEWAYDIN L",
@@ -28414,6 +29012,7 @@
     "report_names": [
      "KENDUSKEAG STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KENDUSKEAG STREAM",
@@ -28495,6 +29094,7 @@
     "report_names": [
      "KENNEBEC R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KENNEBEC R",
@@ -28611,6 +29211,7 @@
     "report_names": [
      "KENNEBUNK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KENNEBUNK P",
@@ -28711,6 +29312,7 @@
     "report_names": [
      "KENNEBUNK R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KENNEBUNK R",
@@ -28787,6 +29389,7 @@
     "report_names": [
      "KEOKA L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KEOKA L",
@@ -28887,6 +29490,7 @@
     "report_names": [
      "KEYES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KEYES P",
@@ -28987,6 +29591,7 @@
     "report_names": [
      "KEZAR L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KEZAR L",
@@ -29087,6 +29692,7 @@
     "report_names": [
      "KIMBALL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KIMBALL P",
@@ -29181,6 +29787,7 @@
     "report_names": [
      "KING P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KING P",
@@ -29281,6 +29888,7 @@
     "report_names": [
      "KING P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KING P",
@@ -29381,6 +29989,7 @@
     "report_names": [
      "KINGSBURY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KINGSBURY P",
@@ -29481,6 +30090,7 @@
     "report_names": [
      "KITTERY CLUB P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KITTERY CLUB P",
@@ -29575,6 +30185,7 @@
     "report_names": [
      "KNICKERBOCKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KNICKERBOCKER P",
@@ -29675,6 +30286,7 @@
     "report_names": [
      "KNIGHT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KNIGHT P",
@@ -29775,6 +30387,7 @@
     "report_names": [
      "KNIGHT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KNIGHT P",
@@ -29875,6 +30488,7 @@
     "report_names": [
      "ANASAGUNTICOOK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ANASAGUNTICOOK L",
@@ -29975,6 +30589,7 @@
     "report_names": [
      "LAKE GEORGE"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LAKE GEORGE",
@@ -30075,6 +30690,7 @@
     "report_names": [
      "HEBRON L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HEBRON L",
@@ -30175,6 +30791,7 @@
     "report_names": [
      "WASSOOKEAG L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WASSOOKEAG L",
@@ -30275,6 +30892,7 @@
     "report_names": [
      "LAKE WOOD"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LAKE WOOD",
@@ -30375,6 +30993,7 @@
     "report_names": [
      "LAMBERT L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LAMBERT L",
@@ -30475,6 +31094,7 @@
     "report_names": [
      "LAWSON QUARRY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LAWSON QUARRY P",
@@ -30569,6 +31189,7 @@
     "report_names": [
      "LAZY TOM P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LAZY TOM P",
@@ -30660,15 +31281,16 @@
     "towns": [
      "T28 MD"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "4484",
+    "acres": "576.9",
+    "max_depth_ft": "31",
+    "elevation_ft": "338",
+    "lat": "44.85674",
+    "lon": "-68.16228",
     "report_names": [
      "LEAD MTN P (LO & MD)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LEAD MTN P (LO & MD)",
@@ -30687,6 +31309,30 @@
        {
         "@type": "Place",
         "name": "T28 MD, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.85674,
+       "longitude": -68.16228
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 576.9,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 31,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "4484"
        }
       ]
      },
@@ -30745,6 +31391,7 @@
     "report_names": [
      "LEAVITT B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LEAVITT B",
@@ -30821,6 +31468,7 @@
     "report_names": [
      "LEAVITT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LEAVITT P",
@@ -30921,6 +31569,7 @@
     "report_names": [
      "LEDGE (BALD LEDGE) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LEDGE (BALD LEDGE) P",
@@ -31021,6 +31670,7 @@
     "report_names": [
      "LEDGE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LEDGE P",
@@ -31121,6 +31771,7 @@
     "report_names": [
      "LEVENSELLER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LEVENSELLER P",
@@ -31221,6 +31872,7 @@
     "report_names": [
      "LILY L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LILY L",
@@ -31321,6 +31973,7 @@
     "report_names": [
      "LILY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LILY P",
@@ -31412,15 +32065,16 @@
     "towns": [
      "Monson"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "384",
+    "acres": "11.6",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "1127",
+    "lat": "45.34025",
+    "lon": "-69.50882",
     "report_names": [
      "LILY P"
     ],
+    "best_guess": true,
     "row_keys": [
      [
       "LILY P",
@@ -31439,6 +32093,24 @@
        {
         "@type": "Place",
         "name": "Monson, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 45.34025,
+       "longitude": -69.50882
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 11.6,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "384"
        }
       ]
      },
@@ -31497,6 +32169,7 @@
     "report_names": [
      "LILY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LILY P",
@@ -31591,6 +32264,7 @@
     "report_names": [
      "LIMESTONE STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LIMESTONE STREAM",
@@ -31667,6 +32341,7 @@
     "report_names": [
      "LINCOLN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LINCOLN P",
@@ -31758,15 +32433,16 @@
     "towns": [
      "Litchfield"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "5247",
+    "acres": "0.9",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "315",
+    "lat": "44.16483",
+    "lon": "-69.94372",
     "report_names": [
      "LITCHFIELD SPORTSMAN CLUB P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LITCHFIELD SPORTSMAN CLUB P",
@@ -31785,6 +32461,24 @@
        {
         "@type": "Place",
         "name": "Litchfield, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.16483,
+       "longitude": -69.94372
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 0.9,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "5247"
        }
       ]
      },
@@ -31845,6 +32539,7 @@
     "report_names": [
      "ANDROSCOGGIN R (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ANDROSCOGGIN R (LITTLE)",
@@ -31940,6 +32635,7 @@
     "report_names": [
      "ANDROSCOGGIN R (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ANDROSCOGGIN R (LITTLE)",
@@ -32040,6 +32736,7 @@
     "report_names": [
      "AUSTIN P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "AUSTIN P (LITTLE)",
@@ -32140,6 +32837,7 @@
     "report_names": [
      "BEAVER P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAVER P (LITTLE)",
@@ -32240,6 +32938,7 @@
     "report_names": [
      "WOOD P (LITTLE BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WOOD P (LITTLE BIG)",
@@ -32334,6 +33033,7 @@
     "report_names": [
      "CHASE STREAM P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHASE STREAM P (LITTLE)",
@@ -32434,6 +33134,7 @@
     "report_names": [
      "CLEMONS P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CLEMONS P (LITTLE)",
@@ -32534,6 +33235,7 @@
     "report_names": [
      "CONCORD P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CONCORD P (LITTLE)",
@@ -32634,6 +33336,7 @@
     "report_names": [
      "DIMMICK P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DIMMICK P (LITTLE)",
@@ -32734,6 +33437,7 @@
     "report_names": [
      "ELL (L) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ELL (L) P",
@@ -32834,6 +33538,7 @@
     "report_names": [
      "ELLIS P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ELLIS P (LITTLE)",
@@ -32934,6 +33639,7 @@
     "report_names": [
      "GREENLAND P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREENLAND P (LITTLE)",
@@ -33034,6 +33740,7 @@
     "report_names": [
      "GREENWOOD P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GREENWOOD P (LITTLE)",
@@ -33134,6 +33841,7 @@
     "report_names": [
      "INDIAN P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "INDIAN P (LITTLE)",
@@ -33234,6 +33942,7 @@
     "report_names": [
      "JIM P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JIM P (LITTLE)",
@@ -33328,6 +34037,7 @@
     "report_names": [
      "LANE P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LANE P (LITTLE)",
@@ -33428,6 +34138,7 @@
     "report_names": [
      "LONG P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P (LITTLE)",
@@ -33522,6 +34233,7 @@
     "report_names": [
      "MEDOMAK P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEDOMAK P (LITTLE)",
@@ -33622,6 +34334,7 @@
     "report_names": [
      "OSSIPEE L (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OSSIPEE L (LITTLE)",
@@ -33725,6 +34438,7 @@
     "report_names": [
      "OSSIPEE R (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OSSIPEE R (LITTLE)",
@@ -33825,6 +34539,7 @@
     "report_names": [
      "OTTER P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OTTER P (LITTLE)",
@@ -33925,6 +34640,7 @@
     "report_names": [
      "PENNESSEEWASSEE P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PENNESSEEWASSEE P (LITTLE)",
@@ -34019,6 +34735,7 @@
     "report_names": [
      "PILLSBURY P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PILLSBURY P (LITTLE)",
@@ -34119,6 +34836,7 @@
     "report_names": [
      "LITTLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LITTLE P",
@@ -34219,6 +34937,7 @@
     "report_names": [
      "LITTLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LITTLE P",
@@ -34313,6 +35032,7 @@
     "report_names": [
      "LITTLE R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LITTLE R",
@@ -34389,6 +35109,7 @@
     "report_names": [
      "LITTLE R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LITTLE R",
@@ -34465,6 +35186,7 @@
     "report_names": [
      "LITTLE R (NORTH BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LITTLE R (NORTH BRANCH)",
@@ -34543,6 +35265,7 @@
     "report_names": [
      "LITTLE R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LITTLE R",
@@ -34635,6 +35358,7 @@
     "report_names": [
      "ROUND P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND P (LITTLE)",
@@ -34735,6 +35459,7 @@
     "report_names": [
      "SEBAGO L (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBAGO L (LITTLE)",
@@ -34835,6 +35560,7 @@
     "report_names": [
      "TEA P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TEA P (LITTLE)",
@@ -34929,6 +35655,7 @@
     "report_names": [
      "VILES P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "VILES P (LITTLE)",
@@ -35023,6 +35750,7 @@
     "report_names": [
      "WILSON P (LITTLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILSON P (LITTLE)",
@@ -35117,6 +35845,7 @@
     "report_names": [
      "LITTLEFIELD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LITTLEFIELD P",
@@ -35211,6 +35940,7 @@
     "report_names": [
      "LOGAN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOGAN L",
@@ -35311,6 +36041,7 @@
     "report_names": [
      "LONG BOG"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG BOG",
@@ -35411,6 +36142,7 @@
     "report_names": [
      "LONG COVE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG COVE P",
@@ -35513,6 +36245,7 @@
     "report_names": [
      "LONG L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG L",
@@ -35623,6 +36356,7 @@
     "report_names": [
      "LONG L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG L",
@@ -35708,15 +36442,16 @@
     "towns": [
      "T17 R4 WELS"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "1682",
+    "acres": "6849.1",
+    "max_depth_ft": "163",
+    "elevation_ft": "581",
+    "lat": "47.20808",
+    "lon": "-68.23899",
     "report_names": [
      "LONG L"
     ],
+    "best_guess": true,
     "row_keys": [
      [
       "LONG L",
@@ -35735,6 +36470,30 @@
        {
         "@type": "Place",
         "name": "T17 R4 WELS, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 47.20808,
+       "longitude": -68.23899
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 6849.1,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 163,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "1682"
        }
       ]
      },
@@ -35793,6 +36552,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -35887,6 +36647,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -35987,6 +36748,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -36087,6 +36849,7 @@
     "report_names": [
      "LONG P (TURNERS L)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P (TURNERS L)",
@@ -36187,6 +36950,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -36281,6 +37045,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -36381,6 +37146,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -36482,6 +37248,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -36569,106 +37336,6 @@
   },
   {
    "type": "water",
-   "path": "/maine/long-pond-southwest-harbor/",
-   "title": "Long Pond Salmon Stocking 2026 \u00b7 Southwest Harbor, ME",
-   "description": "Long Pond (Southwest Harbor, Maine) was last stocked May 11, 2026 with 225 landlocked salmon (6 in). 225 fish in 1 stockings over the last two seasons.",
-   "h1": "Long Pond",
-   "lastmod": "2026-05-11",
-   "entity": {
-    "name": "Long Pond",
-    "kind": "lake/pond",
-    "county": "Hancock",
-    "towns": [
-     "Southwest Harbor"
-    ],
-    "midas": "4622",
-    "acres": "936.8",
-    "max_depth_ft": "112",
-    "elevation_ft": "61",
-    "lat": "44.3272",
-    "lon": "-68.36167",
-    "report_names": [
-     "LONG (GREAT) P"
-    ],
-    "row_keys": [
-     [
-      "LONG (GREAT) P",
-      "SOUTHWEST HARBOR"
-     ]
-    ]
-   },
-   "jsonld": {
-    "@context": "https://schema.org",
-    "@graph": [
-     {
-      "@type": "Pond",
-      "name": "Long Pond",
-      "url": "https://stockingreports.com/maine/long-pond-southwest-harbor/",
-      "containedInPlace": [
-       {
-        "@type": "Place",
-        "name": "Southwest Harbor, Maine"
-       }
-      ],
-      "geo": {
-       "@type": "GeoCoordinates",
-       "latitude": 44.3272,
-       "longitude": -68.36167
-      },
-      "additionalProperty": [
-       {
-        "@type": "PropertyValue",
-        "name": "Surface area",
-        "value": 936.8,
-        "unitText": "acres"
-       },
-       {
-        "@type": "PropertyValue",
-        "name": "Maximum recorded depth",
-        "value": 112,
-        "unitText": "feet"
-       },
-       {
-        "@type": "PropertyValue",
-        "name": "Maine lake ID (MIDAS)",
-        "value": "4622"
-       }
-      ]
-     },
-     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Stocking Reports",
-        "item": "https://stockingreports.com/"
-       },
-       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Maine",
-        "item": "https://stockingreports.com/maine/"
-       },
-       {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Hancock County",
-        "item": "https://stockingreports.com/maine/hancock-county/"
-       },
-       {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Long Pond",
-        "item": "https://stockingreports.com/maine/long-pond-southwest-harbor/"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "type": "water",
    "path": "/maine/long-pond-sullivan/",
    "title": "Long Pond Trout Stocking 2026 \u00b7 Sullivan, ME",
    "description": "Long Pond (Sullivan, Maine) was last stocked Oct 27, 2026 with 400 brook trout (9 in). 400 fish in 1 stockings over the last two seasons.",
@@ -36690,6 +37357,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -36790,6 +37458,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -36890,6 +37559,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -36990,6 +37660,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -37090,6 +37761,7 @@
     "report_names": [
      "LONG (MARTIN) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG (MARTIN) P",
@@ -37190,6 +37862,7 @@
     "report_names": [
      "LONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LONG P",
@@ -37284,6 +37957,7 @@
     "report_names": [
      "LOON L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOON L",
@@ -37384,6 +38058,7 @@
     "report_names": [
      "LOON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOON P",
@@ -37484,6 +38159,7 @@
     "report_names": [
      "LOON (SPEAR) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOON (SPEAR) P",
@@ -37578,6 +38254,7 @@
     "report_names": [
      "LOON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOON P",
@@ -37678,6 +38355,7 @@
     "report_names": [
      "LOST P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOST P",
@@ -37778,6 +38456,7 @@
     "report_names": [
      "LOVE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOVE L",
@@ -37878,6 +38557,7 @@
     "report_names": [
      "LOVEJOY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOVEJOY P",
@@ -37978,6 +38658,7 @@
     "report_names": [
      "LOVEWELL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LOVEWELL P",
@@ -38078,6 +38759,7 @@
     "report_names": [
      "BEAN P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAN P (LOWER)",
@@ -38178,6 +38860,7 @@
     "report_names": [
      "BREAKNECK P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BREAKNECK P (LOWER)",
@@ -38263,15 +38946,16 @@
     "towns": [
      "Adamstown Twp"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "3296",
+    "acres": "54.5",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "1761",
+    "lat": "44.92413",
+    "lon": "-70.88677",
     "report_names": [
      "RICHARDSON P (LOWER EAST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RICHARDSON P (LOWER EAST)",
@@ -38290,6 +38974,24 @@
        {
         "@type": "Place",
         "name": "Adamstown Twp, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.92413,
+       "longitude": -70.88677
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 54.5,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "3296"
        }
       ]
      },
@@ -38348,6 +39050,7 @@
     "report_names": [
      "HADLOCK P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HADLOCK P (LOWER)",
@@ -38448,6 +39151,7 @@
     "report_names": [
      "HINKLEY P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HINKLEY P (LOWER)",
@@ -38542,6 +39246,7 @@
     "report_names": [
      "NARROWS P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NARROWS P (LOWER)",
@@ -38636,6 +39341,7 @@
     "report_names": [
      "PATTEN P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PATTEN P (LOWER)",
@@ -38736,6 +39442,7 @@
     "report_names": [
      "RANGE P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RANGE P (LOWER)",
@@ -38821,15 +39528,16 @@
     "towns": [
      "T3 R4 BKP WKR"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "5154",
+    "acres": "61.7",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "1235",
+    "lat": "45.28066",
+    "lon": "-70.2634",
     "report_names": [
      "SHAW P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SHAW P (LOWER)",
@@ -38848,6 +39556,24 @@
        {
         "@type": "Place",
         "name": "T3 R4 BKP WKR, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 45.28066,
+       "longitude": -70.2634
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 61.7,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "5154"
        }
       ]
      },
@@ -38906,6 +39632,7 @@
     "report_names": [
      "SHIN P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SHIN P (LOWER)",
@@ -39006,6 +39733,7 @@
     "report_names": [
      "SAM ASSOCIATION P (LOWER SMALL)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAM ASSOCIATION P (LOWER SMALL)",
@@ -39082,6 +39810,7 @@
     "report_names": [
      "SPRINGY P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPRINGY P (LOWER)",
@@ -39182,6 +39911,7 @@
     "report_names": [
      "TOGUE P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TOGUE P (LOWER)",
@@ -39282,6 +40012,7 @@
     "report_names": [
      "WILSON P (LOWER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILSON P (LOWER)",
@@ -39382,6 +40113,7 @@
     "report_names": [
      "LUFKIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LUFKIN P",
@@ -39482,6 +40214,7 @@
     "report_names": [
      "LUNKSOOS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LUNKSOOS L",
@@ -39582,6 +40315,7 @@
     "report_names": [
      "LUTHER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LUTHER P",
@@ -39676,6 +40410,7 @@
     "report_names": [
      "MACDOUGALL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MACDOUGALL P",
@@ -39776,6 +40511,7 @@
     "report_names": [
      "MACES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MACES P",
@@ -39876,6 +40612,7 @@
     "report_names": [
      "MADAWASKA L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MADAWASKA L",
@@ -39976,6 +40713,7 @@
     "report_names": [
      "MANHANOCK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MANHANOCK P",
@@ -40076,6 +40814,7 @@
     "report_names": [
      "MANTLE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MANTLE L",
@@ -40170,6 +40909,7 @@
     "report_names": [
      "MARANACOOK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MARANACOOK L",
@@ -40261,15 +41001,16 @@
     "towns": [
      "Berwick"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "143",
+    "acres": "2.3",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "185",
+    "lat": "43.28768",
+    "lon": "-70.829",
     "report_names": [
      "MATHEW'S MILL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MATHEW'S MILL P",
@@ -40288,6 +41029,24 @@
        {
         "@type": "Place",
         "name": "Berwick, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 43.28768,
+       "longitude": -70.829
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 2.3,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "143"
        }
       ]
      },
@@ -40346,6 +41105,7 @@
     "report_names": [
      "MATTAGODUS STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MATTAGODUS STREAM",
@@ -40422,6 +41182,7 @@
     "report_names": [
      "MATTAWAMKEAG L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MATTAWAMKEAG L",
@@ -40522,6 +41283,7 @@
     "report_names": [
      "MATTAWAMKEAG R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MATTAWAMKEAG R",
@@ -40599,6 +41361,7 @@
     "report_names": [
      "MATTAWAMKEAG R (EAST BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MATTAWAMKEAG R (EAST BRANCH)",
@@ -40683,6 +41446,7 @@
     "report_names": [
      "MATTHEWS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MATTHEWS P",
@@ -40783,6 +41547,7 @@
     "report_names": [
      "MCCURDY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MCCURDY P",
@@ -40883,6 +41648,7 @@
     "report_names": [
      "MCGRATH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MCGRATH P",
@@ -40977,6 +41743,7 @@
     "report_names": [
      "MCKENNA P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MCKENNA P",
@@ -41071,6 +41838,7 @@
     "report_names": [
      "MCKENNEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MCKENNEY P",
@@ -41171,6 +41939,7 @@
     "report_names": [
      "MCLELLAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MCLELLAN P",
@@ -41265,6 +42034,7 @@
     "report_names": [
      "MEADOW B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEADOW B",
@@ -41341,6 +42111,7 @@
     "report_names": [
      "MEDDYBEMPS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEDDYBEMPS L",
@@ -41441,6 +42212,7 @@
     "report_names": [
      "MEDOMAK R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEDOMAK R",
@@ -41517,6 +42289,7 @@
     "report_names": [
      "DREWS (MEDUXNEKEAG) L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DREWS (MEDUXNEKEAG) L",
@@ -41618,6 +42391,7 @@
     "report_names": [
      "MEDUXNEKEAG R (NORTH BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEDUXNEKEAG R (NORTH BRANCH)",
@@ -41702,6 +42476,7 @@
     "report_names": [
      "MEGUNTICOOK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEGUNTICOOK L",
@@ -41802,6 +42577,7 @@
     "report_names": [
      "MEGUNTICOOK R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEGUNTICOOK R",
@@ -41878,6 +42654,7 @@
     "report_names": [
      "MERRILAND R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MERRILAND R",
@@ -41955,6 +42732,7 @@
     "report_names": [
      "MESSALONSKEE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MESSALONSKEE L",
@@ -42058,6 +42836,7 @@
     "report_names": [
      "MESSALONSKEE STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MESSALONSKEE STREAM",
@@ -42142,6 +42921,7 @@
     "report_names": [
      "MIC-MAC P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MIC-MAC P",
@@ -42236,6 +43016,7 @@
     "report_names": [
      "MICHAUD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MICHAUD P",
@@ -42330,6 +43111,7 @@
     "report_names": [
      "OXHEAD P (MIDDLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OXHEAD P (MIDDLE)",
@@ -42430,6 +43212,7 @@
     "report_names": [
      "RANGE P (MIDDLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RANGE P (MIDDLE)",
@@ -42524,6 +43307,7 @@
     "report_names": [
      "MIDDLE R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MIDDLE R",
@@ -42600,6 +43384,7 @@
     "report_names": [
      "SANDY RIVER P (MIDDLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SANDY RIVER P (MIDDLE)",
@@ -42700,6 +43485,7 @@
     "report_names": [
      "MIDWAY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MIDWAY P",
@@ -42800,6 +43586,7 @@
     "report_names": [
      "MILL B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MILL B",
@@ -42876,6 +43663,7 @@
     "report_names": [
      "MILL B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MILL B",
@@ -42952,6 +43740,7 @@
     "report_names": [
      "MILL STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MILL STREAM",
@@ -43028,6 +43817,7 @@
     "report_names": [
      "MILLIKEN MILLS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MILLIKEN MILLS P",
@@ -43122,6 +43912,7 @@
     "report_names": [
      "MILLINOCKET L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MILLINOCKET L",
@@ -43222,6 +44013,7 @@
     "report_names": [
      "MILLINOCKET STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MILLINOCKET STREAM",
@@ -43298,6 +44090,7 @@
     "report_names": [
      "MILO FARM (HARRIS) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MILO FARM (HARRIS) P",
@@ -43374,6 +44167,7 @@
     "report_names": [
      "MINNEHONK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MINNEHONK L",
@@ -43468,6 +44262,7 @@
     "report_names": [
      "MITCHELL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MITCHELL P",
@@ -43568,6 +44363,7 @@
     "report_names": [
      "MOLASSES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOLASSES P",
@@ -43668,6 +44464,7 @@
     "report_names": [
      "MOLUNKUS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOLUNKUS L",
@@ -43768,6 +44565,7 @@
     "report_names": [
      "MONEYMAKER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MONEYMAKER L",
@@ -43859,15 +44657,16 @@
     "towns": [
      "Monmouth"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "3821",
+    "acres": "1.6",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "310",
+    "lat": "44.25355",
+    "lon": "-70.06276",
     "report_names": [
      "MONMOUTH SPORTSMAN CLUB P"
     ],
+    "best_guess": true,
     "row_keys": [
      [
       "MONMOUTH SPORTSMAN CLUB P",
@@ -43886,6 +44685,24 @@
        {
         "@type": "Place",
         "name": "Monmouth, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.25355,
+       "longitude": -70.06276
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 1.6,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "3821"
        }
       ]
      },
@@ -43944,6 +44761,7 @@
     "report_names": [
      "MONROE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MONROE L",
@@ -44038,6 +44856,7 @@
     "report_names": [
      "MONSON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MONSON P",
@@ -44138,6 +44957,7 @@
     "report_names": [
      "MONTEGAIL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MONTEGAIL P",
@@ -44238,6 +45058,7 @@
     "report_names": [
      "MONTSWEAG B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MONTSWEAG B",
@@ -44314,6 +45135,7 @@
     "report_names": [
      "MOODY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOODY P",
@@ -44414,6 +45236,7 @@
     "report_names": [
      "MOORE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOORE P",
@@ -44514,6 +45337,7 @@
     "report_names": [
      "MOOSE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOOSE P",
@@ -44608,6 +45432,7 @@
     "report_names": [
      "MOOSE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOOSE P",
@@ -44708,6 +45533,7 @@
     "report_names": [
      "MOOSE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOOSE P",
@@ -44799,15 +45625,16 @@
     "towns": [
      "Waterford"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "3424",
+    "acres": "195.3",
+    "max_depth_ft": "43",
+    "elevation_ft": "545",
+    "lat": "44.13724",
+    "lon": "-70.74059",
     "report_names": [
      "MOOSE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOOSE P",
@@ -44826,6 +45653,30 @@
        {
         "@type": "Place",
         "name": "Waterford, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.13724,
+       "longitude": -70.74059
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 195.3,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 43,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "3424"
        }
       ]
      },
@@ -44886,6 +45737,7 @@
     "report_names": [
      "MOOSEHEAD L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOOSEHEAD L",
@@ -45002,6 +45854,7 @@
     "report_names": [
      "MOPANG L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOPANG L",
@@ -45102,6 +45955,7 @@
     "report_names": [
      "MORRILL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MORRILL P",
@@ -45202,6 +46056,7 @@
     "report_names": [
      "MOSQUITO P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOSQUITO P",
@@ -45296,6 +46151,7 @@
     "report_names": [
      "MT BLUE HIGH SCHOOL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MT BLUE HIGH SCHOOL P",
@@ -45372,6 +46228,7 @@
     "report_names": [
      "MOUNT BLUE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOUNT BLUE P",
@@ -45472,6 +46329,7 @@
     "report_names": [
      "MOUNTAIN DIMMICK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOUNTAIN DIMMICK P",
@@ -45572,6 +46430,7 @@
     "report_names": [
      "MOUNTAIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOUNTAIN P",
@@ -45672,6 +46531,7 @@
     "report_names": [
      "MOUSAM L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOUSAM L",
@@ -45774,6 +46634,7 @@
     "report_names": [
      "MOUSAM R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOUSAM R",
@@ -45866,6 +46727,7 @@
     "report_names": [
      "MOXIE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOXIE P",
@@ -45966,6 +46828,7 @@
     "report_names": [
      "MOXIE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MOXIE P",
@@ -46060,6 +46923,7 @@
     "report_names": [
      "MUD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MUD P",
@@ -46160,6 +47024,7 @@
     "report_names": [
      "MUD (PERCH) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MUD (PERCH) P",
@@ -46254,6 +47119,7 @@
     "report_names": [
      "MUD POND"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MUD POND",
@@ -46354,6 +47220,7 @@
     "report_names": [
      "MUDDY B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MUDDY B",
@@ -46430,6 +47297,7 @@
     "report_names": [
      "MUDDY R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MUDDY R",
@@ -46506,6 +47374,7 @@
     "report_names": [
      "NAHMAKANTA L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NAHMAKANTA L",
@@ -46606,6 +47475,7 @@
     "report_names": [
      "NASHS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NASHS L",
@@ -46706,6 +47576,7 @@
     "report_names": [
      "CHAIN OF PONDS"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "CHAIN OF PONDS",
@@ -46806,6 +47677,7 @@
     "report_names": [
      "NEOUTAQUET R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NEOUTAQUET R",
@@ -46882,6 +47754,7 @@
     "report_names": [
      "NEQUASSET L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NEQUASSET L",
@@ -46982,6 +47855,7 @@
     "report_names": [
      "NEWELL B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NEWELL B",
@@ -47058,6 +47932,7 @@
     "report_names": [
      "NEZINSCOT R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NEZINSCOT R",
@@ -47137,6 +48012,7 @@
     "report_names": [
      "NEZINSCOT R (EAST BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NEZINSCOT R (EAST BRANCH)",
@@ -47237,6 +48113,7 @@
     "report_names": [
      "NEZINSCOT R (WEST BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NEZINSCOT R (WEST BRANCH)",
@@ -47313,6 +48190,7 @@
     "report_names": [
      "NICATOUS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NICATOUS L",
@@ -47413,6 +48291,7 @@
     "report_names": [
      "NICKERSON L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NICKERSON L",
@@ -47513,6 +48392,7 @@
     "report_names": [
      "NONESUCH R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NONESUCH R",
@@ -47589,6 +48469,7 @@
     "report_names": [
      "NONESUCH R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NONESUCH R",
@@ -47665,6 +48546,7 @@
     "report_names": [
      "NORCROSS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NORCROSS P",
@@ -47765,6 +48647,7 @@
     "report_names": [
      "NORSE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NORSE P",
@@ -47850,15 +48733,16 @@
     "towns": [
      "Columbia"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "181",
+    "acres": "3.8",
+    "max_depth_ft": "29",
+    "elevation_ft": "212",
+    "lat": "44.67657",
+    "lon": "-67.83761",
     "report_names": [
      "MEYERS P (NORTH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEYERS P (NORTH)",
@@ -47877,6 +48761,30 @@
        {
         "@type": "Place",
         "name": "Columbia, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.67657,
+       "longitude": -67.83761
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 3.8,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 29,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "181"
        }
       ]
      },
@@ -47935,6 +48843,7 @@
     "report_names": [
      "OTTER P (NORTH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OTTER P (NORTH)",
@@ -48035,6 +48944,7 @@
     "report_names": [
      "NORTH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NORTH P",
@@ -48129,6 +49039,7 @@
     "report_names": [
      "NORTH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NORTH P",
@@ -48223,6 +49134,7 @@
     "report_names": [
      "NORTHWEST R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NORTHWEST R",
@@ -48299,6 +49211,7 @@
     "report_names": [
      "NORTON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NORTON P",
@@ -48399,6 +49312,7 @@
     "report_names": [
      "NORTON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NORTON P",
@@ -48499,6 +49413,7 @@
     "report_names": [
      "NUBBLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NUBBLE P",
@@ -48593,6 +49508,7 @@
     "report_names": [
      "NUMBER NINE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NUMBER NINE L",
@@ -48693,6 +49609,7 @@
     "report_names": [
      "OGUNQUIT R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OGUNQUIT R",
@@ -48769,6 +49686,7 @@
     "report_names": [
      "ORLAND R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ORLAND R",
@@ -48845,6 +49763,7 @@
     "report_names": [
      "OSSIPEE R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OSSIPEE R",
@@ -48921,6 +49840,7 @@
     "report_names": [
      "OTTER P #2"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OTTER P #2",
@@ -49015,6 +49935,7 @@
     "report_names": [
      "OTTER P #4"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OTTER P #4",
@@ -49109,6 +50030,7 @@
     "report_names": [
      "OTTER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OTTER P",
@@ -49209,6 +50131,7 @@
     "report_names": [
      "OTTER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OTTER P",
@@ -49303,6 +50226,7 @@
     "report_names": [
      "OTTER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OTTER P",
@@ -49403,6 +50327,7 @@
     "report_names": [
      "OVERSET P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OVERSET P",
@@ -49503,6 +50428,7 @@
     "report_names": [
      "PALMER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PALMER P",
@@ -49603,6 +50529,7 @@
     "report_names": [
      "PANTHER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PANTHER P",
@@ -49697,6 +50624,7 @@
     "report_names": [
      "PARKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PARKER P",
@@ -49791,6 +50719,7 @@
     "report_names": [
      "PARKER (BARKER) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PARKER (BARKER) P",
@@ -49885,6 +50814,7 @@
     "report_names": [
      "PARKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PARKER P",
@@ -49979,6 +50909,7 @@
     "report_names": [
      "PARLIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PARLIN P",
@@ -50073,6 +51004,7 @@
     "report_names": [
      "PARTRIDGE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PARTRIDGE P",
@@ -50173,6 +51105,7 @@
     "report_names": [
      "PEABODY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PEABODY P",
@@ -50267,6 +51200,7 @@
     "report_names": [
      "PEAKED MOUNTAIN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PEAKED MOUNTAIN P",
@@ -50367,6 +51301,7 @@
     "report_names": [
      "PEEP L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PEEP L",
@@ -50468,6 +51403,7 @@
     "report_names": [
      "PEMADUMCOOK CHAIN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PEMADUMCOOK CHAIN L",
@@ -50577,6 +51513,7 @@
     "report_names": [
      "PEMAQUID P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PEMAQUID P",
@@ -50685,6 +51622,7 @@
     "report_names": [
      "PEMAQUID R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PEMAQUID R",
@@ -50761,6 +51699,7 @@
     "report_names": [
      "PENDEXTER B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PENDEXTER B",
@@ -50837,6 +51776,7 @@
     "report_names": [
      "PENNAMAQUAN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PENNAMAQUAN L",
@@ -50931,6 +51871,7 @@
     "report_names": [
      "PENNESSEEWASSEE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PENNESSEEWASSEE L",
@@ -51031,6 +51972,7 @@
     "report_names": [
      "PENNESSEEWASSEE L OUTLET"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PENNESSEEWASSEE L OUTLET",
@@ -51107,6 +52049,7 @@
     "report_names": [
      "PENOBSCOT CLUB P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PENOBSCOT CLUB P",
@@ -51201,6 +52144,7 @@
     "report_names": [
      "PEPPERPOT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PEPPERPOT P",
@@ -51301,6 +52245,7 @@
     "report_names": [
      "PETERS (GROSS) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PETERS (GROSS) P",
@@ -51401,6 +52346,7 @@
     "report_names": [
      "PETTINGILL PARK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PETTINGILL PARK P",
@@ -51495,6 +52441,7 @@
     "report_names": [
      "PETTINGILL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PETTINGILL P",
@@ -51589,6 +52536,7 @@
     "report_names": [
      "PHILLIPS (LUCERNE) L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PHILLIPS (LUCERNE) L",
@@ -51689,6 +52637,7 @@
     "report_names": [
      "PICKEREL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PICKEREL P",
@@ -51789,6 +52738,7 @@
     "report_names": [
      "PIERCE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PIERCE P",
@@ -51883,6 +52833,7 @@
     "report_names": [
      "PINELAND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PINELAND P",
@@ -51977,6 +52928,7 @@
     "report_names": [
      "PINEO P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PINEO P",
@@ -52077,6 +53029,7 @@
     "report_names": [
      "PINKHAM P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PINKHAM P",
@@ -52177,6 +53130,7 @@
     "report_names": [
      "PINNACLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PINNACLE P",
@@ -52277,6 +53231,7 @@
     "report_names": [
      "PIPER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PIPER P",
@@ -52378,6 +53333,7 @@
     "report_names": [
      "PISCATAQUA R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PISCATAQUA R",
@@ -52465,6 +53421,7 @@
     "report_names": [
      "PISCATAQUIS R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PISCATAQUIS R",
@@ -52565,6 +53522,7 @@
     "report_names": [
      "PLEASANT L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PLEASANT L",
@@ -52665,6 +53623,7 @@
     "report_names": [
      "PLEASANT L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PLEASANT L",
@@ -52765,6 +53724,7 @@
     "report_names": [
      "PLEASANT L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PLEASANT L",
@@ -52865,6 +53825,7 @@
     "report_names": [
      "PLEASANT L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PLEASANT L",
@@ -52959,6 +53920,7 @@
     "report_names": [
      "PLEASANT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PLEASANT P",
@@ -53053,6 +54015,7 @@
     "report_names": [
      "PLEASANT R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PLEASANT R",
@@ -53129,6 +54092,7 @@
     "report_names": [
      "PLEASANT RIVER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PLEASANT RIVER L",
@@ -53229,6 +54193,7 @@
     "report_names": [
      "PLEASANT R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PLEASANT R",
@@ -53305,6 +54270,7 @@
     "report_names": [
      "POCUMCUS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "POCUMCUS L",
@@ -53399,6 +54365,7 @@
     "report_names": [
      "POLY CLARK B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "POLY CLARK B",
@@ -53475,6 +54442,7 @@
     "report_names": [
      "PORK BARREL L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PORK BARREL L",
@@ -53569,6 +54537,7 @@
     "report_names": [
      "PORTER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PORTER L",
@@ -53663,6 +54632,7 @@
     "report_names": [
      "POWER TROUT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "POWER TROUT P",
@@ -53758,6 +54728,7 @@
     "report_names": [
      "PRESUMPSCOT R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PRESUMPSCOT R",
@@ -53842,6 +54813,7 @@
     "report_names": [
      "PRONG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PRONG P",
@@ -53942,6 +54914,7 @@
     "report_names": [
      "PUFFERS P (ECHO L)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PUFFERS P (ECHO L)",
@@ -54042,6 +55015,7 @@
     "report_names": [
      "GRAND L (WEST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "GRAND L (WEST)",
@@ -54142,6 +55116,7 @@
     "report_names": [
      "QUANTABACOOK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "QUANTABACOOK L",
@@ -54242,6 +55217,7 @@
     "report_names": [
      "QUARRY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "QUARRY P",
@@ -54318,6 +55294,7 @@
     "report_names": [
      "QUIMBY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "QUIMBY P",
@@ -54412,6 +55389,7 @@
     "report_names": [
      "RABBIT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RABBIT P",
@@ -54506,6 +55484,7 @@
     "report_names": [
      "RAGGED L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RAGGED L",
@@ -54606,6 +55585,7 @@
     "report_names": [
      "RAINBOW P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RAINBOW P",
@@ -54706,6 +55686,7 @@
     "report_names": [
      "RANCOURT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RANCOURT P",
@@ -54791,15 +55772,16 @@
     "towns": [
      "Rangeley"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "3306",
+    "acres": "0.5",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "1560",
+    "lat": "44.96168",
+    "lon": "-70.77707",
     "report_names": [
      "RANGELEY GUIDES P"
     ],
+    "best_guess": true,
     "row_keys": [
      [
       "RANGELEY GUIDES P",
@@ -54818,6 +55800,24 @@
        {
         "@type": "Place",
         "name": "Rangeley, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.96168,
+       "longitude": -70.77707
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 0.5,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "3306"
        }
       ]
      },
@@ -54876,6 +55876,7 @@
     "report_names": [
      "RANGELEY L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RANGELEY L",
@@ -54977,6 +55978,7 @@
     "report_names": [
      "RICHARDSON LAKES"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RICHARDSON LAKES",
@@ -55079,6 +56081,7 @@
     "report_names": [
      "RIDEOUT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RIDEOUT P",
@@ -55179,6 +56182,7 @@
     "report_names": [
      "ROCK CRUSHER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROCK CRUSHER P",
@@ -55273,6 +56277,7 @@
     "report_names": [
      "ROCK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROCK P",
@@ -55373,6 +56378,7 @@
     "report_names": [
      "ROCKABEMA L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROCKABEMA L",
@@ -55473,6 +56479,7 @@
     "report_names": [
      "ROCKY B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROCKY B",
@@ -55549,6 +56556,7 @@
     "report_names": [
      "ROCKY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROCKY P",
@@ -55649,6 +56657,7 @@
     "report_names": [
      "ROCKY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROCKY P",
@@ -55749,6 +56758,7 @@
     "report_names": [
      "ROCKY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROCKY P",
@@ -55843,6 +56853,7 @@
     "report_names": [
      "RODERIQUE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RODERIQUE P",
@@ -55943,6 +56954,7 @@
     "report_names": [
      "ROSS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROSS P",
@@ -56043,6 +57055,7 @@
     "report_names": [
      "ROUND L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND L",
@@ -56143,6 +57156,7 @@
     "report_names": [
      "ROUND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND P",
@@ -56237,6 +57251,7 @@
     "report_names": [
      "ROUND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND P",
@@ -56331,6 +57346,7 @@
     "report_names": [
      "ROUND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND P",
@@ -56425,6 +57441,7 @@
     "report_names": [
      "ROUND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND P",
@@ -56525,6 +57542,7 @@
     "report_names": [
      "ROUND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND P",
@@ -56619,6 +57637,7 @@
     "report_names": [
      "ROUND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND P",
@@ -56719,6 +57738,7 @@
     "report_names": [
      "ROUND P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROUND P",
@@ -56819,6 +57839,7 @@
     "report_names": [
      "ROWE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROWE L",
@@ -56919,6 +57940,7 @@
     "report_names": [
      "ROWE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROWE P",
@@ -57013,6 +58035,7 @@
     "report_names": [
      "ROYAL R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROYAL R",
@@ -57091,6 +58114,7 @@
     "report_names": [
      "ROYAL R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "ROYAL R",
@@ -57183,6 +58207,7 @@
     "report_names": [
      "SABBATHDAY L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SABBATHDAY L",
@@ -57278,6 +58303,7 @@
     "report_names": [
      "SACO R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SACO R",
@@ -57363,6 +58389,7 @@
     "report_names": [
      "SACO R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SACO R",
@@ -57449,6 +58476,7 @@
     "report_names": [
      "SACO R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SACO R",
@@ -57541,6 +58569,7 @@
     "report_names": [
      "SADDLEBACK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SADDLEBACK L",
@@ -57643,6 +58672,7 @@
     "report_names": [
      "SAINT GEORGE R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAINT GEORGE R",
@@ -57735,6 +58765,7 @@
     "report_names": [
      "SAINT GEORGE R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAINT GEORGE R",
@@ -57802,15 +58833,16 @@
     "towns": [
      "Belgrade"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "5352",
+    "acres": "693.1",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "277",
+    "lat": "44.52753",
+    "lon": "-69.77965",
     "report_names": [
      "SALMON L (ELLIS P)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SALMON L (ELLIS P)",
@@ -57829,6 +58861,24 @@
        {
         "@type": "Place",
         "name": "Belgrade, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.52753,
+       "longitude": -69.77965
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 693.1,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "5352"
        }
       ]
      },
@@ -57887,6 +58937,7 @@
     "report_names": [
      "SALMON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SALMON P",
@@ -57987,6 +59038,7 @@
     "report_names": [
      "SALMON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SALMON P",
@@ -58087,6 +59139,7 @@
     "report_names": [
      "SALMON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SALMON P",
@@ -58187,6 +59240,7 @@
     "report_names": [
      "SANBORN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SANBORN P",
@@ -58281,6 +59335,7 @@
     "report_names": [
      "SAND (WALDEN) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAND (WALDEN) P",
@@ -58369,6 +59424,7 @@
     "report_names": [
      "SAND P (TACOMA LKS)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAND P (TACOMA LKS)",
@@ -58463,6 +59519,7 @@
     "report_names": [
      "SANDY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SANDY P",
@@ -58567,6 +59624,7 @@
     "report_names": [
      "SANDY R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SANDY R",
@@ -58675,6 +59733,7 @@
     "report_names": [
      "SANDY R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SANDY R",
@@ -58751,6 +59810,7 @@
     "report_names": [
      "SANDY STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SANDY STREAM",
@@ -58827,6 +59887,7 @@
     "report_names": [
      "SANDY STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SANDY STREAM",
@@ -58903,6 +59964,7 @@
     "report_names": [
      "SAVADE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAVADE P",
@@ -58997,6 +60059,7 @@
     "report_names": [
      "SAWYER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAWYER P",
@@ -59097,6 +60160,7 @@
     "report_names": [
      "SCHOODIC L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SCHOODIC L",
@@ -59197,6 +60261,7 @@
     "report_names": [
      "SCHOODIC L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SCHOODIC L",
@@ -59297,6 +60362,7 @@
     "report_names": [
      "SCHOODIC STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SCHOODIC STREAM",
@@ -59374,6 +60440,7 @@
     "report_names": [
      "SCOPAN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SCOPAN L",
@@ -59482,6 +60549,7 @@
     "report_names": [
      "SCOPAN STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SCOPAN STREAM",
@@ -59558,6 +60626,7 @@
     "report_names": [
      "SCRAGGLY L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SCRAGGLY L",
@@ -59658,6 +60727,7 @@
     "report_names": [
      "SEAL COVE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEAL COVE P",
@@ -59758,6 +60828,7 @@
     "report_names": [
      "SEBAGO L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBAGO L",
@@ -59860,6 +60931,7 @@
     "report_names": [
      "SEBASTICOOK R (EAST BRANCH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBASTICOOK R (EAST BRANCH)",
@@ -59952,6 +61024,7 @@
     "report_names": [
      "SEBASTICOOK R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBASTICOOK R",
@@ -60029,6 +61102,7 @@
     "report_names": [
      "SEBASTICOOK R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBASTICOOK R",
@@ -60113,6 +61187,7 @@
     "report_names": [
      "SEBASTICOOK R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBASTICOOK R",
@@ -60189,6 +61264,7 @@
     "report_names": [
      "SEBEC L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBEC L",
@@ -60290,6 +61366,7 @@
     "report_names": [
      "SEBEC R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBEC R",
@@ -60375,6 +61452,7 @@
     "report_names": [
      "SEBOEIS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBOEIS L",
@@ -60483,6 +61561,7 @@
     "report_names": [
      "SEBOEIS STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEBOEIS STREAM",
@@ -60559,6 +61638,7 @@
     "report_names": [
      "SECOND L (OLD STREAM)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SECOND L (OLD STREAM)",
@@ -60659,6 +61739,7 @@
     "report_names": [
      "SELMORE (KILLMAN) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SELMORE (KILLMAN) P",
@@ -60759,6 +61840,7 @@
     "report_names": [
      "SENNEBEC P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SENNEBEC P",
@@ -60859,6 +61941,7 @@
     "report_names": [
      "SEVEN TREE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEVEN TREE P",
@@ -60959,6 +62042,7 @@
     "report_names": [
      "SEWALL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SEWALL P",
@@ -61059,6 +62143,7 @@
     "report_names": [
      "SHADOW P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SHADOW P",
@@ -61159,6 +62244,7 @@
     "report_names": [
      "SHAGG P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SHAGG P",
@@ -61259,6 +62345,7 @@
     "report_names": [
      "SHATTUCK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SHATTUCK L",
@@ -61359,6 +62446,7 @@
     "report_names": [
      "SHEEPSCOT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SHEEPSCOT P",
@@ -61459,6 +62547,7 @@
     "report_names": [
      "SHIRLEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SHIRLEY P",
@@ -61559,6 +62648,7 @@
     "report_names": [
      "SIDE PISTOL L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SIDE PISTOL L",
@@ -61659,6 +62749,7 @@
     "report_names": [
      "SILVER (MATTAKEUNK) L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SILVER (MATTAKEUNK) L",
@@ -61759,6 +62850,7 @@
     "report_names": [
      "SILVER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SILVER L",
@@ -61859,6 +62951,7 @@
     "report_names": [
      "SILVER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SILVER L",
@@ -61953,6 +63046,7 @@
     "report_names": [
      "SIMMONS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SIMMONS P",
@@ -62053,6 +63147,7 @@
     "report_names": [
      "SIMPSON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SIMPSON P",
@@ -62153,6 +63248,7 @@
     "report_names": [
      "SIX MILE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SIX MILE L",
@@ -62253,6 +63349,7 @@
     "report_names": [
      "DEBSCONEAG L (6TH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "DEBSCONEAG L (6TH)",
@@ -62353,6 +63450,7 @@
     "report_names": [
      "SMELT B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SMELT B",
@@ -62429,6 +63527,7 @@
     "report_names": [
      "SMITH (WEEKS) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SMITH (WEEKS) P",
@@ -62529,6 +63628,7 @@
     "report_names": [
      "SMITH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SMITH P",
@@ -62629,6 +63729,7 @@
     "report_names": [
      "SMITH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SMITH P",
@@ -62729,6 +63830,7 @@
     "report_names": [
      "SMITH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SMITH P",
@@ -62829,6 +63931,7 @@
     "report_names": [
      "SNOWS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SNOWS P",
@@ -62929,6 +64032,7 @@
     "report_names": [
      "SONGO P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SONGO P",
@@ -63029,6 +64133,7 @@
     "report_names": [
      "SONGO R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SONGO R",
@@ -63105,6 +64210,7 @@
     "report_names": [
      "SOUADABSCOOK STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SOUADABSCOOK STREAM",
@@ -63181,6 +64287,7 @@
     "report_names": [
      "SOUTH & ROUND PDS"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SOUTH & ROUND PDS",
@@ -63248,15 +64355,16 @@
     "towns": [
      "Columbia"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "183",
+    "acres": "3.0",
+    "max_depth_ft": "12",
+    "elevation_ft": "215",
+    "lat": "44.67562",
+    "lon": "-67.83806",
     "report_names": [
      "MEYERS P (SOUTH)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MEYERS P (SOUTH)",
@@ -63275,6 +64383,30 @@
        {
         "@type": "Place",
         "name": "Columbia, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.67562,
+       "longitude": -67.83806
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 3.0,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 12,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "183"
        }
       ]
      },
@@ -63333,6 +64465,7 @@
     "report_names": [
      "SOUTH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SOUTH P",
@@ -63433,6 +64566,7 @@
     "report_names": [
      "SOUTH (PINE TREE) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SOUTH (PINE TREE) P",
@@ -63533,6 +64667,7 @@
     "report_names": [
      "SOUTH R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SOUTH R",
@@ -63609,6 +64744,7 @@
     "report_names": [
      "SOUTHWEST P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SOUTHWEST P",
@@ -63709,6 +64845,7 @@
     "report_names": [
      "SPAULDING L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPAULDING L",
@@ -63809,6 +64946,7 @@
     "report_names": [
      "SPEARS STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPEARS STREAM",
@@ -63885,6 +65023,7 @@
     "report_names": [
      "SPECK P #2"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPECK P #2",
@@ -63985,6 +65124,7 @@
     "report_names": [
      "SPECK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPECK P",
@@ -64079,6 +65219,7 @@
     "report_names": [
      "SPECTACLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPECTACLE P",
@@ -64155,6 +65296,7 @@
     "report_names": [
      "SPECTACLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPECTACLE P",
@@ -64249,6 +65391,7 @@
     "report_names": [
      "SPECTACLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPECTACLE P",
@@ -64350,6 +65493,7 @@
     "report_names": [
      "SPEDNIC L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPEDNIC L",
@@ -64452,6 +65596,7 @@
     "report_names": [
      "SPENCER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPENCER L",
@@ -64552,6 +65697,7 @@
     "report_names": [
      "SPENCER P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPENCER P (BIG)",
@@ -64646,6 +65792,7 @@
     "report_names": [
      "SPENCER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPENCER P",
@@ -64746,6 +65893,7 @@
     "report_names": [
      "SPLIT ROCK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPLIT ROCK P",
@@ -64846,6 +65994,7 @@
     "report_names": [
      "SPRAGUE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPRAGUE P",
@@ -64946,6 +66095,7 @@
     "report_names": [
      "SPRING L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPRING L",
@@ -65046,6 +66196,7 @@
     "report_names": [
      "SPRING L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPRING L",
@@ -65140,6 +66291,7 @@
     "report_names": [
      "SPRING RIVER L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPRING RIVER L",
@@ -65240,6 +66392,7 @@
     "report_names": [
      "SPRUCE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPRUCE P",
@@ -65340,6 +66493,7 @@
     "report_names": [
      "SQUARE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SQUARE P",
@@ -65440,6 +66594,7 @@
     "report_names": [
      "SAINT FROID L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAINT FROID L",
@@ -65540,6 +66695,7 @@
     "report_names": [
      "SAINT GEORGE L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAINT GEORGE L",
@@ -65640,6 +66796,7 @@
     "report_names": [
      "STANLEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STANLEY P",
@@ -65740,6 +66897,7 @@
     "report_names": [
      "STEARNS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STEARNS P",
@@ -65840,6 +66998,7 @@
     "report_names": [
      "STETSON B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STETSON B",
@@ -65916,6 +67075,7 @@
     "report_names": [
      "STETSON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STETSON P",
@@ -66017,6 +67177,7 @@
     "report_names": [
      "STEVENS B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STEVENS B",
@@ -66101,6 +67262,7 @@
     "report_names": [
      "STEVENS B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STEVENS B",
@@ -66177,6 +67339,7 @@
     "report_names": [
      "STEWART P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STEWART P",
@@ -66271,6 +67434,7 @@
     "report_names": [
      "STILES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STILES P",
@@ -66360,6 +67524,7 @@
     "report_names": [
      "STILLWATER R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STILLWATER R",
@@ -66444,6 +67609,7 @@
     "report_names": [
      "STURTEVANT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "STURTEVANT P",
@@ -66544,6 +67710,7 @@
     "report_names": [
      "SUGAR BERTH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SUGAR BERTH P",
@@ -66644,6 +67811,7 @@
     "report_names": [
      "SUNDAY R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SUNDAY R",
@@ -66720,6 +67888,7 @@
     "report_names": [
      "SUPPLY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SUPPLY P",
@@ -66814,6 +67983,7 @@
     "report_names": [
      "SWAN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SWAN L",
@@ -66914,6 +68084,7 @@
     "report_names": [
      "SWAN POND B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SWAN POND B",
@@ -66991,6 +68162,7 @@
     "report_names": [
      "SWIFT R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SWIFT R",
@@ -67075,6 +68247,7 @@
     "report_names": [
      "SWIFT RIVER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SWIFT RIVER P",
@@ -67175,6 +68348,7 @@
     "report_names": [
      "SYMMES P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SYMMES P",
@@ -67260,15 +68434,16 @@
     "towns": [
      "Lakeville"
     ],
-    "midas": "",
-    "acres": "",
-    "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "midas": "4730",
+    "acres": "5430.6",
+    "max_depth_ft": "66",
+    "elevation_ft": "304",
+    "lat": "45.24012",
+    "lon": "-68.02129",
     "report_names": [
      "SYSLADOBSIS L (LO)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SYSLADOBSIS L (LO)",
@@ -67287,6 +68462,30 @@
        {
         "@type": "Place",
         "name": "Lakeville, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 45.24012,
+       "longitude": -68.02129
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 5430.6,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maximum recorded depth",
+        "value": 66,
+        "unitText": "feet"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "4730"
        }
       ]
      },
@@ -67345,6 +68544,7 @@
     "report_names": [
      "TEA P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TEA P",
@@ -67440,6 +68640,7 @@
     "report_names": [
      "TEMPLE STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TEMPLE STREAM",
@@ -67524,6 +68725,7 @@
     "report_names": [
      "TEN-FORTY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TEN-FORTY P",
@@ -67624,6 +68826,7 @@
     "report_names": [
      "THACHER B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "THACHER B",
@@ -67700,6 +68903,7 @@
     "report_names": [
      "THE HORNS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "THE HORNS P",
@@ -67800,6 +69004,7 @@
     "report_names": [
      "THIRD (MATAGAMON) L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "THIRD (MATAGAMON) L",
@@ -67900,6 +69105,7 @@
     "report_names": [
      "SLY BROOK L (THIRD)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SLY BROOK L (THIRD)",
@@ -68000,6 +69206,7 @@
     "report_names": [
      "THOMAS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "THOMAS P",
@@ -68095,6 +69302,7 @@
     "report_names": [
      "THOMPSON L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "THOMPSON L",
@@ -68197,6 +69405,7 @@
     "report_names": [
      "THOMPSON'S ICE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "THOMPSON'S ICE P",
@@ -68291,6 +69500,7 @@
     "report_names": [
      "THREEMILE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "THREEMILE P",
@@ -68385,6 +69595,7 @@
     "report_names": [
      "TIBBETTS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TIBBETTS P",
@@ -68485,6 +69696,7 @@
     "report_names": [
      "TILDEN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TILDEN P",
@@ -68585,6 +69797,7 @@
     "report_names": [
      "TIMONEY L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TIMONEY L",
@@ -68685,6 +69898,7 @@
     "report_names": [
      "TITCOMB P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TITCOMB P",
@@ -68786,6 +70000,7 @@
     "report_names": [
      "TODDY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TODDY P",
@@ -68894,6 +70109,7 @@
     "report_names": [
      "TOGUE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TOGUE P",
@@ -68994,6 +70210,7 @@
     "report_names": [
      "TOGUS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TOGUS P",
@@ -69085,15 +70302,16 @@
     "towns": [
      "Augusta"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "9932",
+    "acres": "1.6",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "155",
+    "lat": "44.28128",
+    "lon": "-69.70274",
     "report_names": [
      "TOGUS VA HOSPITAL"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TOGUS VA HOSPITAL",
@@ -69112,6 +70330,24 @@
        {
         "@type": "Place",
         "name": "Augusta, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.28128,
+       "longitude": -69.70274
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 1.6,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "9932"
        }
       ]
      },
@@ -69170,6 +70406,7 @@
     "report_names": [
      "TOLMAN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TOLMAN P",
@@ -69264,6 +70501,7 @@
     "report_names": [
      "TOMAH L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TOMAH L",
@@ -69364,6 +70602,7 @@
     "report_names": [
      "TOOTHAKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TOOTHAKER P",
@@ -69464,6 +70703,7 @@
     "report_names": [
      "TOWN OFFICE (MEMORIAL) P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TOWN OFFICE (MEMORIAL) P",
@@ -69558,6 +70798,7 @@
     "report_names": [
      "TRAFTON L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TRAFTON L",
@@ -69652,6 +70893,7 @@
     "report_names": [
      "TRICKEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TRICKEY P",
@@ -69746,6 +70988,7 @@
     "report_names": [
      "TRIPP P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TRIPP P",
@@ -69840,6 +71083,7 @@
     "report_names": [
      "TROUT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TROUT P",
@@ -69940,6 +71184,7 @@
     "report_names": [
      "TROUT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TROUT P",
@@ -70034,6 +71279,7 @@
     "report_names": [
      "TROUT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TROUT P",
@@ -70134,6 +71380,7 @@
     "report_names": [
      "TROUT P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TROUT P",
@@ -70234,6 +71481,7 @@
     "report_names": [
      "TUMBLEDOWN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TUMBLEDOWN P",
@@ -70334,6 +71582,7 @@
     "report_names": [
      "TUNK L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TUNK L",
@@ -70434,6 +71683,7 @@
     "report_names": [
      "TWITCHELL B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TWITCHELL B",
@@ -70510,6 +71760,7 @@
     "report_names": [
      "TWITCHELL P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TWITCHELL P",
@@ -70610,6 +71861,7 @@
     "report_names": [
      "TYLER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "TYLER P",
@@ -70704,6 +71956,7 @@
     "report_names": [
      "UGH L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "UGH L",
@@ -70804,6 +72057,7 @@
     "report_names": [
      "UMCOLCUS L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "UMCOLCUS L",
@@ -70904,6 +72158,7 @@
     "report_names": [
      "UNNAMED B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "UNNAMED B",
@@ -70980,6 +72235,7 @@
     "report_names": [
      "BEAN P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BEAN P (UPPER)",
@@ -71074,6 +72330,7 @@
     "report_names": [
      "SAM ASSOCIATION P (UPPER BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SAM ASSOCIATION P (UPPER BIG)",
@@ -71150,6 +72407,7 @@
     "report_names": [
      "BREAKNECK P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BREAKNECK P (UPPER)",
@@ -71250,6 +72508,7 @@
     "report_names": [
      "COLD STREAM P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "COLD STREAM P (UPPER)",
@@ -71341,15 +72600,16 @@
     "towns": [
      "Adamstown Twp"
     ],
-    "midas": "",
-    "acres": "",
+    "midas": "3294",
+    "acres": "77.7",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "1770",
+    "lat": "44.92966",
+    "lon": "-70.88233",
     "report_names": [
      "RICHARDSON P (UPPER EAST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RICHARDSON P (UPPER EAST)",
@@ -71368,6 +72628,24 @@
        {
         "@type": "Place",
         "name": "Adamstown Twp, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.92966,
+       "longitude": -70.88233
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Surface area",
+        "value": 77.7,
+        "unitText": "acres"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "3294"
        }
       ]
      },
@@ -71426,6 +72704,7 @@
     "report_names": [
      "HADLOCK P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HADLOCK P (UPPER)",
@@ -71526,6 +72805,7 @@
     "report_names": [
      "HINKLEY P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "HINKLEY P (UPPER)",
@@ -71620,6 +72900,7 @@
     "report_names": [
      "JO-MARY L (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "JO-MARY L (UPPER)",
@@ -71720,6 +73001,7 @@
     "report_names": [
      "KILGORE P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "KILGORE P (UPPER)",
@@ -71820,6 +73102,7 @@
     "report_names": [
      "LEAD MTN P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "LEAD MTN P (UPPER)",
@@ -71920,6 +73203,7 @@
     "report_names": [
      "MCNALLY P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MCNALLY P (UPPER)",
@@ -72020,6 +73304,7 @@
     "report_names": [
      "BRANCH P (UPPER MIDDLE)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "BRANCH P (UPPER MIDDLE)",
@@ -72120,6 +73405,7 @@
     "report_names": [
      "NARROWS P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "NARROWS P (UPPER)",
@@ -72214,6 +73500,7 @@
     "report_names": [
      "OXHEAD P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "OXHEAD P (UPPER)",
@@ -72314,6 +73601,7 @@
     "report_names": [
      "PARADISE P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PARADISE P (UPPER)",
@@ -72408,6 +73696,7 @@
     "report_names": [
      "UPPER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "UPPER P",
@@ -72508,6 +73797,7 @@
     "report_names": [
      "UPPER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "UPPER P",
@@ -72608,6 +73898,7 @@
     "report_names": [
      "RANGE P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RANGE P (UPPER)",
@@ -72702,6 +73993,7 @@
     "report_names": [
      "SHIN P (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SHIN P (UPPER)",
@@ -72802,6 +74094,7 @@
     "report_names": [
      "SPECTACLE L (UPPER)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SPECTACLE L (UPPER)",
@@ -72896,6 +74189,7 @@
     "report_names": [
      "SYSLADOBSIS L (UP)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "SYSLADOBSIS L (UP)",
@@ -72996,6 +74290,7 @@
     "report_names": [
      "VARNUM P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "VARNUM P",
@@ -73096,6 +74391,7 @@
     "report_names": [
      "VINING L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "VINING L",
@@ -73196,6 +74492,7 @@
     "report_names": [
      "VIRGINIA L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "VIRGINIA L",
@@ -73296,6 +74593,7 @@
     "report_names": [
      "WALDOBORO QUARRY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WALDOBORO QUARRY P",
@@ -73372,6 +74670,7 @@
     "report_names": [
      "WALKER P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WALKER P",
@@ -73472,6 +74771,7 @@
     "report_names": [
      "WARD B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WARD B",
@@ -73548,6 +74848,7 @@
     "report_names": [
      "WARREN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WARREN P",
@@ -73642,6 +74943,7 @@
     "report_names": [
      "WASHBURN P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WASHBURN P",
@@ -73742,6 +75044,7 @@
     "report_names": [
      "WAYNE F&G CLUB P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WAYNE F&G CLUB P",
@@ -73818,6 +75121,7 @@
     "report_names": [
      "WEBB L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WEBB L",
@@ -73918,6 +75222,7 @@
     "report_names": [
      "WEBB R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WEBB R",
@@ -73994,6 +75299,7 @@
     "report_names": [
      "WENTWORTH P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WENTWORTH P",
@@ -74094,6 +75400,7 @@
     "report_names": [
      "WESSERUNSETT L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WESSERUNSETT L",
@@ -74194,6 +75501,7 @@
     "report_names": [
      "WESSERUNSETT STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WESSERUNSETT STREAM",
@@ -74270,6 +75578,7 @@
     "report_names": [
      "WEST B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WEST B",
@@ -74346,6 +75655,7 @@
     "report_names": [
      "WEST L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WEST L",
@@ -74446,6 +75756,7 @@
     "report_names": [
      "MONROE P (WEST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "MONROE P (WEST)",
@@ -74546,6 +75857,7 @@
     "report_names": [
      "WEST OUTLET (MOOSEHEAD L)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WEST OUTLET (MOOSEHEAD L)",
@@ -74622,6 +75934,7 @@
     "report_names": [
      "PIKE BROOK P (WEST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "PIKE BROOK P (WEST)",
@@ -74722,6 +76035,7 @@
     "report_names": [
      "RICHARDSON P (WEST)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "RICHARDSON P (WEST)",
@@ -74816,6 +76130,7 @@
     "report_names": [
      "WHETSTONE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WHETSTONE P",
@@ -74916,6 +76231,7 @@
     "report_names": [
      "WHITNEY B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WHITNEY B",
@@ -74992,6 +76308,7 @@
     "report_names": [
      "WILCOX P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILCOX P",
@@ -75093,6 +76410,7 @@
     "report_names": [
      "WILD R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILD R",
@@ -75177,6 +76495,7 @@
     "report_names": [
      "WILDLIFE PARK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILDLIFE PARK P",
@@ -75253,6 +76572,7 @@
     "report_names": [
      "WILEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILEY P",
@@ -75353,6 +76673,7 @@
     "report_names": [
      "WILEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILEY P",
@@ -75453,6 +76774,7 @@
     "report_names": [
      "WILLETT B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILLETT B",
@@ -75529,6 +76851,7 @@
     "report_names": [
      "WILLIAMS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILLIAMS P",
@@ -75629,6 +76952,7 @@
     "report_names": [
      "WILSON L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILSON L",
@@ -75729,6 +77053,7 @@
     "report_names": [
      "WILSON P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILSON P",
@@ -75829,6 +77154,7 @@
     "report_names": [
      "WILSON STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILSON STREAM",
@@ -75905,6 +77231,7 @@
     "report_names": [
      "WILSON STREAM"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WILSON STREAM",
@@ -75981,6 +77308,7 @@
     "report_names": [
      "WITCH HOLE P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WITCH HOLE P",
@@ -76081,6 +77409,7 @@
     "report_names": [
      "WOOD P (BIG)"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WOOD P (BIG)",
@@ -76175,6 +77504,7 @@
     "report_names": [
      "WOODBURY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WOODBURY P",
@@ -76269,6 +77599,7 @@
     "report_names": [
      "WOOD P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WOOD P",
@@ -76363,6 +77694,7 @@
     "report_names": [
      "WORSTER B"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WORSTER B",
@@ -76439,6 +77771,7 @@
     "report_names": [
      "WORTHLEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WORTHLEY P",
@@ -76539,6 +77872,7 @@
     "report_names": [
      "WORTHLEY P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WORTHLEY P",
@@ -76633,6 +77967,7 @@
     "report_names": [
      "WYMAN L"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "WYMAN L",
@@ -76733,6 +78068,7 @@
     "report_names": [
      "YORK P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "YORK P",
@@ -76833,6 +78169,7 @@
     "report_names": [
      "YORK R"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "YORK R",
@@ -76909,6 +78246,7 @@
     "report_names": [
      "YOUNGS P"
     ],
+    "best_guess": false,
     "row_keys": [
      [
       "YOUNGS P",
@@ -77359,7 +78697,7 @@
    "type": "county",
    "path": "/maine/hancock-county/",
    "title": "Hancock County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Hancock County, Maine: 73 waters and 48,955 fish in the last two seasons, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Hancock County, Maine: 72 waters and 48,955 fish in the last two seasons, with dates, species and sizes.",
    "h1": "Hancock County",
    "lastmod": "2026-12-02",
    "entity": {
@@ -77397,7 +78735,6 @@
      "/maine/little-long-pond-t10-sd/",
      "/maine/little-pond-franklin/",
      "/maine/long-pond-great-pond/",
-     "/maine/long-pond-southwest-harbor/",
      "/maine/long-pond-sullivan/",
      "/maine/long-pond-t10-sd/",
      "/maine/loon-pond-t40-md/",
@@ -91115,6 +92452,7 @@
      "/maine/flying-pond-vienna/",
      "/maine/gardner-lake-east-machias/",
      "/maine/grand-lake-stream-washington-county/",
+     "/maine/great-long-pond-mount-desert/",
      "/maine/green-lake-ellsworth/",
      "/maine/hancock-pond-embden/",
      "/maine/hay-lake-t6-r8-wels/",
@@ -91135,7 +92473,6 @@
      "/maine/little-ossipee-lake-waterboro/",
      "/maine/long-lake-harrison/",
      "/maine/long-lake-t17-r4-wels/",
-     "/maine/long-pond-southwest-harbor/",
      "/maine/loon-lake-dallas-plt/",
      "/maine/love-lake-t19-ed-bpp/",
      "/maine/lower-patten-pond-surry/",
