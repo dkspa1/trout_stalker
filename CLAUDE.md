@@ -45,7 +45,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 ## Branches: work on `staging`, merge to `main` only on Daniel's yes
 `main` is live: pushes there publish the site, and scrapes there send real alerts. Only the bot's data commits land on `main` without review. No pull requests (Daniel's preference).
 1. Work on `staging`. Start each change with `git fetch origin && git checkout staging && git merge origin/main` so you test against current data. On a conflict in anything the bot commits (`data/`, `site/seo/`, `site/public/`), take main's copy.
-2. Before asking to merge: `check_site.py`, `check_layout.py` and `compare_builds.py` pass, and you've explained every difference compare_builds lists. Keep the `data-check` tags on numbers. Then run `/qa-site` (lite) and fix its Blockers and Majors. Skip `/qa-site` only when compare_builds shows no page changed, and say so. Batch edits so there's one QA run per merge, not one per edit.
+2. Before asking to merge: `check_site.py`, `check_layout.py` and `compare_builds.py` pass, and you've explained every difference compare_builds lists. Keep the `data-check` tags on numbers. `/qa-site` is paused (usage cost): when asking to merge, give Daniel a short summary of what changed on the site (which pages, what a reader would notice) and ask whether to run `/qa-site` (lite) first. Run it only on his yes, then fix its Blockers and Majors. Batch edits so there's at most one QA run per merge.
 3. `scraper/` changes: also do a dry-run scrape on `staging` (Actions → "Check Maine stocking report" → Run workflow → `staging`; ask Daniel to start it if you can't). It sends nothing and pushes nothing, and the results come back as a download.
 4. Ask Daniel in chat, naming what will go live. Never push to `main` without an explicit yes for that merge. Then merge `origin/main` into `staging` again, re-run the free checks if main moved, and `git push origin staging:main` (fast-forward; never force-push `main`). That ships everything on `staging`. For a one-off commit (an agent log, approved overrides), build it on `origin/main` and push only that, after Daniel's yes.
 5. Workflow guards: alerts, IndexNow, publishing, status emails and every step that pushes to `main` run only on `main`. Keep those guards in any workflow you add or edit. Don't change the default branch, because schedules only run on it.
@@ -54,7 +54,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 How the agent setup works: `ops/README.md`.
 - `report-checker` (`.claude/agents/report-checker.md`) verifies the latest scrape run and writes `ops/runs/report-checker/<date>.md`. Start it with `/check-report`.
 - `data-steward` (`.claude/agents/data-steward.md`) proposes fixes for uncertain lake matches; Daniel approves; approved ones go in `scraper/overrides/water_matches.csv`. Start it with `/review-waters`.
-- `site-qa` (`.claude/agents/site-qa.md`) reviews the built site from screenshots and page text. Lite review (`/qa-site`) runs before every merge to `main` that changes the site; the full audit runs only when Daniel asks (usage cost).
+- `site-qa` (`.claude/agents/site-qa.md`) reviews the built site from screenshots and page text. **Paused:** offered with a change summary before each merge (Branches, step 2) and run (lite) only if Daniel says yes; full audit only when he asks.
 
 ## Known quirks
 See `ops/known_issues.md` before reporting anything as a problem.

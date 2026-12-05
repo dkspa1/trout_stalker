@@ -21,7 +21,7 @@
 |---|---|---|---|
 | Data | **report-checker** | Verify runs; explain why a check failed | Built |
 | Data | **data-steward** | Propose fixes for uncertain lake matches (Daniel approves); later, flag stale reference data | Built |
-| Site | **site-qa** | Lite (default, sonnet): reviews only what changed, from before\|after crops (`ops/tools/qa_diff.py`) and text diffs; full audit (opus) on request against the rubric (`ops/backlog/site-qa.md`); scripts decide pass/fail first (`check_site.py`, `check_layout.py`, `compare_builds.py`). Start with `/qa-site`. | Built. Lite runs before each merge to `main` that changes the site; full audit when Daniel asks |
+| Site | **site-qa** | Lite (default, sonnet): reviews only what changed, from before\|after crops (`ops/tools/qa_diff.py`) and text diffs; full audit (opus) on request against the rubric (`ops/backlog/site-qa.md`); scripts decide pass/fail first (`check_site.py`, `check_layout.py`, `compare_builds.py`). Start with `/qa-site`. | Built, **paused**: offered with a change summary before each merge; lite runs only on Daniel's yes; full audit when he asks |
 | Growth | content-drafter | Weekly post drafts from new stockings, using the playbook | Winter (social loop) |
 | Growth | outreach | Target lists (bait shops, camps, guides, papers, clubs, FB groups), drafts, tracking; later sponsor pitches. Daniel sends. | Winter |
 | Growth | growth-analyst | Sign-ups by source across all channels, search, email health, ad cost per sign-up; owns the playbook | With content-drafter |

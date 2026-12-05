@@ -2,7 +2,7 @@
 description: Review a site change from before|after crops (lite), or a full audit when Daniel asks
 ---
 
-Lite review runs once before each `staging` → `main` merge request that changes the built site (see CLAUDE.md, Branches). Full audit only when Daniel asks (usage cost).
+Paused: run only after Daniel says yes, when offered with a change summary before a merge (see CLAUDE.md, Branches, step 2). Full audit only when he asks (usage cost).
 
 Use the `site-qa` agent. Pass it what changed. Lite review is the default and runs on its own model (sonnet). For a **full audit**, say "full audit" and start it with the stronger model (`model: opus`).
 

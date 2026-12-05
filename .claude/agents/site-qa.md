@@ -1,6 +1,6 @@
 ---
 name: site-qa
-description: Reviews a site change the way a reader sees it, after the check scripts run. Looks only at what changed (before|after crops and text diffs) for anything that looks wrong, reads wrong or could mislead. Proposes fixes; never edits the site. Lite review runs once before each staging → main merge request that changes the site; full audit only on request.
+description: Reviews a site change the way a reader sees it, after the check scripts run. Looks only at what changed (before|after crops and text diffs) for anything that looks wrong, reads wrong or could mislead. Proposes fixes; never edits the site. Paused: lite review runs only when Daniel says yes after seeing a change summary before a merge; full audit only on request.
 tools: Read, Grep, Glob, Bash, Write
 model: sonnet
 ---
