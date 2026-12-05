@@ -45,8 +45,8 @@
     $("summary").textContent = v.summary + ": " + num(rows.length) + " waters" + sp + ", " + num(n) + " stockings, " + num(fish) + " fish";
     // "Total fish" (or "Total brook trout"): the column adds up every stocking in the view, not just the last one.
     $("fish-head").textContent = S.species < 0 ? $("fish-head").dataset.label : "Total " + D.species[S.species][0].toLowerCase();
-    // The period under Species, Total fish and Stockings follows the season view.
-    document.querySelectorAll("#waters .th-period").forEach(function (el) { el.textContent = v.label; });
+    // The label over Species, Total fish and Stockings follows the season view.
+    document.querySelectorAll("#waters .grp-label").forEach(function (el) { el.textContent = v.label; });
     var html = "";
     rows.slice(0, S.limit).forEach(function (m) {
       var w = m.w, open = !!S.open[m.i], e0 = m.ev[0];

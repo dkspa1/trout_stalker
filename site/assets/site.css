@@ -88,7 +88,9 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th { text-align: left; font-size: 14px; font-weight: 600; color: var(--faint); padding: 10px 16px; white-space: nowrap; }
 thead th { vertical-align: top; }
 .th-label { display: inline-flex; align-items: center; min-height: 32px; }
-.th-period { display: block; font-size: 12px; font-weight: 400; color: var(--faint); margin-top: -4px; }
+.th-group th { padding: 10px 16px 0; }
+.th-group + tr th { padding-top: 4px; }
+.th-group .grp-label { display: block; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .02em; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 td { padding: 11px 16px; border-top: 1px solid var(--line-2); vertical-align: top; }
 td.r, th.r { text-align: right; }
 .sub { display: block; font-size: 14px; color: var(--faint); }
@@ -246,6 +248,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 }
 @media (max-width: 640px) {
   #waters { min-width: 0; }
+  .th-group { display: none; }
   #waters .c-town, #waters .c-sp, #waters .c-n, #waters .c-fish,
   table.sortable .c-town, table.sortable .c-sp, table.sortable .c-n, table.sortable .c-fish, .c-season { display: none; }
   table.sortable { min-width: 0; }

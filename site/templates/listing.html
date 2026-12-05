@@ -15,13 +15,14 @@
 
 <div class="table-box" tabindex="0" role="region" aria-label="Stocked waters">
 <table class="sortable">
-<thead><tr>
+<thead><tr class="th-group"><th colspan="3"></th><th colspan="3" class="grp"><span class="grp-label">{{ copy.state.period_all }}</span></th><th colspan="2"></th></tr>
+<tr>
 <th style="width:48px"><span class="sr-only">Details</span></th>
 <th aria-sort="none"><button class="sort" type="button" data-key="0">Water</button></th>
 <th class="c-town" aria-sort="none"><button class="sort" type="button" data-key="1">Town</button></th>
-<th class="c-sp"><span class="th-label">{{ copy.state.col_species }}</span><span class="th-period">{{ copy.state.period_all }}</span></th>
-<th class="r c-fish" aria-sort="none"><button class="sort" type="button" data-key="3" data-num>{{ fish_head }}</button><span class="th-period">{{ copy.state.period_all }}</span></th>
-<th class="r c-n" aria-sort="none"><button class="sort" type="button" data-key="4" data-num>Stockings</button><span class="th-period">{{ copy.state.period_all }}</span></th>
+<th class="c-sp"><span class="th-label">{{ copy.state.col_species }}</span></th>
+<th class="r c-fish" aria-sort="none"><button class="sort" type="button" data-key="3" data-num>{{ fish_head }}</button></th>
+<th class="r c-n" aria-sort="none"><button class="sort" type="button" data-key="4" data-num>Stockings</button></th>
 <th aria-sort="descending"><button class="sort" type="button" data-key="5">Last stocked</button></th>
 <th><span class="th-label">Alert</span></th>
 </tr></thead>

@@ -28,7 +28,7 @@ state:
   col_species: "Species"
   col_fish: "Total fish"
   period_all: "Last 2 seasons"
-  table_note: "Species, total fish and stockings cover the period under each heading, not just the last stocking. Open a row to see each one."
+  table_note: "Species, total fish and stockings add up every stocking in the period shown above them. Last stocked is the most recent one. Open a row to see each stocking."
   counties_heading: "Browse by county"
   how_heading: "How it works"
   how_steps:
