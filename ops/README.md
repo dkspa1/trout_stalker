@@ -44,6 +44,7 @@ Not agents: the scraper, alerts, status email and Pro forecasts (all code); cost
 1. Every run's log ends with **Role file feedback**: what was unclear, missing or costly in its instructions.
 2. **Daniel's decisions are the score.** His Approve or Skip goes next to each proposal (`daniel_decision`), and the agent reads them before its next run. Approval rate is the number to watch.
 3. **Monthly:** read the month's logs, feedback, approval rates and token costs, and propose edits to role files and tools. The tests must still pass, and Daniel approves. Agents never rewrite their own instructions.
+4. **Watch item (Dec 5 decision): no lessons file for now.** Lessons become tool fixes, check fixes, role-file edits or tests instead. In the monthly review, look for an agent rediscovering the same thing in two separate runs. If that happens, add a "Lessons" section of 5 lines at most to that agent's role file, with Daniel's OK.
 
 ## Testing the checks
 `python ops/checks/test_checks.py` plants one problem at a time (in a copy of `data/`, or a small fixed sample) and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested.
