@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   status:
+    if: github.ref == 'refs/heads/main'   # sends email: main only
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -22,8 +22,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - run: python tools/domain_check.py
-      - name: Save results
-        if: always()
+      - name: Save results (main only)
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "trout-stalker-bot"
           git config user.email "actions@users.noreply.github.com"

@@ -30,8 +30,13 @@ jobs:
   # only once that job has finished and the upload is saved. With both in one job,
   # deploy-pages often failed with "Fetching artifact metadata failed" (4 of 7 runs
   # on Dec 5, 2026), leaving the live site stale.
+  # Publishes ONLY from main: a manual run on another branch, or a dry-run scrape on
+  # staging finishing, does nothing.
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -85,6 +90,6 @@ jobs:
         uses: actions/deploy-pages@v4
       - uses: actions/checkout@v4
         if: vars.SITE_LIVE == 'true'
-      - name: Ping search engines about changed pages (IndexNow)
-        if: vars.SITE_LIVE == 'true'
+      - name: Ping search engines about changed pages (IndexNow, main only)
+        if: vars.SITE_LIVE == 'true' && github.ref == 'refs/heads/main'
         run: python3 scraper/indexnow.py

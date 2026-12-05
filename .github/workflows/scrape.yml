@@ -53,15 +53,27 @@ jobs:
         if: success() && hashFiles('data/waters.csv') != ''
         run: python site/build_seo.py
 
+      # Alerts and saving run ONLY on main. A manual run on any other branch (e.g. staging)
+      # is a dry run: no emails, nothing pushed; the results are kept as a download.
       - name: Send stocking alerts (dry run until repo variable ALERTS_LIVE is true)
-        if: success() && hashFiles('site/seo/pages.json') != ''
+        if: success() && hashFiles('site/seo/pages.json') != '' && github.ref == 'refs/heads/main'
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           ALERTS_LIVE: ${{ vars.ALERTS_LIVE }}
         run: python scraper/alerts.py
 
+      - name: Keep the dry-run results as a download (non-main branches)
+        if: always() && github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-dry-run
+          path: |
+            data
+            site/seo
+          retention-days: 7
+
       - name: Save results to the repo
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "trout-stalker-bot"
           git config user.email "actions@users.noreply.github.com"

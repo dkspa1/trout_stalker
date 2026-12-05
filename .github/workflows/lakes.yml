@@ -42,8 +42,8 @@ jobs:
       - name: Rebuild search pages plan, sitemap and crawler files
         if: hashFiles('site/build_seo.py') != ''
         run: python site/build_seo.py
-      - name: Save results to the repo
-        if: always()
+      - name: Save results to the repo (main only)
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "trout-stalker-bot"
           git config user.email "actions@users.noreply.github.com"
