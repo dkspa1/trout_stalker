@@ -7,8 +7,8 @@ reuse the site builder's sums: the Solon bug (Dec 5) lived in the builder, so a
 check that reused its math would have agreed with it.
 
 How it finds numbers: templates tag them with data-check="..." (fish, stockings,
-waters, row, row-fish, row-n, row-town, log-fish, summary, what-fish, hist,
-hist-season, hist-fish). A redesign can change anything else, but must keep
+waters, row, row-fish, row-n, row-town, log-fish; on water pages answer, season,
+season-fish, hist, hist-fish, with each season's name in data-season). A redesign can change anything else, but must keep
 these tags on the visible numbers. A missing tag is a FAIL, so a redesign can't
 quietly switch a check off.
 
@@ -18,7 +18,7 @@ Checks:
   state_totals    report page and home page match the data
   report_table    the report's table data (waters.json) adds to the same total
   water_coverage  every stocking in the period lands on exactly one water page
-  water_pages     each water page: tile, summary, history and "what went in" agree
+  water_pages     each water page: total, season totals, rows and the answer sentence agree
   county_pages    each county page matches the data; counties add to the state
   town_pages      each town page counts only stockings in that town; no overcount
   species_pages   each species page matches the data; species add to the state
@@ -158,7 +158,7 @@ def main() -> int:
 
     # Required tags per page type (a redesign must keep them)
     need = {"home": ["fish", "waters"], "state": ["fish", "stockings", "waters"],
-            "water": ["fish", "summary"], "county": ["fish", "stockings", "waters"],
+            "water": ["fish", "answer"], "county": ["fish", "stockings", "waters"],
             "town": ["fish", "stockings", "waters"], "species": ["fish", "stockings", "waters"]}
     no_hook = [f"{path} (no data-check=\"{h}\")" for path, pg in loaded.items()
                for h in need[pages[path]["type"]] if pg.tag(h) is None]
@@ -234,15 +234,25 @@ def main() -> int:
             continue
         fish, n = tot([ev for k in p["entity"]["row_keys"] for ev in by_key.get(tuple(k), [])])
         name = p["entity"]["name"]
-        rows.append((f"{name} tile", pg.val("fish") or 0, fish))
+        rows.append((f"{name} total", pg.val("fish") or 0, fish))
+        groups = [g for g in pg.tags("season") if g.get("data-season") in win_labels]
+        subtotals = {}
+        for g in groups:
+            hist = pg.tags("hist", g)
+            shown = pg.val("season-fish", g)
+            summed = sum(pg.val("hist-fish", h) or 0 for h in hist)
+            if hist or shown:
+                rows.append((f"{name} {g['data-season']} heading vs its rows", shown, summed))
+            subtotals[g["data-season"]] = summed
         if fish:
-            m = re.search(r"with ([\d,]+) fish", pg.tag("summary").get_text() if pg.tag("summary") else "")
-            rows.append((f"{name} summary", num(m.group(1)) if m else "no 'with N fish'", fish))
-            hist = [h for h in pg.tags("hist") if pg.tag("hist-season", h) and pg.tag("hist-season", h).get_text().strip() in win_labels]
-            rows.append((f"{name} history total", sum(pg.val("hist-fish", h) or 0 for h in hist), fish))
-            rows.append((f"{name} history stockings", len(hist), n))
-            rows.append((f"{name} what went in", sum(num(t.get_text()) or 0 for t in pg.tags("what-fish")), fish))
-    foot("water_pages", "water-page numbers (tile, summary, history, what went in)", rows)
+            hist = [h for h in pg.tags("hist") if h.get("data-season") in win_labels]
+            rows.append((f"{name} rows in the last two seasons", sum(pg.val("hist-fish", h) or 0 for h in hist), fish))
+            rows.append((f"{name} stockings in the last two seasons", len(hist), n))
+        ans = pg.tag("answer")
+        for m in re.finditer(r"([\d,]+) fish", ans.get_text() if ans else ""):
+            v = num(m.group(1))
+            rows.append((f"{name} answer '{m.group(0)}'", v, v if v in subtotals.values() else "a season total"))
+    foot("water_pages", "water-page numbers (total, season totals, rows, answer sentence)", rows)
 
     # ---- Listing pages: county, town, species
     def listing(kind: str, key, truth: dict, label):

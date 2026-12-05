@@ -7,7 +7,13 @@
 {%- endmacro %}
 
 {% macro sp(code) -%}
-<span class="sp"><span class="dot" style="background:{{ species_color[code] }}"></span>{{ species_name[code] }}</span>
+<span class="sp">{{ fish(code) }}{{ species_name[code] }}</span>
+{%- endmacro %}
+
+{# The species mark: a small fish in the species colour (style sheet). Colour carries meaning, so it's
+   always next to the species name, never alone. #}
+{% macro fish(code) -%}
+<svg class="fish" viewBox="0 0 18 9" aria-hidden="true"><path d="M1 4.5C4 .5 10 .5 13 4l4-3v7l-4-3c-3 3.5-9 3.5-12-.5z" fill="{{ species_color[code] }}"/></svg>
 {%- endmacro %}
 
 {% macro alert_box(heading, tag, note, heading_name="Stocking Reports alerts", slug="", name="") -%}
@@ -28,15 +34,15 @@
 <h2>{{ heading }}</h2>
 {% if buttondown %}
 <form action="https://buttondown.com/api/emails/embed-subscribe/{{ buttondown }}" method="post" data-picks>
-{% if slug %}<button type="button" class="alert-btn pick on-dark" data-s="{{ slug }}" data-n="{{ name }}" data-off="Add {{ name }}" data-on="{{ name }} added" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Add {{ name }}</span></button>{% endif %}
+{% if slug %}<button type="button" class="alert-btn pick on-dark" data-s="{{ slug }}" data-n="{{ name }}" data-off="Add {{ name }}" data-on="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Add {{ name }}</span></button>{% endif %}
 <div class="chips"></div>
 {% if not slug %}<p class="note empty">{{ copy.state.picks_empty }}</p>{% endif %}
 <div class="tags">{% if tag %}<noscript><input type="hidden" name="tag" value="{{ tag }}"></noscript>{% endif %}</div>
 <label class="sr-only" for="alert-email">Email</label>
 <input id="alert-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
 <button class="btn btn-accent" type="submit">Alert me</button>
-<p class="note">{{ note }} By signing up you agree to our <a href="/privacy/" style="color:#DCE7E0">privacy policy</a>.</p>
-{% if slug %}<p class="note"><a href="/{{ state.slug }}/#table" style="color:#DCE7E0">+ Add more waters</a></p>{% endif %}
+<p class="note">{{ note }} By signing up you agree to our <a href="/privacy/">privacy policy</a>.</p>
+{% if slug %}<p class="note"><a href="/{{ state.slug }}/#table">+ Add more waters</a></p>{% endif %}
 </form>
 {% else %}
 <p class="note" style="margin-top:10px">{{ copy.water.alerts_pending }}</p>

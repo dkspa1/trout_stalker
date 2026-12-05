@@ -216,7 +216,13 @@ def sort_key(b):
 
 
 def summary_off(b):
-    edit(b, "/maine/moosehead-lake-greenville/", r'(data-check="summary">.*?with )([\d,]+)( fish)', r"\g<1>1\g<3>")
+    # The answer sentence says a season total the stockings below don't add up to.
+    edit(b, "/maine/moosehead-lake-greenville/", r'(data-check="answer">.*?with )([\d,]+)( fish)', r"\g<1>1\g<3>")
+
+
+def season_off(b):
+    # A season heading that doesn't match its own rows.
+    edit(b, "/maine/wesserunsett-lake-madison/", r'(data-check="season-fish">)([\d,]+)', r"\g<1>9,999")
 
 
 def seo_off(b):
@@ -232,7 +238,8 @@ SITE_CASES = [
     ("water listed twice in table", table_dup, "report_table", "FAIL"),
     ("data-check tag removed", hook_lost, "hooks_present", "FAIL"),
     ("row sorts by another town", sort_key, "listing_rows", "FAIL"),
-    ("summary sentence total wrong", summary_off, "water_pages", "FAIL"),
+    ("answer sentence total wrong", summary_off, "water_pages", "FAIL"),
+    ("season heading total wrong", season_off, "water_pages", "FAIL"),
     ("search description total wrong", seo_off, "seo_numbers", "FAIL"),
 ]
 

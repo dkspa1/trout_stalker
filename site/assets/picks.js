@@ -10,7 +10,14 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var has = function (s) { return picks.some(function (p) { return p.s === s; }); };
 
-  function list() { return picks.slice(); }  // what the form will sign up for
+  // On a water's own page that water is included by default, for this page only: it isn't saved
+  // to the list that follows the reader around, so browsing lake pages doesn't fill their list.
+  var ownBtn = form && form.querySelector("button.pick"), ownOn = !!ownBtn;
+  function list() {  // what the form will sign up for
+    var l = picks.slice();
+    if (ownOn && ownBtn && !has(ownBtn.dataset.s)) l.unshift({ s: ownBtn.dataset.s, n: ownBtn.dataset.n });
+    return l;
+  }
 
   function renderForm() {
     if (!form) return;
@@ -28,7 +35,7 @@
 
   function renderButtons() {
     document.querySelectorAll("button.pick").forEach(function (b) {
-      var on = has(b.dataset.s);
+      var on = has(b.dataset.s) || (b === ownBtn && ownOn);
       b.setAttribute("aria-pressed", on);
       // The accessible name starts with the visible words ("Alert me: Bog Lake"), so voice control
       // ("click Alert me") and screen readers agree; aria-pressed says whether it's on.
@@ -61,6 +68,11 @@
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest("button.pick");
+    if (b && b === ownBtn) {
+      ownOn = !(ownOn || has(b.dataset.s));
+      picks = picks.filter(function (p) { return p.s !== b.dataset.s; });
+      save(picks); all(); return;
+    }
     if (b) {
       if (has(b.dataset.s)) picks = picks.filter(function (p) { return p.s !== b.dataset.s; });
       else picks.push({ s: b.dataset.s, n: b.dataset.n });

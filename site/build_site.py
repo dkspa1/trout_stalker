@@ -94,6 +94,70 @@ def external_new_tab(html: str, base_url: str) -> str:
     return html.replace('method="post" data-picks>', 'method="post" target="_blank" data-picks>')
 
 
+def since_label(win) -> str:
+    """Plain start of the two-season window: 'March 2026' or 'September 2026'."""
+    kind, y = win[0]
+    return f"March {y}" if kind == "spring" else f"September {y}"
+
+
+def lake_answer(w: dict, win) -> str:
+    """The answer under 'Last stocked', with every period named (style sheet rule 2).
+
+    Also the unique text search engines and AI answers quote for this water, so it
+    names the water. Season totals here must match the season headings below
+    (check_site.py checks every 'N fish' in it).
+    """
+    prev, cur = win
+    name = w["name"]
+
+    def mix(evs):
+        by = Counter()
+        for ev in evs:
+            by[ev["species"]] += ev["n"]
+        if len(by) == 1:
+            return "all " + sp_name(next(iter(by))).lower()
+        parts = [f"{n:,} {sp_name(c).lower()}" for c, n in by.most_common()]
+        return ", ".join(parts[:-1]) + " and " + parts[-1]
+
+    def times(n):
+        return {1: "once", 2: "twice"}.get(n, f"{n} times")
+
+    cur_evs = [ev for ev in w["win"] if ev["season"] == cur]
+    prev_evs = [ev for ev in w["win"] if ev["season"] == prev]
+    if not cur_evs and not prev_evs:
+        return f"{name} hasn't been stocked in {seasons.label(prev)} or this season, {seasons.label(cur)}."
+    out = []
+    if cur_evs:
+        fish = sum(ev["n"] for ev in cur_evs)
+        out.append(f"This season, {seasons.label(cur)}, the state has stocked {name} {times(len(cur_evs))} "
+                   f"with {fish:,} fish{', ' if len({ev['species'] for ev in cur_evs}) == 1 else ': '}{mix(cur_evs)}.")
+    else:
+        out.append(f"{name} hasn't been stocked yet this season, {seasons.label(cur)}.")
+    if prev_evs:
+        fish = sum(ev["n"] for ev in prev_evs)
+        out.append(f"In {seasons.label(prev)} it was stocked {times(len(prev_evs))} with {fish:,} fish{', ' if len({ev['species'] for ev in prev_evs}) == 1 else ': '}{mix(prev_evs)}.")
+    else:
+        out.append(f"It wasn't stocked in {seasons.label(prev)}.")
+    return " ".join(out)
+
+
+def season_groups(w: dict, win) -> list[dict]:
+    """Every stocking grouped by season, newest first. The two window seasons always
+    appear, even when empty ("not stocked" says what's missing, style sheet rule 5)."""
+    groups = defaultdict(list)
+    for ev in w["events"]:
+        groups[ev["season"]].append(ev)
+    keys = sorted(set(groups) | set(win), key=lambda s: (s[1], 0 if s[0] == "spring" else 1), reverse=True)  # newest first
+    out = []
+    for s in keys:
+        evs = groups.get(s, [])
+        out.append({"label": seasons.label(s), "current": s == win[1], "in_window": s in win,
+                    "n": len(evs), "fish_txt": f"{sum(ev['n'] for ev in evs):,}",
+                    "rows": [{"date": d_long(ev["date"]), "sp": ev["species"], "size": ev["sz"], "latest": ev is w["events"][0],
+                              "qty": f"{ev['n']:,}", "town": ev["town"].title()} for ev in evs]})
+    return out
+
+
 def lake_summary(w: dict, e: dict) -> str:
     """One plain-English paragraph per water: unique text that search engines and AI answers can quote."""
     evs, win_evs = w["events"], w["win"]
@@ -389,7 +453,7 @@ def main() -> int:
         nearby = [x for x in sorted(waters, key=lambda x: x["last"], reverse=True) if x["county"] == w["county"] and x["path"] != w["path"] and x["events"]][:6]
         lat, lon = e["lat"], e["lon"]
         ctx = {
-            "name": w["name"], "slug": w["path"].strip("/").split("/")[-1], "county": e["county"],
+            "name": w["name"], "slug": w["path"].strip("/").split("/")[-1], "county": e["county"], "kind": w["kind"],
             "county_path": county_path.get(e["county"], f"/{state_slug}/"), "where": where,
             "where_short": f"{w['town']}, {ST['abbr']}" if w["town"] else f"{e['county']} County",
             "kids": False, "recent": days <= 30,
@@ -406,6 +470,9 @@ def main() -> int:
                          "qty": f"{ev['n']:,}", "town": ev["town"].title()} for ev in evs],
             "multi_town": len({ev["town"] for ev in evs}) > 1,
             "summary": lake_summary(w, e),
+            "answer": lake_answer(w, win),
+            "seasons": season_groups(w, win),
+            "since": since_label(win),
             "report_names": ", ".join(e["report_names"]),
             "nearby": [{"path": x["path"], "name": x["name"], "town": x["town"], "date": d_short(x["last"]), "what": what(x["events"][0])} for x in nearby],
             "directions": f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}" if lat else "",
