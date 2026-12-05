@@ -50,7 +50,7 @@
     var html = "";
     rows.slice(0, S.limit).forEach(function (m) {
       var w = m.w, open = !!S.open[m.i], e0 = m.ev[0];
-      var sub = esc(w[2]) + " County" + (w[4] ? " · " + num(w[4]) + " acres" : "");
+      var sub = esc(w[2]) + " County" + (w[4] ? " · " + num(w[4]) + "\u00a0acres" : "");
       var label = (open ? "Hide" : "Show") + " stockings for " + esc(w[0]);
       html += '<tr class="' + (open ? "open" : "") + '">' +
         '<td><button class="expand" type="button" data-i="' + m.i + '" aria-expanded="' + open + '" aria-label="' + label + '"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></td>' +
@@ -59,7 +59,7 @@
         '<td class="c-sp"><span style="display:flex;flex-wrap:wrap;gap:4px 12px">' + m.sp.map(function (s) { return '<span class="sp">' + dot(s) + D.species[s][0] + "</span>"; }).join("") + "</span></td>" +
         '<td class="r num c-fish">' + num(m.fish) + "</td>" +
         '<td class="r num muted c-n">' + m.n + "</td>" +
-        '<td class="c-last"><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + " in</span></td>" +
+        '<td class="c-last"><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + "\u00a0in</span></td>" +
         '<td class="c-alert">' + (document.body.dataset.alerts === "open"
           ? '<button type="button" class="alert-btn pick" data-s="' + w[5].split("/").filter(Boolean).pop() + '" data-n="' + esc(w[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
           : '<a class="alert-btn" href="' + w[5] + '#alert">Alert me</a>') + "</td></tr>";

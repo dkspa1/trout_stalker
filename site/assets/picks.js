@@ -23,15 +23,17 @@
     var empty = form.querySelector(".empty");
     if (empty) empty.hidden = l.length > 0;
     form.querySelector("button[type=submit]").disabled = !l.length;
-    form.querySelector("button[type=submit]").textContent = l.length > 1 ? "Alert me for " + l.length + " waters" : (l.length ? "Alert me" : "Tick a water above first");
+    form.querySelector("button[type=submit]").textContent = l.length > 1 ? "Alert me for " + l.length + " waters" : (l.length ? "Alert me" : "Pick a water above first");
   }
 
   function renderButtons() {
     document.querySelectorAll("button.pick").forEach(function (b) {
       var on = has(b.dataset.s);
       b.setAttribute("aria-pressed", on);
-      b.innerHTML = '<span class="box" aria-hidden="true"></span><span class="lbl">' + esc(on ? (b.dataset.on || "Added") : (b.dataset.off || "Alert me")) + "</span>";
-      b.setAttribute("aria-label", (on ? "Remove " : "Add ") + b.dataset.n + (on ? " from" : " to") + " my alerts");
+      // The accessible name starts with the visible words ("Alert me: Bog Lake"), so voice control
+      // ("click Alert me") and screen readers agree; aria-pressed says whether it's on.
+      b.innerHTML = '<span class="box" aria-hidden="true"></span><span class="lbl">' + esc(on ? (b.dataset.on || "Added") : (b.dataset.off || "Alert me")) + '</span><span class="sr-only">: ' + esc(b.dataset.n) + "</span>";
+      b.removeAttribute("aria-label");
     });
   }
 

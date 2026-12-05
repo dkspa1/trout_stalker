@@ -268,8 +268,11 @@ def main() -> int:
     # ---- Town pages ("stocked ponds near <town>")
     by_town = defaultdict(list)
     for e in entities.values():
+        # A lake on a county line (Thompson Lake: Poland in Androscoggin, Otisfield
+        # in Oxford) belongs on each town's page under that town's own county.
+        county_of = {town_name(r["town"]): r["county"] for r in e["rows"]}
         for t in e["towns"]:
-            by_town[(t, e["county"])].append(e)
+            by_town[(t, county_of.get(t, e["county"]))].append(e)
     town_slugs = set()
     for (t, county), es in sorted(by_town.items()):
         if len(es) < 2:

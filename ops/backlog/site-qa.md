@@ -135,26 +135,27 @@ Examples from Dec 4–5: approving lake matches would have changed 26 page addre
 
 ## Audit findings, Dec 5, 2026 (13 page types, desktop and phone)
 
-Clean: no overflow on phones, no console errors, no broken internal links. All 817 lake and river pages foot across five places. Counties foot to the state total exactly. The two seasons foot to the state total exactly. No implausible lake geometry.
+Layout items (#10 look, #11, #12, #13, #14, #15) are left for the planned redesign. Clean: no overflow on phones, no console errors, no broken internal links. All 817 lake and river pages foot across five places. Counties foot to the state total exactly. The two seasons foot to the state total exactly. No implausible lake geometry.
 
 | # | Finding | Where | Severity |
 |---|---|---|---|
-| 1 | **Town pages count a river's whole total.** Solon's page lists the Kennebec River with 10,750 fish; only 1,575 went in at Solon. The row's town says "Anson". Town pages added up show 1,077,368 fish, 13% more than the state stocked. | 229 town pages | **Blocker** |
-| 2 | "Alert me" buttons announce a different name than their visible text, which breaks voice control | Every page with the button (687 on the brook trout page) | Major |
-| 3 | Map page sign-up says "Tap Alert me on any water in the table above"; there's no table on the map page | Map | Major |
-| 4 | "Updated Dec 4, 2026 from the … report" reads as the state's report date; the state report is dated Dec 2 | Report, home, footer | Major |
-| 5 | Home headline says "updated daily", the steps say "twice a day", and the state updates on its own schedule | Home, report | Major |
-| 6 | "was stocked 1 time" | 435 lake pages | Minor |
-| 7 | Numbers break from their units ("17 / in", "664 / acres") | Report and listing tables | Minor |
+| 1 | **FIXED Dec 5.** **Town pages count a river's whole total.** Solon's page lists the Kennebec River with 10,750 fish; only 1,575 went in at Solon. The row's town says "Anson". Town pages added up show 1,077,368 fish, 13% more than the state stocked. | 229 town pages | **Blocker** |
+| 2 | FIXED Dec 5. "Alert me" buttons announce a different name than their visible text, which breaks voice control | Every page with the button (687 on the brook trout page) | Major |
+| 3 | FIXED Dec 5. Map page sign-up says "Tap Alert me on any water in the table above"; there's no table on the map page | Map | Major |
+| 4 | ~~"Updated Dec 4" reads as the state's report date~~ **Withdrawn: Claude's error.** The state did publish a report dated Dec 4; the audit relied on an earlier date instead of re-checking `data/state.json`. Lesson for site-qa: verify every "this date is wrong" finding against the source file before reporting it. | — | — |
+| 5 | FIXED Dec 5 ("checked twice a day"). Home headline says "updated daily", the steps say "twice a day", and the state updates on its own schedule | Home, report | Major |
+| 6 | FIXED Dec 5 ("once", "twice"). "was stocked 1 time" | 435 lake pages | Minor |
+| 7 | FIXED Dec 5 (non-breaking spaces). Numbers break from their units ("17 / in", "664 / acres") | Report and listing tables | Minor |
 | 8 | "Last 2 seasons" vs "last two seasons"; "+" vs "and" in the same page | Report, lake pages | Minor |
-| 9 | Empty table headers in the new group row (introduced Dec 5) | Report and listing tables | Minor |
-| 10 | Disabled sign-up button: "Tick a water above first", brown on brown, looks clickable; on a lake page the lake should already be ticked | Lake pages, map | Minor (UX) |
+| 9 | FIXED Dec 5. Empty table headers in the new group row (introduced Dec 5) | Report and listing tables | Minor |
+| 10 | Wording FIXED Dec 5 ("Pick a water above first"); look and pre-ticking left for the redesign. Disabled sign-up button: "Tick a water above first", brown on brown, looks clickable; on a lake page the lake should already be ticked | Lake pages, map | Minor (UX) |
 | 11 | Small map inside a wide card leaves a large empty area | Lake pages | Minor |
 | 12 | "New this week": 8 cards in a 5-column grid leaves a ragged second row | Home, report | Minor |
 | 13 | County name repeated on every row of a county page | County pages | Minor |
 | 14 | Map labels collide (Cumberland/Sagadahoc) and sit under pins (Penobscot) | Map | Minor |
 | 15 | Brook trout page is 64,000 px tall: every row and button rendered at once | Species pages | Minor |
 | 16 | **Doesn't tie to the source, unexplained:** the state report has 1,814 stockings, the site shows 1,812. The 2 missing (440 fish, Jan 29, 2026) belong to Fall/Winter 2025–26, outside the window. Correct, but a reader comparing with the state PDF can't tell why. | Report, home | Major |
+| 18 | **FIXED Dec 5. Lakes on a county line fell off a town page.** Thompson Lake (Poland, Androscoggin / Otisfield, Oxford) was filed under one county, so its 750 fish at Otisfield were missing from Otisfield's page. Found by footing town pages against the raw data after fix #1. Towns now foot exactly: town pages 694,049 + towns without a page 257,502 = 951,551. | Town pages | Blocker |
 | 17 | Real outliers read as errors: 20,000 brook trout at 1 in (fry, Cold Stream, Enfield); 32 in lake trout (broodstock, Messalonskee, Maranacook); 1,333 fish per acre (0.3 ac ice pond). Worth a word on the page ("fry", "broodstock") | Lake pages, tables | Minor |
 
 ## Earlier examples (from Daniel)

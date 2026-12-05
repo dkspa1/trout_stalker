@@ -31,7 +31,7 @@ sys.path.insert(0, str(SITE))
 
 import boat_launches  # noqa: E402
 import seasons  # noqa: E402
-from names import SPECIES  # noqa: E402
+from names import SPECIES, town_name  # noqa: E402
 
 CFG = json.loads((SITE / "config.json").read_text())
 ST = CFG["state"]
@@ -105,7 +105,8 @@ def lake_summary(w: dict, e: dict) -> str:
             by[ev["species"]] += ev["n"]
         mix = ", ".join(f"{n:,} {sp_name(c).lower()}" for c, n in by.most_common())
         times = len(win_evs)
-        parts.append(f"{w['name']} was stocked {times} time{'s' if times != 1 else ''} in the last two seasons with {w['win_fish']:,} fish: {mix}.")
+        times_txt = {1: "once", 2: "twice"}.get(times, f"{times} times")
+        parts.append(f"{w['name']} was stocked {times_txt} in the last two seasons with {w['win_fish']:,} fish: {mix}.")
     parts.append(f"The most recent stocking was {d_long(last['date'])}: {last['n']:,} {sp_name(last['species']).lower()} about {last['sz']} inches long.")
     if e.get("acres") and e.get("max_depth_ft"):
         parts.append(f"It covers about {float(e['acres']):,.0f} acres and is up to {float(e['max_depth_ft']):.0f} feet deep.")
@@ -223,7 +224,7 @@ def main() -> int:
     county_path = {p["entity"]["county"]: p["path"] for p in pages if p["type"] == "county"}
 
     def what(ev):
-        return f"{ev['n']:,} {sp_name(ev['species']).lower()}, {ev['sz']} in"
+        return f"{ev['n']:,} {sp_name(ev['species']).lower()}, {ev['sz']}\u00a0in"  # no line break between 17 and in
 
     # "New this week": stockings in the 7 days up to the latest stocking date.
     latest = max(ev["date"] for ev in events)
@@ -426,28 +427,37 @@ def main() -> int:
         ent = p["entity"]
         members = [w_by_path[m] for m in ent["members"] if m in w_by_path and w_by_path[m]["events"]]
         only = ent.get("species")
-        rows, all_ev = [], []
+        # A town page counts only stockings made in that town. A river through
+        # several towns would otherwise show its whole total on every town's page.
+        here = ent["town"] if p["type"] == "town" else None
+        def keep(ev):
+            return (not only or ev["species"] == only) and (not here or town_name(ev["town"]) == here)
+        rows, all_ev, latest = [], [], []
         for w in members:
-            evs = [ev for ev in w["events"] if not only or ev["species"] == only]
+            evs = [ev for ev in w["events"] if keep(ev)]
+            latest += evs[:1]
             wev = [ev for ev in evs if ev["season"] in win]
             all_ev += wev
             if not evs:
                 continue
             fish = sum(ev["n"] for ev in wev)
-            sp_set = [c for c in sp_codes if any(ev["species"] == c for ev in (w["win"] or w["events"]))]
+            sp_pool = (wev or evs) if here else (w["win"] or w["events"])
+            sp_set = [c for c in sp_codes if any(ev["species"] == c for ev in sp_pool)]
             acres = w["e"]["acres"]
-            rows.append({"path": w["path"], "name": w["name"], "town": w["town"], "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
+            elsewhere = here and any(not keep(ev) for ev in w["events"] if not only or ev["species"] == only)
+            rows.append({"path": w["path"], "name": w["name"], "town": here or w["town"], "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
                          "last": d_long(evs[0]["date"]), "last_what": what(evs[0]),
-                         "sub": f"{w['county']} County" + (f" · {float(acres):,.0f} acres" if acres and float(acres) >= 1 else ""),
+                         "sub": f"{w['county']} County" + (f" · {float(acres):,.0f}\u00a0acres" if acres and float(acres) >= 1 else ""),
                          "sortkeys": [w["name"].lower(), w["town"].lower(), 0, fish, len(wev), evs[0]["date"]],
                          "log": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"],
                                   "size": ev["sz"], "qty": f"{ev['n']:,}"} for ev in (wev or evs[:1])],
                          "log_sum": (f"{len(wev)} stocking{'s' if len(wev) != 1 else ''} · {fish:,} fish · "
-                                     f"{size_range([ev['sz'] for ev in wev])} in · last two seasons") if wev else "Not stocked in the last two seasons"})
+                                     f"{size_range([ev['sz'] for ev in wev])} in · last two seasons"
+                                     + (f" · in {here} only; open the water's page for every town" if elsewhere else "")) if wev else "Not stocked in the last two seasons"})
         rows.sort(key=lambda r: r["sortkeys"][5], reverse=True)
         st = {"waters": f"{sum(1 for r in rows if r['n']):,}", "fish": f"{sum(ev['n'] for ev in all_ev):,}",
               "fish_label": f"{ent['label'].lower()} stocked" if only else "fish stocked",
-              "stockings": f"{len(all_ev):,}", "latest": d_short(max(ev["date"] for w in members for ev in w["events"] if not only or ev["species"] == only))}
+              "stockings": f"{len(all_ev):,}", "latest": d_short(max(ev["date"] for ev in latest))}
         crumbs = [(ST["name"], f"/{state_slug}/")]
         towns = []
         if p["type"] == "county":
