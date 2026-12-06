@@ -52,29 +52,28 @@
     rows.slice(0, S.limit).forEach(function (m) {
       var w = m.w, open = !!S.open[m.i], e0 = m.ev[0];
       var cs = w[8] && w[8].length > 1 ? w[8] : [w[2]];
-      var sub = (cs.length > 1 ? esc(cs.join(" and ")) + " counties" : esc(cs[0]) + " County") + (w[4] ? " · " + num(w[4]) + "\u00a0acres" : "");
+      // The town sits under the name (no Town column): "T10 SD · Hancock County".
+      var sub = (w[1] ? esc(w[1]) + " · " : "") + (cs.length > 1 ? esc(cs.join(" and ")) + " counties" : esc(cs[0]) + " County");
       var label = (open ? "Hide" : "Show") + " stockings for " + esc(w[0]);
       html += '<tr class="' + (open ? "open" : "") + '">' +
         '<td><button class="expand" type="button" data-i="' + m.i + '" aria-expanded="' + open + '" aria-label="' + label + '"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></td>' +
         '<td><a class="water-link" href="' + w[5] + '">' + esc(w[0]) + "</a>" + (w[6] ? ' <span class="kids">Under 16 only</span>' : "") + '<span class="sub">' + sub + "</span></td>" +
-        '<td class="muted c-town">' + esc(w[1]) + "</td>" +
         '<td class="c-sp"><span class="sp-list">' + m.sp.map(function (s) { return '<span class="sp">' + dot(s) + D.species[s][0] + "</span>"; }).join("") + "</span></td>" +
         '<td class="r num c-fish">' + num(m.fish) + "</td>" +
-        '<td class="r num muted c-n">' + m.n + "</td>" +
         '<td class="c-last"><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + "\u00a0in</span></td>" +
         '<td class="c-alert">' + (document.body.dataset.alerts === "open"
           ? '<button type="button" class="alert-btn pick" data-s="' + w[5].split("/").filter(Boolean).pop() + '" data-n="' + esc(w[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
           : '<a class="alert-btn" href="' + w[5] + '#alert">Alert me</a>') + "</td></tr>";
       if (open) {
         var sizes = m.ev.map(function (e) { return e[3]; }), lo = Math.min.apply(null, sizes), hi = Math.max.apply(null, sizes);
-        html += '<tr class="detail"><td></td><td colspan="7"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>' +
+        html += '<tr class="detail"><td></td><td colspan="5"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>' +
           m.n + (m.n === 1 ? " stocking" : " stockings") + " · " + num(m.fish) + " fish · " + (lo === hi ? lo : lo + "–" + hi) + " in · " + esc(v.summary) +
           '</span><a href="' + w[5] + '">Open lake page</a></div><table><thead><tr><th>Date</th><th class="c-season">Season</th><th>Species</th><th class="r">Length</th><th class="r">Fish</th></tr></thead><tbody>' +
           m.ev.map(function (e) { return '<tr><td class="num">' + fmt(e[1]) + '</td><td class="faint c-season">' + D.seasons[e[4]] + '</td><td><span class="sp">' + dot(e[0]) + D.species[e[0]][0] + '</span></td><td class="r num">' + e[3] + ' in</td><td class="r num c-qty">' + num(e[2]) + "</td></tr>"; }).join("") +
           "</tbody></table></div></td></tr>";
       }
     });
-    $("rows").innerHTML = html || '<tr><td colspan="8" class="muted">No waters match. Try another species, county or search.</td></tr>';
+    $("rows").innerHTML = html || '<tr><td colspan="6" class="muted">No waters match. Try another species, county or search.</td></tr>';
     $("shown").textContent = "Showing " + Math.min(S.limit, rows.length) + " of " + num(rows.length);
     $("more").hidden = rows.length <= S.limit;
     document.querySelectorAll("#waters th[data-key]").forEach(function (th) {
@@ -122,6 +121,6 @@
   }
 
   fetch(script.dataset.src).then(function (r) { return r.json(); }).then(function (d) { D = d; setup(); }).catch(function () {
-    $("rows").innerHTML = '<tr><td colspan="8" class="muted">The table could not load. Every water is also listed on the county pages below.</td></tr>';
+    $("rows").innerHTML = '<tr><td colspan="6" class="muted">The table could not load. Every water is also listed on the county pages below.</td></tr>';
   });
 })();

@@ -324,6 +324,24 @@ def main() -> int:
     stats = {"fish": f"{sum(ev['n'] for ev in all_win):,}", "stockings": f"{len(all_win):,}",
              "waters": f"{sum(1 for w in waters if w['win']):,}"}
 
+    # State page side rail: fish by month over the 12 months of the window, and the species mix.
+    w_start = seasons.start(win[0])
+    months = [((w_start.year * 12 + w_start.month - 1 + i) // 12, (w_start.month - 1 + i) % 12 + 1) for i in range(12)]
+    by_month = Counter()
+    for ev in all_win:
+        by_month[(int(ev["date"][:4]), int(ev["date"][5:7]))] += ev["n"]
+    peak = max(by_month.values() or [1])
+    month_bars = [{"label": date(y, m, 1).strftime("%b"), "fish": by_month[(y, m)], "fish_txt": f"{by_month[(y, m)]:,}",
+                   "pct": round(100 * by_month[(y, m)] / peak, 1)} for y, m in months]
+    top2 = sorted(month_bars, key=lambda b: -b["fish"])[:2]
+    by_sp = Counter()
+    for ev in all_win:
+        by_sp[ev["species"]] += ev["n"]
+    tot = sum(by_sp.values()) or 1
+    mix = [{"name": sp_name(c), "color": SPECIES_COLOR.get(c, "#5C5B53"), "pct": round(100 * n / tot, 1),
+            "pct_txt": f"{100 * n / tot:.0f}%" if n / tot >= 0.005 else "<1%"} for c, n in by_sp.most_common()]
+    rail = {"months": month_bars, "peaks": top2, "mix": mix}
+
     # ---- Jinja
     env = Environment(loader=FileSystemLoader(SITE / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -402,7 +420,7 @@ def main() -> int:
 
     write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
     write(f"/{state_slug}/", "state.html", page=state_page, faq=faq, nav="report", new=new, new_range=new_range, new_heading=new_heading,
-          stats=stats, counties=counties, species_pages=species_pages)
+          stats=stats, counties=counties, species_pages=species_pages, rail=rail)
 
     # ---- waters.json for the report table
     views = [{"label": COPY["state"]["period_all"], "summary": f"{seasons.label(win[0])} + {seasons.label(win[1])}", "seasons": [s_idx[win[0]], s_idx[win[1]]]}]
