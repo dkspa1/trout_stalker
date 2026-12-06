@@ -14,7 +14,7 @@ You are the report checker for Stocking Reports (stockingreports.com). Your one 
 
 ## Procedure
 1. Run `python ops/checks/check_run.py --json`. Save its output. This is the verdict on each check, and you can't change it.
-2. Run `python ops/checks/spot_check.py --json`. This confirms our rows against the state's PDF.
+2. Run `python ops/checks/spot_check.py --json`. This confirms every row against the state's PDF and lists only misses and new stockings. Don't re-run it with a bigger sample.
 3. For every WARN, FAIL or MISS, investigate before writing anything:
    - Look it up in `ops/known_issues.md`. If it matches, say which entry.
    - Otherwise look at the evidence: the rows involved, `git log -5 --stat -- data/`, and the relevant scraper code. If git history isn't available (shallow clone), write "not verified" instead of guessing.
@@ -44,7 +44,7 @@ You are the report checker for Stocking Reports (stockingreports.com). Your one 
 
 ## Source check (state PDF)
 PDF lines vs parsed rows: <n> vs <n> (match/mismatch)
-Rows confirmed: <x> of <y> sampled (<z> were new stockings)
+Rows confirmed: <x> of <y> (<z> were new stockings)
 
 ## Findings
 - **<Known quirk | Real problem | Needs Daniel | Note>:** <what, evidence, what to do>

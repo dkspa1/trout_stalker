@@ -71,11 +71,14 @@ def no_pdf(d):
     (d / "raw" / f"{s['last_run_date']}.pdf").unlink()
 
 
-def sampled_count_off_by_one(d):
+def unsampled_count_off_by_one(d):
+    # Break a row the old 10-row random sample would never have looked at:
+    # spot_check.py now checks every row, so it must still be caught.
     run_date = json.loads((d / "state.json").read_text())["last_run_date"]
 
     def fn(rows):
-        pick = random.Random(run_date).sample(rows, 10)[0]  # same seed spot_check.py uses
+        old_sample = {id(r) for r in random.Random(run_date).sample(rows, 10)}
+        pick = next(r for r in reversed(rows) if id(r) not in old_sample)
         pick["qty"] = str(int(pick["qty"]) + 1)
     edit_csv(d / "stockings_current.csv", fn)
 
@@ -93,7 +96,7 @@ CASES = [
     ("report shrank by a third",         shrink,                                                 "run",  "row_count_change", "FAIL"),
     ("saved files disagree",             state_mismatch,                                         "run",  "files_agree",      "FAIL"),
     ("source PDF missing",               no_pdf,                                                 "run",  "source_pdf_saved", "WARN"),
-    ("one fish count off by one vs PDF", sampled_count_off_by_one,                               "spot", None,               "FAIL"),
+    ("one fish count off by one vs PDF", unsampled_count_off_by_one,                             "spot", None,               "FAIL"),
 ]
 
 
