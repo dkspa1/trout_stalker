@@ -15,4 +15,4 @@ Agents may add entries under **Proposed**. Only Daniel moves them to **Confirmed
 - **Demo Pond and Long Lake (T17 R4) show an `overrides_nearby` WARN.** Daniel approved them on Dec 4 as `likely`, knowing the check can't measure them: the report cuts off the township name (Rockwood Strip T1 R vs T2 R1), or the township isn't in the boundary data. Their pages carry the best-guess note.
 
 ## Proposed
-(none yet)
+- **Identical rows in the state's report.** The report sometimes lists the exact same stocking twice (same water, town, species, date, count and size): 8 pairs, 3,705 fish, in the Dec 4, 2026 report (5 of them rainbows on Apr 23). We can't tell a repeat truckload from a typo, so we count both, the same way the state's own totals do. A row that appears twice on a water page is this, not a site bug. (Proposed Dec 5, 2026.)

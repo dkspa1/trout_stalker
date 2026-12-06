@@ -1195,7 +1195,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-15,Pettingill Park Pond,Auburn,Androscoggin,Brook trout,200,10,Spring/Summer 2026,PETTINGILL PARK P,https://stockingreports.com/maine/pettingill-park-pond-auburn/
 2026-05-15,East Grand Lake,Weston,Aroostook,Brook trout,1070,9,Spring/Summer 2026,GRAND L (EAST),https://stockingreports.com/maine/east-grand-lake-danforth/
 2026-05-15,Coffin Pond,Brunswick,Cumberland,Brook trout,200,10,Spring/Summer 2026,COFFIN P,https://stockingreports.com/maine/coffin-pond-brunswick/
-2026-05-15,Stevens Brook,New Gloucester,Cumberland,Brook trout,200,10,Spring/Summer 2026,STEVENS B,https://stockingreports.com/maine/stevens-brook-cumberland-county/
+2026-05-15,Stevens Brook,New Gloucester,Cumberland,Brook trout,200,10,Spring/Summer 2026,STEVENS B,https://stockingreports.com/maine/stevens-brook-new-gloucester/
 2026-05-15,Webb River,Carthage,Franklin,Brook trout,400,10,Spring/Summer 2026,WEBB R,https://stockingreports.com/maine/webb-river-franklin-county/
 2026-05-15,Webb River,Carthage,Franklin,Brook trout,300,9,Spring/Summer 2026,WEBB R,https://stockingreports.com/maine/webb-river-franklin-county/
 2026-05-15,Bubble Pond,Bar Harbor,Hancock,Brook trout,175,9,Spring/Summer 2026,BUBBLE P,https://stockingreports.com/maine/bubble-pond-bar-harbor/
@@ -1445,7 +1445,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-05-05,Great Works River,South Berwick,York,Brown trout,300,8,Spring/Summer 2026,GREAT WORKS R,https://stockingreports.com/maine/great-works-river-york-county/
 2026-05-05,Great Works River,North Berwick,York,Brown trout,800,8,Spring/Summer 2026,GREAT WORKS R,https://stockingreports.com/maine/great-works-river-york-county/
 2026-05-05,Kennebunk River,Kennebunk,York,Brown trout,800,8,Spring/Summer 2026,KENNEBUNK R,https://stockingreports.com/maine/kennebunk-river-york-county/
-2026-05-05,Little River,Buxton,York,Brook trout,950,10,Spring/Summer 2026,LITTLE R,https://stockingreports.com/maine/little-river-york-county/
+2026-05-05,Little River,Buxton,York,Brook trout,950,10,Spring/Summer 2026,LITTLE R,https://stockingreports.com/maine/little-river-buxton/
 2026-05-05,Merriland River,Wells,York,Brown trout,1150,8,Spring/Summer 2026,MERRILAND R,https://stockingreports.com/maine/merriland-river-york-county/
 2026-05-05,Mousam River,Kennebunk,York,Brown trout,500,8,Spring/Summer 2026,MOUSAM R,https://stockingreports.com/maine/mousam-river-york-county/
 2026-05-05,Ogunquit River,Wells,York,Brown trout,600,8,Spring/Summer 2026,OGUNQUIT R,https://stockingreports.com/maine/ogunquit-river-york-county/
@@ -1519,7 +1519,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-04-29,Little River,Gorham,Cumberland,Brook trout,700,10,Spring/Summer 2026,LITTLE R,https://stockingreports.com/maine/little-river-cumberland-county/
 2026-04-29,Little River (North Branch),Gorham,Cumberland,Brook trout,100,10,Spring/Summer 2026,LITTLE R (NORTH BRANCH),https://stockingreports.com/maine/little-river-north-branch-cumberland-county/
 2026-04-29,Pleasant River,Windham,Cumberland,Brown trout,1250,9,Spring/Summer 2026,PLEASANT R,https://stockingreports.com/maine/pleasant-river-cumberland-county/
-2026-04-29,Stevens Brook,New Gloucester,Cumberland,Brook trout,200,10,Spring/Summer 2026,STEVENS B,https://stockingreports.com/maine/stevens-brook-cumberland-county/
+2026-04-29,Stevens Brook,New Gloucester,Cumberland,Brook trout,200,10,Spring/Summer 2026,STEVENS B,https://stockingreports.com/maine/stevens-brook-new-gloucester/
 2026-04-29,Willett Brook,Bridgton,Cumberland,Brown trout,400,9,Spring/Summer 2026,WILLETT B,https://stockingreports.com/maine/willett-brook-cumberland-county/
 2026-04-29,Little Pond,Damariscotta,Lincoln,Brook trout,500,9,Spring/Summer 2026,LITTLE P,https://stockingreports.com/maine/little-pond-damariscotta/
 2026-04-29,Ossipee River,Hiram,Oxford,Brook trout,470,10,Spring/Summer 2026,OSSIPEE R,https://stockingreports.com/maine/ossipee-river-oxford-county/
@@ -1805,7 +1805,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-04-10,Thacher Brook,Biddeford,York,Brook trout,100,10,Spring/Summer 2026,THACHER B,https://stockingreports.com/maine/thacher-brook-york-county/
 2026-04-10,Town Office Pond,Hollis,York,Brook trout,100,10,Spring/Summer 2026,TOWN OFFICE (MEMORIAL) P,https://stockingreports.com/maine/town-office-pond-hollis/
 2026-04-10,Wilcox Pond,Biddeford,York,Brook trout,200,10,Spring/Summer 2026,WILCOX P,https://stockingreports.com/maine/wilcox-pond-biddeford/
-2026-04-09,Stevens Brook,New Gloucester,Cumberland,Brook trout,100,10,Spring/Summer 2026,STEVENS B,https://stockingreports.com/maine/stevens-brook-cumberland-county/
+2026-04-09,Stevens Brook,New Gloucester,Cumberland,Brook trout,100,10,Spring/Summer 2026,STEVENS B,https://stockingreports.com/maine/stevens-brook-new-gloucester/
 2026-04-09,Adams Pond,Boothbay,Lincoln,Brook trout,250,10,Spring/Summer 2026,ADAMS P,https://stockingreports.com/maine/adams-pond-boothbay/
 2026-04-04,Jordan River,Raymond,Cumberland,Brook trout,100,15,Spring/Summer 2026,JORDAN R,https://stockingreports.com/maine/jordan-river-cumberland-county/
 2026-04-04,Songo River,Casco,Cumberland,Brook trout,100,15,Spring/Summer 2026,SONGO R,https://stockingreports.com/maine/songo-river-cumberland-county/

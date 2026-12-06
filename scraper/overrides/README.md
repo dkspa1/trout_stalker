@@ -12,3 +12,15 @@
 | `approved_on` | Date Daniel approved it |
 
 Rows get here through `/review-waters`: the data-steward agent proposes, Daniel approves, then Claude adds the approved rows. `ops/checks/check_waters.py` checks the file after every scrape.
+
+## river_splits.csv
+
+River pages group the report's rows by river name + county. When two different streams share a name in one county, that merges them into one page and one total. Each row here is one report town of a river:
+
+| Column | What |
+|---|---|
+| `water`, `county`, `town` | Exactly as in `data/waters.csv` |
+| `decision` | `split` = a different stream: its own page, named and addressed by town; `same` = checked, it's the same river (silences the check) |
+| `reason`, `approved_on` | Why, and the date Daniel approved it |
+
+`check_waters.py` (`river_spread`) warns when a river page's towns are more than 25 km apart and no row here decides it.

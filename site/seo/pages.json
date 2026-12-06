@@ -24,7 +24,7 @@
    "type": "state",
    "path": "/maine/",
    "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 4",
-   "description": "Every water Maine stocked since March 2026: 817 waters, 951,551 fish. Search by lake, town, county or species. Updated Dec 4, 2026.",
+   "description": "Every water Maine stocked since March 2026: 819 waters, 951,551 fish. Search by lake, town, county or species. Updated Dec 4, 2026.",
    "h1": "Maine fish stocking report",
    "lastmod": "2026-12-04",
    "jsonld": {
@@ -35088,6 +35088,83 @@
   },
   {
    "type": "water",
+   "path": "/maine/little-river-buxton/",
+   "title": "Little River Trout Stocking 2026 \u00b7 Buxton, ME",
+   "description": "Little River (Buxton, Maine) was last stocked May 5, 2026 with 950 brook trout (10 in). 950 fish in 1 stocking since March 2026.",
+   "h1": "Little River",
+   "lastmod": "2026-05-05",
+   "entity": {
+    "name": "Little River",
+    "kind": "river/stream",
+    "county": "York",
+    "towns": [
+     "Buxton"
+    ],
+    "midas": "",
+    "acres": "",
+    "max_depth_ft": "",
+    "elevation_ft": "",
+    "lat": "",
+    "lon": "",
+    "report_names": [
+     "LITTLE R"
+    ],
+    "best_guess": false,
+    "row_keys": [
+     [
+      "LITTLE R",
+      "BUXTON"
+     ]
+    ]
+   },
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "RiverBodyOfWater",
+      "name": "Little River",
+      "url": "https://stockingreports.com/maine/little-river-buxton/",
+      "containedInPlace": [
+       {
+        "@type": "Place",
+        "name": "Buxton, Maine"
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Stocking Reports",
+        "item": "https://stockingreports.com/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Maine",
+        "item": "https://stockingreports.com/maine/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "York County",
+        "item": "https://stockingreports.com/maine/york-county/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Little River",
+        "item": "https://stockingreports.com/maine/little-river-buxton/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "water",
    "path": "/maine/little-river-cumberland-county/",
    "title": "Little River Trout Stocking 2026 \u00b7 Cumberland County, ME",
    "description": "Little River (Gorham, Maine) was last stocked May 4, 2026 with 700 brown trout (9 in). 2,100 fish in 4 stockings since March 2026.",
@@ -35244,7 +35321,7 @@
    "type": "water",
    "path": "/maine/little-river-york-county/",
    "title": "Little River Trout Stocking 2026 \u00b7 York County, ME",
-   "description": "Little River (Berwick, Lebanon, Buxton, Maine) was last stocked May 7, 2026 with 700 brown trout (9 in). 3,300 fish in 7 stockings since March 2026.",
+   "description": "Little River (Berwick, Lebanon, Maine) was last stocked May 7, 2026 with 700 brown trout (9 in). 2,350 fish in 6 stockings since March 2026.",
    "h1": "Little River",
    "lastmod": "2026-05-07",
    "entity": {
@@ -35253,8 +35330,7 @@
     "county": "York",
     "towns": [
      "Berwick",
-     "Lebanon",
-     "Buxton"
+     "Lebanon"
     ],
     "midas": "",
     "acres": "",
@@ -35270,10 +35346,6 @@
      [
       "LITTLE R",
       "BERWICK"
-     ],
-     [
-      "LITTLE R",
-      "BUXTON"
      ],
      [
       "LITTLE R",
@@ -35296,10 +35368,6 @@
        {
         "@type": "Place",
         "name": "Lebanon, Maine"
-       },
-       {
-        "@type": "Place",
-        "name": "Buxton, Maine"
        }
       ]
      },
@@ -67157,7 +67225,7 @@
    "type": "water",
    "path": "/maine/stevens-brook-cumberland-county/",
    "title": "Stevens Brook Trout Stocking 2026 \u00b7 Cumberland County, ME",
-   "description": "Stevens Brook (Bridgton, New Gloucester, Maine) was last stocked May 18, 2026 with 400 brook trout (11 in). 2,350 fish in 6 stockings since March 2026.",
+   "description": "Stevens Brook (Bridgton, Maine) was last stocked May 18, 2026 with 400 brook trout (11 in). 1,850 fish in 3 stockings since March 2026.",
    "h1": "Stevens Brook",
    "lastmod": "2026-05-18",
    "entity": {
@@ -67165,8 +67233,7 @@
     "kind": "river/stream",
     "county": "Cumberland",
     "towns": [
-     "Bridgton",
-     "New Gloucester"
+     "Bridgton"
     ],
     "midas": "",
     "acres": "",
@@ -67182,10 +67249,6 @@
      [
       "STEVENS B",
       "BRIDGTON"
-     ],
-     [
-      "STEVENS B",
-      "NEW GLOUCESTER"
      ]
     ]
    },
@@ -67200,7 +67263,80 @@
        {
         "@type": "Place",
         "name": "Bridgton, Maine"
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Stocking Reports",
+        "item": "https://stockingreports.com/"
        },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Maine",
+        "item": "https://stockingreports.com/maine/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Cumberland County",
+        "item": "https://stockingreports.com/maine/cumberland-county/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Stevens Brook",
+        "item": "https://stockingreports.com/maine/stevens-brook-cumberland-county/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "water",
+   "path": "/maine/stevens-brook-new-gloucester/",
+   "title": "Stevens Brook Trout Stocking 2026 \u00b7 New Gloucester, ME",
+   "description": "Stevens Brook (New Gloucester, Maine) was last stocked May 15, 2026 with 200 brook trout (10 in). 500 fish in 3 stockings since March 2026.",
+   "h1": "Stevens Brook",
+   "lastmod": "2026-05-15",
+   "entity": {
+    "name": "Stevens Brook",
+    "kind": "river/stream",
+    "county": "Cumberland",
+    "towns": [
+     "New Gloucester"
+    ],
+    "midas": "",
+    "acres": "",
+    "max_depth_ft": "",
+    "elevation_ft": "",
+    "lat": "",
+    "lon": "",
+    "report_names": [
+     "STEVENS B"
+    ],
+    "best_guess": false,
+    "row_keys": [
+     [
+      "STEVENS B",
+      "NEW GLOUCESTER"
+     ]
+    ]
+   },
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "RiverBodyOfWater",
+      "name": "Stevens Brook",
+      "url": "https://stockingreports.com/maine/stevens-brook-new-gloucester/",
+      "containedInPlace": [
        {
         "@type": "Place",
         "name": "New Gloucester, Maine"
@@ -67232,7 +67368,7 @@
         "@type": "ListItem",
         "position": 4,
         "name": "Stevens Brook",
-        "item": "https://stockingreports.com/maine/stevens-brook-cumberland-county/"
+        "item": "https://stockingreports.com/maine/stevens-brook-new-gloucester/"
        }
       ]
      }
@@ -78494,7 +78630,7 @@
    "type": "county",
    "path": "/maine/cumberland-county/",
    "title": "Cumberland County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Cumberland County, Maine: 52 waters and 45,665 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Cumberland County, Maine: 53 waters and 45,665 fish since March 2026, with dates, species and sizes.",
    "h1": "Cumberland County",
    "lastmod": "2026-11-30",
    "entity": {
@@ -78546,6 +78682,7 @@
      "/maine/sebago-lake-raymond/",
      "/maine/songo-river-cumberland-county/",
      "/maine/stevens-brook-cumberland-county/",
+     "/maine/stevens-brook-new-gloucester/",
      "/maine/thomas-pond-casco/",
      "/maine/tricky-pond-naples/",
      "/maine/upper-hinkley-pond-south-portland/",
@@ -79707,7 +79844,7 @@
    "type": "county",
    "path": "/maine/york-county/",
    "title": "York County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in York County, Maine: 57 waters and 43,260 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in York County, Maine: 58 waters and 43,260 fish since March 2026, with dates, species and sizes.",
    "h1": "York County",
    "lastmod": "2026-11-20",
    "entity": {
@@ -79737,6 +79874,7 @@
      "/maine/little-ell-pond-wells/",
      "/maine/little-ossipee-lake-waterboro/",
      "/maine/little-ossipee-river-york-county/",
+     "/maine/little-river-buxton/",
      "/maine/little-river-york-county/",
      "/maine/littlefield-pond-sanford/",
      "/maine/long-pond-parsonsfield/",
@@ -81242,7 +81380,7 @@
     "town": "Buxton",
     "county": "York",
     "members": [
-     "/maine/little-river-york-county/",
+     "/maine/little-river-buxton/",
      "/maine/saco-river-york-county/"
     ]
    },
@@ -86040,7 +86178,7 @@
      "/maine/pineland-pond-new-gloucester/",
      "/maine/royal-river-cumberland-county/",
      "/maine/sabbathday-lake-new-gloucester/",
-     "/maine/stevens-brook-cumberland-county/"
+     "/maine/stevens-brook-new-gloucester/"
     ]
    },
    "jsonld": {
@@ -91639,7 +91777,7 @@
    "type": "species",
    "path": "/maine/brook-trout/",
    "title": "Where Brook Trout Are Stocked in Maine (2026)",
-   "description": "All 687 Maine waters stocked with brook trout, with the latest dates, numbers and sizes. Searchable by town and county.",
+   "description": "All 689 Maine waters stocked with brook trout, with the latest dates, numbers and sizes. Searchable by town and county.",
    "h1": "Where brook trout are stocked in Maine",
    "lastmod": "2026-12-02",
    "entity": {
@@ -91951,6 +92089,7 @@
      "/maine/little-pond-damariscotta/",
      "/maine/little-pond-franklin/",
      "/maine/little-river-androscoggin-county/",
+     "/maine/little-river-buxton/",
      "/maine/little-river-cumberland-county/",
      "/maine/little-river-north-branch-cumberland-county/",
      "/maine/little-river-york-county/",
@@ -92233,6 +92372,7 @@
      "/maine/stetson-brook-androscoggin-county/",
      "/maine/stetson-pond-phillips/",
      "/maine/stevens-brook-cumberland-county/",
+     "/maine/stevens-brook-new-gloucester/",
      "/maine/stewart-pond-hodgdon/",
      "/maine/stiles-pond-dyer-brook/",
      "/maine/stillwater-river-penobscot-county/",

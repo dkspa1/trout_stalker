@@ -6,6 +6,7 @@ Default mode checks scraper/overrides/water_matches.csv and the review backlog:
   overrides_nearby   every pinned lake sits near the town the report lists (WARN)
   overrides_applied  the matcher actually used every override (FAIL)
   review_open        rows still waiting in data/waters_review.csv (WARN until 0)
+  river_spread       a river page whose stocked towns are >25 km apart: maybe two streams (WARN)
 
 --proposals FILE checks the data-steward agent's proposals before Daniel sees them:
   each row must target an open review row, use a real MIDAS id, sit near the
@@ -194,6 +195,58 @@ def check_proposals(data: Path, path: Path, lakes: dict):
           **({"rows": [f"{w}, {t}" for w, t in not_covered]} if not_covered else {}))
 
 
+SPREAD_KM = 25.0  # stocked towns of one river page further apart than this: probably two different streams
+
+
+def town_point(town: str, county: str):
+    """A rough (lat, lon) for a report town: Census point, else the middle of its boundary."""
+    global _towns
+    _towns = _towns or Towns()
+    kind, ref = _towns.resolve(town, county)
+    if kind == "polygon":
+        x0, y0, x1, y1 = ref[0]["_bbox"]
+        return (y0 + y1) / 2, (x0 + x1) / 2
+    return ref if kind else None
+
+
+def check_river_spread(data: Path, splits_path: Path):
+    """River pages group the report's rows by name + county. Two different streams
+    with the same name in one county would share a page and a total (Little River,
+    York County, Dec 2026). Flag any river page whose stocked towns split into
+    groups more than SPREAD_KM apart, unless river_splits.csv already decides it (split = its own page,
+    same = checked, one river)."""
+    from geo import km
+    split = {(r["water"], r["county"], r["town"]) for r in read_csv(splits_path)}
+    groups: dict[tuple, list[str]] = {}
+    for w in read_csv(data / "waters.csv"):
+        lake = w["midas"] and w["confidence"] in ("high", "medium")
+        if w["water_kind"] != "river/stream" or lake or (w["water"], w["county"], w["town"]) in split:
+            continue
+        groups.setdefault((w["water"], w["county"]), []).append(w["town"])
+    flagged, unplaced = [], set()
+    for (water, county), towns in groups.items():
+        pts = []
+        for t in towns:
+            p = town_point(t, county)
+            (pts.append((t, p)) if p else unplaced.add(t))
+        clusters: list[list] = []
+        for t, p in pts:  # single linkage: a town joins every cluster it's within SPREAD_KM of
+            near = [c for c in clusters if any(km(*p, *q) <= SPREAD_KM for _, q in c)]
+            clusters = [c for c in clusters if c not in near] + [[(t, p)] + [x for c in near for x in c]]
+        if len(clusters) > 1:
+            parts = " vs ".join("/".join(sorted(t for t, _ in c)) for c in clusters)
+            flagged.append(f"{water} ({county}): {parts}")
+    check("river_spread", "WARN" if flagged else "PASS",
+          f"{len(flagged)} river pages may merge different streams that share a name "
+          "(split them in scraper/overrides/river_splits.csv after Daniel's OK)" if flagged
+          else f"no river page mixes towns more than {SPREAD_KM:.0f} km apart",
+          **({"examples": flagged} if flagged else {}))
+    bad = [r for r in read_csv(splits_path) if (r["water"], r["town"]) not in {(w["water"], w["town"]) for w in read_csv(data / "waters.csv")}]
+    if bad:
+        check("river_splits_current", "WARN", f"{len(bad)} rows in river_splits.csv no longer match a water in the data",
+              examples=[f"{r['water']}, {r['town']}" for r in bad])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(ROOT / "data"))
@@ -206,6 +259,7 @@ def main() -> int:
         check_proposals(Path(a.data), Path(a.proposals), lakes)
     else:
         check_overrides(Path(a.data), Path(a.overrides), lakes)
+        check_river_spread(Path(a.data), Path(a.overrides).parent / "river_splits.csv")
 
     counts = Counter(r["level"] for r in results)
     if a.json:

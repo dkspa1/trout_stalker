@@ -88,6 +88,11 @@ def main() -> int:
     since = seasons.since(win)
 
     # ---- Group report rows into real-world waters (one page each).
+    # Rivers group by name + county, which wrongly merges two different streams
+    # that share a name in one county. scraper/overrides/river_splits.csv lists
+    # the towns that are a separate water; each gets its own page (named by town).
+    splits = {(r["water"], r["county"], r["town"]) for r in csv.DictReader((ROOT / "scraper" / "overrides" / "river_splits.csv").open())
+              if r["decision"] == "split"}
     w_by_key = {(w["water"], w["town"]): w for w in waters}
     entities: dict[tuple, dict] = {}
     for w in waters:
@@ -99,6 +104,9 @@ def main() -> int:
             # gains DEP's data (acres, depth, depth map) but not DEP's sometimes odd
             # name ("Harmone Fire Pond", "Cobscook BSP Hdqtrs Pd").
             name = water_name(w["water"]) if w["match"] == "override" else w["dep_name"].strip()
+        elif w["water_kind"] == "river/stream" and (w["water"], w["county"], w["town"]) in splits:
+            key = ("river-split", w["water"], w["county"], w["town"])  # page named and addressed by town
+            name = water_name(w["water"])
         elif w["water_kind"] == "river/stream":
             key = ("river", w["water"], w["county"])
             name = water_name(w["water"])
