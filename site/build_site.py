@@ -84,6 +84,20 @@ def short_num(n: int) -> str:
     return str(n) if n else ""
 
 
+def towns_of(evs) -> list[str]:
+    """Towns these stockings were made in, most fish first. Rivers cross towns, so
+    readers need every town, not just the biggest one."""
+    fish = Counter()
+    for ev in evs:
+        fish[town_name(ev["town"])] += ev["n"]
+    return [t for t, _ in fish.most_common()]
+
+
+def towns_txt(towns: list[str], cap: int = 3) -> str:
+    """'Auburn, Minot, Mechanic Falls' or 'Anson, Embden, Solon +3 more'."""
+    return ", ".join(towns) if len(towns) <= cap else ", ".join(towns[:cap]) + f" +{len(towns) - cap} more"
+
+
 def sp_name(code: str) -> str:
     return SPECIES.get(code, (code.title(), ""))[0]
 
@@ -296,8 +310,10 @@ def main() -> int:
         evs = [ev for wk, tk in e["row_keys"] for ev in ev_by_row[(wk, tk)]]
         evs.sort(key=lambda x: (x["date"], x["n"]), reverse=True)
         win_evs = [ev for ev in evs if ev["season"] in win]
+        towns = towns_of(win_evs or evs)
         waters.append({"page": p, "e": e, "path": p["path"], "name": e["name"], "county": e["county"],
-                       "town": e["towns"][0] if e["towns"] else "", "kind": "river" if e["kind"] == "river/stream" else "lake",
+                       "town": towns_txt(towns), "towns": towns, "multi_town": len(towns_of(evs)) > 1,
+                       "kind": "river" if e["kind"] == "river/stream" else "lake",
                        "events": evs, "win": win_evs, "win_fish": sum(ev["n"] for ev in win_evs),
                        "last": evs[0]["date"] if evs else "0000"})
     w_by_path = {w["path"]: w for w in waters}
@@ -314,7 +330,7 @@ def main() -> int:
         recent = [ev for ev in w["events"] if ev["date"] >= cutoff]
         if recent:
             ev = recent[0]
-            new.append({"path": w["path"], "name": w["name"], "town": w["town"], "date": d_short(ev["date"]), "sp": ev["species"], "what": what(ev)})
+            new.append({"path": w["path"], "name": w["name"], "town": town_name(ev["town"]), "date": d_short(ev["date"]), "sp": ev["species"], "what": what(ev)})
     new = new[:8]
     new_range = f"{d_short(cutoff)} – {d_short(latest)}"
     # Off-season: the newest stockings can be weeks old, so don't call them "new this week".
@@ -431,9 +447,12 @@ def main() -> int:
              "seasons": [seasons.label(s) for s in season_list], "views": views,
              "waters": [[w["name"], w["town"], w["county"], w["kind"],
                          round(float(w["e"]["acres"])) if w["e"]["acres"] else 0, w["path"], 0,
-                         [[sp_idx[ev["species"]], ev["date"], ev["n"], ev["sz"], s_idx[ev["season"]]] for ev in w["events"]],
+                         # A water stocked in more than one town carries each stocking's town ([..., town]).
+                         [[sp_idx[ev["species"]], ev["date"], ev["n"], ev["sz"], s_idx[ev["season"]]]
+                          + ([town_name(ev["town"])] if w["multi_town"] else []) for ev in w["events"]],
                          # Every county it was stocked in this window, so the county filter matches the tiles and county pages.
-                         sorted({ev["county"] for ev in w["win"]} or {w["county"]})]
+                         sorted({ev["county"] for ev in w["win"]} or {w["county"]}),
+                         ", ".join(towns_of(w["events"]))]  # every town, for search
                         for w in waters if w["events"]]}
     (OUT / state_slug / "waters.json").write_text(json.dumps(table, separators=(",", ":")))
 
@@ -485,9 +504,9 @@ def main() -> int:
                            "title": ", ".join(f"{sp_name(c)} {by_m_sp[m][c]:,}" for c in sp_order if by_m_sp[m][c])})
         what_rows = [{"sp": c, "fish_txt": f"{sum(x['n'] for x in rows):,}", "sizes": size_range([x["sz"] for x in rows])}
                      for c, rows in sorted(sp_rows.items(), key=lambda kv: -sum(x["n"] for x in kv[1]))]
-        towns_txt = ", ".join(e["towns"][:3])
+        all_towns = towns_txt(towns_of(evs), cap=6)
         kind_txt = "River or stream" if w["kind"] == "river" else "Lake or pond"
-        where = f"{kind_txt} in {towns_txt}, {e['county']} County, {ST['name']}" if towns_txt else f"{kind_txt} in {e['county']} County, {ST['name']}"
+        where = f"{kind_txt} in {all_towns}, {e['county']} County, {ST['name']}" if all_towns else f"{kind_txt} in {e['county']} County, {ST['name']}"
         nearby = [x for x in sorted(waters, key=lambda x: x["last"], reverse=True) if x["county"] == w["county"] and x["path"] != w["path"] and x["events"]][:6]
         lat, lon = e["lat"], e["lon"]
         ctx = {
@@ -505,14 +524,14 @@ def main() -> int:
             "chart_label": "Fish stocked by month: " + "; ".join(f"{b['name']} {b['v']:,} ({b['title']})" for b in months if b["v"]),
             "chart_species": [{"name": sp_name(c), "color": SPECIES_COLOR.get(c, "#5B655F")} for c in sp_order] if len(sp_order) > 1 else [],
             "history": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"], "size": ev["sz"],
-                         "qty": f"{ev['n']:,}", "town": ev["town"].title()} for ev in evs],
-            "multi_town": len({ev["town"] for ev in evs}) > 1,
+                         "qty": f"{ev['n']:,}", "town": town_name(ev["town"])} for ev in evs],
+            "multi_town": w["multi_town"],
             "summary": lake_summary(w, e),
             "answer": lake_answer(w, win),
             "seasons": season_groups(w, win),
             "since": since_label(win),
             "report_names": ", ".join(e["report_names"]),
-            "nearby": [{"path": x["path"], "name": x["name"], "town": x["town"], "date": d_short(x["last"]), "what": what(x["events"][0])} for x in nearby],
+            "nearby": [{"path": x["path"], "name": x["name"], "town": town_name(x["events"][0]["town"]), "date": d_short(x["last"]), "what": what(x["events"][0])} for x in nearby],
             "directions": f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}" if lat else "",
             "coords": f"{float(lat):.4f}, {float(lon):.4f}" if lat else "",
             "loc": ({"x": round(proj(float(lon), float(lat))[0], 1), "y": round(proj(float(lon), float(lat))[1], 1),
@@ -554,14 +573,16 @@ def main() -> int:
             sp_set = [c for c in sp_codes if any(ev["species"] == c for ev in sp_pool)]
             acres = w["e"]["acres"]
             elsewhere = part and any(not keep(ev) for ev in w["events"] if not only or ev["species"] == only)
-            # On a county page, a county-line lake shows its town in this county (Rockwood, not Greenville).
-            town = here or (town_name(evs[0]["town"]) if in_county and w["county"] != in_county else w["town"])
+            # The towns where the stockings this row counts were made: on a county page only that
+            # county's towns (Rockwood, not Greenville); a river lists every town it was stocked in.
+            town = here or towns_txt(towns_of(wev or evs))
             rows.append({"path": w["path"], "name": w["name"], "town": town, "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
                          "last": d_long(evs[0]["date"]), "last_what": what(evs[0]),
                          "sub": f"{w['county']} County" + (f" · {float(acres):,.0f}\u00a0acres" if acres and float(acres) >= 1 else ""),
                          "sortkeys": [w["name"].lower(), town.lower(), 0, fish, len(wev), evs[0]["date"]],  # sort by the town shown
                          "log": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"],
-                                  "size": ev["sz"], "qty": f"{ev['n']:,}"} for ev in (wev or evs[:1])],
+                                  "size": ev["sz"], "qty": f"{ev['n']:,}", "town": town_name(ev["town"]) if w["multi_town"] and not here else ""}
+                                 for ev in (wev or evs[:1])],
                          "log_sum": (f"{len(wev)} stocking{'s' if len(wev) != 1 else ''} · {fish:,} fish · "
                                      f"{size_range([ev['sz'] for ev in wev])} in · since {SINCE_SHORT}"
                                      + ((f" · in {here} only; open the water's page for every town" if here else

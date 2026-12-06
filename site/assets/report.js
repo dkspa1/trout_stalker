@@ -16,10 +16,10 @@
   function compute() {
     var v = D.views[S.view], q = S.q.trim().toLowerCase(), out = [];
     D.waters.forEach(function (w, i) {
-      // w = [name, town, county, kind, acres, path, kids, [[sp, date, qty, size, season], ...], [counties stocked in]]
+      // w = [name, towns, county, kind, acres, path, kids, [[sp, date, qty, size, season(, town)], ...], [counties stocked in], every town]
       if (S.county && (w[8] || [w[2]]).indexOf(S.county) < 0) return;
       if (S.kind && w[3] !== S.kind) return;
-      if (q && w[0].toLowerCase().indexOf(q) < 0 && w[1].toLowerCase().indexOf(q) < 0) return;
+      if (q && w[0].toLowerCase().indexOf(q) < 0 && (w[9] || w[1]).toLowerCase().indexOf(q) < 0) return;
       var inView = w[7].filter(function (e) { return v.seasons.indexOf(e[4]) >= 0; });
       var ev = S.species < 0 ? inView : inView.filter(function (e) { return e[0] === S.species; });
       if (!ev.length) return;
@@ -60,7 +60,7 @@
         '<td><a class="water-link" href="' + w[5] + '">' + esc(w[0]) + "</a>" + (w[6] ? ' <span class="kids">Under 16 only</span>' : "") + '<span class="sub">' + sub + "</span></td>" +
         '<td class="c-sp"><span class="sp-list">' + m.sp.map(function (s) { return '<span class="sp">' + dot(s) + D.species[s][0] + "</span>"; }).join("") + "</span></td>" +
         '<td class="r num c-fish">' + num(m.fish) + "</td>" +
-        '<td class="c-last"><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + "\u00a0in</span></td>" +
+        '<td class="c-last"><span class="num">' + fmt(m.last) + '</span><span class="sub">' + num(e0[2]) + " " + D.species[e0[0]][0].toLowerCase() + ", " + e0[3] + "\u00a0in" + (e0[5] ? " · " + esc(e0[5]) : "") + "</span></td>" +
         '<td class="c-alert">' + (document.body.dataset.alerts === "open"
           ? '<button type="button" class="alert-btn pick" data-s="' + w[5].split("/").filter(Boolean).pop() + '" data-n="' + esc(w[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
           : '<a class="alert-btn" href="' + w[5] + '#alert">Alert me</a>') + "</td></tr>";
@@ -68,8 +68,8 @@
         var sizes = m.ev.map(function (e) { return e[3]; }), lo = Math.min.apply(null, sizes), hi = Math.max.apply(null, sizes);
         html += '<tr class="detail"><td></td><td colspan="5"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>' +
           m.n + (m.n === 1 ? " stocking" : " stockings") + " · " + num(m.fish) + " fish · " + (lo === hi ? lo : lo + "–" + hi) + " in · " + esc(v.summary) +
-          '</span><a href="' + w[5] + '">Open lake page</a></div><table><thead><tr><th>Date</th><th class="c-season">Season</th><th>Species</th><th class="r">Length</th><th class="r">Fish</th></tr></thead><tbody>' +
-          m.ev.map(function (e) { return '<tr><td class="num">' + fmt(e[1]) + '</td><td class="faint c-season">' + D.seasons[e[4]] + '</td><td><span class="sp">' + dot(e[0]) + D.species[e[0]][0] + '</span></td><td class="r num">' + e[3] + ' in</td><td class="r num c-qty">' + num(e[2]) + "</td></tr>"; }).join("") +
+          '</span><a href="' + w[5] + '">Open lake page</a></div><table><thead><tr><th>Date</th><th class="c-season">Season</th><th>Species</th><th class="r">Length</th><th class="r">Fish</th>' + (e0[5] ? "<th>Town</th>" : "") + '</tr></thead><tbody>' +
+          m.ev.map(function (e) { return '<tr><td class="num">' + fmt(e[1]) + '</td><td class="faint c-season">' + D.seasons[e[4]] + '</td><td><span class="sp">' + dot(e[0]) + D.species[e[0]][0] + '</span></td><td class="r num">' + e[3] + ' in</td><td class="r num c-qty">' + num(e[2]) + "</td>" + (e[5] ? '<td class="muted">' + esc(e[5]) + "</td>" : "") + "</tr>"; }).join("") +
           "</tbody></table></div></td></tr>";
       }
     });

@@ -39,8 +39,8 @@
 <td>{{ m.pick_btn(r.path, r.name) }}</td>
 </tr>
 <tr class="detail" hidden><td></td><td colspan="7"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>{{ r.log_sum }}</span><a href="{{ r.path }}">Open lake page</a></div>
-<table><thead><tr><th>Date</th><th class="c-season">Season</th><th class="c-sp">Species</th><th class="r">Length</th><th class="r">Fish</th></tr></thead><tbody>
-{% for e in r.log %}<tr><td class="num">{{ e.date }}</td><td class="faint c-season">{{ e.season }}</td><td>{{ m.sp(e.sp) }}</td><td class="r num">{{ e.size }} in</td><td class="r num" data-check="log-fish">{{ e.qty }}</td></tr>{% endfor %}
+{% set tw = r.log[0].town %}<table><thead><tr><th>Date</th><th class="c-season">Season</th><th class="c-sp">Species</th><th class="r">Length</th><th class="r">Fish</th>{% if tw %}<th>Town</th>{% endif %}</tr></thead><tbody>
+{% for e in r.log %}<tr><td class="num">{{ e.date }}</td><td class="faint c-season">{{ e.season }}</td><td>{{ m.sp(e.sp) }}</td><td class="r num">{{ e.size }} in</td><td class="r num" data-check="log-fish">{{ e.qty }}</td>{% if tw %}<td class="muted">{{ e.town }}</td>{% endif %}</tr>{% endfor %}
 </tbody></table></div></td></tr>
 {% endfor %}
 </tbody>

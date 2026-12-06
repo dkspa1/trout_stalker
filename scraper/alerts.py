@@ -50,7 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(SITE))
 
 from run import event_key  # noqa: E402
-from names import SPECIES  # noqa: E402
+from names import SPECIES, town_name  # noqa: E402
 
 SENT = DATA / "alerts_sent.csv"
 SENT_FIELDS = ["event_key", "slug", "status", "handled_utc", "email_id", "recipients"]
@@ -176,20 +176,28 @@ def compose(items: list[tuple[dict, list[dict]]], run_date: str) -> tuple[str, s
     n = len(items)
     link = "color:#1F5C45;font-weight:600"
 
-    def where(i: dict) -> str:
-        return ", ".join(x for x in [i["town"], f"{i['county']} County" if i["county"] else ""] if x)
+    def towns(evs: list[dict]) -> list[str]:
+        return list(dict.fromkeys(town_name(e["town"]) for e in sorted(evs, key=lambda e: e["date"], reverse=True)))
+
+    def where(i: dict, evs: list[dict]) -> str:
+        # The towns these stockings were made in, not the water's biggest town: a river
+        # stocked in Minot must not read as Auburn.
+        t = ", ".join(towns(evs)) or i["town"]
+        return ", ".join(x for x in [t, f"{i['county']} County" if i["county"] else ""] if x)
 
     def lines(evs: list[dict]) -> str:
         evs = sorted(evs, key=lambda e: e["date"], reverse=True)
+        many = len(towns(evs)) > 1  # name the town on each line when they differ
         return "<br>".join(
-            f"Stocked {h(d_short(e['date']))} · {h(sp(e['species']))} · {h(size(e['size_in']))} in · {int(e['qty']):,} fish"
+            f"Stocked {h(d_short(e['date']))}{' in ' + h(town_name(e['town'])) if many else ''} · {h(sp(e['species']))} · "
+            f"{h(size(e['size_in']))} in · {int(e['qty']):,} fish"
             for e in evs)
 
     if n == 1:
         info, evs = items[0]
         subject = f"New stocking reported at {info['name']}"
         url = f"{BASE}{info['path']}"
-        main = f"""<p>The state just reported a new stocking at <strong>{h(info['name'])}</strong> ({h(where(info))}).</p>
+        main = f"""<p>The state just reported a new stocking at <strong>{h(info['name'])}</strong> ({h(where(info, evs))}).</p>
 <p>{lines(evs)}</p>
 <p><a href="{h(url)}" style="display:inline-block;background:#1F5C45;color:#FFFFFF !important;padding:10px 16px;border-radius:5px;text-decoration:none;font-weight:600"><span style="color:#FFFFFF !important">See {h(possessive(info['name']))} stocking history</span></a></p>"""
         these = "this water"
@@ -200,7 +208,7 @@ def compose(items: list[tuple[dict, list[dict]]], run_date: str) -> tuple[str, s
             subject = f"New stockings reported at {n} of your waters: {names[0]}, {names[1]} and {n - 2} more"
         count = NUM[n] if n < len(NUM) else str(n)
         sections = "\n".join(
-            f"""<p style="margin:18px 0 0"><strong>{h(i['name'])}</strong> ({h(where(i))})<br>
+            f"""<p style="margin:18px 0 0"><strong>{h(i['name'])}</strong> ({h(where(i, evs))})<br>
 {lines(evs)}<br>
 <a href="{h(BASE + i['path'])}" style="{link}">See {h(possessive(i['name']))} stocking history</a></p>"""
             for i, evs in items)

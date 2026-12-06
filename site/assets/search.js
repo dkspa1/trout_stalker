@@ -20,7 +20,7 @@
       rows = d.waters.map(function (w) {
         var last = w[7].reduce(function (a, e) { return !a || e[1] > a[1] ? e : a; }, null);
         var fish = w[7].reduce(function (a, e) { return a + e[2]; }, 0);
-        return { w: w, name: norm(w[0]), town: norm(w[1]), last: last, fish: fish };
+        return { w: w, name: norm(w[0]), town: norm(w[9] || w[1]), last: last, fish: fish };
       });
     });
     return loading;
@@ -52,7 +52,7 @@
         var sp = D.species[e[0]];
         return '<li class="hs-row"><a class="hs-main" href="' + w[5] + '"><span class="hs-name">' + esc(w[0]) + "</span>" +
           '<span class="hs-where">' + esc(w[1]) + ", " + esc(w[2]) + " County</span>" +
-          '<span class="hs-last"><span class="dot" style="background:' + sp[1] + '"></span>Last stocked ' + fmt(e[1]) + " · " + num(e[2]) + " " + esc(sp[0].toLowerCase()) + "</span></a>" +
+          '<span class="hs-last"><span class="dot" style="background:' + sp[1] + '"></span>Last stocked ' + fmt(e[1]) + " · " + num(e[2]) + " " + esc(sp[0].toLowerCase()) + (e[5] ? " in " + esc(e[5]) : "") + "</span></a>" +
           (alertsOpen
             ? '<button type="button" class="alert-btn pick" data-s="' + esc(slug) + '" data-n="' + esc(w[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
             : '<a class="alert-btn" href="' + w[5] + '#alert">Alert me</a>') + "</li>";
