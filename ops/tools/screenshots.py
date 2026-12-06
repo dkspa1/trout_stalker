@@ -21,7 +21,7 @@ import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WIDTHS = {"desktop": (1280, 900, 1), "phone": (390, 844, 2)}
+WIDTHS = {"desktop": (1280, 800, 1), "phone": (390, 844, 1.5)}  # kept small: every image the QA agent opens costs usage
 SCREENS = 2  # how many screen-heights to capture per page
 
 # Close-ups of components that sit below the first two screens, by page key.
