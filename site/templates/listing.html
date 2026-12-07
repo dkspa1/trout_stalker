@@ -36,7 +36,7 @@
 <td class="r num c-fish" data-check="row-fish">{{ r.fish }}</td>
 <td class="r num muted c-n" data-check="row-n">{{ r.n }}</td>
 <td><span class="num">{{ r.last }}</span><span class="sub">{{ r.last_what }}</span></td>
-<td>{{ m.pick_btn(r.path, r.name, r.kind) }}</td>
+<td>{{ m.pick_btn(r.path, r.name) }}</td>
 </tr>
 <tr class="detail" hidden><td></td><td colspan="7"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>{{ r.log_sum }}</span><a href="{{ r.path }}">Open lake page</a></div>
 {% set tw = r.log[0].town %}<table><thead><tr><th>Date</th><th class="c-season">Season</th><th class="c-sp">Species</th><th class="r">Length</th><th class="r">Fish</th>{% if tw %}<th>Town</th>{% endif %}</tr></thead><tbody>

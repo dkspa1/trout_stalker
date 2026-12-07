@@ -582,7 +582,7 @@ def main() -> int:
             # The towns where the stockings this row counts were made: on a county page only that
             # county's towns (Rockwood, not Greenville); a river lists every town it was stocked in.
             town = here or towns_txt(towns_of(wev or evs))
-            rows.append({"path": w["path"], "name": w["name"], "kind": w["kind"], "town": town, "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
+            rows.append({"path": w["path"], "name": w["name"], "town": town, "species": sp_set, "fish": f"{fish:,}", "n": len(wev),
                          "last": d_long(evs[0]["date"]), "last_what": what(evs[0]),
                          "sub": f"{w['county']} County" + (f" · {float(acres):,.0f}\u00a0acres" if acres and float(acres) >= 1 else ""),
                          "sortkeys": [w["name"].lower(), town.lower(), 0, fish, len(wev), evs[0]["date"]],  # sort by the town shown

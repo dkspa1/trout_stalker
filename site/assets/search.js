@@ -54,7 +54,7 @@
           '<span class="hs-where">' + esc(w[1]) + ", " + esc(w[2]) + " County</span>" +
           '<span class="hs-last"><span class="dot" style="background:' + sp[1] + '"></span>Last stocked ' + fmt(e[1]) + " · " + num(e[2]) + " " + esc(sp[0].toLowerCase()) + (e[5] ? " in " + esc(e[5]) : "") + "</span></a>" +
           (alertsOpen
-            ? '<button type="button" class="alert-btn pick" data-s="' + esc(slug) + '" data-n="' + esc(w[0]) + '" data-k="' + esc(w[3]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
+            ? '<button type="button" class="alert-btn pick" data-s="' + esc(slug) + '" data-n="' + esc(w[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
             : '<a class="alert-btn" href="' + w[5] + '#alert">Alert me</a>') + "</li>";
       }).join("") + "</ul>";
       if (hits.length > MAX) html += '<p class="hs-more"><a href="/' + state + "/?q=" + encodeURIComponent(raw.trim()) + '#table">See all ' + hits.length + " matches in the full report</a></p>";

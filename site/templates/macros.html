@@ -16,7 +16,7 @@
 <svg class="fish" viewBox="0 0 18 9" aria-hidden="true"><path d="M1 4.5C4 .5 10 .5 13 4l4-3v7l-4-3c-3 3.5-9 3.5-12-.5z" fill="{{ species_color[code] }}"/></svg>
 {%- endmacro %}
 
-{% macro alert_box(heading, tag, note, heading_name="Stocking Reports alerts", slug="", name="", county="", kind="") -%}
+{% macro alert_box(heading, tag, note, heading_name="Stocking Reports alerts", slug="", name="", county="") -%}
 <div class="alert-box" id="alert">
 {% if buttondown and alerts_full %}
 <h2>{{ copy.water.alerts_full }}</h2>
@@ -34,7 +34,7 @@
 <h2>{{ heading }}</h2>
 {% if buttondown %}
 <form action="https://buttondown.com/api/emails/embed-subscribe/{{ buttondown }}" method="post" data-picks>
-{% if slug %}<button type="button" class="alert-btn pick on-dark" data-s="{{ slug }}" data-n="{{ name }}" data-k="{{ kind }}" data-off="Add {{ name }}" data-on="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Add {{ name }}</span></button>{% endif %}
+{% if slug %}<button type="button" class="alert-btn pick on-dark" data-s="{{ slug }}" data-n="{{ name }}" data-off="Add {{ name }}" data-on="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Add {{ name }}</span></button>{% endif %}
 <div class="chips"></div>
 {% if not slug %}<p class="note empty">{{ copy.state.picks_empty }}</p>{% endif %}
 {# Friday county email: never ticked by default, and not carried to other pages (only waters are).
@@ -69,9 +69,9 @@
 {%- endmacro %}
 
 
-{% macro pick_btn(path, name, kind="") -%}
+{% macro pick_btn(path, name) -%}
 {% set slug = path.strip('/').split('/')[-1] %}
-{% if buttondown and not alerts_full %}<button type="button" class="alert-btn pick" data-s="{{ slug }}" data-n="{{ name }}" data-k="{{ kind }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>{% else %}<a class="alert-btn" href="{{ path }}#alert">Alert me</a>{% endif %}
+{% if buttondown and not alerts_full %}<button type="button" class="alert-btn pick" data-s="{{ slug }}" data-n="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>{% else %}<a class="alert-btn" href="{{ path }}#alert">Alert me</a>{% endif %}
 {%- endmacro %}
 
 {% macro launch_list(ls, top=18) %}

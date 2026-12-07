@@ -201,8 +201,6 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .cp-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .cp-row select { flex: 1 1 160px; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 15px; }
 .cp-row .btn { flex: 0 0 auto; min-height: 44px; }
-.wicon { width: 20px; height: 16px; flex: none; fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.wicon .fill { fill: var(--ink-2); stroke: none; }
 .chip-county { flex-wrap: wrap; row-gap: 4px; max-width: 100%; }
 .chip-county select { min-height: 32px; max-width: 100%; padding: 0 6px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 14px; font-weight: 400; }
 .mint { background: var(--mint); border-radius: var(--radius-lg); padding: 24px; }
