@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "scraper"))
 sys.path.insert(0, str(ROOT / "site"))
 
 import seasons  # noqa: E402
+from events import load_events  # noqa: E402
 from names import SPECIES, slug, town_name, water_name  # noqa: E402
 
 CFG = json.loads((ROOT / "site" / "config.json").read_text())
@@ -79,7 +80,7 @@ def crumbs(items: list[tuple[str, str]]) -> dict:
 
 def main() -> int:
     waters = list(csv.DictReader((ROOT / "data" / "waters.csv").open()))
-    events = list(csv.DictReader((ROOT / "data" / "stocking_events.csv").open()))
+    events = load_events(ROOT / "data")  # size corrections folded in (scraper/events.py)
     state = json.loads((ROOT / "data" / "state.json").read_text())
     updated = state["last_run_date"]  # the state's report date: how fresh the data is
     year = date.today().year

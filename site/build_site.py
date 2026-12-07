@@ -31,6 +31,7 @@ sys.path.insert(0, str(SITE))
 
 import boat_launches  # noqa: E402
 import seasons  # noqa: E402
+from events import load_events  # noqa: E402
 from names import SPECIES, town_name  # noqa: E402
 
 CFG = json.loads((SITE / "config.json").read_text())
@@ -281,7 +282,7 @@ def main() -> int:
     pages = plan["pages"]
     updated = plan["updated"]
     upd = date.fromisoformat(updated)
-    events = list(csv.DictReader((ROOT / "data" / "stocking_events.csv").open()))
+    events = load_events(ROOT / "data")  # size corrections folded in (scraper/events.py)
     win = seasons.window(upd)
     COPY.update(fill_period(COPY, win))
     global SINCE, SINCE_SHORT

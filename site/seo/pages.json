@@ -24,7 +24,7 @@
    "type": "state",
    "path": "/maine/",
    "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 7",
-   "description": "Every water Maine stocked since March 2026: 819 waters, 954,863 fish. Search by lake, town, county or species. Updated Dec 7, 2026.",
+   "description": "Every water Maine stocked since March 2026: 819 waters, 952,863 fish. Search by lake, town, county or species. Updated Dec 7, 2026.",
    "h1": "Maine fish stocking report",
    "lastmod": "2026-12-07",
    "jsonld": {
@@ -42780,7 +42780,7 @@
    "type": "water",
    "path": "/maine/messalonskee-lake-sidney/",
    "title": "Messalonskee Lake Trout Stocking 2026 \u00b7 Sidney, ME",
-   "description": "Messalonskee Lake (Sidney, Oakland, Maine) was last stocked Dec 1, 2026 with 47 lake trout (32 in). 5,847 fish in 11 stockings since March 2026.",
+   "description": "Messalonskee Lake (Sidney, Oakland, Maine) was last stocked Dec 1, 2026 with 47 lake trout (32 in). 4,647 fish in 9 stockings since March 2026.",
    "h1": "Messalonskee Lake",
    "lastmod": "2026-12-01",
    "entity": {
@@ -44216,7 +44216,7 @@
    "type": "water",
    "path": "/maine/minnehonk-lake-mount-vernon/",
    "title": "Minnehonk Lake Trout Stocking 2026 \u00b7 Mount Vernon, ME",
-   "description": "Minnehonk Lake (Mount Vernon, Maine) was last stocked Nov 24, 2026 with 200 splake (14 in). 1,435 fish in 7 stockings since March 2026.",
+   "description": "Minnehonk Lake (Mount Vernon, Maine) was last stocked Nov 24, 2026 with 200 splake (13 in). 1,235 fish in 6 stockings since March 2026.",
    "h1": "Minnehonk Lake",
    "lastmod": "2026-11-24",
    "entity": {
@@ -62899,7 +62899,7 @@
    "type": "water",
    "path": "/maine/silver-lake-phippsburg/",
    "title": "Silver Lake Trout Stocking 2026 \u00b7 Phippsburg, ME",
-   "description": "Silver Lake (Phippsburg, Maine) was last stocked Dec 1, 2026 with 600 brook trout (10 in). 1,260 fish in 4 stockings since March 2026.",
+   "description": "Silver Lake (Phippsburg, Maine) was last stocked Dec 1, 2026 with 600 brook trout (9 in). 660 fish in 3 stockings since March 2026.",
    "h1": "Silver Lake",
    "lastmod": "2026-12-01",
    "entity": {
@@ -78959,7 +78959,7 @@
    "type": "county",
    "path": "/maine/kennebec-county/",
    "title": "Kennebec County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Kennebec County, Maine: 38 waters and 41,414 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Kennebec County, Maine: 38 waters and 40,014 fish since March 2026, with dates, species and sizes.",
    "h1": "Kennebec County",
    "lastmod": "2026-12-01",
    "entity": {
@@ -79510,7 +79510,7 @@
    "type": "county",
    "path": "/maine/sagadahoc-county/",
    "title": "Sagadahoc County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Sagadahoc County, Maine: 8 waters and 4,445 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Sagadahoc County, Maine: 8 waters and 3,845 fish since March 2026, with dates, species and sizes.",
    "h1": "Sagadahoc County",
    "lastmod": "2026-12-04",
    "entity": {

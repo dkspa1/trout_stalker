@@ -320,11 +320,11 @@ LONG P,BELGRADE,Kennebec,lake/pond,5272,Long Pond,2556.8,105,238,44.50556,-69.91
 LONG P,ROME,Kennebec,lake/pond,5272,Long Pond,2556.8,105,238,44.50556,-69.91417,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,4000,4000,1.6,0,4000,Rainbow Trout,2026-10-29
 MARANACOOK L,WINTHROP,Kennebec,lake/pond,5312,Maranacook Lake,1844.4,127,211,44.34114,-69.95035,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1020,670,0.6,350,670,"Brook Trout, Brown Trout, L.L. Salmon, Lake Trout",2026-12-01
 MCGRATH P,OAKLAND,Kennebec,lake/pond,5348,McGrath Pond,468.7,,277,44.55569,-69.76613,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,400,400,0.9,0,400,Brook Trout,2026-10-23
-MESSALONSKEE L,OAKLAND,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,8,1747,747,0.5,1400,347,"Brook Trout, Lake Trout, Splake",2026-12-01
-MESSALONSKEE L,SIDNEY,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,4100,4100,1.1,0,4100,"Brown Trout, Splake",2026-11-23
+MESSALONSKEE L,OAKLAND,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,7,1597,597,0.4,1400,197,"Brook Trout, Lake Trout, Splake",2026-12-01
+MESSALONSKEE L,SIDNEY,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,3050,3050,0.8,0,3050,"Brown Trout, Splake",2026-11-23
 MESSALONSKEE STREAM,OAKLAND,Kennebec,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,1450,150,,1450,0,Brook Trout,2026-06-02
 MESSALONSKEE STREAM,WATERVILLE,Kennebec,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,800,0,,800,0,Brook Trout,2026-05-14
-MINNEHONK L,MOUNT VERNON,Kennebec,lake/pond,5812,Minnehonk Lake,84.6,,329,44.49559,-69.98922,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,7,1435,1185,17.0,500,935,"Brook Trout, Splake",2026-11-24
+MINNEHONK L,MOUNT VERNON,Kennebec,lake/pond,5812,Minnehonk Lake,84.6,,329,44.49559,-69.98922,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,6,1235,985,14.6,500,735,"Brook Trout, Splake",2026-11-24
 MONMOUTH SPORTSMAN CLUB P,MONMOUTH,Kennebec,lake/pond,3821,Monmouth Fish Game Pd,1.6,,310,44.25355,-70.06276,override,medium,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,125.0,200,0,Brook Trout,2026-04-21
 NARROWS P (LOWER),WINTHROP,Kennebec,lake/pond,103,Lower Narrows Pond,222.9,,172,44.29045,-69.95224,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,492,492,2.2,200,292,Brook Trout,2026-11-16
 NARROWS P (UPPER),WINTHROP,Kennebec,lake/pond,98,Upper Narrows Pond,239.0,,172,44.30613,-69.94469,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1000,600,4.2,400,600,"Brook Trout, L.L. Salmon",2026-10-27
@@ -646,7 +646,7 @@ CHARLES P,GEORGETOWN,Sagadahoc,lake/pond,7779,Charles Pond,14.0,,27,43.82429,-69
 EDDY P (BIG),TOPSHAM,Sagadahoc,lake/pond,6449,Big Eddy,4.7,,,43.93402,-69.92099,override,medium,Spring/Summer 2026 + Fall/Winter 2026–27,3,585,85,124.5,0,585,Brook Trout,2026-11-19
 NEQUASSET L,WOOLWICH,Sagadahoc,lake/pond,5222,Nequassett Lake,464.6,63,17,43.95262,-69.77426,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1450,1450,3.1,850,600,"Brown Trout, Rainbow Trout",2026-12-04
 SEWALL P,ARROWSIC,Sagadahoc,lake/pond,9943,Sewall Pond,46.0,11,10,43.86972,-69.78094,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,300,300,6.5,0,300,Brook Trout,2026-11-20
-SILVER L,PHIPPSBURG,Sagadahoc,lake/pond,5676,Silver Lake,11.6,7,10,43.74583,-69.7875,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1260,660,108.6,0,1260,Brook Trout,2026-12-01
+SILVER L,PHIPPSBURG,Sagadahoc,lake/pond,5676,Silver Lake,11.6,7,10,43.74583,-69.7875,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,660,60,56.9,0,660,Brook Trout,2026-12-01
 SPRAGUE P,PHIPPSBURG,Sagadahoc,lake/pond,5228,Sprague Pond,9.4,24,68,43.78421,-69.83458,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,0,21.3,0,200,Brook Trout,2026-11-19
 ATTEAN P,ATTEAN TWP,Somerset,lake/pond,2682,Attean Pond,5048.7,54,1160,45.56861,-70.29035,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,1100,0,0.2,1100,0,L.L. Salmon,2026-05-11
 AUSTIN P,BALD MOUNTAIN TWP T2,Somerset,lake/pond,278,Austin Pond,657.4,34,1184,45.20988,-69.74768,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1700,500,2.6,1200,500,Brook Trout,2026-09-29

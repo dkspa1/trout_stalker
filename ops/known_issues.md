@@ -5,7 +5,7 @@ Agents may add entries under **Proposed**. Only Daniel moves them to **Confirmed
 
 ## Confirmed
 - **January reset.** The state starts a new report every January, so the row count drops sharply. `row_count_change` shows a WARN instead of a FAIL in Jan–Feb. History in `stocking_events.csv` keeps all past rows.
-- **Fish-count corrections.** The state sometimes revises a count for a stocking already in the report. The same water/town/species/date/size counts as the same stocking (`scraper/run.py: event_key`), so a correction is not a new stocking and doesn't trigger an alert.
+- **Fish-count corrections.** The state sometimes revises a count for a stocking already in the report. The same water/town/species/date/size counts as the same stocking (`scraper/run.py: event_key`), so a correction is not a new stocking and doesn't trigger an alert. A size-only correction (e.g. 14 in -> 13 in) does add a row to the raw history, but `scraper/run.py` logs it in `data/event_corrections.csv` and `scraper/events.py` folds it into the original stocking: counted once, newest size, no alert (approved by Daniel Dec 7, 2026, after 4 Dec 7 corrections were double-counted).
 - **Truncated town names.** The PDF cuts long town names, and the cut point shifts between versions (e.g. "RICHARDSONTOWN TW" vs "RICHARDSONTOWN TWP"). This is handled by `town_key`. It's not a new water.
 - **Several hosts, different versions.** maine.gov hostnames sometimes serve different report versions. The scraper keeps the newest and never goes backwards, so a host serving an older version is not a problem.
 - **Big counts of small fish.** Fry and fingerling stockings (about 3–6 inches) can be thousands of fish, e.g. 16,000 brown trout at 3 inches in the Little Androscoggin. That's real.

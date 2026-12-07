@@ -26,6 +26,7 @@ from pathlib import Path
 
 from fetch import fetch_all, freshest
 from parse import Row, parse_pdf, row_to_dict
+from events import CORRECTION_FIELDS, find_corrections, load_events
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -33,6 +34,7 @@ STATE = DATA / "state.json"
 EVENTS = DATA / "stocking_events.csv"
 CURRENT = DATA / "stockings_current.csv"
 NEW = DATA / "new_stockings.json"
+CORRECTIONS = DATA / "event_corrections.csv"
 FETCH_LOG = DATA / "fetch_log.json"
 UNPARSED = DATA / "unparsed_lines.txt"
 RAW = DATA / "raw"
@@ -157,6 +159,26 @@ def main() -> int:
         if current_counts[k] > known[k]:
             new_rows.append(d)
 
+    # A row whose only change is the fish size is the state correcting a stocking
+    # we already have, not a new one: log it (events.load_events folds it into the
+    # original row) and don't alert on it.
+    pairs = [] if baseline else find_corrections(load_events(), [row_to_dict(r) for r in rows], new_rows)
+    corrected = {id(d) for _, d in pairs}
+    if pairs:
+        new_file = not CORRECTIONS.exists()
+        with CORRECTIONS.open("a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=CORRECTION_FIELDS)
+            if new_file:
+                w.writeheader()
+            for old, d in pairs:
+                w.writerow({**{k: d[k] for k in ("county", "water", "town", "species", "date", "qty")},
+                            "old_size_in": old["size_in"], "new_size_in": d["size_in"],
+                            "first_seen_utc": checked, "report_run_date": best.run_date.isoformat()})
+        for old, d in pairs:
+            print(f"Size correction: {d['water']}, {d['town']} {d['species']} {d['date']} x{d['qty']}: "
+                  f"{old['size_in']} -> {d['size_in']} in")
+    truly_new = [d for d in new_rows if id(d) not in corrected]
+
     write_header = baseline
     with EVENTS.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=EVENT_FIELDS)
@@ -166,7 +188,7 @@ def main() -> int:
             w.writerow({**d, "first_seen_utc": checked, "report_run_date": best.run_date.isoformat()})
 
     # The very first run loads history; it shouldn't alert on all of it.
-    alerts = [] if baseline else new_rows
+    alerts = [] if baseline else truly_new
     write_json(
         NEW,
         {
@@ -190,7 +212,7 @@ def main() -> int:
                 w.writeheader()
             w.writerow({
                 "run_date": best.run_date.isoformat(), "first_seen_utc": checked, "host": best.host,
-                "pages": best.pages, "rows": len(rows), "new_stockings": len(new_rows),
+                "pages": best.pages, "rows": len(rows), "new_stockings": len(truly_new),
                 "latest_stocking_date": max(r.date for r in rows), "sha256": sha,
             })
 
@@ -207,7 +229,7 @@ def main() -> int:
 
     log["result"] = (
         f"OK: report run {best.run_date} from {best.host}, {len(rows)} rows, "
-        f"{len(new_rows)} new ({'baseline load' if baseline else 'will alert'}), "
+        f"{len(truly_new)} new ({'baseline load' if baseline else 'will alert'}), {len(pairs)} size corrections, "
         f"{len(unparsed)} unparsed lines"
     )
     write_json(FETCH_LOG, log)

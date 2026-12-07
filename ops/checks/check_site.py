@@ -52,6 +52,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scraper"))
 sys.path.insert(0, str(ROOT / "site"))
 import seasons  # noqa: E402  the season definitions (Daniel's rule), not the builder's sums
+from events import load_events  # noqa: E402  history with the state's size corrections folded in
 from names import town_name  # noqa: E402  how the report's town names are written on the site
 
 SHOW = 5  # examples listed per failing check
@@ -125,7 +126,7 @@ def main() -> int:
           f"page plan is for the {report_day} report" if plan["updated"] == report_day else
           f"page plan is for {plan['updated']} but the latest report is {report_day} (re-run site/build_seo.py)")
     win = seasons.window(date.fromisoformat(report_day))
-    events = [ev for ev in read_csv(data / "stocking_events.csv")
+    events = [ev for ev in load_events(data)
               if seasons.season_of(date.fromisoformat(ev["date"])) in win]
     for ev in events:
         ev["n"] = int(ev["qty"])

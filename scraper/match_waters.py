@@ -31,6 +31,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 import seasons
+from events import load_events
 from geo import bbox, km, km_to_polygon
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -239,7 +240,7 @@ def main() -> int:
     # show zeros and their last stocking date.
     win = seasons.window()
     prev_s, cur_s = win
-    events = load_csv(DATA / "stocking_events.csv")
+    events = load_events(DATA)  # size corrections folded in
     agg: dict[tuple, dict] = {}
     for e in events:
         k = (e["water"], e["town"], e["county"])
