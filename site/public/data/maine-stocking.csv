@@ -25,7 +25,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-12-01,Maranacook Lake,Winthrop,Kennebec,Lake trout,70,32,Fall/Winter 2026–27,MARANACOOK L,https://stockingreports.com/maine/maranacook-lake-winthrop/
 2026-12-01,Messalonskee Lake,Oakland,Kennebec,Lake trout,47,32,Fall/Winter 2026–27,MESSALONSKEE L,https://stockingreports.com/maine/messalonskee-lake-sidney/
 2026-12-01,Charles Pond,Georgetown,Sagadahoc,Brook trout,50,18,Fall/Winter 2026–27,CHARLES P,https://stockingreports.com/maine/charles-pond-georgetown/
-2026-12-01,Silver Lake,Phippsburg,Sagadahoc,Brook trout,600,10,Fall/Winter 2026–27,SILVER L,https://stockingreports.com/maine/silver-lake-phippsburg/
+2026-12-01,Silver Lake,Phippsburg,Sagadahoc,Brook trout,600,9,Fall/Winter 2026–27,SILVER L,https://stockingreports.com/maine/silver-lake-phippsburg/
 2026-12-01,Silver Lake,Phippsburg,Sagadahoc,Brook trout,10,21,Fall/Winter 2026–27,SILVER L,https://stockingreports.com/maine/silver-lake-phippsburg/
 2026-12-01,Silver Lake,Phippsburg,Sagadahoc,Brook trout,50,13,Fall/Winter 2026–27,SILVER L,https://stockingreports.com/maine/silver-lake-phippsburg/
 2026-12-01,Tripp Pond,Poland,Androscoggin,Landlocked salmon,40,21,Fall/Winter 2026–27,TRIPP P,https://stockingreports.com/maine/tripp-pond-poland/
@@ -34,7 +34,6 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-12-01,Royal River,Yarmouth,Cumberland,Brown trout,50,17,Fall/Winter 2026–27,ROYAL R,https://stockingreports.com/maine/royal-river-cumberland-county/
 2026-12-01,Thomas Pond,Casco,Cumberland,Landlocked salmon,30,17,Fall/Winter 2026–27,THOMAS P,https://stockingreports.com/maine/thomas-pond-casco/
 2026-12-01,Keoka Lake,Waterford,Oxford,Landlocked salmon,30,17,Fall/Winter 2026–27,KEOKA L,https://stockingreports.com/maine/keoka-lake-waterford/
-2026-12-01,Silver Lake,Phippsburg,Sagadahoc,Brook trout,600,9,Fall/Winter 2026–27,SILVER L,https://stockingreports.com/maine/silver-lake-phippsburg/
 2026-12-01,Mousam River,Kennebunk,York,Brown trout,50,17,Fall/Winter 2026–27,MOUSAM R,https://stockingreports.com/maine/mousam-river-york-county/
 2026-12-01,Mousam River,Sanford,York,Brown trout,40,17,Fall/Winter 2026–27,MOUSAM R,https://stockingreports.com/maine/mousam-river-york-county/
 2026-12-01,Mousam River,Shapleigh,York,Brown trout,20,17,Fall/Winter 2026–27,MOUSAM R,https://stockingreports.com/maine/mousam-river-york-county/
@@ -47,8 +46,6 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-11-24,Presumpscot River,Windham,Cumberland,Brown trout,75,17,Fall/Winter 2026–27,PRESUMPSCOT R,https://stockingreports.com/maine/presumpscot-river-cumberland-county/
 2026-11-24,Tricky Pond,Naples,Cumberland,Brook trout,50,13,Fall/Winter 2026–27,TRICKEY P,https://stockingreports.com/maine/tricky-pond-naples/
 2026-11-24,Clays Pond,Fryeburg,Oxford,Brook trout,100,13,Fall/Winter 2026–27,CLAYS P,https://stockingreports.com/maine/clays-pond-fryeburg/
-2026-11-24,Messalonskee Lake,Oakland,Kennebec,Splake,150,14,Fall/Winter 2026–27,MESSALONSKEE L,https://stockingreports.com/maine/messalonskee-lake-sidney/
-2026-11-24,Minnehonk Lake,Mount Vernon,Kennebec,Splake,200,14,Fall/Winter 2026–27,MINNEHONK L,https://stockingreports.com/maine/minnehonk-lake-mount-vernon/
 2026-11-24,Messalonskee Lake,Oakland,Kennebec,Splake,150,13,Fall/Winter 2026–27,MESSALONSKEE L,https://stockingreports.com/maine/messalonskee-lake-sidney/
 2026-11-24,Minnehonk Lake,Mount Vernon,Kennebec,Splake,200,13,Fall/Winter 2026–27,MINNEHONK L,https://stockingreports.com/maine/minnehonk-lake-mount-vernon/
 2026-11-23,Bartlett Pond,Livermore,Androscoggin,Brook trout,50,18,Fall/Winter 2026–27,BARTLETT P,https://stockingreports.com/maine/bartlett-pond-livermore/
@@ -57,9 +54,8 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-11-23,Deering Lake,Weston,Aroostook,Brook trout,45,18,Fall/Winter 2026–27,DEERING L,https://stockingreports.com/maine/deering-lake-weston/
 2026-11-23,Caesar Pond,Bowdoin,Sagadahoc,Brook trout,60,21,Fall/Winter 2026–27,CAESAR P,https://stockingreports.com/maine/caesar-pond-bowdoin/
 2026-11-23,Lambert Lake,Lambert Lake Twp,Washington,Brook trout,600,9,Fall/Winter 2026–27,LAMBERT L,https://stockingreports.com/maine/lambert-lake-lambert-lake-twp/
-2026-11-23,Messalonskee Lake,Sidney,Kennebec,Splake,1050,14,Fall/Winter 2026–27,MESSALONSKEE L,https://stockingreports.com/maine/messalonskee-lake-sidney/
-2026-11-23,Damariscotta Lake,Jefferson,Lincoln,Lake trout,125,32,Fall/Winter 2026–27,DAMARISCOTTA L,https://stockingreports.com/maine/damariscotta-lake-jefferson/
 2026-11-23,Messalonskee Lake,Sidney,Kennebec,Splake,1050,13,Fall/Winter 2026–27,MESSALONSKEE L,https://stockingreports.com/maine/messalonskee-lake-sidney/
+2026-11-23,Damariscotta Lake,Jefferson,Lincoln,Lake trout,125,32,Fall/Winter 2026–27,DAMARISCOTTA L,https://stockingreports.com/maine/damariscotta-lake-jefferson/
 2026-11-22,Royal River,Yarmouth,Cumberland,Brook trout,100,13,Fall/Winter 2026–27,ROYAL R,https://stockingreports.com/maine/royal-river-cumberland-county/
 2026-11-20,Brettuns Pond,Livermore,Androscoggin,Brook trout,50,21,Fall/Winter 2026–27,BRETTUNS P,https://stockingreports.com/maine/brettuns-pond-livermore/
 2026-11-20,Webb Lake,Weld,Franklin,Brook trout,50,18,Fall/Winter 2026–27,WEBB L,https://stockingreports.com/maine/webb-lake-weld/

@@ -16,7 +16,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | Path | What | Who edits |
 |---|---|---|
 | `data/stockings_current.csv` | Every row in the state's current report | Scraper only |
-| `data/stocking_events.csv` | Full history. **Rows are only ever added.** | Scraper only |
+| `data/stocking_events.csv` | Full history. **Rows are only ever added.** Read it through `scraper/events.py`, which folds in the state's size corrections (`data/event_corrections.csv`) | Scraper only |
 | `data/new_stockings.json` | Stockings first seen on the latest run (feeds alerts) | Scraper only |
 | `data/fetch_log.json`, `data/state.json` | What the latest run fetched | Scraper only |
 | `data/report_versions.csv` | One row per distinct report version | Scraper only |

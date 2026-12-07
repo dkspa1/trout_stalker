@@ -50,6 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(SITE))
 
 from run import event_key  # noqa: E402
+from events import load_events  # noqa: E402
 from names import SPECIES, town_name  # noqa: E402
 
 SENT = DATA / "alerts_sent.csv"
@@ -71,7 +72,9 @@ def now() -> str:
 
 
 def key_str(ev: dict) -> str:
-    return "|".join(str(x) for x in event_key(ev))
+    # A stocking whose size the state later corrected keeps its original key, so it
+    # matches what was already handled and never alerts twice (see events.py).
+    return "|".join(str(x) for x in event_key({**ev, "size_in": ev.get("size_in_first") or ev["size_in"]}))
 
 
 def d_long(iso: str) -> str:
@@ -276,7 +279,7 @@ def main() -> int:
                                        "Ignores ALERTS_LIVE; records nothing.")
     args = ap.parse_args()
 
-    events = list(csv.DictReader((DATA / "stocking_events.csv").open()))
+    events = load_events(DATA)
     run_date = json.loads((DATA / "state.json").read_text())["last_run_date"]
     waters = load_waters()
 
