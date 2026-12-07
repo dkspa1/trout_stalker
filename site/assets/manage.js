@@ -14,6 +14,16 @@
   var cname = function (c) { return c.split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ") + " County"; };
 
   function msg(el, text, bad) { el.textContent = text; el.hidden = !text; el.classList.toggle("bad", !!bad); }
+  // The save result: a clear box under the button (ticks for success, plain text for problems).
+  function done(title, detail, bad) {
+    var el = $("m-saved");
+    el.innerHTML = '<span class="m-done-mark" aria-hidden="true">' + (bad ? "!" : "✓") + "</span><span><strong>" + esc(title) + "</strong>" +
+      (detail ? '<span class="m-done-sub">' + esc(detail) + "</span>" : "") + "</span>";
+    el.classList.toggle("bad", !!bad); el.hidden = false;
+    var r = el.getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 0) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  var SAVE = $("m-save").textContent;
   function fail(text) {
     $("m-form").hidden = true; $("m-who").textContent = "";
     msg($("m-msg"), text + (d.contact ? " Email " + d.contact + " and we'll sort it out." : ""), true);
@@ -35,7 +45,7 @@
     $("m-counties-empty").hidden = counties.length > 0;
   }
 
-  function changed() { msg($("m-saved"), ""); }
+  function changed() { $("m-saved").hidden = true; $("m-save").textContent = SAVE; }
 
   function load() {
     if (!/^(sub_[A-Za-z0-9]{8,64}|[0-9a-f-]{36})$/i.test(id)) return fail("This link is missing its code. Use the Manage my alerts link at the bottom of any alert email.");
@@ -81,7 +91,7 @@
 
   function addWater() {
     var input = $("m-water-in"), s = byLabel[input.value.trim().toLowerCase()];
-    if (!s) { input.focus(); msg($("m-saved"), "Pick a water from the list as you type.", true); return; }
+    if (!s) { input.focus(); done("Pick a water from the list as you type.", "", true); return; }
     var w = waters.filter(function (x) { return x.s === s; })[0];
     if (w) w.on = true; else waters.push({ s: s, on: true });
     input.value = ""; render(); changed();
@@ -99,20 +109,22 @@
   $("m-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var btn = $("m-save");
-    btn.disabled = true; btn.textContent = "Saving…";
+    btn.disabled = true; btn.textContent = "Saving…"; $("m-saved").hidden = true;
     fetch(api + "/v1/manage/" + id, {
       method: "PUT", headers: { "content-type": "application/json" },
       body: JSON.stringify({ waters: waters.filter(function (w) { return w.on; }).map(function (w) { return w.s; }),
                              counties: counties.filter(function (c) { return c.on; }).map(function (c) { return { county: c.c, kind: c.k }; }) }),
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (r) {
-      btn.disabled = false; btn.textContent = "Save changes";
-      if (!r.ok) return msg($("m-saved"), "Couldn't save. Please try again" + (d.contact ? ", or email " + d.contact : "") + ".", true);
+      btn.disabled = false; btn.textContent = SAVE;
+      if (!r.ok) return done("Your changes weren't saved.", "Please try again" + (d.contact ? ", or email " + d.contact : "") + ".", true);
       show(r.j);
       var n = r.j.waters.length, c = r.j.counties.length;
-      msg($("m-saved"), "Saved. You follow " + n + (n === 1 ? " water" : " waters") + " and " + c + (c === 1 ? " county." : " counties."));
+      btn.textContent = "Saved ✓";
+      done("Your changes are saved.", "You now get alerts for " + n + (n === 1 ? " water" : " waters") + " and a Friday email for " +
+        c + (c === 1 ? " county." : " counties.") + " Nothing else to do.");
     }).catch(function () {
-      btn.disabled = false; btn.textContent = "Save changes";
-      msg($("m-saved"), "Couldn't save. Please check your connection and try again.", true);
+      btn.disabled = false; btn.textContent = SAVE;
+      done("Your changes weren't saved.", "Please check your connection and try again.", true);
     });
   });
 

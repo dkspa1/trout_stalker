@@ -456,3 +456,11 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .m-save .m-msg { margin: 0; }
 .m-msg.bad { color: #8A2B1E; }
 .m-foot { margin-top: 18px !important; }
+.m-done { display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; padding: 14px 16px; background: var(--pick); border: 1px solid var(--ink); border-radius: 5px; font-size: 16px; color: var(--ink); }
+.m-done[hidden] { display: none; }
+.m-done strong { display: block; font-size: 18px; }
+.m-done-sub { display: block; margin-top: 2px; }
+.m-done-mark { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
+.m-done.bad { border-color: #8A2B1E; }
+.m-done.bad .m-done-mark { background: #8A2B1E; }
+.m-done.bad strong { color: #8A2B1E; }
