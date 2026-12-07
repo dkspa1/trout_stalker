@@ -1,0 +1,716 @@
+{
+ "run_utc": "2026-12-07T22:58:15Z",
+ "year_links_found": {},
+ "missing": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "attempts": [
+  {
+   "url": "https://www1.maine.gov/ifw/fishing-boating/fishing/fish-stocking-report.html",
+   "status": 200
+  },
+  {
+   "url": "https://www11.maine.gov/ifw/fishing-boating/fishing/fish-stocking-report.html",
+   "status": 200
+  },
+  {
+   "url": "https://www3.maine.gov/ifw/fishing-boating/fishing/fish-stocking-report.html",
+   "status": 200
+  },
+  {
+   "url": "https://www.maine.gov/ifw/fishing-boating/fishing/fish-stocking-report.html",
+   "status": 200
+  },
+  {
+   "url": "https://maine.gov/ifw/fishing-boating/fishing/fish-stocking-report.html",
+   "status": 200
+  },
+  {
+   "year": 2010,
+   "url": "https://www1.maine.gov/ifw/docs/2010fishstockingreport.pdf",
+   "status": 200,
+   "pdf": true,
+   "bytes": 149104
+  },
+  {
+   "year": 2011,
+   "url": "https://www1.maine.gov/ifw/docs/2011fishstockingreport.pdf",
+   "status": 200,
+   "pdf": true,
+   "bytes": 147110
+  },
+  {
+   "year": 2012,
+   "url": "https://www1.maine.gov/ifw/docs/2012fishstockingreport.pdf",
+   "status": 200,
+   "pdf": true,
+   "bytes": 161841
+  },
+  {
+   "year": 2013,
+   "url": "https://www1.maine.gov/ifw/docs/2013fishstockingreport.pdf",
+   "status": 200,
+   "pdf": true,
+   "bytes": 167061
+  },
+  {
+   "year": 2014,
+   "url": "https://www1.maine.gov/ifw/docs/2014fishstockingreport.pdf",
+   "status": 200,
+   "pdf": true,
+   "bytes": 147944
+  },
+  {
+   "year": 2015,
+   "url": "https://www1.maine.gov/ifw/docs/2015fishstockingreport.pdf",
+   "status": 200,
+   "pdf": true,
+   "bytes": 139496
+  },
+  {
+   "year": 2016,
+   "url": "https://www1.maine.gov/ifw/docs/2016fishstockingreport.pdf",
+   "status": 200,
+   "pdf": true,
+   "bytes": 143698
+  },
+  {
+   "year": 2017,
+   "url": "https://www1.maine.gov/ifw/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://www1.maine.gov/IFW/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://www11.maine.gov/ifw/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://www11.maine.gov/IFW/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://www3.maine.gov/ifw/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://www3.maine.gov/IFW/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://www.maine.gov/ifw/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://www.maine.gov/IFW/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://maine.gov/ifw/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2017,
+   "url": "https://maine.gov/IFW/docs/2017fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://www1.maine.gov/ifw/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://www1.maine.gov/IFW/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://www11.maine.gov/ifw/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://www11.maine.gov/IFW/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://www3.maine.gov/ifw/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://www3.maine.gov/IFW/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://www.maine.gov/ifw/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://www.maine.gov/IFW/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://maine.gov/ifw/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2018,
+   "url": "https://maine.gov/IFW/docs/2018fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://www1.maine.gov/ifw/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://www1.maine.gov/IFW/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://www11.maine.gov/ifw/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://www11.maine.gov/IFW/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://www3.maine.gov/ifw/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://www3.maine.gov/IFW/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://www.maine.gov/ifw/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://www.maine.gov/IFW/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://maine.gov/ifw/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2019,
+   "url": "https://maine.gov/IFW/docs/2019fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://www1.maine.gov/ifw/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://www1.maine.gov/IFW/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://www11.maine.gov/ifw/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://www11.maine.gov/IFW/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://www3.maine.gov/ifw/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://www3.maine.gov/IFW/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://www.maine.gov/ifw/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://www.maine.gov/IFW/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://maine.gov/ifw/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2020,
+   "url": "https://maine.gov/IFW/docs/2020fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://www1.maine.gov/ifw/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://www1.maine.gov/IFW/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://www11.maine.gov/ifw/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://www11.maine.gov/IFW/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://www3.maine.gov/ifw/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://www3.maine.gov/IFW/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://www.maine.gov/ifw/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://www.maine.gov/IFW/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://maine.gov/ifw/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2021,
+   "url": "https://maine.gov/IFW/docs/2021fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://www1.maine.gov/ifw/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://www1.maine.gov/IFW/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://www11.maine.gov/ifw/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://www11.maine.gov/IFW/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://www3.maine.gov/ifw/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://www3.maine.gov/IFW/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://www.maine.gov/ifw/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://www.maine.gov/IFW/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://maine.gov/ifw/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2022,
+   "url": "https://maine.gov/IFW/docs/2022fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://www1.maine.gov/ifw/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://www1.maine.gov/IFW/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://www11.maine.gov/ifw/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://www11.maine.gov/IFW/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://www3.maine.gov/ifw/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://www3.maine.gov/IFW/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://www.maine.gov/ifw/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://www.maine.gov/IFW/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://maine.gov/ifw/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2023,
+   "url": "https://maine.gov/IFW/docs/2023fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://www1.maine.gov/ifw/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://www1.maine.gov/IFW/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://www11.maine.gov/ifw/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://www11.maine.gov/IFW/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://www3.maine.gov/ifw/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://www3.maine.gov/IFW/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://www.maine.gov/ifw/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://www.maine.gov/IFW/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://maine.gov/ifw/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2024,
+   "url": "https://maine.gov/IFW/docs/2024fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://www1.maine.gov/ifw/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://www1.maine.gov/IFW/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://www11.maine.gov/ifw/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://www11.maine.gov/IFW/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://www3.maine.gov/ifw/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://www3.maine.gov/IFW/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://www.maine.gov/ifw/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://www.maine.gov/IFW/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://maine.gov/ifw/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  },
+  {
+   "year": 2025,
+   "url": "https://maine.gov/IFW/docs/2025fishstockingreport.pdf",
+   "status": 404,
+   "pdf": false,
+   "bytes": 22618
+  }
+ ]
+}
