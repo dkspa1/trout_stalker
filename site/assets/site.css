@@ -214,6 +214,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .county-links a .n { flex: none; white-space: nowrap; font-weight: 400; font-size: 15px; }
 .list-rows a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line-2); text-decoration: none; color: var(--ink); min-height: 44px; }
 .list-rows a:first-child { border-top: 0; }
+.list-rows a > .num { white-space: nowrap; flex-shrink: 0; }  /* the date keeps its line; the water name wraps */
 .bars { display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 1px solid var(--field); margin-top: 18px; }
 .bars .bar { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
 .bars .bar span { font-size: 13px; font-weight: 600; }
