@@ -50,6 +50,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import alerts as A  # noqa: E402  (reuses the Buttondown helpers and wording helpers)
+from events import load_events  # noqa: E402
 
 LEDGER = A.DATA / "county_digests.csv"
 LEDGER_FIELDS = ["week", "county", "status", "stockings", "waters", "email_id", "recipients",
@@ -250,7 +251,7 @@ def main() -> int:
         print("--now only works with --preview, --draft or --dry-run")
         return 1
     now = datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else datetime.now(timezone.utc)
-    events = list(csv.DictReader((A.DATA / "stocking_events.csv").open()))
+    events = load_events(A.DATA)  # size corrections folded in, so a corrected stocking isn't listed twice
     run_date = json.loads((A.DATA / "state.json").read_text())["last_run_date"]
     waters = A.load_waters()
 
