@@ -10,6 +10,7 @@
 | `certainty` | `confirmed`, or `likely` = best guess: the lake page shows a note saying the match isn't confirmed, with a link to report it (blank for `none`) |
 | `reason` | Why: the evidence behind the decision |
 | `approved_on` | Date Daniel approved it |
+| `acres` | Optional. `hide` on a `match` = use the lake's pin and depth but not DEP's acreage, when it covers only part of the water (one pond drawn as two DEP features) |
 
 Rows get here through `/review-waters`: the data-steward agent proposes, Daniel approves, then Claude adds the approved rows. `ops/checks/check_waters.py` checks the file after every scrape.
 

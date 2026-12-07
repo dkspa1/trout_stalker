@@ -1,5 +1,1 @@
 water,town,county,water_kind,midas,dep_name,acres,max_depth_ft,elevation_ft,lat,lon,match,confidence,window,stockings,fish,fish_10in_plus,fish_per_acre,fish_last_season,fish_this_season,species,last_stocked
-QUARRY P,SULLIVAN,Hancock,lake/pond,8421,Quarry Pond,2.9,,150,44.54503,-68.23231,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,150,0,51.7,0,150,Brook Trout,2026-10-21
-MILO FARM (HARRIS) P,MILO,Piscataquis,lake/pond,949,Milo Pond,0.6,,0,45.26832,-68.99335,word-overlap(0.50),low,Spring/Summer 2026 + Fall/Winter 2026–27,4,355,355,591.7,200,155,Brook Trout,2026-10-29
-FOXHOLE P,DEBLOIS,Washington,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,3,455,205,,150,305,Brook Trout,2026-10-28
-SPECTACLE P,DEBLOIS,Washington,lake/pond,7461,Spectacle Pond West,8.1,,205,44.71866,-67.93339,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,850,0,104.9,0,850,Brook Trout,2026-10-09

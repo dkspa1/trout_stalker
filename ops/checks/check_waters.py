@@ -95,6 +95,10 @@ def check_overrides(data: Path, ov_path: Path, lakes: dict):
             bad.append(f"{tag}: a 'none' decision shouldn't have a MIDAS id")
         if r["decision"] == "match" and (r.get("certainty") or "").strip() not in ("confirmed", "likely"):
             bad.append(f"{tag}: certainty must be confirmed or likely, not {r.get('certainty')!r}")
+        if (r.get("acres") or "").strip() not in ("", "hide"):
+            bad.append(f"{tag}: acres must be blank or hide, not {r.get('acres')!r}")
+        elif (r.get("acres") or "").strip() == "hide" and r["decision"] != "match":
+            bad.append(f"{tag}: acres=hide only applies to a match")
         if not r.get("reason", "").strip():
             bad.append(f"{tag}: no reason given")
         if keys[k] > 1:
@@ -118,6 +122,8 @@ def check_overrides(data: Path, ov_path: Path, lakes: dict):
                 far.append(f"{k[0]}, {k[1]} -> {lakes[r['midas']]['name']} is {d:.1f} km from the town")
             if w["midas"] != r["midas"] or w["match"] != "override":
                 not_applied.append(f"{k[0]}, {k[1]}: expected MIDAS {r['midas']}, matcher has {w['midas'] or 'none'} ({w['match']})")
+            elif (r.get("acres") or "").strip() == "hide" and w["acres"].strip():
+                not_applied.append(f"{k[0]}, {k[1]}: acres should be hidden, matcher has {w['acres']}")
         elif r["decision"] == "none" and not w["match"].startswith("none (confirmed"):
             not_applied.append(f"{k[0]}, {k[1]}: expected 'none', matcher has {w['match']}")
     check("overrides_nearby", "WARN" if far else "PASS",

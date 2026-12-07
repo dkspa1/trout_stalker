@@ -65278,12 +65278,12 @@
     "towns": [
      "Deblois"
     ],
-    "midas": "",
+    "midas": "7461",
     "acres": "",
     "max_depth_ft": "",
-    "elevation_ft": "",
-    "lat": "",
-    "lon": "",
+    "elevation_ft": "205",
+    "lat": "44.71866",
+    "lon": "-67.93339",
     "report_names": [
      "SPECTACLE P"
     ],
@@ -65306,6 +65306,18 @@
        {
         "@type": "Place",
         "name": "Deblois, Maine"
+       }
+      ],
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 44.71866,
+       "longitude": -67.93339
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "Maine lake ID (MIDAS)",
+        "value": "7461"
        }
       ]
      },

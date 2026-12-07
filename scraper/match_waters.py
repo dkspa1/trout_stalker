@@ -380,6 +380,8 @@ def main() -> int:
                 elevation_ft=best["elevation_ft"], lat=round(best["_lat"], 5), lon=round(best["_lon"], 5),
                 match=how, confidence=conf,
             )
+            if how == "override" and (ov.get("acres") or "").strip() == "hide":
+                row["acres"] = ""  # DEP's acreage covers only part of this water (see overrides/README.md)
             if conf == "low":
                 review.append(row)
         elif ov:

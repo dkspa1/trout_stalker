@@ -279,7 +279,7 @@ PARTRIDGE P,AMHERST,Hancock,lake/pond,4556,Partridge Pond,28.5,22,581,44.8605,-6
 PATTEN P (LOWER),SURRY,Hancock,lake/pond,4344,Lower Patten Pond,849.1,87,135,44.54291,-68.5435,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,350,150,0.4,200,150,"Brown Trout, L.L. Salmon",2026-10-22
 PHILLIPS (LUCERNE) L,DEDHAM,Hancock,lake/pond,4300,Phillips Lake,858.7,98,228,44.6932,-68.60335,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,1000,700,1.2,300,700,"Brook Trout, L.L. Salmon",2026-10-26
 PICKEREL P,T32 MD,Hancock,lake/pond,4587,Pickerel Pond,11.7,24,253,44.97328,-68.45465,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1350,1350,115.4,500,850,Brook Trout,2026-11-12
-QUARRY P,SULLIVAN,Hancock,lake/pond,8421,Quarry Pond,2.9,,150,44.54503,-68.23231,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,150,0,51.7,0,150,Brook Trout,2026-10-21
+QUARRY P,SULLIVAN,Hancock,lake/pond,,,,,,,,none (confirmed: not in DEP lake data),,Spring/Summer 2026 + Fall/Winter 2026–27,1,150,0,,0,150,Brook Trout,2026-10-21
 RAINBOW P,T10 SD,Hancock,lake/pond,4436,Rainbow Pond,16.4,15,334,44.60366,-68.09898,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,600,0,36.6,0,600,Brook Trout,2026-10-27
 ROUND P,MOUNT DESERT,Hancock,lake/pond,4620,Round Pond,36.3,19,73,44.35362,-68.37786,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,100,2.8,0,100,Brook Trout,2026-10-27
 SALMON P,T10 SD,Hancock,lake/pond,4422,Salmon Pond,6.4,35,295,44.63289,-68.08491,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,0,46.9,0,300,Brook Trout,2026-10-27
@@ -593,7 +593,7 @@ MATTHEWS P,T8 R10 WELS,Piscataquis,lake/pond,2836,Matthews Pond,15.6,20,1081,46.
 MCKENNA P,T3 R11 WELS,Piscataquis,lake/pond,688,McKenna Pond,54.7,,1148,45.90942,-69.10225,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,800,0,14.6,0,800,Brook Trout,2026-10-19
 MCLELLAN P,ELLIOTTSVILLE TWP,Piscataquis,lake/pond,364,McLellan Pond,14.3,,1274,45.3487,-69.51868,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,0,21.0,0,300,Brook Trout,2026-10-07
 MILL B,BOWERBANK,Piscataquis,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,250,250,,250,0,Brook Trout,2026-05-12
-MILO FARM (HARRIS) P,MILO,Piscataquis,lake/pond,949,Milo Pond,0.6,,0,45.26832,-68.99335,word-overlap(0.50),low,Spring/Summer 2026 + Fall/Winter 2026–27,4,355,355,591.7,200,155,Brook Trout,2026-10-29
+MILO FARM (HARRIS) P,MILO,Piscataquis,lake/pond,,,,,,,,none (confirmed: not in DEP lake data),,Spring/Summer 2026 + Fall/Winter 2026–27,4,355,355,,200,155,Brook Trout,2026-10-29
 MITCHELL P,T7 R9 WELS,Piscataquis,lake/pond,9757,Mitchell Pond,19.9,22,818,46.23502,-68.83553,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,400,100,20.1,0,400,Brook Trout,2026-11-02
 MOOSEHEAD L,GREENVILLE,Piscataquis,lake/pond,390,Moosehead Lake,75472.9,240,1029,45.66383,-69.69434,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,2000,0,0.0,2000,0,L.L. Salmon,2026-05-20
 MOOSEHEAD L,LILY BAY TWP,Piscataquis,lake/pond,390,Moosehead Lake,75472.9,240,1029,45.82257,-69.69068,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,1500,0,0.0,1500,0,L.L. Salmon,2026-05-20
@@ -774,7 +774,7 @@ CATHANCE L,NO 14 TWP - CATHANCE,Washington,lake/pond,9661,Cathance Lake,3226.8,7
 CLARK B (MAGURREWOCK S),CALAIS,Washington,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,150,0,,150,0,Brook Trout,2026-04-30
 COBSCOOK BAY STATE PARK P,EDMUNDS TWP,Washington,lake/pond,2893,Cobscook BSP Hdqtrs Pd,1.9,,50,44.84948,-67.16714,override,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,400,0,210.5,400,0,Brook Trout,2026-06-09
 FARROW L,TOPSFIELD,Washington,lake/pond,1086,Farrow Lake,286.5,86,456,45.42511,-67.76732,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,750,750,2.6,750,0,Brook Trout,2026-04-30
-FOXHOLE P,DEBLOIS,Washington,lake/pond,,,,,,,,UNMATCHED,,Spring/Summer 2026 + Fall/Winter 2026–27,3,455,205,,150,305,Brook Trout,2026-10-28
+FOXHOLE P,DEBLOIS,Washington,lake/pond,,,,,,,,none (confirmed: not in DEP lake data),,Spring/Summer 2026 + Fall/Winter 2026–27,3,455,205,,150,305,Brook Trout,2026-10-28
 GARDNER L,EAST MACHIAS,Washington,lake/pond,1358,Gardner Lake,5541.8,58,67,44.77224,-67.35492,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,1500,0,0.3,1500,0,L.L. Salmon,2026-05-06
 GOULDING L,ROBBINSTON,Washington,lake/pond,1434,Goulding Lake,18.2,26,329,45.07335,-67.18586,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,575,75,31.6,0,575,Brook Trout,2026-10-13
 GRAND L (EAST),DANFORTH,Washington,lake/pond,1070,East Grand Lake,16805.1,127,434,45.73539,-67.8044,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,3645,475,0.2,3170,475,"Brook Trout, L.L. Salmon",2026-10-06
@@ -826,7 +826,7 @@ SIMPSON P,ROQUE BLUFFS,Washington,lake/pond,9752,Simpson Pond,33.2,6,10,44.61198
 SIX MILE L,MARSHFIELD,Washington,lake/pond,1280,Six Mile Lake,53.2,22,215,44.76615,-67.52311,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1700,400,32.0,300,1400,Brook Trout,2026-11-19
 SOUTHWEST P,BEDDINGTON,Washington,lake/pond,1208,Southwest Pond,143.7,34,378,44.80543,-67.96972,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,25,25,0.2,0,25,Splake,2026-11-06
 SPECTACLE L (UPPER),T19 ED BPP,Washington,lake/pond,1344,Upper Spectacle Lake,31.2,,240,44.95859,-67.47916,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,700,0,22.4,0,700,Brook Trout,2026-10-14
-SPECTACLE P,DEBLOIS,Washington,lake/pond,7461,Spectacle Pond West,8.1,,205,44.71866,-67.93339,name+closest-of-2,low,Spring/Summer 2026 + Fall/Winter 2026–27,1,850,0,104.9,0,850,Brook Trout,2026-10-09
+SPECTACLE P,DEBLOIS,Washington,lake/pond,7461,Spectacle Pond West,,,205,44.71866,-67.93339,override,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,850,0,,0,850,Brook Trout,2026-10-09
 SPEDNIC L,FOREST CITY TWP,Washington,lake/pond,121,Spednic Lake,19618.2,,380,45.60321,-67.60818,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,2100,0,0.1,2100,0,L.L. Salmon,2026-05-18
 SPEDNIC L,VANCEBORO,Washington,lake/pond,121,Spednic Lake,19618.2,,380,45.60321,-67.60818,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,1600,0,0.1,1600,0,L.L. Salmon,2026-05-18
 TOMAH L,FOREST TWP,Washington,lake/pond,135,Tomah Lake,58.9,46,541,45.59083,-67.74278,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,500,0,8.5,0,500,Brook Trout,2026-10-14

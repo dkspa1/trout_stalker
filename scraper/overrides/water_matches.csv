@@ -1,36 +1,40 @@
-water,town,decision,midas,certainty,reason,approved_on
-DAIGLE P,NEW CANADA,match,1665,confirmed,"Only Daigle Pond in DEP, 0.0 km from New Canada; DEP lists MIDAS 1665 under both 'Daigle Pond East' and 'Daigle Pond West' (one pond drawn as two features at 1:24K).",2026-12-04
-DEEP L #1,LITTLETON,match,1052,confirmed,"DEP has two Deep Lakes in Littleton: 1052 'Deep Lake' (6.1 ac) and 9463 'Deep Lake 2' (1.6 ac); the report's '#1' points to 1052, 0.0 km from town.",2026-12-04
-LONG L,T17 R4 WELS,match,1682,likely,"Almost certainly MIDAS 1682 Long Lake (6,849 ac, Aroostook; the township holds Sinclair on its shore; a salmon stocking fits a big lake), but the town isn't in the boundary data so distance can't be checked and the proposal check FAILs any match; Daniel can confirm 1682.",2026-12-04
-COFFIN P,BRUNSWICK,match,541,likely,"Two DEP Coffin Ponds near Brunswick (541 and 5876); IFW lake survey map for Coffin Pond, Brunswick gives 13 ft max depth, which matches DEP 541 (13 ft; 5876 has no depth data) https://www.maine.gov/IFW/docs/lake-survey-maps/cumberland/coffin_pond.pdf",2026-12-04
-CRESCENT L,RAYMOND,match,3696,confirmed,"DEP 3696 Crescent Lake (703 ac, alt name Rattlesnake Pond) is in Raymond, 0.0 km; the other Crescent Lake (8895) is a 5-ac pond, unlikely for a salmon stocking.",2026-12-04
-CRYSTAL (ANONYMOUS) P,HARRISON,match,3452,confirmed,"DEP 3452 Crystal Lake (446 ac) is the only Crystal-named water in Harrison, 0.0 km; 'Anonymous Pond' is its local alternate name.",2026-12-04
-WILDLIFE PARK P,GRAY,none,,,"Display pond at the Maine Wildlife Park; no named DEP lake fits in or near Gray, only unnamed ponds.",2026-12-04
-INDIAN P (BIG),LOWELLTOWN TWP,match,5076,confirmed,"DEP 5076 Oqim Pond (84.9 ac, 0.0 km) lists 'Big Indian Pond, Indian Pond' as former names; next-door 5078 Sapet Pond was 'Little Indian Pond'.",2026-12-04
-MT BLUE HIGH SCHOOL P,FARMINGTON,none,,,"School pond at Mt. Blue High School; no named DEP lake fits (Mount Blue Pond, 2344, is a 142-ac lake in Avon, not the school).",2026-12-04
-RANGELEY GUIDES P,RANGELEY,match,3306,likely,"DEP 3306 is a 0.5-ac club pond in Rangeley (0.0 km) that IF&W named in 2006, the same pattern as the Litchfield and Monmouth club ponds; the local club is the Rangeley Guides and Sportsmen's Association.",2026-12-04
-LEAD MTN P (LO & MD),T28 MD,match,4484,confirmed,"DEP 4484 covers both Lower and Middle Lead Mtn Pond under one MIDAS, 0.0 km from T28 MD; Upper Lead Mtn Pond is separate (4482).",2026-12-04
-LONG (GREAT) P,MOUNT DESERT,match,4622,confirmed,"DEP 4622 Long Pond (937 ac, alt name 'Great Pond') is Great Long Pond on MDI; the current match 447 is a different 34-ac Long Pond.",2026-12-04
-LITCHFIELD SPORTSMAN CLUB P,LITCHFIELD,match,5247,confirmed,"DEP 5247 (0.9 ac, 0.0 km) notes 'Also known as Litchfield Sportsmans Club Pond'.",2026-12-04
-MONMOUTH SPORTSMAN CLUB P,MONMOUTH,match,3821,likely,DEP 3821 is a 1.6-ac club pond in Monmouth (0.0 km) named by IF&W in 2006; the only club-type pond in town.,2026-12-04
-SALMON L (ELLIS P),BELGRADE,match,5352,confirmed,"DEP 5352 (693 ac, 0.0 km) notes 'Salmon Lake, Ellis Pond', both names in the report.",2026-12-04
-SAM ASSOCIATION P (LOWER SMALL),AUGUSTA,none,,,"Sportsman's club pond (SAM) with no named DEP record in or near Augusta, only unnamed ponds.",2026-12-04
-SAM ASSOCIATION P (UPPER BIG),AUGUSTA,none,,,"Sportsman's club pond (SAM) with no named DEP record in or near Augusta, only unnamed ponds.",2026-12-04
-TOGUS VA HOSPITAL,AUGUSTA,match,9932,confirmed,"DEP 9932 Togus VA Pond (1.6 ac) sits at the Togus VA campus, 0.1 km from Augusta; the big Togus Ponds don't fit a hospital pond.",2026-12-04
-WALDOBORO QUARRY P,WALDOBORO,none,,,"No Quarry Pond in DEP for Lincoln County; only unnamed ponds near Waldoboro, so a small flooded quarry with no DEP name.",2026-12-04
-BACK P (5 KEZARS),STONEHAM,match,3199,confirmed,"DEP 3199 Back Pond Kezar (185 ac, GNIS 'Five Kezar Ponds') is 0.0 km from Stoneham.",2026-12-04
-MOOSE P,WATERFORD,match,3424,confirmed,"DEP 3424 (195 ac, 0.0 km from Waterford) notes 'Name changed from Moose Pd to Little Moose Pd per IF&W request (Moose Pd = Alt Name)'.",2026-12-04
-RICHARDSON P (LOWER EAST),ADAMSTOWN TWP,match,3296,confirmed,"IFW map: Lower East Richardson Pond is 54 ac, fed from Upper East to its north, matching DEP 3296 (54.5 ac, the southern pond) https://www.maine.gov/ifw/docs/lake-survey-maps/oxford/richardson_pond_lower_east.pdf",2026-12-04
-RICHARDSON P (UPPER EAST),ADAMSTOWN TWP,match,3294,confirmed,"IFW map: Upper East Richardson Pond (85 ac) drains south into Lower East, matching DEP 3294 (77.7 ac, northern and 9 ft higher) https://www.maine.gov/IFW/docs/lake-survey-maps/oxford/richardson_pond_upper_east.pdf",2026-12-04
-EDWARDS FAMILY KIDS FISHING P,LINCOLN,match,2221,likely,"DEP 2221 Lincoln Kids Pond (0.7 ac) is in Lincoln, 0.0 km, the only kids' pond in town; 'Edwards Family' is likely the sponsor name.",2026-12-04
-SYSLADOBSIS L (LO),LAKEVILLE,match,4730,confirmed,"DEP 4730 Sysladobsis Lake (5,431 ac) is the lower lake; Upper Sysladobsis is a separate MIDAS (4688).",2026-12-04
-LILY P,MONSON,match,384,likely,"Lakes of Maine puts 384 Lily Pond wholly in Monson (12 ac, 38 ft, coldwater fishery) while 9606 straddles Monson/Shirley with no data https://lakesofmaine.org/lake-overview.html?m=0384",2026-12-04
-EDDY P (BIG),TOPSHAM,match,6449,likely,"DEP pairs 6449 Big Eddy (4.7 ac) and 6451 Little Eddy in Topsham, 0.0 km; the report's '(BIG)' picks 6449.",2026-12-04
-DEMO P,ROCKWOOD STRIP T1 R,match,4114,likely,"DEP 4114 Demo Pond (169 ac) is the only Demo Pond in Maine, but it lies in Rockwood Strip T2 R1, 6.8 km from T1 R1, so the proposal check FAILs a match; Daniel can confirm 4114.",2026-12-04
-GREAT MOOSE L,HARTLAND,match,2590,confirmed,"DEP 2590 Moose Pond (3,856 ac, 0.0 km) notes 'Great Moose Pond'.",2026-12-04
-HARMONY FIRE P,HARMONY,match,2583,confirmed,"DEP 2583 'Harmone Fire Pond' (0.2 ac, 0.0 km) is a DEP misspelling of Harmony Fire Pond.",2026-12-04
-SHAW P (LOWER),T3 R4 BKP WKR,match,5154,confirmed,"IFW Lower Shaw map (file code L5154D, 64 ac) matches DEP 5154 (61.7 ac); current match 5153 is a split-off piece with no acreage https://www1.maine.gov/IFW/docs/lake-survey-maps/somerset/lower_shaw.pdf",2026-12-04
-COBSCOOK BAY STATE PARK P,EDMUNDS TWP,match,2893,confirmed,"DEP 2893 'Cobscook BSP Hdqtrs Pd' (1.9 ac, 0.0 km) was named in 2006 at IF&W's request.",2026-12-04
-MEYERS P (NORTH),COLUMBIA,match,181,confirmed,"DEP 181 North Myers Pond (3.8 ac, 0.0 km); 'Meyers' is the report's spelling of Myers.",2026-12-04
-MEYERS P (SOUTH),COLUMBIA,match,183,confirmed,"DEP 183 South Myers Pond (3.0 ac, 0.0 km); 'Meyers' is the report's spelling of Myers.",2026-12-04
-MATHEW'S MILL P,BERWICK,match,143,confirmed,"DEP 143 Mathews Millpond (2.3 ac, 0.0 km from Berwick).",2026-12-04
+water,town,decision,midas,certainty,reason,approved_on,acres
+DAIGLE P,NEW CANADA,match,1665,confirmed,"Only Daigle Pond in DEP, 0.0 km from New Canada; DEP lists MIDAS 1665 under both 'Daigle Pond East' and 'Daigle Pond West' (one pond drawn as two features at 1:24K).",2026-12-04,
+DEEP L #1,LITTLETON,match,1052,confirmed,"DEP has two Deep Lakes in Littleton: 1052 'Deep Lake' (6.1 ac) and 9463 'Deep Lake 2' (1.6 ac); the report's '#1' points to 1052, 0.0 km from town.",2026-12-04,
+LONG L,T17 R4 WELS,match,1682,likely,"Almost certainly MIDAS 1682 Long Lake (6,849 ac, Aroostook; the township holds Sinclair on its shore; a salmon stocking fits a big lake), but the town isn't in the boundary data so distance can't be checked and the proposal check FAILs any match; Daniel can confirm 1682.",2026-12-04,
+COFFIN P,BRUNSWICK,match,541,likely,"Two DEP Coffin Ponds near Brunswick (541 and 5876); IFW lake survey map for Coffin Pond, Brunswick gives 13 ft max depth, which matches DEP 541 (13 ft; 5876 has no depth data) https://www.maine.gov/IFW/docs/lake-survey-maps/cumberland/coffin_pond.pdf",2026-12-04,
+CRESCENT L,RAYMOND,match,3696,confirmed,"DEP 3696 Crescent Lake (703 ac, alt name Rattlesnake Pond) is in Raymond, 0.0 km; the other Crescent Lake (8895) is a 5-ac pond, unlikely for a salmon stocking.",2026-12-04,
+CRYSTAL (ANONYMOUS) P,HARRISON,match,3452,confirmed,"DEP 3452 Crystal Lake (446 ac) is the only Crystal-named water in Harrison, 0.0 km; 'Anonymous Pond' is its local alternate name.",2026-12-04,
+WILDLIFE PARK P,GRAY,none,,,"Display pond at the Maine Wildlife Park; no named DEP lake fits in or near Gray, only unnamed ponds.",2026-12-04,
+INDIAN P (BIG),LOWELLTOWN TWP,match,5076,confirmed,"DEP 5076 Oqim Pond (84.9 ac, 0.0 km) lists 'Big Indian Pond, Indian Pond' as former names; next-door 5078 Sapet Pond was 'Little Indian Pond'.",2026-12-04,
+MT BLUE HIGH SCHOOL P,FARMINGTON,none,,,"School pond at Mt. Blue High School; no named DEP lake fits (Mount Blue Pond, 2344, is a 142-ac lake in Avon, not the school).",2026-12-04,
+RANGELEY GUIDES P,RANGELEY,match,3306,likely,"DEP 3306 is a 0.5-ac club pond in Rangeley (0.0 km) that IF&W named in 2006, the same pattern as the Litchfield and Monmouth club ponds; the local club is the Rangeley Guides and Sportsmen's Association.",2026-12-04,
+LEAD MTN P (LO & MD),T28 MD,match,4484,confirmed,"DEP 4484 covers both Lower and Middle Lead Mtn Pond under one MIDAS, 0.0 km from T28 MD; Upper Lead Mtn Pond is separate (4482).",2026-12-04,
+LONG (GREAT) P,MOUNT DESERT,match,4622,confirmed,"DEP 4622 Long Pond (937 ac, alt name 'Great Pond') is Great Long Pond on MDI; the current match 447 is a different 34-ac Long Pond.",2026-12-04,
+LITCHFIELD SPORTSMAN CLUB P,LITCHFIELD,match,5247,confirmed,"DEP 5247 (0.9 ac, 0.0 km) notes 'Also known as Litchfield Sportsmans Club Pond'.",2026-12-04,
+MONMOUTH SPORTSMAN CLUB P,MONMOUTH,match,3821,likely,DEP 3821 is a 1.6-ac club pond in Monmouth (0.0 km) named by IF&W in 2006; the only club-type pond in town.,2026-12-04,
+SALMON L (ELLIS P),BELGRADE,match,5352,confirmed,"DEP 5352 (693 ac, 0.0 km) notes 'Salmon Lake, Ellis Pond', both names in the report.",2026-12-04,
+SAM ASSOCIATION P (LOWER SMALL),AUGUSTA,none,,,"Sportsman's club pond (SAM) with no named DEP record in or near Augusta, only unnamed ponds.",2026-12-04,
+SAM ASSOCIATION P (UPPER BIG),AUGUSTA,none,,,"Sportsman's club pond (SAM) with no named DEP record in or near Augusta, only unnamed ponds.",2026-12-04,
+TOGUS VA HOSPITAL,AUGUSTA,match,9932,confirmed,"DEP 9932 Togus VA Pond (1.6 ac) sits at the Togus VA campus, 0.1 km from Augusta; the big Togus Ponds don't fit a hospital pond.",2026-12-04,
+WALDOBORO QUARRY P,WALDOBORO,none,,,"No Quarry Pond in DEP for Lincoln County; only unnamed ponds near Waldoboro, so a small flooded quarry with no DEP name.",2026-12-04,
+BACK P (5 KEZARS),STONEHAM,match,3199,confirmed,"DEP 3199 Back Pond Kezar (185 ac, GNIS 'Five Kezar Ponds') is 0.0 km from Stoneham.",2026-12-04,
+MOOSE P,WATERFORD,match,3424,confirmed,"DEP 3424 (195 ac, 0.0 km from Waterford) notes 'Name changed from Moose Pd to Little Moose Pd per IF&W request (Moose Pd = Alt Name)'.",2026-12-04,
+RICHARDSON P (LOWER EAST),ADAMSTOWN TWP,match,3296,confirmed,"IFW map: Lower East Richardson Pond is 54 ac, fed from Upper East to its north, matching DEP 3296 (54.5 ac, the southern pond) https://www.maine.gov/ifw/docs/lake-survey-maps/oxford/richardson_pond_lower_east.pdf",2026-12-04,
+RICHARDSON P (UPPER EAST),ADAMSTOWN TWP,match,3294,confirmed,"IFW map: Upper East Richardson Pond (85 ac) drains south into Lower East, matching DEP 3294 (77.7 ac, northern and 9 ft higher) https://www.maine.gov/IFW/docs/lake-survey-maps/oxford/richardson_pond_upper_east.pdf",2026-12-04,
+EDWARDS FAMILY KIDS FISHING P,LINCOLN,match,2221,likely,"DEP 2221 Lincoln Kids Pond (0.7 ac) is in Lincoln, 0.0 km, the only kids' pond in town; 'Edwards Family' is likely the sponsor name.",2026-12-04,
+SYSLADOBSIS L (LO),LAKEVILLE,match,4730,confirmed,"DEP 4730 Sysladobsis Lake (5,431 ac) is the lower lake; Upper Sysladobsis is a separate MIDAS (4688).",2026-12-04,
+LILY P,MONSON,match,384,likely,"Lakes of Maine puts 384 Lily Pond wholly in Monson (12 ac, 38 ft, coldwater fishery) while 9606 straddles Monson/Shirley with no data https://lakesofmaine.org/lake-overview.html?m=0384",2026-12-04,
+EDDY P (BIG),TOPSHAM,match,6449,likely,"DEP pairs 6449 Big Eddy (4.7 ac) and 6451 Little Eddy in Topsham, 0.0 km; the report's '(BIG)' picks 6449.",2026-12-04,
+DEMO P,ROCKWOOD STRIP T1 R,match,4114,likely,"DEP 4114 Demo Pond (169 ac) is the only Demo Pond in Maine, but it lies in Rockwood Strip T2 R1, 6.8 km from T1 R1, so the proposal check FAILs a match; Daniel can confirm 4114.",2026-12-04,
+GREAT MOOSE L,HARTLAND,match,2590,confirmed,"DEP 2590 Moose Pond (3,856 ac, 0.0 km) notes 'Great Moose Pond'.",2026-12-04,
+HARMONY FIRE P,HARMONY,match,2583,confirmed,"DEP 2583 'Harmone Fire Pond' (0.2 ac, 0.0 km) is a DEP misspelling of Harmony Fire Pond.",2026-12-04,
+SHAW P (LOWER),T3 R4 BKP WKR,match,5154,confirmed,"IFW Lower Shaw map (file code L5154D, 64 ac) matches DEP 5154 (61.7 ac); current match 5153 is a split-off piece with no acreage https://www1.maine.gov/IFW/docs/lake-survey-maps/somerset/lower_shaw.pdf",2026-12-04,
+COBSCOOK BAY STATE PARK P,EDMUNDS TWP,match,2893,confirmed,"DEP 2893 'Cobscook BSP Hdqtrs Pd' (1.9 ac, 0.0 km) was named in 2006 at IF&W's request.",2026-12-04,
+MEYERS P (NORTH),COLUMBIA,match,181,confirmed,"DEP 181 North Myers Pond (3.8 ac, 0.0 km); 'Meyers' is the report's spelling of Myers.",2026-12-04,
+MEYERS P (SOUTH),COLUMBIA,match,183,confirmed,"DEP 183 South Myers Pond (3.0 ac, 0.0 km); 'Meyers' is the report's spelling of Myers.",2026-12-04,
+MATHEW'S MILL P,BERWICK,match,143,confirmed,"DEP 143 Mathews Millpond (2.3 ac, 0.0 km from Berwick).",2026-12-04,
+SPECTACLE P,DEBLOIS,match,7461,confirmed,"One pond drawn as two DEP features: 7461 'Spectacle Pond West' and 7463 'Spectacle Pond East' share the GNIS name 'Spectacle Ponds', sit at the same 205 ft elevation about 270 m apart, and look connected on the map (Daniel). Pinned to 7461; its 8.1 ac covers only the west half and the east half has no acreage, so acres are hidden.",2026-12-07,hide
+QUARRY P,SULLIVAN,none,,,"Two small DEP Quarry Ponds in/near Sullivan (8421 in town, 4389 0.3 km out) and no evidence which one is stocked; Daniel chose no lake match over a guess. Revisit if a reader confirms which.",2026-12-07,
+MILO FARM (HARRIS) P,MILO,none,,,"Only candidate, 949 'Milo Pond' (0.6 ac), shares just the town name and gave a misleading fish-per-acre figure; location unknown, so no lake match (Daniel).",2026-12-07,
+FOXHOLE P,DEBLOIS,none,,,"No named DEP lake fits in or near Deblois; location unknown, so no lake match (Daniel).",2026-12-07,
