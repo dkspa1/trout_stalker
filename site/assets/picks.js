@@ -36,7 +36,7 @@
   function kindSelect(c) {
     var opt = function (v, t) { return '<option value="' + v + '"' + (c.k === v ? " selected" : "") + ">" + esc(t) + "</option>"; };
     return '<label class="sr-only" for="k-' + esc(c.s) + '">' + esc(cpd.which || "Which waters") + " in " + esc(c.n) + "</label>" +
-      '<select id="k-' + esc(c.s) + '" data-kind="' + esc(c.s) + '">' +
+      '<select id="k-' + esc(c.s) + '" data-ckind="' + esc(c.s) + '">' +
       opt("", cpd.all || "All waters") + opt("lakes", cpd.lakes || "Lakes and ponds") + opt("rivers", cpd.rivers || "Rivers and streams") + "</select>";
   }
 
@@ -151,7 +151,7 @@
     }
   });
   document.addEventListener("change", function (e) {  // a county's "which waters" choice
-    var c = e.target.dataset && e.target.dataset.kind && findC(e.target.dataset.kind);
+    var c = e.target.dataset && e.target.dataset.ckind && findC(e.target.dataset.ckind);
     if (!c) return;
     c.k = e.target.value;
     renderTags();

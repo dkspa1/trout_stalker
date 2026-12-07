@@ -190,12 +190,13 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 /* Friday county email: a county picker under the water chips; each county chip picks which waters */
 .county-pick { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line-2); }
 .cp-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
-.cp-kind select { min-height: 36px; padding: 0 8px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 14px; }
-.cp-chips { display: grid; grid-template-columns: auto max-content minmax(0, max-content) auto; justify-content: start; gap: 8px; }
-/* Added counties line up in columns (icon | name | which waters | ×) whatever the name's length */
+.cp-kind select { flex: 0 1 auto; min-width: 0; max-width: 100%; min-height: 36px; padding: 0 8px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 14px; }
+.cp-chips { display: flex; flex-direction: column; gap: 8px; }
+.cp-chips:has(> .chip-county) { display: grid; grid-template-columns: max-content minmax(0, max-content) auto; justify-content: start; }
+/* Added counties line up in columns (name | which waters | ×) whatever the name's length */
 .cp-chips > .chip-county { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .cp-chips > .cp-kind { grid-column: 1 / -1; }
-@media (max-width: 600px) { .cp-chips { display: flex; flex-direction: column; } .cp-chips > .chip-county { display: flex; flex-wrap: wrap; } }
+@media (max-width: 600px) { .cp-chips:has(> .chip-county) { display: flex; flex-direction: column; } .cp-chips > .chip-county { display: flex; flex-wrap: wrap; } }
 .cp-chips:empty { display: none; }
 .cp-link { background: none; border: 0; padding: 0; color: var(--green); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; text-align: left; }
 .cp-row { display: flex; flex-wrap: wrap; gap: 8px; }
