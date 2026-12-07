@@ -4,12 +4,14 @@ name: Alert email test
 #        comma-separated slugs to preview the combined (digest) email.
 # send:  really sends a [TEST] alert, only to subscribers who follow every listed water
 #        (water:<slug> tags), through the same path the live alerts use.
+# Friday county email: put county: first, e.g. county:oxford,york:rivers (draft only),
+#        built from the last 14 days of newly reported stockings.
 
 on:
   workflow_dispatch:
     inputs:
       slug:
-        description: "Water page slug, e.g. rangeley-lake-rangeley. Comma-separate two or more to preview the combined email."
+        description: "Water page slug, e.g. rangeley-lake-rangeley (comma-separate several). For the Friday county email: county:oxford or county:oxford,york:rivers (draft only)."
         required: true
         default: "rangeley-lake-rangeley"
       mode:
@@ -41,6 +43,10 @@ jobs:
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
         run: |
+          case "${{ inputs.slug }}" in county:*)
+            if [ "${{ inputs.mode }}" = "send" ]; then echo "County emails: draft mode only."; exit 1; fi
+            s="${{ inputs.slug }}"; python scraper/county_digest.py --draft "${s#county:}" --days 14; exit $? ;;
+          esac
           if [ "${{ inputs.mode }}" = "send" ]; then
             python scraper/alerts.py --simulate "${{ inputs.slug }}"
           else
