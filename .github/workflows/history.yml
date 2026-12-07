@@ -1,0 +1,49 @@
+name: Fetch past stocking reports
+
+# Downloads the state's annual stocking reports (2010 to last year) into data/history/raw/
+# for the next-stocking estimates. Safe to re-run: saved years are skipped.
+# Saves to the branch it ran on (staging while the feature is being built, then main).
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [staging, main]
+    paths:
+      - "scraper/history_fetch.py"
+      - ".github/workflows/history.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: history-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download the annual reports
+        run: python scraper/history_fetch.py
+      - name: Save to this branch
+        if: always()
+        run: |
+          git config user.name "trout-stalker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/history
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "History: annual stocking reports"
+          branch="${GITHUB_REF#refs/heads/}"
+          for i in 1 2 3; do
+            git pull --rebase origin "$branch" && git push origin "HEAD:$branch" && exit 0
+            sleep 5
+          done
+          exit 1
