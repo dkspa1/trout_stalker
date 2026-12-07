@@ -412,6 +412,10 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .ni-what { display: flex; font-size: 13px; color: var(--ink-2); white-space: normal; }
 .ni-date { font-size: 13px; white-space: nowrap; }
 .new-item.older .ni-date { color: var(--muted); }
+.county-item { align-items: baseline; }
+.ci-n { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.ci-foot { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line-2); font-size: 14px; }
+.ci-foot a { color: var(--green); font-weight: 600; }
 .table-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
 .table-title { font-size: 26px; }
 .table-tools { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -430,6 +434,8 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   .new-list { flex-direction: row; overflow-x: auto; gap: 10px; margin: 10px -32px 0; padding: 0 32px 4px; scroll-snap-type: x proximity; scroll-padding: 0 32px; }
   .new-item { flex: 0 0 180px; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 10px 12px; scroll-snap-align: start; }
   .ni-sub { display: block; }
+  .county-item { flex: 0 0 auto; min-width: 140px; flex-direction: column; }
+  .ci-foot { border-top: 0; padding-top: 0; }
   .rg-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 }
 @media (max-width: 640px) { .new-list { margin: 10px -16px 0; padding: 0 16px 4px; scroll-padding: 0 16px; } }

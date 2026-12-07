@@ -7,12 +7,14 @@
 
 <div class="report-grid">
 <section class="rg-new rail" aria-labelledby="new-h">
-<div class="rail-head"><h2 id="new-h">{{ new_heading }}</h2><span class="faint">{{ new_range }}</span></div>
+{# By county, not by water: the table beside it already lists the newest waters (Dec 7). #}
+<div class="rail-head"><h2 id="new-h">{{ new_counties_heading }}</h2><span class="faint">{{ new_range }}</span></div>
 <div class="new-list">
-{% for n in new %}
-<a class="new-item{% if n.date != new[0].date %} older{% endif %}" href="{{ n.path }}"><span class="ni-main"><span class="name">{{ n.name }}</span><span class="ni-sub">{{ n.town }}</span><span class="sp ni-what">{{ m.fish(n.sp) }}{{ n.what }}</span></span><span class="ni-date num">{{ n.date }}</span></a>
+{% for c in new_counties %}
+<a class="new-item county-item" href="{{ c.path }}"><span class="name">{{ c.name }} County</span><span class="ci-n num" data-check="week-county-waters">{{ c.n }} water{{ "" if c.n == 1 else "s" }}</span></a>
 {% endfor %}
 </div>
+<p class="ci-foot"><a href="#alert">{{ copy.state.county_week_link }}</a></p>
 </section>
 
 <section id="table" class="rg-main">

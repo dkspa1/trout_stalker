@@ -333,6 +333,15 @@ def main() -> int:
             ev = recent[0]
             new.append({"path": w["path"], "name": w["name"], "town": town_name(ev["town"]), "date": d_short(ev["date"]), "sp": ev["species"], "what": what(ev)})
     new = new[:8]
+    # Report page panel: the same week grouped by county (the table already lists the waters).
+    # A river or county-line lake counts in each county it was stocked in this week, like county pages.
+    wk = defaultdict(lambda: {"waters": set(), "fish": 0})
+    for w in waters:
+        for ev in w["events"]:
+            if ev["date"] >= cutoff and ev["county"]:
+                wk[ev["county"]]["waters"].add(w["path"]); wk[ev["county"]]["fish"] += ev["n"]
+    new_counties = sorted(({"name": c, "path": county_path.get(c, "#counties"), "n": len(v["waters"]), "fish": v["fish"]}
+                           for c, v in wk.items()), key=lambda x: (-x["n"], -x["fish"], x["name"]))
     new_range = f"{d_short(cutoff)} – {d_short(latest)}"
     # Off-season: the newest stockings can be weeks old, so don't call them "new this week".
     new_heading = COPY["state"]["new_heading"] if (upd - date.fromisoformat(latest)).days <= 10 else COPY["state"]["recent_heading"]
@@ -448,6 +457,7 @@ def main() -> int:
 
     write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
     write(f"/{state_slug}/", "state.html", page=state_page, faq=faq, nav="report", new=new, new_range=new_range, new_heading=new_heading,
+          new_counties=new_counties, new_counties_heading=COPY["state"]["county_week_heading"] if new_heading == COPY["state"]["new_heading"] else COPY["state"]["county_recent_heading"],
           stats=stats, counties=counties, species_pages=species_pages, rail=rail)
 
     # ---- waters.json for the report table

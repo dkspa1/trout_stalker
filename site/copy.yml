@@ -19,6 +19,9 @@ home:
 state:
   intro: "Every lake, pond and stream Maine stocked since {since} ({seasons}). Search by water or town, filter by species and county, and open any row to see each stocking."
   new_heading: "New this week"
+  county_week_heading: "Stocked this week"
+  county_recent_heading: "Most recently stocked"
+  county_week_link: "Get your county every Friday →"
   since_text: "since {since}"
   updated_line: "Updated {date} from the state's report. We check it twice a day."
   month_heading: "Fish stocked by month since {since_short}"
