@@ -17,12 +17,26 @@
   var has = function (s) { return picks.some(function (p) { return p.s === s; }); };
   var plural = function (n, one, many) { return n + " " + (n === 1 ? one : many); };
 
+  // Small line icons in the sign-up box: lake (big outline with a ripple), pond (the same
+  // shape, smaller), river (two banks bending), county (a map boundary with a town dot). Ink only: colour is reserved for species.
+  var ICONS = {
+    lake: '<path d="M2.6 8.4C2 4.9 5.2 2.3 8.9 2.8c2.1-.3 3.4.8 5.2.6 2.5-.3 4.3 1.7 3.9 4.2-.3 2.1.9 3.5-.9 4.9-1.9 1.5-4.6.5-6.9 1.2-2.7.7-5.6.6-6.9-1.6-.6-1-1.5-2.2-1.7-3.7z"/><path d="M7 8.4c1-.8 2-.8 3 0s2 .8 3 0"/>',
+    pond: '<path d="M5.2 9.2c-.3-2.2 1.6-3.8 3.9-3.5 1.3-.2 2.1.5 3.3.4 1.6-.2 2.7 1.1 2.4 2.6-.2 1.3.5 2.2-.6 3.1-1.2.9-2.9.3-4.3.7-1.7.4-3.5.4-4.3-1-.4-.6-.9-1.4-1-2.3z"/>',
+    river: '<path d="M2 2.5c4.5 0 5 4.5 8 4.5s3.5 4.5 8 4.5"/><path d="M2 6c4.5 0 5 4.5 8 4.5s3.5 4.5 8 4.5"/>',
+    county: '<path d="M3.5 4.2 7.5 2.5l3 1.6 3.6-1.2 2.9 2.4-1.2 3.6 1.7 3-3.6 2-3.8-1.1-3.6 1.6-2.6-2.4 1-3.3z"/><circle cx="10" cy="8.4" r="1.3" class="fill"/>'
+  };
+  var icon = function (t) { return '<svg class="wicon" viewBox="0 0 20 16" aria-hidden="true">' + ICONS[t] + "</svg>"; };
+  function wtype(p) {  // p: {n: name, k: "river" | "lake" | ""}
+    if (p.k === "river" || (!p.k && /\b(River|Stream|Brook|Canal|Outlet|Thoroughfare)\b/i.test(p.n))) return "river";
+    return /\b(Ponds?|Bog|Pd|Pool)\b/i.test(p.n) ? "pond" : "lake";
+  }
+
   // On a water's own page that water is included by default, for this page only: it isn't saved
   // to the list that follows the reader around, so browsing lake pages doesn't fill their list.
   var ownBtn = form && form.querySelector("button.pick"), ownOn = !!ownBtn;
   function list() {  // the waters the form will sign up for
     var l = picks.slice();
-    if (ownOn && ownBtn && !has(ownBtn.dataset.s)) l.unshift({ s: ownBtn.dataset.s, n: ownBtn.dataset.n });
+    if (ownOn && ownBtn && !has(ownBtn.dataset.s)) l.unshift({ s: ownBtn.dataset.s, n: ownBtn.dataset.n, k: ownBtn.dataset.k || "" });
     return l;
   }
 
@@ -45,7 +59,7 @@
     var l = list();
     var ownS = ownBtn && ownBtn.dataset.s;
     form.querySelector(".chips").innerHTML = l.filter(function (p) { return p.s !== ownS; }).map(function (p) {
-      return '<span class="chip">' + esc(p.n) + '<button type="button" data-rm="' + esc(p.s) + '" aria-label="Remove ' + esc(p.n) + '">×</button></span>';
+      return '<span class="chip">' + icon(wtype(p)) + esc(p.n) + '<button type="button" data-rm="' + esc(p.s) + '" aria-label="Remove ' + esc(p.n) + '">×</button></span>';
     }).join("");
     if (cp) {
       if (cToggle) {
@@ -55,7 +69,7 @@
       // A ticked county shows "Which waters"; an added one is a chip with the same choice and a ×.
       cp.querySelector(".cp-chips").innerHTML = activeC().map(function (c) {
         if (c.toggle) return '<div class="cp-kind"><span aria-hidden="true">' + esc(cpd.which || "Which waters") + ":</span>" + kindSelect(c) + "</div>";
-        return '<span class="chip chip-county"><span>' + esc((cpd.chip || "{county}, every Friday").replace("{county}", c.n)) + "</span>" + kindSelect(c) +
+        return '<span class="chip chip-county">' + icon("county") + '<span>' + esc((cpd.chip || "{county}, every Friday").replace("{county}", c.n)) + "</span>" + kindSelect(c) +
           '<button type="button" data-rm-c="' + esc(c.s) + '" aria-label="Remove ' + esc(c.n) + '">×</button></span>';
       }).join("");
     }
@@ -83,7 +97,7 @@
       b.setAttribute("aria-pressed", on);
       // The accessible name starts with the visible words ("Alert me: Bog Lake"), so voice control
       // ("click Alert me") and screen readers agree; aria-pressed says whether it's on.
-      b.innerHTML = '<span class="box" aria-hidden="true"></span><span class="lbl">' + esc(on ? (b.dataset.on || "Added") : (b.dataset.off || "Alert me")) + '</span><span class="sr-only">: ' + esc(b.dataset.n) + "</span>";
+      b.innerHTML = '<span class="box" aria-hidden="true"></span>' + (b === ownBtn ? icon(wtype({ n: b.dataset.n, k: b.dataset.k || "" })) : "") + '<span class="lbl">' + esc(on ? (b.dataset.on || "Added") : (b.dataset.off || "Alert me")) + '</span><span class="sr-only">: ' + esc(b.dataset.n) + "</span>";
       b.removeAttribute("aria-label");
     });
   }
@@ -140,7 +154,7 @@
     }
     if (b) {
       if (has(b.dataset.s)) picks = picks.filter(function (p) { return p.s !== b.dataset.s; });
-      else picks.push({ s: b.dataset.s, n: b.dataset.n });
+      else picks.push({ s: b.dataset.s, n: b.dataset.n, k: b.dataset.k || "" });
       save(picks); all(); return;
     }
     var rm = e.target.closest("button[data-rm]");
@@ -169,6 +183,7 @@
     }, 0);
   });
 
+  if (cToggle) cToggle.querySelector(".box").insertAdjacentHTML("afterend", icon("county"));
   window.SRPicks = { sync: renderButtons };
   all();
 })();
