@@ -41,7 +41,8 @@ function corsFor(req, env) {
 async function bd(env, method, path, body) {
   const r = await fetch(BD + path, {
     method,
-    headers: { authorization: `Token ${env.BUTTONDOWN_API_KEY}`, "content-type": "application/json", accept: "application/json" },
+    headers: { authorization: `Token ${(env.BUTTONDOWN_API_KEY || "").trim()}`, "content-type": "application/json", accept: "application/json",
+               "user-agent": "stockingreports-api (+https://stockingreports.com)" },
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await r.text();
@@ -54,7 +55,7 @@ async function bd(env, method, path, body) {
 async function site(env) {
   if (siteCache.waters && Date.now() - siteCache.at < 3600e3) return siteCache;
   const r = await fetch(`${env.SITE}/maine/waters.json`, { cf: { cacheTtl: 3600 } });
-  if (!r.ok) throw new Error(`waters.json ${r.status}`);
+  if (!r.ok) throw new Error(`waters_json_${r.status}`);
   const d = await r.json();
   const waters = new Set(), counties = new Set();
   for (const w of d.waters) {
@@ -76,7 +77,7 @@ async function tagNames(env, tags) {
     let page = "/tags";
     while (page) {
       const r = await bd(env, "GET", page);
-      if (r.status !== 200) throw new Error(`tags ${r.status}`);
+      if (r.status !== 200) throw new Error(`tags_${r.status}`);
       for (const t of r.data.results || []) names[t.id] = t.name;
       page = r.data.next ? r.data.next.replace(BD, "") : null;
     }
@@ -115,7 +116,7 @@ const STATUS = { regular: "active", premium: "active", unactivated: "unconfirmed
 async function load(env, id) {
   const r = await bd(env, "GET", `/subscribers/${id}`);
   if (r.status === 404) return null;
-  if (r.status !== 200) throw new Error(`subscriber ${r.status}`);
+  if (r.status !== 200) throw new Error(`subscriber_${r.status}`);
   return r.data;
 }
 
@@ -164,7 +165,7 @@ export default {
 
       const want = now.other.concat(tagsFor(waters, cs));
       const r = await bd(env, "PATCH", `/subscribers/${id}`, { tags: want });
-      if (r.status !== 200) return json({ error: "save_failed" }, 502, cors);
+      if (r.status !== 200) return json({ error: "save_failed", step: `patch_${r.status}` }, 502, cors);
 
       // Read it back: Buttondown must now hold exactly what we asked for.
       const after = await load(env, id);
@@ -174,7 +175,10 @@ export default {
       if (!same) return json({ error: "save_mismatch" }, 502, cors);
       return json(view(after, got), 200, cors);
     } catch (e) {
-      return json({ error: "server" }, 502, cors);
+      // Say which step failed (e.g. subscriber_401 = Buttondown refused the key) without anything secret.
+      const step = /^[a-z_]+_\d{3}$/.test(e.message) ? e.message : "exception";
+      console.error("manage api error", step, e.message);
+      return json({ error: "server", step, has_key: !!env.BUTTONDOWN_API_KEY }, 502, cors);
     }
   },
 };
