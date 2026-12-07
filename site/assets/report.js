@@ -8,7 +8,10 @@
   var fmt = function (d) { return MONTHS[+d.slice(5, 7) - 1] + " " + (+d.slice(8)) + ", " + d.slice(0, 4); };
   var num = function (n) { return n.toLocaleString("en-US"); };
   var DEFAULT_DIR = { name: "asc", town: "asc", fish: "desc", n: "desc", last: "desc" };
-  var D, S = { view: 0, species: -1, county: "", kind: "", q: "", limit: 25, key: "last", dir: "desc", open: {} };
+  // Rows shown at a time: 10 by default (Dec 7), or 25/50 from the "at a time" menu, remembered in this browser.
+  var PER = [10, 25, 50], per = 10;
+  try { var saved = +localStorage.getItem("sr_per"); if (PER.indexOf(saved) >= 0) per = saved; } catch (e) {}
+  var D, S = { view: 0, species: -1, county: "", kind: "", q: "", limit: per, key: "last", dir: "desc", open: {} };
 
   // Species mark: a small fish in the species colour, same as the server-built pages (macros.html fish()).
   function dot(sp) { return '<svg class="fish" viewBox="0 0 18 9" aria-hidden="true"><path d="M1 4.5C4 .5 10 .5 13 4l4-3v7l-4-3c-3 3.5-9 3.5-12-.5z" fill="' + D.species[sp][1] + '"/></svg>'; }
@@ -76,6 +79,8 @@
     $("rows").innerHTML = html || '<tr><td colspan="6" class="muted">No waters match. Try another species, county or search.</td></tr>';
     $("shown").textContent = "Showing " + Math.min(S.limit, rows.length) + " of " + num(rows.length);
     $("more").hidden = rows.length <= S.limit;
+    $("more").textContent = "Show " + Math.min(per, rows.length - S.limit) + " more";
+    $("per-box").hidden = rows.length <= PER[0];
     document.querySelectorAll("#waters th[data-key]").forEach(function (th) {
       th.setAttribute("aria-sort", th.dataset.key === S.key ? (S.dir === "asc" ? "ascending" : "descending") : "none");
     });
@@ -92,14 +97,20 @@
     $("seasons").innerHTML = D.views.map(function (v, i) { return '<button type="button" data-v="' + i + '">' + esc(v.label) + "</button>"; }).join("");
     $("species").innerHTML = '<button class="pill" type="button" data-sp="-1"><span class="dot" style="background:#CFCBC0"></span>All species</button>' +
       D.species.map(function (s, i) { return '<button class="pill" type="button" data-sp="' + i + '"><span class="dot" style="background:' + s[1] + '"></span>' + s[0] + "</button>"; }).join("");
-    var reset = function (o) { for (var k in o) S[k] = o[k]; S.limit = 25; render(); };
+    var reset = function (o) { for (var k in o) S[k] = o[k]; S.limit = per; render(); };
     $("seasons").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) reset({ view: +b.dataset.v }); });
     $("species").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) reset({ species: +b.dataset.sp }); });
     $("kinds").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) reset({ kind: b.dataset.kind }); });
     $("county").addEventListener("change", function (e) { reset({ county: e.target.value }); });
     $("q").addEventListener("input", function (e) { reset({ q: e.target.value }); });
     try { var q0 = new URLSearchParams(location.search).get("q"); if (q0) { $("q").value = q0; S.q = q0; } } catch (e) {}
-    $("more").addEventListener("click", function () { S.limit += 25; render(); });
+    $("more").addEventListener("click", function () { S.limit += per; render(); });
+    $("per").value = String(per);
+    $("per").addEventListener("change", function (e) {
+      per = +e.target.value; S.limit = per;
+      try { localStorage.setItem("sr_per", per); } catch (x) {}
+      render();
+    });
     // Phones: filters fold away behind one button; sorting is a dropdown (the column headers are hidden).
     $("filters-btn").addEventListener("click", function () {
       var open = $("table").classList.toggle("show-filters");
@@ -114,7 +125,7 @@
       b.addEventListener("click", function () {
         var k = b.parentNode.dataset.key;
         S.dir = S.key === k ? (S.dir === "asc" ? "desc" : "asc") : DEFAULT_DIR[k];
-        S.key = k; S.limit = 25; render();
+        S.key = k; S.limit = per; render();
       });
     });
     render();

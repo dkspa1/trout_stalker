@@ -51,7 +51,7 @@
 <tbody id="rows"><tr><td colspan="6" class="muted">Loading every stocked water…</td></tr></tbody>
 </table>
 <noscript><p style="padding:16px">This table needs JavaScript. Every water is also listed on the county pages below.</p></noscript>
-<div class="table-foot"><span id="shown"></span><button class="btn btn-secondary" type="button" id="more" hidden>Show 25 more</button></div>
+<div class="table-foot"><span class="tf-left"><span id="shown"></span><span id="per-box"><label for="per">Show</label> <select id="per"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select> <span>at a time</span></span></span><button class="btn btn-secondary" type="button" id="more" hidden>Show 10 more</button></div>
 </div>
 <div class="table-meta">
 <p class="muted" id="summary" aria-live="polite">{{ stats.waters }} waters, {{ stats.stockings }} stockings, {{ stats.fish }} fish</p>
