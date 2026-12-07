@@ -33,8 +33,11 @@ RAW = OUT / "raw"
 SOURCES = OUT / "sources.csv"
 LOG = OUT / "fetch_log.json"  # every attempt and its result (Actions logs aren't public)
 PAGES = [f"https://{h}/ifw/fishing-boating/fishing/fish-stocking-report.html" for h in HOSTS]
-FALLBACKS = [f"https://{h}{p}" for h in HOSTS for p in ("/ifw/docs/{year}fishstockingreport.pdf",
-                                                         "/IFW/docs/{year}fishstockingreport.pdf")]
+# The file name changed over the years: 2010-16 "2015fishstockingreport.pdf", 2018-24
+# "2019 Annual Fish Stocking Report.pdf", 2025 "2025 stocking report.pdf".
+NAMES = ["{year}fishstockingreport.pdf", "{year}%20Annual%20Fish%20Stocking%20Report.pdf",
+         "{year}%20stocking%20report.pdf", "{year}%20Fish%20Stocking%20Report.pdf", "{year}stockingreport.pdf"]
+FALLBACKS = [f"https://{h}{d}{n}" for n in NAMES for d in ("/IFW/docs/", "/ifw/docs/") for h in HOSTS]
 FIRST_YEAR = 2010
 attempts: list[dict] = []
 
