@@ -13,7 +13,10 @@
 // Secret: BUTTONDOWN_API_KEY. Vars (wrangler.toml): SITE, ALLOWED_ORIGINS.
 
 const BD = "https://api.buttondown.com/v1";
-const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// Buttondown ids look like sub_xxxxx (subscribers) and tag_xxxxx (tags); older ones may be UUIDs.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ID = (s) => /^sub_[A-Za-z0-9]{8,64}$/.test(s) || UUID.test(s);
+const TAG_ID = (s) => /^tag_[A-Za-z0-9]{8,64}$/.test(s) || UUID.test(s);
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const KINDS = ["", "lakes", "rivers"];
 const MAX_WATERS = 300, MAX_COUNTIES = 60;
@@ -67,7 +70,7 @@ const countySlug = (c) => String(c).trim().toLowerCase().replace(/\s+/g, "-");
 // Buttondown may return tag names or tag ids; map ids to names when needed (cached 10 min).
 async function tagNames(env, tags) {
   const raw = (tags || []).map((t) => (typeof t === "string" ? t : t.name || t.id));
-  if (!raw.some((t) => ID.test(t))) return raw;
+  if (!raw.some((t) => TAG_ID(t))) return raw;
   if (!tagCache.names || Date.now() - tagCache.at > 600e3) {
     const names = {};
     let page = "/tags";
@@ -128,7 +131,7 @@ export default {
     const m = /^\/v1\/manage\/([^/]+)$/.exec(new URL(req.url).pathname);
     if (!m) return json({ error: "not_found" }, 404, cors);
     const id = m[1];
-    if (!ID.test(id)) return json({ error: "bad_link" }, 404, cors);
+    if (!ID(id)) return json({ error: "bad_link" }, 404, cors);
 
     try {
       const sub = await load(env, id);

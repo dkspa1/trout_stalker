@@ -38,7 +38,7 @@
   function changed() { msg($("m-saved"), ""); }
 
   function load() {
-    if (!/^[0-9a-f-]{36}$/i.test(id)) return fail("This link is missing its code. Use the Manage my alerts link at the bottom of any alert email.");
+    if (!/^(sub_[A-Za-z0-9]{8,64}|[0-9a-f-]{36})$/i.test(id)) return fail("This link is missing its code. Use the Manage my alerts link at the bottom of any alert email.");
     Promise.all([
       fetch(api + "/v1/manage/" + id).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }),
       fetch(d.waters).then(function (r) { return r.json(); }).catch(function () { return { waters: [] }; }),
