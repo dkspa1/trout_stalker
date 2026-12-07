@@ -22,7 +22,7 @@ Use `RUN=ops/runs/site-qa/YYYY-MM-DD-HHMM` (UTC).
    - Peers match (size, weight, colour, alignment); nothing collides, crams or wraps awkwardly; the eye lands on the right thing first.
    - Every number says what it counts and over what period; the same fact shows the same number elsewhere.
    - Phone: readable, tap targets about 44px.
-   - The text diff: no bare "last two seasons" or "recently"; sentence case; no Pro; regulations only linked; plain English.
+   - The text diff: no bare "last two seasons" or "recently"; sentence case; regulations only linked; plain English.
    - Something changed that wasn't meant to.
 6. **Only if the change touches JS** (filters, sort, search, Alert me, map): one short playwright script that exercises the changed feature. List what you tried.
 7. Budget: at most ~10 images and ~10 commands after step 3. No extra widths or measuring scripts unless a crop shows a likely problem you need to confirm.

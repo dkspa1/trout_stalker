@@ -25,7 +25,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `scraper/overrides/water_matches.csv` | Lake-match decisions Daniel approved | Claude, after Daniel's OK |
 | `data/alerts_sent.csv`, `data/county_digests.csv` | What the water alerts and Friday county emails handled | Alerts only |
 | `site/copy.yml` | All site wording | Daniel / Claude |
-| `TODO.md` | Open items and the parked Pro list | Daniel / Claude |
+| `TODO.md` | Open items and later (free) features | Daniel / Claude |
 | `ops/` | Agent checks, run logs, known issues | Agents |
 
 ## How to work with Daniel
@@ -38,7 +38,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 - Never hand-edit anything under `data/`. It's generated. Fix the code or add an overrides file.
 - Never send emails, post publicly or change what's published without Daniel's explicit OK in chat.
 - Regulations: link to the official rules only. Never reword them (liability).
-- Don't mention or tease Pro anywhere on the site.
+- No paywall or Pro tier (decided Dec 7): every feature is free.
 - Recency is shown by shade only; colors are reserved for species. Sentence case; 5–8px corners.
 - The repo is public. No secrets, API keys or subscriber emails in files or logs.
 

@@ -3,27 +3,20 @@
 ## Later
 - [ ] **Review uncertain lake matches.** Go through the 39 rows in `data/waters_review.csv`: low-confidence matches and unmatched ponds, mostly small club ponds and east/west pairs. Write the fixes into an overrides file so they stick across weekly refreshes. They hold under 2% of the fish; do this when the water pages go up.
 
-## Pro: parked until it can launch as a complete product
-Decision (Dec 1): launch a solid free tool first and don't mention Pro anywhere on the site. Pro launches later as a finished set of NEW features, announced to the email list. Never ship any of these free and then take them away. Free alerts stay unlimited permanently.
+## Later features: all free, no paywall
+Decision (Dec 7): there will be no Pro tier or paywall. Everything below is a free feature when built. This replaces the Dec 1–2 Pro plan (Pro v1 email/text, Pro web with logins, ~$20/yr). Money comes from sponsorships (Friday county email and county pages are the natural slots), tips (Ko-fi) and maybe ads. Buttondown bills by subscriber count, so `subscriber_cap` in site/config.json stays the cost tripwire.
 
-Ranked by what people will pay for (Dec 2). Positioning: own "stocked fish" — don't copy Fishbrain (social/catch logs) or TroutRoutes (stream maps, access points). Price ~$20/yr per state (TroutRoutes single-state $19.99, Pro $39.99; Fishbrain Pro $74.99). Later: all-states tier ~$40.
-
-**Pro v1, fall 2027 — email/text only, no logins** (Buttondown paid subscriptions via Stripe):
-- [ ] 1. Next-stocking forecast per water ("usually stocked the 3rd week of October"), from 2010–2025 history. Backtest on spring 2027 first.
-- [ ] 2. Text alerts within the hour (Twilio, ~1.2–1.5¢/text, cap ~25 waters per member). Phone collected at Stripe checkout; Stripe is the source of truth. Start carrier (10DLC) registration ~1 month before launch.
-- [ ] 3. Alerts filtered by species and size (e.g., only brook trout, only fish 12" and up)
-- [ ] 4. "Alert me when anything within X miles is stocked" (radius alerts)
-- [ ] 5. Weekly "best bets" email: top freshly stocked waters near you, Fridays in season
-
-**Pro web, 2028 — needs logins** (hosted login service such as Outseta/Memberstack + a Cloudflare gatekeeper; the static site can't hide Pro data):
-- [ ] 6. Near me: distance sorting and radius filter on the site
-- [ ] 7. Advanced metrics: fish per acre, density rankings, size mix
-- [ ] 8. This year vs last year for each water and county
-- [ ] 9. Long-term trends per water: fish per year, species mix, timing
-- [ ] 10. Rules flags per water (kids only, closed to ice fishing, special laws) as flag + link to official rules, never reworded
-- [ ] 11. Zoomable street/satellite map with boat launches and access points (most work; TroutRoutes is strong here). The basic statewide pin map stays FREE. A plain text list of state public boat launches on each lake page is FREE (added Dec 3).
-
-**Before charging:** update privacy policy and terms for payments and phone numbers; EIN, business bank account, MA business certificate (DBA); employer outside-activity check; sales tax question for an accountant.
+Positioning still: own "stocked fish" — don't copy Fishbrain (social/catch logs) or TroutRoutes (stream maps, access points).
+- [ ] Next-stocking forecast per water ("usually stocked the 3rd week of October"), from 2010–2025 history. Backtest on spring 2027 first.
+- [ ] Alerts filtered by species and size (e.g., only brook trout, only fish 12" and up): a choice on the Manage my alerts page.
+- [ ] "Alert me when anything within X miles is stocked" (radius alerts)
+- [ ] Near me: distance sorting and radius filter on the site
+- [ ] More metrics: fish per acre (already in data/waters.csv, not shown), density rankings, size mix
+- [ ] This year vs last year for each water and county; long-term trends per water (fish per year, species mix, timing)
+- [ ] Rules flags per water (kids only, closed to ice fishing, special laws) as flag + link to official rules, never reworded
+- [ ] Zoomable street/satellite map with boat launches and access points (most work; TroutRoutes is strong here)
+- Dropped with the paywall: text alerts (Twilio ~1.2–1.5¢/text with no revenue to cover it; use free web push instead), logins/Stripe/hosted login service.
+- No longer needed for Pro: making the repo private before loading 2010–2025 history (revisit only if copying becomes a worry). Business setup (EIN, bank account, DBA) is still needed before taking sponsorship money.
 
 ## Next
 - [x] Website built (Dec 1): `site/build_site.py`, templates, styles; report, 817 water pages, county/town/species pages, pin map, 404. Builds on every run; stays private until repo variable `SITE_LIVE=true`.

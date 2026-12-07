@@ -106,7 +106,6 @@ Before trusting a total, ask whether it's plausible, and whether a reader would 
 | Check | How | Severity |
 |---|---|---|
 | Regulations are only linked, never reworded | Script | Blocker |
-| No mention or tease of Pro | Script | Blocker |
 | Sources credited on every page with data | Script | Major |
 | Best-guess note on every "likely" lake match | Script | Major |
 | Not-affiliated-with-the-state disclaimer present | Script | Major |

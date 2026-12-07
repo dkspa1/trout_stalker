@@ -28,7 +28,7 @@
 | Subscribers | inbox-triager | Sort hello@ email, feedback and waitlist; draft replies, never send | Spring 2027 |
 | Expansion | state-researcher | One per state, run in parallel: source brief for each new state | Fall 2027 |
 
-Not agents: the scraper, alerts, status email and Pro forecasts (all code); costs and revenue (a spreadsheet); business setup (Daniel).
+Not agents: the scraper, alerts, status email and stocking forecasts (all code); costs and revenue (a spreadsheet); business setup (Daniel).
 
 ## Rules every agent follows
 1. **Split a job only when it differs** in what it produces, when it runs, what it may touch, or whether it makes the work or judges it.
