@@ -401,7 +401,9 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .report-grid section { margin-top: 0; }
 .rg-main { grid-area: main; min-width: 0; } .rg-new { grid-area: new; } .rg-charts { grid-area: charts; display: flex; flex-direction: column; gap: 20px; }
 .rail { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
-.rail-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+.rail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; font-size: 13px; }
+.rail-head h2 { white-space: nowrap; }
+.rail-head .faint { white-space: nowrap; }
 .rail-head h2, .rail-title { font-size: 18px; }
 .rail-title { font-size: 16px; }
 .new-list { display: flex; flex-direction: column; margin-top: 8px; }
