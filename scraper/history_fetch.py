@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 import re
 import sys
 import time
@@ -23,17 +24,19 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fetch import HEADERS, HOSTS  # same browser-like headers and maine.gov hostnames as the daily scraper  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "history"
 RAW = OUT / "raw"
 SOURCES = OUT / "sources.csv"
-PAGES = [
-    "https://www.maine.gov/ifw/fishing-boating/fishing/fish-stocking-report.html",
-    "https://www1.maine.gov/ifw/fishing-boating/fishing/fish-stocking-report.html",
-]
-FALLBACK = "https://www.maine.gov/IFW/docs/{year}fishstockingreport.pdf"
+LOG = OUT / "fetch_log.json"  # every attempt and its result (Actions logs aren't public)
+PAGES = [f"https://{h}/ifw/fishing-boating/fishing/fish-stocking-report.html" for h in HOSTS]
+FALLBACKS = [f"https://{h}{p}" for h in HOSTS for p in ("/ifw/docs/{year}fishstockingreport.pdf",
+                                                         "/IFW/docs/{year}fishstockingreport.pdf")]
 FIRST_YEAR = 2010
-HEADERS = {"User-Agent": "stockingreports.com history fetch (+https://stockingreports.com)"}
+attempts: list[dict] = []
 
 
 def links() -> dict[int, str]:
@@ -41,8 +44,10 @@ def links() -> dict[int, str]:
     for page in PAGES:
         try:
             r = requests.get(page, headers=HEADERS, timeout=60)
+            attempts.append({"url": page, "status": r.status_code})
             r.raise_for_status()
         except Exception as ex:
+            attempts.append({"url": page, "error": str(ex)[:200]})
             print(f"Couldn't read {page}: {ex}")
             continue
         out = {}
@@ -68,11 +73,15 @@ def main() -> int:
         if dest.exists() and y in rows:
             print(f"{y}: already saved")
             continue
-        for url in [u for u in (found.get(y), FALLBACK.format(year=y)) if u]:
+        urls = [found[y]] if y in found else []
+        urls += [u.format(year=y) for u in FALLBACKS]
+        for url in dict.fromkeys(urls):
             try:
                 r = requests.get(url, headers=HEADERS, timeout=120)
                 ok = r.status_code == 200 and r.content[:5] == b"%PDF-"
+                attempts.append({"year": y, "url": url, "status": r.status_code, "pdf": ok, "bytes": len(r.content)})
             except Exception as ex:
+                attempts.append({"year": y, "url": url, "error": str(ex)[:200]})
                 print(f"{y}: {url} failed ({ex})")
                 ok = False
             if ok:
@@ -91,6 +100,9 @@ def main() -> int:
         w = csv.DictWriter(f, fieldnames=["year", "url", "bytes", "sha256", "fetched_utc"])
         w.writeheader()
         w.writerows(rows[y] for y in sorted(rows))
+    LOG.write_text(json.dumps({"run_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                               "year_links_found": {str(k): v for k, v in sorted(found.items())},
+                               "missing": failed, "attempts": attempts}, indent=1) + "\n")
     print(f"Saved {len(rows)} years; missing: {failed or 'none'}")
     return 1 if failed else 0
 
