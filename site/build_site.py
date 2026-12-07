@@ -373,7 +373,7 @@ def main() -> int:
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
               "window_label": win_label, "since": SINCE, "since_short": SINCE_SHORT, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False,
-              "county_names": sorted(county_path)}
+              "county_names": sorted(county_path), "manage_api": CFG.get("manage_api", "")}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -434,8 +434,11 @@ def main() -> int:
          "that the state added to its report that week. You can choose all waters, only lakes and ponds, or only rivers "
          "and streams. Weeks with nothing new get no email."),
         ("How do I change or stop my emails?",
-         "To stop all emails, click unsubscribe at the bottom of any email. To add or drop a water or county, "
-         f"email {CFG.get('contact_email') or 'us'} with what you'd like changed and we'll update it for you."),
+         ("Click Manage my alerts at the bottom of any email to untick waters or counties, add new ones, or switch a county "
+          "to lakes only or rivers only. To stop all emails, click unsubscribe at the bottom of any email.")
+         if CFG.get("manage_api") else
+         ("To stop all emails, click unsubscribe at the bottom of any email. To add or drop a water or county, "
+          f"email {CFG.get('contact_email') or 'us'} with what you'd like changed and we'll update it for you.")),
     ]
     state_page = dict(by_path[f"/{state_slug}/"])
     jl = json.loads(json.dumps(state_page.get("jsonld") or {"@context": "https://schema.org", "@graph": []}))
@@ -654,7 +657,7 @@ def main() -> int:
              else "reply to any email from Stocking Reports")
     for path, h1, desc, html in [
         ("/privacy/", "Privacy policy", "How Stocking Reports handles your email address and data. We collect only what we need to send alerts and never sell it.",
-         legal.PRIVACY.replace("{support_item}", support_item).replace("{reach}", reach)),
+         legal.PRIVACY.replace("{support_item}", support_item).replace("{manage_item}", legal.MANAGE_ON if CFG.get("manage_api") else legal.MANAGE_OFF).replace("{manage_service}", legal.MANAGE_SERVICE if CFG.get("manage_api") else "").replace("{reach}", reach)),
         ("/terms/", "Terms of use", "Terms for using Stocking Reports, an independent site that republishes Maine IFW stocking data. Always check official sources.",
          legal.TERMS.replace("{source_report}", ST["source_report"]).replace("{rules_page}", ST["rules_page"]).replace("{reach}", reach)),
     ]:
@@ -677,6 +680,11 @@ def main() -> int:
     ]:
         write(path, "simple.html", page={"title": f"{h1} · {CFG['brand']}", "description": "", "path": path, "h1": h1, "jsonld": None},
               nav="", noindex=True, body=body)
+
+    # ---- Manage my alerts (only once the Worker in worker/ is live and manage_api is set)
+    if CFG.get("manage_api"):
+        write("/manage/", "manage.html", page={"title": f"Manage my alerts · {CFG['brand']}", "description": "", "path": "/manage/",
+                                               "h1": "Manage my alerts", "jsonld": None}, nav="", noindex=True)
 
     # ---- 404, assets, crawler files, data download, custom domain
     write("/404.html", "404.html", page={"title": f"Page not found · {CFG['brand']}", "description": "", "path": "/404.html", "jsonld": None},

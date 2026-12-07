@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+{# Manage my alerts: reached from the private link in every alert email (/manage/#<subscriber id>).
+   The page is static; assets/manage.js reads and saves the subscriber's choices through the
+   Worker in worker/ (manage_api in site/config.json). #}
+<div class="manage" id="manage" data-api="{{ manage_api }}" data-waters="/{{ state.slug }}/waters.json?v={{ data_v }}"
+     data-contact="{{ contact_email }}" data-all="{{ copy.water.county_kind_all }}" data-lakes="{{ copy.water.county_kind_lakes }}" data-rivers="{{ copy.water.county_kind_rivers }}">
+<h1>{{ copy.manage.heading }}</h1>
+<p class="lede" id="m-who">{{ copy.manage.loading }}</p>
+<noscript><p class="m-msg">{{ copy.manage.noscript }} <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p></noscript>
+<p class="m-msg" id="m-msg" role="status" hidden></p>
+
+<form id="m-form" hidden>
+<section class="m-sec">
+<h2>{{ copy.manage.waters_heading }}</h2>
+<p class="note">{{ copy.manage.waters_note }}</p>
+<ul class="m-list" id="m-waters"></ul>
+<p class="m-empty note" id="m-waters-empty" hidden>{{ copy.manage.waters_empty }}</p>
+<div class="m-add">
+<label for="m-water-in">{{ copy.manage.add_water }}</label>
+<div class="cp-row"><input id="m-water-in" list="m-water-list" autocomplete="off" placeholder="{{ copy.manage.add_water_placeholder }}"><datalist id="m-water-list"></datalist>
+<button type="button" class="btn btn-secondary" id="m-water-add">{{ copy.manage.add_button }}</button></div>
+</div>
+</section>
+
+<section class="m-sec">
+<h2>{{ copy.manage.counties_heading }}</h2>
+<p class="note">{{ copy.manage.counties_note }}</p>
+<ul class="m-list" id="m-counties"></ul>
+<p class="m-empty note" id="m-counties-empty" hidden>{{ copy.manage.counties_empty }}</p>
+<div class="m-add">
+<label for="m-county-in">{{ copy.manage.add_county }}</label>
+<div class="cp-row"><select id="m-county-in"><option value="">{{ copy.water.county_choose }}</option>{% for c in county_names %}<option value="{{ c | lower | replace(' ', '-') }}">{{ c }} County</option>{% endfor %}</select>
+<button type="button" class="btn btn-secondary" id="m-county-add">{{ copy.manage.add_button }}</button></div>
+</div>
+</section>
+
+<div class="m-save">
+<button type="submit" class="btn btn-accent" id="m-save">{{ copy.manage.save }}</button>
+<p class="m-msg" id="m-saved" role="status" hidden></p>
+</div>
+<p class="note m-foot">{{ copy.manage.unsubscribe_note }}</p>
+</form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/assets/manage.js?v={{ asset_v }}"></script>{% endblock %}

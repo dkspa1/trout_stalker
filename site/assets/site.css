@@ -429,3 +429,30 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
   .rg-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 }
 @media (max-width: 640px) { .new-list { margin: 10px -16px 0; padding: 0 16px 4px; scroll-padding: 0 16px; } }
+
+/* Manage my alerts (/manage/) */
+.manage { max-width: 640px; padding: 32px 0; }
+.m-sec { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+.m-sec h2 { font-size: 21px; margin-bottom: 4px; }
+.m-sec .note, .manage .note { font-size: 14px; color: var(--muted); margin: 0; }
+.m-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.m-list li { border-top: 1px solid var(--line-2); padding: 8px 0; }
+.m-list li:last-child { border-bottom: 1px solid var(--line-2); }
+.m-row { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; min-height: 32px; }
+.m-row input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: var(--ink); }
+.m-name { font-weight: 600; }
+.m-row .sub { display: block; font-size: 14px; color: var(--muted); }
+.m-crow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.m-crow select, .m-add input, .m-add select { min-height: 40px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 15px; }
+.m-crow select { min-width: 0; max-width: 100%; }
+.m-add { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.m-add label { font-size: 14px; font-weight: 600; }
+.m-add input, .m-add select { flex: 1 1 140px; min-width: 0; }
+.m-add .cp-row { flex-wrap: nowrap; }
+@media (max-width: 600px) { .m-crow { flex-direction: column; align-items: flex-start; gap: 6px; } .m-crow select { margin-left: 28px; max-width: calc(100% - 28px); } }
+.m-empty { margin-top: 10px !important; }
+.m-save { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.m-msg { font-size: 15px; margin: 12px 0 0; }
+.m-save .m-msg { margin: 0; }
+.m-msg.bad { color: #8A2B1E; }
+.m-foot { margin-top: 18px !important; }

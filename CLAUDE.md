@@ -25,6 +25,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `scraper/overrides/water_matches.csv` | Lake-match decisions Daniel approved | Claude, after Daniel's OK |
 | `data/alerts_sent.csv`, `data/county_digests.csv` | What the water alerts and Friday county emails handled | Alerts only |
 | `site/copy.yml` | All site wording | Daniel / Claude |
+| `worker/` | Manage my alerts API (Cloudflare Worker; setup in its README) | Claude |
 | `TODO.md` | Open items and later (free) features | Daniel / Claude |
 | `ops/` | Agent checks, run logs, known issues | Agents |
 

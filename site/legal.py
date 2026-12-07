@@ -1,14 +1,14 @@
 """Privacy policy and terms of use. Plain-language drafts; review before relying on them.
 Edit the text here (HTML). Update LEGAL_UPDATED when you change either page."""
 
-LEGAL_UPDATED = "December 2, 2026"
+LEGAL_UPDATED = "December 7, 2026"
 
 PRIVACY = """
 <p>Stocking Reports is a free website that republishes the Maine Department of Inland Fisheries and Wildlife (IFW) fish stocking report and sends email alerts when waters you choose are stocked. This page explains what we collect and what we do with it. The short version: we collect only what we need to send your alerts, and we never sell it.</p>
 
 <h2 style="margin-top:28px">What we collect</h2>
 <ul>
-<li><strong>Your email address and the waters you follow,</strong> when you sign up for alerts. Each water you follow is stored as a label on your subscription so we only email you about those waters.</li>
+<li><strong>Your email address and the waters and counties you follow,</strong> when you sign up for alerts. Each one is stored as a label on your subscription so we only email you about those.</li>
 <li><strong>Basic email statistics,</strong> such as whether an alert was delivered, opened or clicked, which our email provider may record to keep delivery working.</li>
 <li><strong>Standard web server logs</strong> (such as IP address, browser type and pages requested) kept by our website host when you visit.</li>
 </ul>
@@ -26,14 +26,14 @@ PRIVACY = """
 <ul>
 <li><a href="https://buttondown.com/legal/privacy">Buttondown</a> stores subscriber emails and sends our alerts.</li>
 <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts the website.</li>
-<li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides our domain name service.</li>
+<li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides our domain name service.{manage_service}</li>
 <li><a href="https://policies.google.com/privacy">Google Fonts</a> supplies the site's typefaces, so your browser requests them from Google.</li>
 {support_item}
 </ul>
 
 <h2 style="margin-top:28px">Your choices</h2>
 <ul>
-<li><strong>Unsubscribe any time</strong> with the link at the bottom of every email. You can also manage which waters you follow from that link.</li>
+<li><strong>Unsubscribe any time</strong> with the link at the bottom of every email. {manage_item}</li>
 <li><strong>Ask us to delete your information</strong> or tell you what we hold: {reach}. We'll act on it within 30 days.</li>
 </ul>
 <p>We keep your email address while you're subscribed. If you unsubscribe, our email provider may keep a record of the address so you aren't emailed again by mistake.</p>
@@ -72,3 +72,9 @@ TERMS = """
 <h2 style="margin-top:28px">Contact</h2>
 <p>To reach us, {reach}.</p>
 """
+
+# Privacy wording that depends on whether the Manage my alerts page is live (manage_api in config.json)
+MANAGE_ON = ("To change which waters and counties you follow, use the <strong>Manage my alerts</strong> link in every email; "
+             "it opens a private page that only works with your link.")
+MANAGE_OFF = "To change which waters or counties you follow, email us and we'll update it."
+MANAGE_SERVICE = " It also runs the Manage my alerts page, which looks up and saves your choices with Buttondown when you use it."

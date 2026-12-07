@@ -94,6 +94,15 @@ def d_short(iso: str) -> str:
 NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
 
 
+def manage_line() -> str:
+    """'Manage my alerts' link for email footers, once the manage page is live (manage_api in config).
+    Buttondown fills in {{ subscriber.id }} for each reader, so the link opens only their own choices."""
+    if not CFG.get("manage_api"):
+        return ""
+    url = BASE + "/manage/#{{ subscriber.id }}"
+    return (f' <a href="{url}">Manage my alerts</a> to drop or add waters and counties.')
+
+
 def possessive(name: str) -> str:
     return name + ("'" if name.endswith("s") else "'s")
 
@@ -225,7 +234,7 @@ def compose(items: list[tuple[dict, list[dict]]], run_date: str) -> tuple[str, s
     body = f"""<!-- buttondown-editor-mode: fancy -->
 {main}
 <p style="margin-top:18px">Check the <a href="{h(ST['rules_page'])}">special fishing laws</a> for {these} before you go.</p>
-<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this because you asked for alerts on {these}. We email as soon as the state posts a stocking to its report, which can be days or weeks after the fish go in. Details come from the state's stocking report dated {h(d_long(run_date))}. Always confirm in the <a href="{h(ST['source_report'])}">official report</a>. {h(CFG['brand'])} isn't affiliated with the State of {h(ST['name'])}.{support}</p>
+<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this because you asked for alerts on {these}. We email as soon as the state posts a stocking to its report, which can be days or weeks after the fish go in. Details come from the state's stocking report dated {h(d_long(run_date))}. Always confirm in the <a href="{h(ST['source_report'])}">official report</a>. {h(CFG['brand'])} isn't affiliated with the State of {h(ST['name'])}.{manage_line()}{support}</p>
 """
     return subject, body
 

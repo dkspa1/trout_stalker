@@ -1,0 +1,80 @@
+// Tests for the Manage my alerts Worker against a fake Buttondown and a fake waters.json.
+// Run: node worker/test/worker.test.mjs
+import assert from "node:assert/strict";
+import worker from "../src/index.js";
+
+const ID = "11111111-2222-4333-8444-555555555555";
+const env = { BUTTONDOWN_API_KEY: "test", SITE: "https://site.test", ALLOWED_ORIGINS: "https://stockingreports.com" };
+const WATERS = { waters: [
+  ["Bog Lake", "X", "Oxford", "lake", 1, "/maine/bog-lake-x/", 0, [], ["Oxford"], "X"],
+  ["Fish River", "Y", "Aroostook", "river", 1, "/maine/fish-river-y/", 0, [], ["Aroostook", "Penobscot"], "Y"],
+] };
+
+let sub, mode, calls;
+function reset(tags, m = "replace") {
+  sub = { id: ID, email_address: "daniel@example.com", type: "regular", tags: [...tags] };
+  mode = m; calls = [];
+}
+globalThis.fetch = async (url, init = {}) => {
+  url = String(url); calls.push([init.method || "GET", url]);
+  if (url === "https://site.test/maine/waters.json") return new Response(JSON.stringify(WATERS));
+  if (url.endsWith(`/subscribers/${ID}`)) {
+    if ((init.method || "GET") === "GET") return new Response(JSON.stringify(sub));
+    const body = JSON.parse(init.body);
+    sub.tags = mode === "merge" ? [...new Set([...sub.tags, ...body.tags])] : body.tags;
+    return new Response(JSON.stringify(sub));
+  }
+  if (url.includes("/subscribers/")) return new Response("{}", { status: 404 });
+  throw new Error("unexpected fetch " + url);
+};
+const req = (method, id = ID, body, origin = "https://stockingreports.com") =>
+  new Request(`https://api.test/v1/manage/${id}`, { method, headers: { origin, "content-type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+const call = async (...a) => { const r = await worker.fetch(req(...a), env); return [r.status, await r.json(), r]; };
+
+// 1. Read: waters, counties (both :lakes and :rivers = all), other tags hidden, email masked
+reset(["water:bog-lake-x", "county:oxford:rivers", "county:aroostook:lakes", "county:aroostook:rivers", "admin"]);
+let [s, d, r] = await call("GET");
+assert.equal(s, 200);
+assert.deepEqual(d.waters, ["bog-lake-x"]);
+assert.deepEqual(d.counties, [{ county: "aroostook", kind: "" }, { county: "oxford", kind: "rivers" }]);
+assert.equal(d.email_hint, "da•••@example.com");
+assert.equal(r.headers.get("access-control-allow-origin"), "https://stockingreports.com");
+assert.ok(!JSON.stringify(d).includes("admin"), "other tags are never exposed");
+
+// 2. Save: drop a water, add one, change a county's kind; the admin tag survives
+[s, d] = await call("PUT", ID, { waters: ["fish-river-y"], counties: [{ county: "oxford", kind: "" }, { county: "penobscot", kind: "lakes" }] });
+assert.equal(s, 200, JSON.stringify(d));
+assert.deepEqual([...sub.tags].sort(), ["admin", "county:oxford", "county:penobscot:lakes", "water:fish-river-y"]);
+
+// 3. Unknown new water or county is refused (and nothing is written)
+const before = [...sub.tags];
+[s, d] = await call("PUT", ID, { waters: ["made-up-pond"], counties: [] });
+assert.equal(s, 400); assert.equal(d.error, "unknown_water"); assert.deepEqual(sub.tags, before);
+[s, d] = await call("PUT", ID, { waters: [], counties: [{ county: "narnia", kind: "" }] });
+assert.equal(s, 400); assert.equal(d.error, "unknown_county");
+[s, d] = await call("PUT", ID, { waters: [], counties: [{ county: "oxford", kind: "ponds" }] });
+assert.equal(s, 400);
+[s, d] = await call("PUT", ID, { waters: ["water:evil"], counties: [] });
+assert.equal(s, 400);
+
+// 4. A water the subscriber already has can be kept even if it left the site
+reset(["water:old-pond-z"]);
+[s, d] = await call("PUT", ID, { waters: ["old-pond-z", "bog-lake-x"], counties: [] });
+assert.equal(s, 200, JSON.stringify(d));
+
+// 5. If Buttondown merges instead of replacing, we say so instead of claiming success
+reset(["water:bog-lake-x"], "merge");
+[s, d] = await call("PUT", ID, { waters: [], counties: [] });
+assert.equal(s, 502); assert.equal(d.error, "save_mismatch");
+
+// 6. Bad or unknown links, other origins, other paths
+assert.equal((await call("GET", "not-an-id"))[0], 404);
+assert.equal((await call("GET", "99999999-2222-4333-8444-555555555555"))[0], 404);
+reset([]); [s, d, r] = await call("GET", ID, undefined, "https://evil.example");
+assert.equal(r.headers.get("access-control-allow-origin"), null);
+const other = await worker.fetch(new Request("https://api.test/v1/subscribers"), env);
+assert.equal(other.status, 404);
+assert.ok(!calls.some(([m, u]) => u.includes("/emails")), "never touches sending");
+
+console.log("worker: all tests passed");

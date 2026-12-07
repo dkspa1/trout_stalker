@@ -1,0 +1,15 @@
+# Stocking Reports "Manage my alerts" API. Deployed by Cloudflare Workers Builds from this folder
+# (root directory: worker) on pushes to main. Secret BUTTONDOWN_API_KEY is set in the Cloudflare
+# dashboard, never in this file. See worker/README.md.
+name = "stockingreports-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+routes = [
+  { pattern = "api.stockingreports.com", custom_domain = true }
+]
+
+[vars]
+SITE = "https://stockingreports.com"
+ALLOWED_ORIGINS = "https://stockingreports.com,https://www.stockingreports.com,https://stockingreports-preview.pages.dev"

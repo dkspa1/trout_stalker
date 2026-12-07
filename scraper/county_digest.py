@@ -214,7 +214,7 @@ def compose(got: dict, start: str, end: str, run_date: str) -> tuple[str, str]:
 <p>{intro}</p>
 {chr(10).join(section(c) for c in counties)}
 <p style="margin-top:20px">Check the <a href="{h(A.ST['rules_page'])}">special fishing laws</a> for any water before you go.</p>
-<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this Friday email because you asked for {h(these)}. It lists every stocking the state posted to its report this week; the fish may have gone in days or weeks earlier, so check each date. Weeks with nothing new get no email. Details come from the state's stocking report dated {h(A.d_long(run_date))}. Always confirm in the <a href="{h(A.ST['source_report'])}">official report</a>. {h(A.CFG['brand'])} isn't affiliated with the State of {h(A.ST['name'])}.{support}</p>
+<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this Friday email because you asked for {h(these)}. It lists every stocking the state posted to its report this week; the fish may have gone in days or weeks earlier, so check each date. Weeks with nothing new get no email. Details come from the state's stocking report dated {h(A.d_long(run_date))}. Always confirm in the <a href="{h(A.ST['source_report'])}">official report</a>. {h(A.CFG['brand'])} isn't affiliated with the State of {h(A.ST['name'])}.{A.manage_line()}{support}</p>
 """
     return subject, body
 
