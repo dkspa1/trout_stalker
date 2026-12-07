@@ -125,17 +125,17 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .chip button:hover { background: var(--sand); }
 .chip:only-child:not(:has(button)) { padding-right: 12px; }
 .alert-box button[type=submit]:disabled { opacity: .55; cursor: not-allowed; }
-.alert-btn.pick { cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; gap: 8px; }
-.alert-btn.pick .box { width: 16px; height: 16px; border: 2px solid currentColor; border-radius: 3px; flex: none; position: relative; }
-.alert-btn.pick[aria-pressed="true"] { background: var(--green); color: #FFFFFF; }
-.alert-btn.pick[aria-pressed="true"] .box { background: #FFFFFF; border-color: #FFFFFF; }
-.alert-btn.pick[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 4px; top: 0; width: 4px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.alert-btn.pick.on-dark { background: var(--card); color: var(--ink); border-color: var(--field); min-height: 44px; justify-content: flex-start; align-self: flex-start; }
+.alert-btn.pick, .alert-btn.cpick { cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; gap: 8px; }
+.alert-btn.pick .box, .alert-btn.cpick .box { width: 16px; height: 16px; border: 2px solid currentColor; border-radius: 3px; flex: none; position: relative; }
+.alert-btn.pick[aria-pressed="true"], .alert-btn.cpick[aria-pressed="true"] { background: var(--green); color: #FFFFFF; }
+.alert-btn.pick[aria-pressed="true"] .box, .alert-btn.cpick[aria-pressed="true"] .box { background: #FFFFFF; border-color: #FFFFFF; }
+.alert-btn.pick[aria-pressed="true"] .box::after, .alert-btn.cpick[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 4px; top: 0; width: 4px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.alert-btn.pick.on-dark, .alert-btn.cpick.on-dark { background: var(--card); color: var(--ink); border-color: var(--field); min-height: 44px; justify-content: flex-start; align-self: flex-start; }
 /* Long water names ("Clark Brook (Magurrewock Stream)") wrap inside the alert box instead of running out of it. */
-.alert-btn.pick.on-dark { white-space: normal; text-align: left; max-width: 100%; padding-top: 8px; padding-bottom: 8px; }
-.alert-btn.pick.on-dark[aria-pressed="true"] { background: var(--pick); color: var(--ink); border-color: var(--field); }
-.alert-btn.pick.on-dark[aria-pressed="true"] .box { background: var(--ink); border-color: var(--ink); }
-.alert-btn.pick.on-dark[aria-pressed="true"] .box::after { border-color: #FFFFFF; }
+.alert-btn.pick.on-dark, .alert-btn.cpick.on-dark { white-space: normal; text-align: left; max-width: 100%; padding-top: 8px; padding-bottom: 8px; }
+.alert-btn.pick.on-dark[aria-pressed="true"], .alert-btn.cpick.on-dark[aria-pressed="true"] { background: var(--pick); color: var(--ink); border-color: var(--field); }
+.alert-btn.pick.on-dark[aria-pressed="true"] .box, .alert-btn.cpick.on-dark[aria-pressed="true"] .box { background: var(--ink); border-color: var(--ink); }
+.alert-btn.pick.on-dark[aria-pressed="true"] .box::after, .alert-btn.cpick.on-dark[aria-pressed="true"] .box::after { border-color: #FFFFFF; }
 .near-row { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line-2); }
 .near-row:first-child { border-top: 0; }
 .near-row > a { flex: 1; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; text-decoration: none; color: var(--ink); min-height: 44px; }
@@ -189,7 +189,10 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .alert-box .note.fine { font-size: 12px; }
 /* Friday county email: a county picker under the water chips; each county chip picks which waters */
 .county-pick { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line-2); }
-.county-pick.cp-one { border-top: 0; padding-top: 0; }
+.cp-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.cp-kind select { min-height: 36px; padding: 0 8px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 14px; }
+.cp-chips { display: flex; flex-direction: column; gap: 8px; }
+.cp-chips:empty { display: none; }
 .cp-link { background: none; border: 0; padding: 0; color: var(--green); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; text-align: left; }
 .cp-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .cp-row select { flex: 1 1 160px; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 15px; }
