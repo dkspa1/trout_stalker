@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
 
-const ID = "11111111-2222-4333-8444-555555555555";
+const ID = "sub_01hq3x8k2m9v7c4b6n5t0r2w1y";
 const env = { BUTTONDOWN_API_KEY: "test", SITE: "https://site.test", ALLOWED_ORIGINS: "https://stockingreports.com" };
 const WATERS = { waters: [
   ["Bog Lake", "X", "Oxford", "lake", 1, "/maine/bog-lake-x/", 0, [], ["Oxford"], "X"],
@@ -68,9 +68,20 @@ reset(["water:bog-lake-x"], "merge");
 [s, d] = await call("PUT", ID, { waters: [], counties: [] });
 assert.equal(s, 502); assert.equal(d.error, "save_mismatch");
 
+// 6b. Tags returned as tag_ ids are mapped back to names
+reset([]); sub.tags = ["tag_aaaaaaaaaaaa", "admin"];
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, init = {}) => String(url).endsWith("/tags")
+  ? new Response(JSON.stringify({ results: [{ id: "tag_aaaaaaaaaaaa", name: "water:bog-lake-x" }], next: null }))
+  : realFetch(url, init);
+[s, d] = await call("GET");
+assert.deepEqual(d.waters, ["bog-lake-x"]);
+globalThis.fetch = realFetch;
+
 // 6. Bad or unknown links, other origins, other paths
 assert.equal((await call("GET", "not-an-id"))[0], 404);
-assert.equal((await call("GET", "99999999-2222-4333-8444-555555555555"))[0], 404);
+assert.equal((await call("GET", "sub_01hq3x8k2m9v7c4b6n5t0r2w9z"))[0], 404);
+assert.equal((await call("GET", "sub_../../emails"))[0], 404);
 reset([]); [s, d, r] = await call("GET", ID, undefined, "https://evil.example");
 assert.equal(r.headers.get("access-control-allow-origin"), null);
 const other = await worker.fetch(new Request("https://api.test/v1/subscribers"), env);
