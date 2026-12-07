@@ -55,6 +55,17 @@ water:
   waitlist_text: "We're keeping free alerts small while we grow. Join the waitlist and we'll email you when a spot opens."
   waitlist_button: "Join the waitlist"
   alerts_full_no_waitlist: "We're keeping free alerts small while we grow. Check back soon."
+  # Weekly county email (sent Friday mornings by scraper/county_digest.py)
+  county_lead: "Or get one email every Friday listing every water stocked in a whole county:"
+  county_lead_more: "Add another county:"
+  county_choose: "Choose a county"
+  county_link: "+ Or get a Friday email for every water stocked in {county} County"
+  county_add: "Add county"
+  county_chip: "{county}, every Friday"
+  county_kind_all: "All waters"
+  county_kind_lakes: "Lakes and ponds"
+  county_kind_rivers: "Rivers and streams"
+  county_note: "Free. One email every Friday morning listing every water here the state added to its report that week. Pick all waters, lakes and ponds, or rivers and streams. No email in weeks with nothing new."
   history_heading: "Every stocking"
   before_heading: "Before you go"
   lake_heading: "The lake"
@@ -83,5 +94,6 @@ map:
 
 listing:
   county_intro: "Every lake, pond and stream stocked in {county} County since {since}."
+  county_alert_heading: "Get a Friday email for {county} County"
   town_intro: "Stocked waters in and around {town}."
   species_intro: "Every Maine water stocked with {species} since {since}."

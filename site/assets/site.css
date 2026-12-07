@@ -187,6 +187,15 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .alert-box .note { font-size: 13px; color: var(--muted); margin: 0; }
 .alert-box .note a { color: var(--green); }
 .alert-box .note.fine { font-size: 12px; }
+/* Friday county email: a county picker under the water chips; each county chip picks which waters */
+.county-pick { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line-2); }
+.county-pick.cp-one { border-top: 0; padding-top: 0; }
+.cp-link { background: none; border: 0; padding: 0; color: var(--green); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; text-align: left; }
+.cp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-row select { flex: 1 1 160px; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 15px; }
+.cp-row .btn { flex: 0 0 auto; min-height: 44px; }
+.chip-county { flex-wrap: wrap; row-gap: 4px; max-width: 100%; }
+.chip-county select { min-height: 32px; max-width: 100%; padding: 0 6px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 14px; font-weight: 400; }
 .mint { background: var(--mint); border-radius: var(--radius-lg); padding: 24px; }
 .steps { display: flex; flex-wrap: wrap; gap: 16px; }
 .steps .card { flex: 1 1 240px; }

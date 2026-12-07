@@ -89,7 +89,12 @@ def main() -> int:
     no_subs = sorted({r["slug"] for r in sent if r["status"] == "no_subscribers"})
 
     # Subscribers (and how many joined this week) and most-followed waters
+    cd_file = DATA / "county_digests.csv"  # Friday county emails (scraper/county_digest.py)
+    cd_failed = sorted({r["county"] for r in csv.DictReader(cd_file.open())
+                        if r["handled_utc"] >= since and r["status"] in ("partial", "send_failed")}) if cd_file.exists() else []
+
     subs, new_subs, follows, page, subs_ok = 0, 0, Counter(), "/subscribers?type=regular", True
+    county_follows = Counter()
     try:
         tag_names = {v: k for k, v in alerts.tag_ids().items()}
         while page:
@@ -103,6 +108,8 @@ def main() -> int:
                     name = tag_names.get(name, name)
                     if str(name).startswith("water:"):
                         follows[str(name)[6:]] += 1
+                    elif str(name).startswith("county:"):
+                        county_follows[str(name).split(":")[1].replace("-", " ").title()] += 1
             nxt = r.get("next")
             page = nxt.replace(alerts.API, "") if nxt else None
     except Exception as ex:
@@ -125,6 +132,9 @@ def main() -> int:
     if send_failed:
         todo.append((f"Alert emails didn't go out for: {', '.join(nm(x) for x in send_failed[:5])}.",
                      "People who follow those waters may have missed an alert. Ask Claude to check what happened."))
+    if cd_failed:
+        todo.append((f"The Friday county email didn't go out for: {', '.join(cd_failed[:5])} County.",
+                     "People who follow those counties may have missed this week's email. Ask Claude to check what happened."))
     cap = int(CFG.get("subscriber_cap") or 0)
     if subs_ok and cap and isinstance(subs, int) and subs >= 0.8 * cap:
         todo.append((f"You have {subs:,} of your {cap:,} subscriber spots filled.",
@@ -200,6 +210,9 @@ def main() -> int:
         week.append("Agent " + line + ".")
     if follows:
         week.append("Most-followed waters: " + ", ".join(f"{nm(s_)} ({n})" for s_, n in follows.most_common(5)) + ".")
+    if county_follows:
+        week.append("Most-followed counties (Friday email): "
+                    + ", ".join(f"{c} ({n})" for c, n in county_follows.most_common(5)) + ".")
 
     green, ink, muted = "#1F5C45", "#18211C", "#5B655F"
     if todo:

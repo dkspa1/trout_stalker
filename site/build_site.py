@@ -371,7 +371,8 @@ def main() -> int:
     common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
-              "window_label": win_label, "since": SINCE, "since_short": SINCE_SHORT, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False}
+              "window_label": win_label, "since": SINCE, "since_short": SINCE_SHORT, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False,
+              "county_names": sorted(county_path)}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -427,6 +428,10 @@ def main() -> int:
         ("How do I get an email when a lake is stocked?",
          "Tick Alert me next to any waters you fish, enter your email once and click the confirm link we send. It's free. "
          "You'll get one short email each time one of your waters is stocked."),
+        ("Can I get one email for a whole county?",
+         "Yes. Pick a county in the sign-up box and you'll get one email every Friday morning listing every water there "
+         "that the state added to its report that week. You can choose all waters, only lakes and ponds, or only rivers "
+         "and streams. Weeks with nothing new get no email."),
     ]
     state_page = dict(by_path[f"/{state_slug}/"])
     jl = json.loads(json.dumps(state_page.get("jsonld") or {"@context": "https://schema.org", "@graph": []}))

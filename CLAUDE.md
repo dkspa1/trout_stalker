@@ -8,7 +8,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 ## How the pipeline works
 1. `.github/workflows/scrape.yml` runs twice daily (~6:17am and ~5:17pm ET). `scraper/run.py` downloads Maine IFW's `current_stocking_report.pdf`, parses it and records new stockings.
 2. `scraper/match_waters.py` matches each water to a DEP lake (MIDAS id) and writes `data/waters.csv`.
-3. `site/build_seo.py` plans the pages. `scraper/alerts.py` emails subscribers through Buttondown.
+3. `site/build_seo.py` plans the pages. `scraper/alerts.py` emails water followers through Buttondown; `scraper/county_digest.py` sends the Friday county email (tags `county:<name>[:lakes|:rivers]`).
 4. `.github/workflows/pages.yml` builds the site (`site/build_site.py`) and publishes it to GitHub Pages.
 5. `.github/workflows/verify.yml` runs the free checks in `ops/checks/` after every scrape and publish. A failure emails Daniel but doesn't block publishing.
 
@@ -23,7 +23,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `data/raw/<run-date>.pdf` | The state's PDF for each version (the source of truth) | Scraper only |
 | `data/waters.csv`, `data/waters_review.csv` | Lake matches; uncertain matches for review | Matcher only |
 | `scraper/overrides/water_matches.csv` | Lake-match decisions Daniel approved | Claude, after Daniel's OK |
-| `data/alerts_sent.csv` | Every stocking the alert step handled | Alerts only |
+| `data/alerts_sent.csv`, `data/county_digests.csv` | What the water alerts and Friday county emails handled | Alerts only |
 | `site/copy.yml` | All site wording | Daniel / Claude |
 | `TODO.md` | Open items and the parked Pro list | Daniel / Claude |
 | `ops/` | Agent checks, run logs, known issues | Agents |

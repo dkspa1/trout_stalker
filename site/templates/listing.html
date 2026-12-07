@@ -48,7 +48,8 @@
 </div>
 
 <section class="grid-2" style="align-items:flex-start">
-<div class="main">{{ m.alert_box(copy.state.alerts_heading, "", copy.water.alert_note) }}</div>
+{% set is_county = page.type == "county" %}
+<div class="main">{{ m.alert_box(copy.listing.county_alert_heading.format(county=county) if is_county else copy.state.alerts_heading, ("county:" ~ county | lower | replace(' ', '-')) if is_county else "", copy.water.county_note if is_county else copy.water.alert_note, county=county, own_county=is_county) }}</div>
 <div class="side mint"><h2 style="font-size:22px">{{ copy.water.rules_heading }}</h2><p style="margin:10px 0 14px">{{ copy.site.rules_reminder }}</p><a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a></div>
 </section>
 

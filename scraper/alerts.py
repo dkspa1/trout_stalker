@@ -238,7 +238,7 @@ def load_waters() -> dict:
             continue
         e = p["entity"]
         info = {"slug": p["path"].strip("/").split("/")[-1], "path": p["path"], "name": e["name"],
-                "town": e["towns"][0] if e["towns"] else "", "county": e["county"]}
+                "town": e["towns"][0] if e["towns"] else "", "county": e["county"], "kind": e["kind"]}
         for wk, tk in e["row_keys"]:
             out[(wk, tk)] = info
     return out
