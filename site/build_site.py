@@ -433,6 +433,9 @@ def main() -> int:
          "Yes. Pick a county in the sign-up box and you'll get one email every Friday morning listing every water there "
          "that the state added to its report that week. You can choose all waters, only lakes and ponds, or only rivers "
          "and streams. Weeks with nothing new get no email."),
+        ("How do I change or stop my emails?",
+         "To stop all emails, click unsubscribe at the bottom of any email. To add or drop a water or county, "
+         f"email {CFG.get('contact_email') or 'us'} with what you'd like changed and we'll update it for you."),
     ]
     state_page = dict(by_path[f"/{state_slug}/"])
     jl = json.loads(json.dumps(state_page.get("jsonld") or {"@context": "https://schema.org", "@graph": []}))
