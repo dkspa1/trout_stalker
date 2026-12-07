@@ -1,0 +1,48 @@
+name: Social results
+
+# Fridays ~5:07am ET (and on demand): counts sign-ups per social post (src: tags)
+# into content/results.csv, ready for the Friday content drafts. Counts only, no emails.
+
+on:
+  schedule:
+    - cron: "7 10 * * 5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-results
+  cancel-in-progress: false
+
+jobs:
+  results:
+    if: github.ref == 'refs/heads/main'   # pushes to main: main only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Count sign-ups per post
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python ops/tools/social_results.py
+      - name: Save to the repo
+        run: |
+          git config user.name "trout-stalker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/results.csv
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "Social results: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
