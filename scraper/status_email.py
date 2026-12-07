@@ -225,7 +225,7 @@ def main() -> int:
         return 1
     subject = f"Stocking Reports this week: {verdict} ({now:%b} {now.day})"
     r = alerts.api("POST", "/emails", {"subject": subject, "body": body, "status": "about_to_send",
-                                       "archival_mode": "disabled", "filters": alerts.tag_filter(tid)}, live=True)
+                                       "archival_mode": "disabled", "filters": alerts.tag_filter([tid])}, live=True)
     print(f"Sent {r.get('id')}: {subject}")
     return 0
 
