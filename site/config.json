@@ -18,5 +18,5 @@
   "subscriber_cap": 950,
   "waitlist_url": "",
   "indexnow_key": "320ff8a23e35ef9e2d54ab9b729333bc",
-  "manage_api": ""
+  "manage_api": "https://api.stockingreports.com"
 }
