@@ -2,7 +2,7 @@ water,town,county,water_kind,midas,dep_name,acres,max_depth_ft,elevation_ft,lat,
 ANDROSCOGGIN R,LISBON,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,500,500,,500,0,Brook Trout,2026-05-09
 ANDROSCOGGIN R (LITTLE),AUBURN,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,9,24200,1400,,23600,600,"Brook Trout, Brown Trout, Rainbow Trout",2026-10-16
 ANDROSCOGGIN R (LITTLE),MECHANIC FALLS,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,9,13500,900,,13200,300,"Brook Trout, Brown Trout, Rainbow Trout",2026-10-16
-ANDROSCOGGIN R (LITTLE),MINOT,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,10,24715,1665,,24100,615,"Brook Trout, Brown Trout, L.L. Salmon, Rainbow Trout",2026-11-16
+ANDROSCOGGIN R (LITTLE),MINOT,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,11,24740,1690,,24100,640,"Brook Trout, Brown Trout, L.L. Salmon, Rainbow Trout",2026-12-02
 AUBURN L,AUBURN,Androscoggin,lake/pond,3748,Auburn Lake,2277.3,,260,44.14479,-70.25331,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,2150,0,0.9,2150,0,"L.L. Salmon, Lake Trout",2026-05-15
 BARTLETT P,LIVERMORE,Androscoggin,lake/pond,3820,Bartlett Pond,27.5,,494,44.40118,-70.20521,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1250,350,45.5,400,850,Brook Trout,2026-11-23
 BASIN B,AUBURN,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,300,,300,0,Brook Trout,2026-04-21
@@ -19,13 +19,13 @@ NEZINSCOT R,TURNER,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/
 PETTINGILL PARK P,AUBURN,Androscoggin,lake/pond,3749,Pettingill Park Pond,0.9,,175,44.10691,-70.23454,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,222.2,200,0,Brook Trout,2026-05-15
 PLEASANT P,TURNER,Androscoggin,lake/pond,3822,Pleasant Pond,191.2,,381,44.31892,-70.22548,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,550,550,2.9,100,450,"Brook Trout, L.L. Salmon",2026-10-27
 RANGE P (LOWER),POLAND,Androscoggin,lake/pond,3760,Lower Range Pond,269.5,,305,44.04372,-70.36915,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,500,500,1.9,0,500,"Brook Trout, Brown Trout",2026-10-20
-RANGE P (MIDDLE),POLAND,Androscoggin,lake/pond,3762,Middle Range Pond,738.5,,307,44.03992,-70.38057,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1340,1340,1.8,0,1340,"Brook Trout, Brown Trout, Rainbow Trout",2026-11-04
-RANGE P (UPPER),POLAND,Androscoggin,lake/pond,3688,Upper Range Pond,356.9,,306,44.00529,-70.39888,name+closest-of-2,medium,Spring/Summer 2026 + Fall/Winter 2026–27,4,860,860,2.4,0,860,"Brook Trout, Brown Trout, Rainbow Trout",2026-11-04
+RANGE P (MIDDLE),POLAND,Androscoggin,lake/pond,3762,Middle Range Pond,738.5,,307,44.03992,-70.38057,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,5,1390,1390,1.9,0,1390,"Brook Trout, Brown Trout, Rainbow Trout",2026-12-02
+RANGE P (UPPER),POLAND,Androscoggin,lake/pond,3688,Upper Range Pond,356.9,,306,44.00529,-70.39888,name+closest-of-2,medium,Spring/Summer 2026 + Fall/Winter 2026–27,5,910,910,2.5,0,910,"Brook Trout, Brown Trout, Rainbow Trout",2026-12-02
 ROUND P,LIVERMORE,Androscoggin,lake/pond,3818,Round Pond,161.6,,474,44.43263,-70.21888,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,5,1200,600,7.4,200,1000,"Brook Trout, Brown Trout",2026-11-23
 ROYAL R,AUBURN,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,400,400,,400,0,Brook Trout,2026-05-04
 STETSON B,LEWISTON,Androscoggin,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,450,450,,450,0,"Brook Trout, Brown Trout",2026-05-14
 THOMPSON L,POLAND,Androscoggin,lake/pond,3444,Thompson Lake,4418.6,,325,44.01894,-70.47888,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,750,0,0.2,750,0,L.L. Salmon,2026-04-27
-TRIPP P,POLAND,Androscoggin,lake/pond,3758,Tripp Pond,735.3,,306,44.05167,-70.43333,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,450,450,0.6,0,450,Brown Trout,2026-11-24
+TRIPP P,POLAND,Androscoggin,lake/pond,3758,Tripp Pond,735.3,,306,44.05167,-70.43333,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,490,490,0.7,0,490,"Brown Trout, L.L. Salmon",2026-12-01
 WILSON P (LITTLE),TURNER,Androscoggin,lake/pond,3784,Little Wilson Pond,111.9,,294,44.20436,-70.28793,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,400,150,3.6,0,400,"Brook Trout, Brown Trout",2026-10-22
 WORTHLEY P,POLAND,Androscoggin,lake/pond,3764,Worthley Pond,54.2,,308,44.01875,-70.34478,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,5,1215,465,22.4,200,1015,"Brook Trout, Brown Trout",2026-10-29
 ARNOLD BROOK L,PRESQUE ISLE,Aroostook,lake/pond,409,Arnold Brook Lake,362.8,12,456,46.65124,-68.02828,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1900,1900,5.2,800,1100,Brook Trout,2026-11-16
@@ -114,7 +114,7 @@ LILY P,NEW GLOUCESTER,Cumberland,lake/pond,3702,Lily Pond,24.1,,295,43.9827,-70.
 LITTLE R,GORHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,2100,700,,2100,0,"Brook Trout, Brown Trout",2026-05-04
 LITTLE R (NORTH BRANCH),GORHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,3,500,100,,500,0,"Brook Trout, Brown Trout",2026-05-04
 LONG L,BRIDGTON,Cumberland,lake/pond,5780,Long Lake,5294.9,,268,44.03717,-70.65542,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,500,500,0.1,0,500,L.L. Salmon,2026-11-06
-LONG L,HARRISON,Cumberland,lake/pond,5780,Long Lake,5294.9,,268,44.03717,-70.65542,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,2000,2000,0.4,0,2000,"Brown Trout, L.L. Salmon",2026-11-06
+LONG L,HARRISON,Cumberland,lake/pond,5780,Long Lake,5294.9,,268,44.03717,-70.65542,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,2095,2095,0.4,0,2095,"Brown Trout, L.L. Salmon",2026-12-01
 LONG L,NAPLES,Cumberland,lake/pond,5780,Long Lake,5294.9,,268,44.03717,-70.65542,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,500,500,0.1,0,500,L.L. Salmon,2026-11-06
 MILL B,WESTBROOK,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,3,550,300,,550,0,"Brook Trout, Brown Trout",2026-05-05
 MOOSE P,BRIDGTON,Cumberland,lake/pond,3134,Moose Pond,1696.6,70,418,44.0417,-70.79599,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,650,0,0.4,650,0,L.L. Salmon,2026-04-27
@@ -133,10 +133,10 @@ PISCATAQUA R,CUMBERLAND,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spri
 PISCATAQUA R,FALMOUTH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,1050,150,,1050,0,"Brook Trout, Brown Trout",2026-05-01
 PLEASANT R,WINDHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,5,2450,1200,,2250,200,"Brook Trout, Brown Trout",2026-10-15
 PRESUMPSCOT R,WESTBROOK,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,400,0,,400,0,Brown Trout,2026-05-01
-PRESUMPSCOT R,WINDHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,21,5340,3440,,3700,1640,"Brook Trout, Brown Trout, L.L. Salmon",2026-11-24
+PRESUMPSCOT R,WINDHAM,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,22,5440,3540,,3700,1740,"Brook Trout, Brown Trout, L.L. Salmon",2026-12-01
 ROYAL R,NEW GLOUCESTER,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,850,700,,850,0,"Brook Trout, Brown Trout",2026-05-14
 ROYAL R,NORTH YARMOUTH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,0,,300,0,Brown Trout,2026-05-12
-ROYAL R,YARMOUTH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,5,1275,675,,1000,275,"Brook Trout, Brown Trout",2026-11-22
+ROYAL R,YARMOUTH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,6,1325,725,,1000,325,"Brook Trout, Brown Trout",2026-12-01
 SABBATHDAY L,NEW GLOUCESTER,Cumberland,lake/pond,3700,Sabbathday Lake,342.3,,299,43.97799,-70.35426,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1265,1265,3.7,500,765,"Brook Trout, Brown Trout",2026-11-04
 SACO R,BALDWIN,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,300,,0,300,Brown Trout,2026-10-13
 SACO R,STANDISH,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,3,700,700,,400,300,"Brook Trout, Brown Trout",2026-10-13
@@ -145,7 +145,7 @@ SEBAGO L (LITTLE),WINDHAM,Cumberland,lake/pond,3714,Little Sebago Lake,2008.9,52
 SONGO R,CASCO,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,100,,100,0,Brook Trout,2026-04-04
 STEVENS B,BRIDGTON,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,3,1850,800,,1850,0,"Brook Trout, Brown Trout",2026-05-18
 STEVENS B,NEW GLOUCESTER,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,3,500,500,,500,0,Brook Trout,2026-05-15
-THOMAS P,CASCO,Cumberland,lake/pond,3392,Thomas Pond,532.8,,279,43.92058,-70.50654,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,315,315,0.6,0,315,Brook Trout,2026-10-29
+THOMAS P,CASCO,Cumberland,lake/pond,3392,Thomas Pond,532.8,,279,43.92058,-70.50654,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,345,345,0.6,0,345,"Brook Trout, L.L. Salmon",2026-12-01
 TRICKEY P,NAPLES,Cumberland,lake/pond,3382,Tricky Pond,315.3,,369,43.94036,-70.60763,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,5,1800,1700,5.7,1700,100,"Brook Trout, L.L. Salmon, Splake",2026-11-24
 WILDLIFE PARK P,GRAY,Cumberland,lake/pond,,,,,,,,none (confirmed: not in DEP lake data),,Spring/Summer 2026 + Fall/Winter 2026–27,1,25,25,,0,25,Brook Trout,2026-10-28
 WILLETT B,BRIDGTON,Cumberland,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,400,0,,400,0,Brown Trout,2026-04-29
@@ -241,7 +241,7 @@ CRYSTAL P,T40 MD,Hancock,lake/pond,4778,Crystal Pond,20.9,29,371,45.03092,-68.19
 DONNELL P,T9 SD,Hancock,lake/pond,4412,Donnell Pond,1138.4,119,120,44.59727,-68.15092,name+only-one-in-county,medium,Spring/Summer 2026 + Fall/Winter 2026–27,1,450,0,0.4,450,0,L.L. Salmon,2026-05-07
 DUCK L,OQITON TWP,Hancock,lake/pond,4746,Duck Lake,1153.8,88,518,45.15222,-68.09833,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,2400,0,2.1,400,2000,"Brook Trout, L.L. Salmon",2026-10-06
 DUCKTAIL P,AMHERST,Hancock,lake/pond,4552,Ducktail Pond,24.1,,504,44.85928,-68.39458,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,260,0,10.8,0,260,Brook Trout,2026-10-27
-EAGLE L,BAR HARBOR,Hancock,lake/pond,4606,Eagle Lake,465.9,110,277,44.36278,-68.25056,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,3050,0,6.5,50,3000,"Brook Trout, L.L. Salmon",2026-10-21
+EAGLE L,BAR HARBOR,Hancock,lake/pond,4606,Eagle Lake,465.9,110,277,44.36278,-68.25056,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,3150,100,6.8,50,3100,"Brook Trout, L.L. Salmon",2026-12-03
 ECHO L,MOUNT DESERT,Hancock,lake/pond,4624,Echo Lake,236.2,61,84,44.32889,-68.3375,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,850,0,3.6,50,800,"Brook Trout, L.L. Salmon",2026-10-21
 FLANDERS P,SULLIVAN,Hancock,lake/pond,4388,Flanders Pond,534.8,,122,44.54606,-68.13459,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,1350,1350,2.5,0,1350,"Brown Trout, Rainbow Trout",2026-10-28
 FOX P,T10 SD,Hancock,lake/pond,4438,Fox Pond,72.6,29,201,44.6259,-68.11222,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,925,125,12.7,0,925,"Brook Trout, Brown Trout",2026-10-28
@@ -253,7 +253,7 @@ HALFMOON P,BAR HARBOR,Hancock,lake/pond,463,Halfmoon Pond,1.0,20,250,44.39067,-6
 HANCOCK P,BUCKSPORT,Hancock,lake/pond,4318,Hancock Pond,62.0,25,100,44.62538,-68.70405,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,100,1.6,0,100,Brown Trout,2026-10-26
 HEART P,ORLAND,Hancock,lake/pond,4338,Heart Pond,73.1,66,175,44.56809,-68.6622,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,225,225,3.1,225,0,Splake,2026-04-18
 HOPKINS P,MARIAVILLE,Hancock,lake/pond,4538,Hopkins Pond,429.0,65,368,44.79,-68.45199,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,650,600,1.5,50,600,"Brook Trout, L.L. Salmon",2026-10-26
-JACOB BUCK P,BUCKSPORT,Hancock,lake/pond,4322,Jacob Buck Pond,182.1,52,205,44.64599,-68.74464,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,475,475,2.6,350,125,"Brook Trout, L.L. Salmon, Splake",2026-10-29
+JACOB BUCK P,BUCKSPORT,Hancock,lake/pond,4322,Jacob Buck Pond,182.1,52,205,44.64599,-68.74464,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,5,547,547,3.0,350,197,"Brook Trout, L.L. Salmon, Splake",2026-12-03
 JONES P,GOULDSBORO,Hancock,lake/pond,4466,Jones Pond,473.2,48,51,44.45573,-68.08051,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,1250,1250,2.6,0,1250,"Brown Trout, Rainbow Trout",2026-10-20
 JORDAN P,MOUNT DESERT,Hancock,lake/pond,4608,Jordan Pond,186.4,150,273,44.33269,-68.25522,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,25,0,0.1,25,0,L.L. Salmon,2026-05-11
 KING P,GREAT POND,Hancock,lake/pond,4600,King Pond,146.7,21,365,44.94027,-68.25971,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,1.4,0,200,Brown Trout,2026-10-28
@@ -277,7 +277,7 @@ OXHEAD P (MIDDLE),T40 MD,Hancock,lake/pond,4770,Middle Oxhead Pond,42.9,8,359,45
 OXHEAD P (UPPER),T40 MD,Hancock,lake/pond,5808,Upper Oxhead Pond,72.6,10,451,45.08224,-68.25437,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,450,0,6.2,0,450,Brook Trout,2026-10-01
 PARTRIDGE P,AMHERST,Hancock,lake/pond,4556,Partridge Pond,28.5,22,581,44.8605,-68.40384,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,550,0,19.3,0,550,Brook Trout,2026-10-27
 PATTEN P (LOWER),SURRY,Hancock,lake/pond,4344,Lower Patten Pond,849.1,87,135,44.54291,-68.5435,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,350,150,0.4,200,150,"Brown Trout, L.L. Salmon",2026-10-22
-PHILLIPS (LUCERNE) L,DEDHAM,Hancock,lake/pond,4300,Phillips Lake,858.7,98,228,44.6932,-68.60335,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,1000,700,1.2,300,700,"Brook Trout, L.L. Salmon",2026-10-26
+PHILLIPS (LUCERNE) L,DEDHAM,Hancock,lake/pond,4300,Phillips Lake,858.7,98,228,44.6932,-68.60335,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1150,850,1.3,300,850,"Brook Trout, L.L. Salmon",2026-12-03
 PICKEREL P,T32 MD,Hancock,lake/pond,4587,Pickerel Pond,11.7,24,253,44.97328,-68.45465,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1350,1350,115.4,500,850,Brook Trout,2026-11-12
 QUARRY P,SULLIVAN,Hancock,lake/pond,,,,,,,,none (confirmed: not in DEP lake data),,Spring/Summer 2026 + Fall/Winter 2026–27,1,150,0,,0,150,Brook Trout,2026-10-21
 RAINBOW P,T10 SD,Hancock,lake/pond,4436,Rainbow Pond,16.4,15,334,44.60366,-68.09898,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,600,0,36.6,0,600,Brook Trout,2026-10-27
@@ -320,11 +320,11 @@ LONG P,BELGRADE,Kennebec,lake/pond,5272,Long Pond,2556.8,105,238,44.50556,-69.91
 LONG P,ROME,Kennebec,lake/pond,5272,Long Pond,2556.8,105,238,44.50556,-69.91417,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,4000,4000,1.6,0,4000,Rainbow Trout,2026-10-29
 MARANACOOK L,WINTHROP,Kennebec,lake/pond,5312,Maranacook Lake,1844.4,127,211,44.34114,-69.95035,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1020,670,0.6,350,670,"Brook Trout, Brown Trout, L.L. Salmon, Lake Trout",2026-12-01
 MCGRATH P,OAKLAND,Kennebec,lake/pond,5348,McGrath Pond,468.7,,277,44.55569,-69.76613,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,400,400,0.9,0,400,Brook Trout,2026-10-23
-MESSALONSKEE L,OAKLAND,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,7,1597,597,0.4,1400,197,"Brook Trout, Lake Trout, Splake",2026-12-01
-MESSALONSKEE L,SIDNEY,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,3050,3050,0.8,0,3050,"Brown Trout, Splake",2026-11-23
+MESSALONSKEE L,OAKLAND,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,8,1747,747,0.5,1400,347,"Brook Trout, Lake Trout, Splake",2026-12-01
+MESSALONSKEE L,SIDNEY,Kennebec,lake/pond,5280,Messalonskee Lake,3691.5,,234,44.47917,-69.78917,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,4100,4100,1.1,0,4100,"Brown Trout, Splake",2026-11-23
 MESSALONSKEE STREAM,OAKLAND,Kennebec,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,1450,150,,1450,0,Brook Trout,2026-06-02
 MESSALONSKEE STREAM,WATERVILLE,Kennebec,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,800,0,,800,0,Brook Trout,2026-05-14
-MINNEHONK L,MOUNT VERNON,Kennebec,lake/pond,5812,Minnehonk Lake,84.6,,329,44.49559,-69.98922,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,6,1235,985,14.6,500,735,"Brook Trout, Splake",2026-11-24
+MINNEHONK L,MOUNT VERNON,Kennebec,lake/pond,5812,Minnehonk Lake,84.6,,329,44.49559,-69.98922,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,7,1435,1185,17.0,500,935,"Brook Trout, Splake",2026-11-24
 MONMOUTH SPORTSMAN CLUB P,MONMOUTH,Kennebec,lake/pond,3821,Monmouth Fish Game Pd,1.6,,310,44.25355,-70.06276,override,medium,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,125.0,200,0,Brook Trout,2026-04-21
 NARROWS P (LOWER),WINTHROP,Kennebec,lake/pond,103,Lower Narrows Pond,222.9,,172,44.29045,-69.95224,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,492,492,2.2,200,292,Brook Trout,2026-11-16
 NARROWS P (UPPER),WINTHROP,Kennebec,lake/pond,98,Upper Narrows Pond,239.0,,172,44.30613,-69.94469,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1000,600,4.2,400,600,"Brook Trout, L.L. Salmon",2026-10-27
@@ -385,7 +385,7 @@ WALDOBORO QUARRY P,WALDOBORO,Lincoln,lake/pond,,,,,,,,none (confirmed: not in DE
 WILEY P,BOOTHBAY,Lincoln,lake/pond,5374,Wiley Pond,23.0,25,79,43.90148,-69.63692,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,950,100,41.3,250,700,Brook Trout,2026-10-15
 ANASAGUNTICOOK L,CANTON,Oxford,lake/pond,3604,Lake Anasagunticook,597.9,54,402,44.42564,-70.32386,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,525,525,0.9,0,525,Brown Trout,2026-11-11
 ANDROSCOGGIN R,BETHEL,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,6,2675,2675,,2050,625,"Brook Trout, Brown Trout, Rainbow Trout",2026-09-30
-ANDROSCOGGIN R,GILEAD,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,6,2425,2425,,1800,625,"Brook Trout, Brown Trout, Rainbow Trout",2026-09-30
+ANDROSCOGGIN R,GILEAD,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,7,2500,2500,,1800,700,"Brook Trout, Brown Trout, Rainbow Trout",2026-12-04
 ANDROSCOGGIN R,HANOVER,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,3000,3000,,3000,0,"Brook Trout, Brown Trout",2026-05-27
 ANDROSCOGGIN R,MEXICO,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,995,995,,675,320,"Brook Trout, Brown Trout, L.L. Salmon, Rainbow Trout",2026-11-06
 ANDROSCOGGIN R,RUMFORD,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,3,925,925,,675,250,"Brook Trout, Brown Trout, Rainbow Trout",2026-10-05
@@ -434,7 +434,7 @@ HORSESHOE P,LOVELL,Oxford,lake/pond,3196,Horseshoe Pond,135.8,,545,44.22861,-70.
 HUTCHINSON P,ALBANY TWP,Oxford,lake/pond,3494,Hutchinson Pond,87.6,38,915,44.27418,-70.70848,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,300,300,3.4,0,300,"Brook Trout, Brown Trout",2026-10-21
 INDIAN P,GREENWOOD,Oxford,lake/pond,3480,Indian Pond,60.9,62,604,44.35472,-70.65023,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,800,300,13.1,800,0,"Brook Trout, Splake",2026-05-13
 KEEWAYDIN L,STONEHAM,Oxford,lake/pond,3272,Keewaydin Lake,262.9,52,676,44.26318,-70.83572,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,750,750,2.9,400,350,"Brook Trout, L.L. Salmon",2026-11-02
-KEOKA L,WATERFORD,Oxford,lake/pond,3416,Keoka Lake,459.9,42,494,44.17992,-70.70636,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,720,720,1.6,0,720,"Brook Trout, L.L. Salmon",2026-11-02
+KEOKA L,WATERFORD,Oxford,lake/pond,3416,Keoka Lake,459.9,42,494,44.17992,-70.70636,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,750,750,1.6,0,750,"Brook Trout, L.L. Salmon",2026-12-01
 KEYES P,SWEDEN,Oxford,lake/pond,3232,Keys Pond,191.3,42,508,44.14332,-70.81997,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,2300,0,12.0,0,2300,Brook Trout,2026-11-06
 KEZAR L,LOVELL,Oxford,lake/pond,97,Kezar Lake,2664.7,155,377,44.18613,-70.90331,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,400,0,0.2,400,0,L.L. Salmon,2026-05-13
 LINCOLN P,PARKERTOWN TWP,Oxford,lake/pond,3964,Lincoln Pond,327.0,95,1751,45.06,-70.94778,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,1080,0,3.3,1080,0,Brook Trout,2026-05-12
@@ -451,7 +451,7 @@ NORTH P,SUMNER,Oxford,lake/pond,3616,North Pond,156.4,,510,44.32798,-70.40032,na
 NORTH P,WOODSTOCK,Oxford,lake/pond,3460,North Pond,307.2,,721,44.40612,-70.67644,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,275,275,0.9,0,275,Brown Trout,2026-11-03
 OSSIPEE R,HIRAM,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,2580,1240,,2280,300,"Brook Trout, Brown Trout",2026-10-14
 OVERSET P,GREENWOOD,Oxford,lake/pond,3482,Overset Pond,21.5,40,924,44.32747,-70.68029,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,0,14.0,0,300,Brook Trout,2026-10-28
-PENNESSEEWASSEE L,NORWAY,Oxford,lake/pond,3434,Pennesseewassee Lake,869.6,48,397,44.23027,-70.58293,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,6,2215,2215,2.5,75,2140,"Brook Trout, L.L. Salmon, Rainbow Trout",2026-11-30
+PENNESSEEWASSEE L,NORWAY,Oxford,lake/pond,3434,Pennesseewassee Lake,869.6,48,397,44.23027,-70.58293,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,7,2255,2255,2.6,75,2180,"Brook Trout, L.L. Salmon, Rainbow Trout",2026-12-03
 PENNESSEEWASSEE L OUTLET,NORWAY,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,200,200,,200,0,Brook Trout,2026-05-20
 PENNESSEEWASSEE P (LITTLE),NORWAY,Oxford,lake/pond,367,Little Pennesseewassee,100.0,,544,44.22431,-70.61647,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1300,600,13.0,300,1000,"Brook Trout, Brown Trout",2026-10-21
 PEPPERPOT P,ADAMSTOWN TWP,Oxford,lake/pond,3298,Pepperpot Pond,53.0,23,1499,44.91739,-70.91069,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,100,1.9,0,100,Brook Trout,2026-09-28
@@ -486,8 +486,8 @@ WASHBURN P,WOODSTOCK,Oxford,lake/pond,3476,Washburn Pond,10.2,18,910,44.4197,-70
 WHITNEY B,CANTON,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,100,,100,0,Brook Trout,2026-05-19
 WILD R,BATCHELDERS GRANT T,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,666,0,,666,0,Brook Trout,2026-06-01
 WILD R,GILEAD,Oxford,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,1332,0,,1332,0,Brook Trout,2026-06-01
-WORTHLEY P,PERU,Oxford,lake/pond,3594,Worthley Pond,374.7,49,571,44.45942,-70.40026,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1615,1615,4.3,900,715,"Brook Trout, Brown Trout, Rainbow Trout",2026-11-13
-BREWER L,ORRINGTON,Penobscot,lake/pond,4284,Brewer Lake,958.0,48,112,44.71083,-68.72611,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,300,0.3,0,300,L.L. Salmon,2026-10-08
+WORTHLEY P,PERU,Oxford,lake/pond,3594,Worthley Pond,374.7,49,571,44.45942,-70.40026,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,5,1640,1640,4.4,900,740,"Brook Trout, Brown Trout, Rainbow Trout",2026-12-02
+BREWER L,ORRINGTON,Penobscot,lake/pond,4284,Brewer Lake,958.0,48,112,44.71083,-68.72611,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,400,400,0.4,0,400,L.L. Salmon,2026-12-03
 BURLINGTON FIRE P,BURLINGTON,Penobscot,lake/pond,4712,Burlington Fire Pond,0.1,,525,45.20925,-68.42474,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,110,110,1100.0,110,0,Brook Trout,2026-05-15
 "CARIBOU,EGG,LONG P",LINCOLN,Penobscot,lake/pond,2216,"Caribou, Egg & Long Pd",823.1,46,309,45.39801,-68.41416,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,700,700,0.9,0,700,Brook Trout,2026-11-13
 CARRY P,T8 R7 WELS,Penobscot,lake/pond,3016,Carry Pond,18.7,6,892,46.34536,-68.59418,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,180,0,9.6,0,180,Brook Trout,2026-10-21
@@ -644,9 +644,9 @@ CAESAR P,BOWDOIN,Sagadahoc,lake/pond,5258,Caesar Pond,50.9,8,338,44.064,-69.9837
 CENTER P,PHIPPSBURG,Sagadahoc,lake/pond,277,Center Pond,83.5,7,10,43.81531,-69.81482,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,115,115,1.4,0,115,Brook Trout,2026-11-19
 CHARLES P,GEORGETOWN,Sagadahoc,lake/pond,7779,Charles Pond,14.0,,27,43.82429,-69.72396,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,275,125,19.6,0,275,Brook Trout,2026-12-01
 EDDY P (BIG),TOPSHAM,Sagadahoc,lake/pond,6449,Big Eddy,4.7,,,43.93402,-69.92099,override,medium,Spring/Summer 2026 + Fall/Winter 2026–27,3,585,85,124.5,0,585,Brook Trout,2026-11-19
-NEQUASSET L,WOOLWICH,Sagadahoc,lake/pond,5222,Nequassett Lake,464.6,63,17,43.95262,-69.77426,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1350,1350,2.9,850,500,"Brown Trout, Rainbow Trout",2026-10-14
+NEQUASSET L,WOOLWICH,Sagadahoc,lake/pond,5222,Nequassett Lake,464.6,63,17,43.95262,-69.77426,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1450,1450,3.1,850,600,"Brown Trout, Rainbow Trout",2026-12-04
 SEWALL P,ARROWSIC,Sagadahoc,lake/pond,9943,Sewall Pond,46.0,11,10,43.86972,-69.78094,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,300,300,6.5,0,300,Brook Trout,2026-11-20
-SILVER L,PHIPPSBURG,Sagadahoc,lake/pond,5676,Silver Lake,11.6,7,10,43.74583,-69.7875,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,660,660,56.9,0,660,Brook Trout,2026-12-01
+SILVER L,PHIPPSBURG,Sagadahoc,lake/pond,5676,Silver Lake,11.6,7,10,43.74583,-69.7875,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1260,660,108.6,0,1260,Brook Trout,2026-12-01
 SPRAGUE P,PHIPPSBURG,Sagadahoc,lake/pond,5228,Sprague Pond,9.4,24,68,43.78421,-69.83458,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,0,21.3,0,200,Brook Trout,2026-11-19
 ATTEAN P,ATTEAN TWP,Somerset,lake/pond,2682,Attean Pond,5048.7,54,1160,45.56861,-70.29035,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,1100,0,0.2,1100,0,L.L. Salmon,2026-05-11
 AUSTIN P,BALD MOUNTAIN TWP T2,Somerset,lake/pond,278,Austin Pond,657.4,34,1184,45.20988,-69.74768,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1700,500,2.6,1200,500,Brook Trout,2026-09-29
@@ -753,7 +753,7 @@ GOOSE RIVER,BELFAST,Waldo,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer
 GOOSE RIVER,SWANVILLE,Waldo,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,3,850,0,,650,200,Brook Trout,2026-10-12
 HALFMOON P,PROSPECT,Waldo,lake/pond,5536,Halfmoon Pond,159.2,41,325,44.55683,-68.93877,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,550,350,3.5,200,350,Brook Trout,2026-11-03
 KNIGHT P,NORTHPORT,Waldo,lake/pond,5528,Knight Pond,95.1,13,204,44.31789,-69.00102,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,400,400,4.2,0,400,Brook Trout,2026-11-13
-LEVENSELLER P,SEARSMONT,Waldo,lake/pond,4836,Levenseller Pond,33.7,10,463,44.32378,-69.13193,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,950,300,28.2,0,950,Brook Trout,2026-11-20
+LEVENSELLER P,SEARSMONT,Waldo,lake/pond,4836,Levenseller Pond,33.7,10,463,44.32378,-69.13193,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,5,1000,350,29.7,0,1000,"Brook Trout, Lake Trout",2026-12-03
 MEGUNTICOOK L,LINCOLNVILLE,Waldo,lake/pond,4852,Megunticook Lake,1350.7,64,141,44.25683,-69.10641,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,1000,1000,0.7,0,1000,"Brown Trout, Rainbow Trout",2026-10-16
 MOODY P,LINCOLNVILLE,Waldo,lake/pond,4838,Moody Pond,60.8,26,348,44.29358,-69.14373,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,450,200,7.4,0,450,Brook Trout,2026-11-12
 NORTON P,LINCOLNVILLE,Waldo,lake/pond,4850,Norton Pond,132.5,55,141,44.28744,-69.10995,name+closest-of-2,medium,Spring/Summer 2026 + Fall/Winter 2026–27,4,1050,550,7.9,0,1050,"Brook Trout, Brown Trout",2026-11-17
@@ -865,12 +865,12 @@ MERRILAND R,WELLS,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 20
 MILLIKEN MILLS P,OLD ORCHARD BEACH,York,lake/pond,6859,Milliken Mills Pond,5.4,,30,43.54339,-70.39469,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,200,37.0,200,0,Brook Trout,2026-04-28
 MOOSE P,ACTON,York,lake/pond,3926,Moose Pond,26.1,,579,43.58823,-70.93345,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,50,50,1.9,0,50,Brook Trout,2026-10-19
 MOUSAM L,SHAPLEIGH,York,lake/pond,3838,Mousam Lake,981.4,88,478,43.5075,-70.85876,name+closest-of-2,medium,Spring/Summer 2026 + Fall/Winter 2026–27,5,1805,1805,1.8,0,1805,"Brook Trout, Brown Trout, L.L. Salmon",2026-11-20
-MOUSAM R,KENNEBUNK,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,5,2100,1600,,800,1300,"Brook Trout, Brown Trout",2026-10-22
-MOUSAM R,SANFORD,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,1700,800,,1550,150,"Brook Trout, Brown Trout",2026-10-12
-MOUSAM R,SHAPLEIGH,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,600,300,,550,50,"Brook Trout, Brown Trout",2026-10-12
+MOUSAM R,KENNEBUNK,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,6,2150,1650,,800,1350,"Brook Trout, Brown Trout",2026-12-01
+MOUSAM R,SANFORD,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,5,1740,840,,1550,190,"Brook Trout, Brown Trout",2026-12-01
+MOUSAM R,SHAPLEIGH,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,5,620,320,,550,70,"Brook Trout, Brown Trout",2026-12-01
 NEOUTAQUET R,NORTH BERWICK,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,2,550,550,,550,0,Brook Trout,2026-04-28
 NONESUCH R,SACO,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,100,,100,0,Brook Trout,2026-04-28
-OGUNQUIT R,WELLS,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,1600,1000,,1200,400,"Brook Trout, Brown Trout",2026-10-15
+OGUNQUIT R,WELLS,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,5,1620,1020,,1200,420,"Brook Trout, Brown Trout",2026-12-01
 OSSIPEE L (LITTLE),WATERBORO,York,lake/pond,5024,Little Ossipee Lake,1342.2,72,311,43.61132,-70.69918,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,6,3495,3495,2.6,2800,695,"Brook Trout, L.L. Salmon, Rainbow Trout",2026-11-20
 OSSIPEE R (LITTLE),LIMERICK,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,1350,275,,1350,0,"Brook Trout, Brown Trout",2026-05-09
 OSSIPEE R (LITTLE),LIMINGTON,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,200,0,,200,0,Brook Trout,2026-04-16

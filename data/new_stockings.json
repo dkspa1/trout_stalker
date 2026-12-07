@@ -1,7 +1,269 @@
 {
-  "checked_utc": "2026-12-07T12:23:28Z",
-  "report_run_date": "2026-12-04",
+  "checked_utc": "2026-12-07T17:04:27Z",
+  "report_run_date": "2026-12-07",
   "baseline_load": false,
-  "count": 0,
-  "stockings": []
+  "count": 29,
+  "stockings": [
+    {
+      "county": "Kennebec",
+      "water": "MESSALONSKEE L",
+      "town": "SIDNEY",
+      "species": "SPLAKE",
+      "date": "2026-11-23",
+      "qty": 1050,
+      "size_in": 13.0
+    },
+    {
+      "county": "Kennebec",
+      "water": "MESSALONSKEE L",
+      "town": "OAKLAND",
+      "species": "SPLAKE",
+      "date": "2026-11-24",
+      "qty": 150,
+      "size_in": 13.0
+    },
+    {
+      "county": "Kennebec",
+      "water": "MINNEHONK L",
+      "town": "MOUNT VERNON",
+      "species": "SPLAKE",
+      "date": "2026-11-24",
+      "qty": 200,
+      "size_in": 13.0
+    },
+    {
+      "county": "Androscoggin",
+      "water": "TRIPP P",
+      "town": "POLAND",
+      "species": "L.L. SALMON",
+      "date": "2026-12-01",
+      "qty": 40,
+      "size_in": 21.0
+    },
+    {
+      "county": "Cumberland",
+      "water": "LONG L",
+      "town": "HARRISON",
+      "species": "BROWN TROUT",
+      "date": "2026-12-01",
+      "qty": 95,
+      "size_in": 17.0
+    },
+    {
+      "county": "Cumberland",
+      "water": "PRESUMPSCOT R",
+      "town": "WINDHAM",
+      "species": "L.L. SALMON",
+      "date": "2026-12-01",
+      "qty": 100,
+      "size_in": 17.0
+    },
+    {
+      "county": "Cumberland",
+      "water": "ROYAL R",
+      "town": "YARMOUTH",
+      "species": "BROWN TROUT",
+      "date": "2026-12-01",
+      "qty": 50,
+      "size_in": 17.0
+    },
+    {
+      "county": "Cumberland",
+      "water": "THOMAS P",
+      "town": "CASCO",
+      "species": "L.L. SALMON",
+      "date": "2026-12-01",
+      "qty": 30,
+      "size_in": 17.0
+    },
+    {
+      "county": "Oxford",
+      "water": "KEOKA L",
+      "town": "WATERFORD",
+      "species": "L.L. SALMON",
+      "date": "2026-12-01",
+      "qty": 30,
+      "size_in": 17.0
+    },
+    {
+      "county": "Sagadahoc",
+      "water": "SILVER L",
+      "town": "PHIPPSBURG",
+      "species": "BROOK TROUT",
+      "date": "2026-12-01",
+      "qty": 600,
+      "size_in": 9.0
+    },
+    {
+      "county": "York",
+      "water": "MOUSAM R",
+      "town": "KENNEBUNK",
+      "species": "BROWN TROUT",
+      "date": "2026-12-01",
+      "qty": 50,
+      "size_in": 17.0
+    },
+    {
+      "county": "York",
+      "water": "MOUSAM R",
+      "town": "SANFORD",
+      "species": "BROWN TROUT",
+      "date": "2026-12-01",
+      "qty": 40,
+      "size_in": 17.0
+    },
+    {
+      "county": "York",
+      "water": "MOUSAM R",
+      "town": "SHAPLEIGH",
+      "species": "BROWN TROUT",
+      "date": "2026-12-01",
+      "qty": 20,
+      "size_in": 17.0
+    },
+    {
+      "county": "York",
+      "water": "OGUNQUIT R",
+      "town": "WELLS",
+      "species": "BROWN TROUT",
+      "date": "2026-12-01",
+      "qty": 20,
+      "size_in": 17.0
+    },
+    {
+      "county": "Androscoggin",
+      "water": "ANDROSCOGGIN R (LITTLE)",
+      "town": "MINOT",
+      "species": "RAINBOW TROUT",
+      "date": "2026-12-02",
+      "qty": 25,
+      "size_in": 21.0
+    },
+    {
+      "county": "Androscoggin",
+      "water": "RANGE P (MIDDLE)",
+      "town": "POLAND",
+      "species": "RAINBOW TROUT",
+      "date": "2026-12-02",
+      "qty": 50,
+      "size_in": 21.0
+    },
+    {
+      "county": "Androscoggin",
+      "water": "RANGE P (UPPER)",
+      "town": "POLAND",
+      "species": "RAINBOW TROUT",
+      "date": "2026-12-02",
+      "qty": 50,
+      "size_in": 21.0
+    },
+    {
+      "county": "Oxford",
+      "water": "WORTHLEY P",
+      "town": "PERU",
+      "species": "RAINBOW TROUT",
+      "date": "2026-12-02",
+      "qty": 25,
+      "size_in": 21.0
+    },
+    {
+      "county": "Hancock",
+      "water": "EAGLE L",
+      "town": "BAR HARBOR",
+      "species": "L.L. SALMON",
+      "date": "2026-12-03",
+      "qty": 100,
+      "size_in": 15.0
+    },
+    {
+      "county": "Hancock",
+      "water": "JACOB BUCK P",
+      "town": "BUCKSPORT",
+      "species": "L.L. SALMON",
+      "date": "2026-12-03",
+      "qty": 50,
+      "size_in": 15.0
+    },
+    {
+      "county": "Hancock",
+      "water": "JACOB BUCK P",
+      "town": "BUCKSPORT",
+      "species": "L.L. SALMON",
+      "date": "2026-12-03",
+      "qty": 22,
+      "size_in": 18.0
+    },
+    {
+      "county": "Hancock",
+      "water": "PHILLIPS (LUCERNE) L",
+      "town": "DEDHAM",
+      "species": "L.L. SALMON",
+      "date": "2026-12-03",
+      "qty": 100,
+      "size_in": 15.0
+    },
+    {
+      "county": "Hancock",
+      "water": "PHILLIPS (LUCERNE) L",
+      "town": "DEDHAM",
+      "species": "L.L. SALMON",
+      "date": "2026-12-03",
+      "qty": 50,
+      "size_in": 18.0
+    },
+    {
+      "county": "Oxford",
+      "water": "PENNESSEEWASSEE L",
+      "town": "NORWAY",
+      "species": "L.L. SALMON",
+      "date": "2026-12-03",
+      "qty": 40,
+      "size_in": 17.0
+    },
+    {
+      "county": "Penobscot",
+      "water": "BREWER L",
+      "town": "ORRINGTON",
+      "species": "L.L. SALMON",
+      "date": "2026-12-03",
+      "qty": 50,
+      "size_in": 15.0
+    },
+    {
+      "county": "Penobscot",
+      "water": "BREWER L",
+      "town": "ORRINGTON",
+      "species": "L.L. SALMON",
+      "date": "2026-12-03",
+      "qty": 50,
+      "size_in": 18.0
+    },
+    {
+      "county": "Waldo",
+      "water": "LEVENSELLER P",
+      "town": "SEARSMONT",
+      "species": "LAKE TROUT",
+      "date": "2026-12-03",
+      "qty": 50,
+      "size_in": 32.0
+    },
+    {
+      "county": "Oxford",
+      "water": "ANDROSCOGGIN R",
+      "town": "GILEAD",
+      "species": "RAINBOW TROUT",
+      "date": "2026-12-04",
+      "qty": 75,
+      "size_in": 21.0
+    },
+    {
+      "county": "Sagadahoc",
+      "water": "NEQUASSET L",
+      "town": "WOOLWICH",
+      "species": "RAINBOW TROUT",
+      "date": "2026-12-04",
+      "qty": 100,
+      "size_in": 21.0
+    }
+  ]
 }

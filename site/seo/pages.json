@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-07",
  "window": "Spring/Summer 2026 + Fall/Winter 2026\u201327",
  "pages": [
   {
@@ -8,7 +8,7 @@
    "title": "Fish Stocking Reports, Searchable and Updated Daily",
    "description": "Find where trout and salmon were just stocked. Maine's official stocking report, searchable by lake, town, county and species, with free email alerts.",
    "h1": "Fish stocking reports, searchable and updated daily",
-   "lastmod": "2026-12-04",
+   "lastmod": "2026-12-07",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -23,10 +23,10 @@
   {
    "type": "state",
    "path": "/maine/",
-   "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 4",
-   "description": "Every water Maine stocked since March 2026: 819 waters, 951,551 fish. Search by lake, town, county or species. Updated Dec 4, 2026.",
+   "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 7",
+   "description": "Every water Maine stocked since March 2026: 819 waters, 954,863 fish. Search by lake, town, county or species. Updated Dec 7, 2026.",
    "h1": "Maine fish stocking report",
-   "lastmod": "2026-12-04",
+   "lastmod": "2026-12-07",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -41,12 +41,12 @@
        "fish stocking",
        "stocked ponds"
       ],
-      "temporalCoverage": "2026-04-02/2026-12-02",
+      "temporalCoverage": "2026-04-02/2026-12-04",
       "spatialCoverage": {
        "@type": "Place",
        "name": "Maine, USA"
       },
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-07",
       "isBasedOn": "https://www.maine.gov/ifw/docs/current_stocking_report.pdf",
       "license": "https://stockingreports.com/terms/#data",
       "creator": {
@@ -88,7 +88,7 @@
    "title": "Maine Trout Stocking Map 2026",
    "description": "Map of every lake and pond Maine stocked since March 2026, shaded by how recently. Click a pin for the latest stocking date, species and size.",
    "h1": "Maine stocking map",
-   "lastmod": "2026-12-04",
+   "lastmod": "2026-12-07",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -1155,9 +1155,9 @@
    "type": "water",
    "path": "/maine/androscoggin-river-oxford-county/",
    "title": "Androscoggin River Trout & Salmon Stocking 2026",
-   "description": "Androscoggin River (Hanover, ME) was last stocked Nov 6, 2026 with 70 landlocked salmon (12 in). 10,020 fish in 21 stockings since March 2026.",
+   "description": "Androscoggin River (Hanover, ME) was last stocked Dec 4, 2026 with 75 rainbow trout (21 in). 10,095 fish in 22 stockings since March 2026.",
    "h1": "Androscoggin River",
-   "lastmod": "2026-11-06",
+   "lastmod": "2026-12-04",
    "entity": {
     "name": "Androscoggin River",
     "kind": "river/stream",
@@ -7272,9 +7272,9 @@
    "type": "water",
    "path": "/maine/brewer-lake-orrington/",
    "title": "Brewer Lake Salmon Stocking 2026 \u00b7 Orrington, ME",
-   "description": "Brewer Lake (Orrington, Maine) was last stocked Oct 8, 2026 with 300 landlocked salmon (11 in). 300 fish in 1 stocking since March 2026.",
+   "description": "Brewer Lake (Orrington, Maine) was last stocked Dec 3, 2026 with 50 landlocked salmon (15 in). 400 fish in 3 stockings since March 2026.",
    "h1": "Brewer Lake",
-   "lastmod": "2026-10-08",
+   "lastmod": "2026-12-03",
    "entity": {
     "name": "Brewer Lake",
     "kind": "lake/pond",
@@ -16597,9 +16597,9 @@
    "type": "water",
    "path": "/maine/eagle-lake-bar-harbor/",
    "title": "Eagle Lake Trout & Salmon Stocking 2026 \u00b7 Bar Harbor, ME",
-   "description": "Eagle Lake (Bar Harbor, Maine) was last stocked Oct 21, 2026 with 3,000 brook trout (7 in). 3,050 fish in 2 stockings since March 2026.",
+   "description": "Eagle Lake (Bar Harbor, Maine) was last stocked Dec 3, 2026 with 100 landlocked salmon (15 in). 3,150 fish in 3 stockings since March 2026.",
    "h1": "Eagle Lake",
-   "lastmod": "2026-10-21",
+   "lastmod": "2026-12-03",
    "entity": {
     "name": "Eagle Lake",
     "kind": "lake/pond",
@@ -27586,9 +27586,9 @@
    "type": "water",
    "path": "/maine/jacob-buck-pond-bucksport/",
    "title": "Jacob Buck Pond Trout & Salmon Stocking 2026 \u00b7 Bucksport, ME",
-   "description": "Jacob Buck Pond (Bucksport, Maine) was last stocked Oct 29, 2026 with 25 landlocked salmon (13 in). 475 fish in 3 stockings since March 2026.",
+   "description": "Jacob Buck Pond (Bucksport, Maine) was last stocked Dec 3, 2026 with 50 landlocked salmon (15 in). 547 fish in 5 stockings since March 2026.",
    "h1": "Jacob Buck Pond",
-   "lastmod": "2026-10-29",
+   "lastmod": "2026-12-03",
    "entity": {
     "name": "Jacob Buck Pond",
     "kind": "lake/pond",
@@ -29370,9 +29370,9 @@
    "type": "water",
    "path": "/maine/keoka-lake-waterford/",
    "title": "Keoka Lake Trout & Salmon Stocking 2026 \u00b7 Waterford, ME",
-   "description": "Keoka Lake (Waterford, Maine) was last stocked Nov 2, 2026 with 120 landlocked salmon (11 in). 720 fish in 2 stockings since March 2026.",
+   "description": "Keoka Lake (Waterford, Maine) was last stocked Dec 1, 2026 with 30 landlocked salmon (17 in). 750 fish in 3 stockings since March 2026.",
    "h1": "Keoka Lake",
-   "lastmod": "2026-11-02",
+   "lastmod": "2026-12-01",
    "entity": {
     "name": "Keoka Lake",
     "kind": "lake/pond",
@@ -31752,9 +31752,9 @@
    "type": "water",
    "path": "/maine/levenseller-pond-searsmont/",
    "title": "Levenseller Pond Trout Stocking 2026 \u00b7 Searsmont, ME",
-   "description": "Levenseller Pond (Searsmont, Maine) was last stocked Nov 20, 2026 with 50 brook trout (18 in). 950 fish in 4 stockings since March 2026.",
+   "description": "Levenseller Pond (Searsmont, Maine) was last stocked Dec 3, 2026 with 50 lake trout (32 in). 1,000 fish in 5 stockings since March 2026.",
    "h1": "Levenseller Pond",
-   "lastmod": "2026-11-20",
+   "lastmod": "2026-12-03",
    "entity": {
     "name": "Levenseller Pond",
     "kind": "lake/pond",
@@ -32518,9 +32518,9 @@
    "type": "water",
    "path": "/maine/little-androscoggin-river-androscoggin-county/",
    "title": "Little Androscoggin River Trout & Salmon Stocking 2026",
-   "description": "Little Androscoggin River (Minot, ME) was last stocked Nov 16, 2026 with 15 landlocked salmon (17 in). 62,415 fish in 28 stockings since March 2026.",
+   "description": "Little Androscoggin River (Minot, ME) was last stocked Dec 2, 2026 with 25 rainbow trout (21 in). 62,440 fish in 29 stockings since March 2026.",
    "h1": "Little Androscoggin River",
-   "lastmod": "2026-11-16",
+   "lastmod": "2026-12-02",
    "entity": {
     "name": "Little Androscoggin River",
     "kind": "river/stream",
@@ -36292,9 +36292,9 @@
    "type": "water",
    "path": "/maine/long-lake-harrison/",
    "title": "Long Lake Trout & Salmon Stocking 2026 \u00b7 Harrison, ME",
-   "description": "Long Lake (Harrison, Bridgton, Naples, Maine) was last stocked Nov 6, 2026 with 500 landlocked salmon (11 in). 3,000 fish in 4 stockings since March 2026.",
+   "description": "Long Lake (Harrison, Bridgton, Naples, Maine) was last stocked Dec 1, 2026 with 95 brown trout (17 in). 3,095 fish in 5 stockings since March 2026.",
    "h1": "Long Lake",
-   "lastmod": "2026-11-06",
+   "lastmod": "2026-12-01",
    "entity": {
     "name": "Long Lake",
     "kind": "lake/pond",
@@ -42780,7 +42780,7 @@
    "type": "water",
    "path": "/maine/messalonskee-lake-sidney/",
    "title": "Messalonskee Lake Trout Stocking 2026 \u00b7 Sidney, ME",
-   "description": "Messalonskee Lake (Sidney, Oakland, Maine) was last stocked Dec 1, 2026 with 47 lake trout (32 in). 4,647 fish in 9 stockings since March 2026.",
+   "description": "Messalonskee Lake (Sidney, Oakland, Maine) was last stocked Dec 1, 2026 with 47 lake trout (32 in). 5,847 fish in 11 stockings since March 2026.",
    "h1": "Messalonskee Lake",
    "lastmod": "2026-12-01",
    "entity": {
@@ -43261,9 +43261,9 @@
    "type": "water",
    "path": "/maine/middle-range-pond-poland/",
    "title": "Middle Range Pond Trout Stocking 2026 \u00b7 Poland, ME",
-   "description": "Middle Range Pond (Poland, Maine) was last stocked Nov 4, 2026 with 15 brook trout (21 in). 1,340 fish in 4 stockings since March 2026.",
+   "description": "Middle Range Pond (Poland, Maine) was last stocked Dec 2, 2026 with 50 rainbow trout (21 in). 1,390 fish in 5 stockings since March 2026.",
    "h1": "Middle Range Pond",
-   "lastmod": "2026-11-04",
+   "lastmod": "2026-12-02",
    "entity": {
     "name": "Middle Range Pond",
     "kind": "lake/pond",
@@ -44216,7 +44216,7 @@
    "type": "water",
    "path": "/maine/minnehonk-lake-mount-vernon/",
    "title": "Minnehonk Lake Trout Stocking 2026 \u00b7 Mount Vernon, ME",
-   "description": "Minnehonk Lake (Mount Vernon, Maine) was last stocked Nov 24, 2026 with 200 splake (14 in). 1,235 fish in 6 stockings since March 2026.",
+   "description": "Minnehonk Lake (Mount Vernon, Maine) was last stocked Nov 24, 2026 with 200 splake (14 in). 1,435 fish in 7 stockings since March 2026.",
    "h1": "Minnehonk Lake",
    "lastmod": "2026-11-24",
    "entity": {
@@ -46681,9 +46681,9 @@
    "type": "water",
    "path": "/maine/mousam-river-york-county/",
    "title": "Mousam River Trout Stocking 2026 \u00b7 York County, ME",
-   "description": "Mousam River (Kennebunk, Sanford, Shapleigh, Maine) was last stocked Oct 22, 2026 with 600 brown trout (12 in). 4,400 fish in 13 stockings since March 2026.",
+   "description": "Mousam River (Kennebunk, Sanford, Shapleigh, Maine) was last stocked Dec 1, 2026 with 50 brown trout (17 in). 4,510 fish in 16 stockings since March 2026.",
    "h1": "Mousam River",
-   "lastmod": "2026-10-22",
+   "lastmod": "2026-12-01",
    "entity": {
     "name": "Mousam River",
     "kind": "river/stream",
@@ -47803,9 +47803,9 @@
    "type": "water",
    "path": "/maine/nequassett-lake-woolwich/",
    "title": "Nequassett Lake Trout Stocking 2026 \u00b7 Woolwich, ME",
-   "description": "Nequassett Lake (Woolwich, Maine) was last stocked Oct 14, 2026 with 300 brown trout (13 in). 1,350 fish in 3 stockings since March 2026.",
+   "description": "Nequassett Lake (Woolwich, Maine) was last stocked Dec 4, 2026 with 100 rainbow trout (21 in). 1,450 fish in 4 stockings since March 2026.",
    "h1": "Nequassett Lake",
-   "lastmod": "2026-10-14",
+   "lastmod": "2026-12-04",
    "entity": {
     "name": "Nequassett Lake",
     "kind": "lake/pond",
@@ -49658,9 +49658,9 @@
    "type": "water",
    "path": "/maine/ogunquit-river-york-county/",
    "title": "Ogunquit River Trout Stocking 2026 \u00b7 York County, ME",
-   "description": "Ogunquit River (Wells, Maine) was last stocked Oct 15, 2026 with 400 brown trout (12 in). 1,600 fish in 4 stockings since March 2026.",
+   "description": "Ogunquit River (Wells, Maine) was last stocked Dec 1, 2026 with 20 brown trout (17 in). 1,620 fish in 5 stockings since March 2026.",
    "h1": "Ogunquit River",
-   "lastmod": "2026-10-15",
+   "lastmod": "2026-12-01",
    "entity": {
     "name": "Ogunquit River",
     "kind": "river/stream",
@@ -51920,9 +51920,9 @@
    "type": "water",
    "path": "/maine/pennesseewassee-lake-norway/",
    "title": "Pennesseewassee Lake Trout & Salmon Stocking 2026 \u00b7 Norway, ME",
-   "description": "Pennesseewassee Lake (Norway, Maine) was last stocked Nov 30, 2026 with 50 rainbow trout (21 in). 2,215 fish in 6 stockings since March 2026.",
+   "description": "Pennesseewassee Lake (Norway, Maine) was last stocked Dec 3, 2026 with 40 landlocked salmon (17 in). 2,255 fish in 7 stockings since March 2026.",
    "h1": "Pennesseewassee Lake",
-   "lastmod": "2026-11-30",
+   "lastmod": "2026-12-03",
    "entity": {
     "name": "Pennesseewassee Lake",
     "kind": "lake/pond",
@@ -52585,9 +52585,9 @@
    "type": "water",
    "path": "/maine/phillips-lake-dedham/",
    "title": "Phillips Lake Trout & Salmon Stocking 2026 \u00b7 Dedham, ME",
-   "description": "Phillips Lake (Dedham, Maine) was last stocked Oct 26, 2026 with 700 brook trout (13 in). 1,000 fish in 2 stockings since March 2026.",
+   "description": "Phillips Lake (Dedham, Maine) was last stocked Dec 3, 2026 with 100 landlocked salmon (15 in). 1,150 fish in 4 stockings since March 2026.",
    "h1": "Phillips Lake",
-   "lastmod": "2026-10-26",
+   "lastmod": "2026-12-03",
    "entity": {
     "name": "Phillips Lake",
     "kind": "lake/pond",
@@ -54776,9 +54776,9 @@
    "type": "water",
    "path": "/maine/presumpscot-river-cumberland-county/",
    "title": "Presumpscot River Trout & Salmon Stocking 2026",
-   "description": "Presumpscot River (Windham, Westbrook, Maine) was last stocked Nov 24, 2026 with 75 brown trout (17 in). 5,740 fish in 22 stockings since March 2026.",
+   "description": "Presumpscot River (Windham, Westbrook, Maine) was last stocked Dec 1, 2026 with 100 landlocked salmon (17 in). 5,840 fish in 23 stockings since March 2026.",
    "h1": "Presumpscot River",
-   "lastmod": "2026-11-24",
+   "lastmod": "2026-12-01",
    "entity": {
     "name": "Presumpscot River",
     "kind": "river/stream",
@@ -58161,9 +58161,9 @@
    "type": "water",
    "path": "/maine/royal-river-cumberland-county/",
    "title": "Royal River Trout Stocking 2026 \u00b7 Cumberland County, ME",
-   "description": "Royal River (Yarmouth, ME) was last stocked Nov 22, 2026 with 100 brook trout (13 in). 2,425 fish in 10 stockings since March 2026.",
+   "description": "Royal River (Yarmouth, ME) was last stocked Dec 1, 2026 with 50 brown trout (17 in). 2,475 fish in 11 stockings since March 2026.",
    "h1": "Royal River",
-   "lastmod": "2026-11-22",
+   "lastmod": "2026-12-01",
    "entity": {
     "name": "Royal River",
     "kind": "river/stream",
@@ -62899,7 +62899,7 @@
    "type": "water",
    "path": "/maine/silver-lake-phippsburg/",
    "title": "Silver Lake Trout Stocking 2026 \u00b7 Phippsburg, ME",
-   "description": "Silver Lake (Phippsburg, Maine) was last stocked Dec 1, 2026 with 600 brook trout (10 in). 660 fish in 3 stockings since March 2026.",
+   "description": "Silver Lake (Phippsburg, Maine) was last stocked Dec 1, 2026 with 600 brook trout (10 in). 1,260 fish in 4 stockings since March 2026.",
    "h1": "Silver Lake",
    "lastmod": "2026-12-01",
    "entity": {
@@ -69334,10 +69334,10 @@
   {
    "type": "water",
    "path": "/maine/thomas-pond-casco/",
-   "title": "Thomas Pond Trout Stocking 2026 \u00b7 Casco, ME",
-   "description": "Thomas Pond (Casco, Maine) was last stocked Oct 29, 2026 with 15 brook trout (18 in). 315 fish in 2 stockings since March 2026.",
+   "title": "Thomas Pond Trout & Salmon Stocking 2026 \u00b7 Casco, ME",
+   "description": "Thomas Pond (Casco, Maine) was last stocked Dec 1, 2026 with 30 landlocked salmon (17 in). 345 fish in 3 stockings since March 2026.",
    "h1": "Thomas Pond",
-   "lastmod": "2026-10-29",
+   "lastmod": "2026-12-01",
    "entity": {
     "name": "Thomas Pond",
     "kind": "lake/pond",
@@ -71116,10 +71116,10 @@
   {
    "type": "water",
    "path": "/maine/tripp-pond-poland/",
-   "title": "Tripp Pond Trout Stocking 2026 \u00b7 Poland, ME",
-   "description": "Tripp Pond (Poland, Maine) was last stocked Nov 24, 2026 with 50 brown trout (17 in). 450 fish in 2 stockings since March 2026.",
+   "title": "Tripp Pond Trout & Salmon Stocking 2026 \u00b7 Poland, ME",
+   "description": "Tripp Pond (Poland, Maine) was last stocked Dec 1, 2026 with 40 landlocked salmon (21 in). 490 fish in 3 stockings since March 2026.",
    "h1": "Tripp Pond",
-   "lastmod": "2026-11-24",
+   "lastmod": "2026-12-01",
    "entity": {
     "name": "Tripp Pond",
     "kind": "lake/pond",
@@ -74027,9 +74027,9 @@
    "type": "water",
    "path": "/maine/upper-range-pond-poland/",
    "title": "Upper Range Pond Trout Stocking 2026 \u00b7 Poland, ME",
-   "description": "Upper Range Pond (Poland, Maine) was last stocked Nov 4, 2026 with 10 brook trout (21 in). 860 fish in 4 stockings since March 2026.",
+   "description": "Upper Range Pond (Poland, Maine) was last stocked Dec 2, 2026 with 50 rainbow trout (21 in). 910 fish in 5 stockings since March 2026.",
    "h1": "Upper Range Pond",
-   "lastmod": "2026-11-04",
+   "lastmod": "2026-12-02",
    "entity": {
     "name": "Upper Range Pond",
     "kind": "lake/pond",
@@ -77900,9 +77900,9 @@
    "type": "water",
    "path": "/maine/worthley-pond-peru/",
    "title": "Worthley Pond Trout Stocking 2026 \u00b7 Peru, ME",
-   "description": "Worthley Pond (Peru, Maine) was last stocked Nov 13, 2026 with 15 brook trout (21 in). 1,615 fish in 4 stockings since March 2026.",
+   "description": "Worthley Pond (Peru, Maine) was last stocked Dec 2, 2026 with 25 rainbow trout (21 in). 1,640 fish in 5 stockings since March 2026.",
    "h1": "Worthley Pond",
-   "lastmod": "2026-11-13",
+   "lastmod": "2026-12-02",
    "entity": {
     "name": "Worthley Pond",
     "kind": "lake/pond",
@@ -78476,9 +78476,9 @@
    "type": "county",
    "path": "/maine/androscoggin-county/",
    "title": "Androscoggin County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Androscoggin County, Maine: 27 waters and 80,655 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Androscoggin County, Maine: 27 waters and 80,820 fish since March 2026, with dates, species and sizes.",
    "h1": "Androscoggin County",
-   "lastmod": "2026-11-24",
+   "lastmod": "2026-12-02",
    "entity": {
     "county": "Androscoggin",
     "members": [
@@ -78642,9 +78642,9 @@
    "type": "county",
    "path": "/maine/cumberland-county/",
    "title": "Cumberland County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Cumberland County, Maine: 53 waters and 45,665 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Cumberland County, Maine: 53 waters and 45,940 fish since March 2026, with dates, species and sizes.",
    "h1": "Cumberland County",
-   "lastmod": "2026-11-30",
+   "lastmod": "2026-12-01",
    "entity": {
     "county": "Cumberland",
     "members": [
@@ -78846,9 +78846,9 @@
    "type": "county",
    "path": "/maine/hancock-county/",
    "title": "Hancock County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Hancock County, Maine: 72 waters and 48,955 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Hancock County, Maine: 72 waters and 49,277 fish since March 2026, with dates, species and sizes.",
    "h1": "Hancock County",
-   "lastmod": "2026-12-02",
+   "lastmod": "2026-12-03",
    "entity": {
     "county": "Hancock",
     "members": [
@@ -78959,7 +78959,7 @@
    "type": "county",
    "path": "/maine/kennebec-county/",
    "title": "Kennebec County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Kennebec County, Maine: 38 waters and 40,014 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Kennebec County, Maine: 38 waters and 41,414 fish since March 2026, with dates, species and sizes.",
    "h1": "Kennebec County",
    "lastmod": "2026-12-01",
    "entity": {
@@ -79156,9 +79156,9 @@
    "type": "county",
    "path": "/maine/oxford-county/",
    "title": "Oxford County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Oxford County, Maine: 87 waters and 121,806 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Oxford County, Maine: 87 waters and 121,976 fish since March 2026, with dates, species and sizes.",
    "h1": "Oxford County",
-   "lastmod": "2026-11-30",
+   "lastmod": "2026-12-04",
    "entity": {
     "county": "Oxford",
     "members": [
@@ -79284,9 +79284,9 @@
    "type": "county",
    "path": "/maine/penobscot-county/",
    "title": "Penobscot County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Penobscot County, Maine: 47 waters and 55,647 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Penobscot County, Maine: 47 waters and 55,747 fish since March 2026, with dates, species and sizes.",
    "h1": "Penobscot County",
-   "lastmod": "2026-11-18",
+   "lastmod": "2026-12-03",
    "entity": {
     "county": "Penobscot",
     "members": [
@@ -79510,9 +79510,9 @@
    "type": "county",
    "path": "/maine/sagadahoc-county/",
    "title": "Sagadahoc County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Sagadahoc County, Maine: 8 waters and 3,745 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Sagadahoc County, Maine: 8 waters and 4,445 fish since March 2026, with dates, species and sizes.",
    "h1": "Sagadahoc County",
-   "lastmod": "2026-12-01",
+   "lastmod": "2026-12-04",
    "entity": {
     "county": "Sagadahoc",
     "members": [
@@ -79693,9 +79693,9 @@
    "type": "county",
    "path": "/maine/waldo-county/",
    "title": "Waldo County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Waldo County, Maine: 17 waters and 16,750 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Waldo County, Maine: 17 waters and 16,800 fish since March 2026, with dates, species and sizes.",
    "h1": "Waldo County",
-   "lastmod": "2026-11-20",
+   "lastmod": "2026-12-03",
    "entity": {
     "county": "Waldo",
     "members": [
@@ -79856,9 +79856,9 @@
    "type": "county",
    "path": "/maine/york-county/",
    "title": "York County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in York County, Maine: 58 waters and 43,260 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in York County, Maine: 58 waters and 43,390 fish since March 2026, with dates, species and sizes.",
    "h1": "York County",
-   "lastmod": "2026-11-20",
+   "lastmod": "2026-12-01",
    "entity": {
     "county": "York",
     "members": [
@@ -80464,7 +80464,7 @@
    "title": "Stocked Ponds and Streams in Auburn, ME (2026)",
    "description": "5 stocked waters in Auburn, Maine, including Little Androscoggin River, Auburn Lake, Pettingill Park Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Auburn",
-   "lastmod": "2026-11-16",
+   "lastmod": "2026-12-02",
    "entity": {
     "town": "Auburn",
     "county": "Androscoggin",
@@ -80617,9 +80617,9 @@
    "type": "town",
    "path": "/maine/towns/bar-harbor/",
    "title": "Stocked Ponds and Streams in Bar Harbor, ME (2026)",
-   "description": "7 stocked waters in Bar Harbor, Maine, including Lower Breakneck Pond, Upper Breakneck Pond, Halfmoon Pond. Latest dates, species and sizes.",
+   "description": "7 stocked waters in Bar Harbor, Maine, including Eagle Lake, Lower Breakneck Pond, Upper Breakneck Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Bar Harbor",
-   "lastmod": "2026-11-04",
+   "lastmod": "2026-12-03",
    "entity": {
     "town": "Bar Harbor",
     "county": "Hancock",
@@ -81131,7 +81131,7 @@
    "title": "Stocked Ponds and Streams in Bridgton, ME (2026)",
    "description": "7 stocked waters in Bridgton, Maine, including Long Lake, Highland Lake, Woods Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Bridgton",
-   "lastmod": "2026-11-06",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Bridgton",
     "county": "Cumberland",
@@ -81337,7 +81337,7 @@
    "title": "Stocked Ponds and Streams in Bucksport, ME (2026)",
    "description": "2 stocked waters in Bucksport, Maine, including Jacob Buck Pond, Hancock Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Bucksport",
-   "lastmod": "2026-10-29",
+   "lastmod": "2026-12-03",
    "entity": {
     "town": "Bucksport",
     "county": "Hancock",
@@ -81740,9 +81740,9 @@
    "type": "town",
    "path": "/maine/towns/casco/",
    "title": "Stocked Ponds and Streams in Casco, ME (2026)",
-   "description": "4 stocked waters in Casco, Maine, including Coffee Pond, Thomas Pond, Parker Pond. Latest dates, species and sizes.",
+   "description": "4 stocked waters in Casco, Maine, including Thomas Pond, Coffee Pond, Parker Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Casco",
-   "lastmod": "2026-11-24",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Casco",
     "county": "Cumberland",
@@ -83222,7 +83222,7 @@
    "title": "Stocked Ponds and Streams in Gilead, ME (2026)",
    "description": "2 stocked waters in Gilead, Maine, including Androscoggin River, Wild River. Latest dates, species and sizes.",
    "h1": "Stocked waters in Gilead",
-   "lastmod": "2026-11-06",
+   "lastmod": "2026-12-04",
    "entity": {
     "town": "Gilead",
     "county": "Oxford",
@@ -83682,7 +83682,7 @@
    "title": "Stocked Ponds and Streams in Harrison, ME (2026)",
    "description": "3 stocked waters in Harrison, Maine, including Long Lake, Crystal Pond (Anonymous), Island Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Harrison",
-   "lastmod": "2026-11-06",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Harrison",
     "county": "Cumberland",
@@ -84390,9 +84390,9 @@
    "type": "town",
    "path": "/maine/towns/kennebunk/",
    "title": "Stocked Ponds and Streams in Kennebunk, ME (2026)",
-   "description": "4 stocked waters in Kennebunk, Maine, including Alewife Pond, Mousam River, Kennebunk River. Latest dates, species and sizes.",
+   "description": "4 stocked waters in Kennebunk, Maine, including Mousam River, Alewife Pond, Kennebunk River. Latest dates, species and sizes.",
    "h1": "Stocked waters in Kennebunk",
-   "lastmod": "2026-11-10",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Kennebunk",
     "county": "York",
@@ -86076,9 +86076,9 @@
    "type": "town",
    "path": "/maine/towns/naples/",
    "title": "Stocked Ponds and Streams in Naples, ME (2026)",
-   "description": "4 stocked waters in Naples, Maine, including Tricky Pond, Long Lake, Cold Rain Pond. Latest dates, species and sizes.",
+   "description": "4 stocked waters in Naples, Maine, including Long Lake, Tricky Pond, Cold Rain Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Naples",
-   "lastmod": "2026-11-24",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Naples",
     "county": "Cumberland",
@@ -86180,7 +86180,7 @@
    "title": "Stocked Ponds and Streams in New Gloucester, ME (2026)",
    "description": "6 stocked waters in New Gloucester, Maine, including Royal River, Sabbathday Lake, Stevens Brook. Latest dates, species and sizes.",
    "h1": "Stocked waters in New Gloucester",
-   "lastmod": "2026-11-22",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "New Gloucester",
     "county": "Cumberland",
@@ -86385,7 +86385,7 @@
    "title": "Stocked Ponds and Streams in North Yarmouth, ME (2026)",
    "description": "2 stocked waters in North Yarmouth, Maine, including Royal River, Chandler Brook. Latest dates, species and sizes.",
    "h1": "Stocked waters in North Yarmouth",
-   "lastmod": "2026-11-22",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "North Yarmouth",
     "county": "Cumberland",
@@ -86485,7 +86485,7 @@
    "title": "Stocked Ponds and Streams in Norway, ME (2026)",
    "description": "4 stocked waters in Norway, Maine, including Pennesseewassee Lake, Speck Pond 2, Little Pennesseewassee. Latest dates, species and sizes.",
    "h1": "Stocked waters in Norway",
-   "lastmod": "2026-11-30",
+   "lastmod": "2026-12-03",
    "entity": {
     "town": "Norway",
     "county": "Oxford",
@@ -87245,7 +87245,7 @@
    "title": "Stocked Ponds and Streams in Peru, ME (2026)",
    "description": "3 stocked waters in Peru, Maine, including Worthley Pond, Nezinscot River (East Branch), Spears Stream. Latest dates, species and sizes.",
    "h1": "Stocked waters in Peru",
-   "lastmod": "2026-11-13",
+   "lastmod": "2026-12-02",
    "entity": {
     "town": "Peru",
     "county": "Oxford",
@@ -87501,9 +87501,9 @@
    "type": "town",
    "path": "/maine/towns/poland/",
    "title": "Stocked Ponds and Streams in Poland, ME (2026)",
-   "description": "6 stocked waters in Poland, Maine, including Tripp Pond, Middle Range Pond, Upper Range Pond. Latest dates, species and sizes.",
+   "description": "6 stocked waters in Poland, Maine, including Middle Range Pond, Upper Range Pond, Tripp Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Poland",
-   "lastmod": "2026-11-24",
+   "lastmod": "2026-12-02",
    "entity": {
     "town": "Poland",
     "county": "Androscoggin",
@@ -88074,7 +88074,7 @@
    "title": "Stocked Ponds and Streams in Rumford, ME (2026)",
    "description": "3 stocked waters in Rumford, Maine, including Androscoggin River, Ellis River, Concord River. Latest dates, species and sizes.",
    "h1": "Stocked waters in Rumford",
-   "lastmod": "2026-11-06",
+   "lastmod": "2026-12-04",
    "entity": {
     "town": "Rumford",
     "county": "Oxford",
@@ -88327,9 +88327,9 @@
    "type": "town",
    "path": "/maine/towns/sanford/",
    "title": "Stocked Ponds and Streams in Sanford, ME (2026)",
-   "description": "3 stocked waters in Sanford, Maine, including Littlefield Pond, Mousam River, Great Works River. Latest dates, species and sizes.",
+   "description": "3 stocked waters in Sanford, Maine, including Mousam River, Littlefield Pond, Great Works River. Latest dates, species and sizes.",
    "h1": "Stocked waters in Sanford",
-   "lastmod": "2026-10-30",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Sanford",
     "county": "York",
@@ -88431,7 +88431,7 @@
    "title": "Stocked Ponds and Streams in Searsmont, ME (2026)",
    "description": "3 stocked waters in Searsmont, Maine, including Levenseller Pond, Quantabacook Lake, Saint George River. Latest dates, species and sizes.",
    "h1": "Stocked waters in Searsmont",
-   "lastmod": "2026-11-20",
+   "lastmod": "2026-12-03",
    "entity": {
     "town": "Searsmont",
     "county": "Waldo",
@@ -88581,9 +88581,9 @@
    "type": "town",
    "path": "/maine/towns/shapleigh/",
    "title": "Stocked Ponds and Streams in Shapleigh, ME (2026)",
-   "description": "4 stocked waters in Shapleigh, Maine, including Mousam Lake, Mousam River, Square Pond. Latest dates, species and sizes.",
+   "description": "4 stocked waters in Shapleigh, Maine, including Mousam River, Mousam Lake, Square Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Shapleigh",
-   "lastmod": "2026-11-20",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Shapleigh",
     "county": "York",
@@ -91222,7 +91222,7 @@
    "title": "Stocked Ponds and Streams in Waterford, ME (2026)",
    "description": "3 stocked waters in Waterford, Maine, including Keoka Lake, Bear Pond, Moose Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Waterford",
-   "lastmod": "2026-11-02",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Waterford",
     "county": "Oxford",
@@ -91271,9 +91271,9 @@
    "type": "town",
    "path": "/maine/towns/wells/",
    "title": "Stocked Ponds and Streams in Wells, ME (2026)",
-   "description": "6 stocked waters in Wells, Maine, including Stevens Brook, Ogunquit River, Merriland River. Latest dates, species and sizes.",
+   "description": "6 stocked waters in Wells, Maine, including Ogunquit River, Stevens Brook, Merriland River. Latest dates, species and sizes.",
    "h1": "Stocked waters in Wells",
-   "lastmod": "2026-10-20",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Wells",
     "county": "York",
@@ -91327,7 +91327,7 @@
    "title": "Stocked Ponds and Streams in Westbrook, ME (2026)",
    "description": "3 stocked waters in Westbrook, Maine, including Presumpscot River, Mill Brook, Beaver Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Westbrook",
-   "lastmod": "2026-11-24",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Westbrook",
     "county": "Cumberland",
@@ -91528,9 +91528,9 @@
    "type": "town",
    "path": "/maine/towns/windham/",
    "title": "Stocked Ponds and Streams in Windham, ME (2026)",
-   "description": "5 stocked waters in Windham, Maine, including Little Sebago Lake, Presumpscot River, Chaffin Pond. Latest dates, species and sizes.",
+   "description": "5 stocked waters in Windham, Maine, including Presumpscot River, Little Sebago Lake, Chaffin Pond. Latest dates, species and sizes.",
    "h1": "Stocked waters in Windham",
-   "lastmod": "2026-11-30",
+   "lastmod": "2026-12-01",
    "entity": {
     "town": "Windham",
     "county": "Cumberland",
@@ -91791,7 +91791,7 @@
    "title": "Where Brook Trout Are Stocked in Maine (2026)",
    "description": "All 689 Maine waters stocked with brook trout, with the latest dates, numbers and sizes. Searchable by town and county.",
    "h1": "Where brook trout are stocked in Maine",
-   "lastmod": "2026-12-02",
+   "lastmod": "2026-12-04",
    "entity": {
     "species": "BROOK TROUT",
     "label": "Brook trout",
@@ -92522,7 +92522,7 @@
    "title": "Where Brown Trout Are Stocked in Maine (2026)",
    "description": "All 149 Maine waters stocked with brown trout, with the latest dates, numbers and sizes. Searchable by town and county.",
    "h1": "Where brown trout are stocked in Maine",
-   "lastmod": "2026-12-02",
+   "lastmod": "2026-12-04",
    "entity": {
     "species": "BROWN TROUT",
     "label": "Brown trout",
@@ -92711,9 +92711,9 @@
    "type": "species",
    "path": "/maine/landlocked-salmon/",
    "title": "Where Landlocked Salmon Are Stocked in Maine (2026)",
-   "description": "All 136 Maine waters stocked with landlocked salmon, with the latest dates, numbers and sizes. Searchable by town and county.",
+   "description": "All 138 Maine waters stocked with landlocked salmon, with the latest dates, numbers and sizes. Searchable by town and county.",
    "h1": "Where landlocked salmon are stocked in Maine",
-   "lastmod": "2026-12-02",
+   "lastmod": "2026-12-04",
    "entity": {
     "species": "L.L. SALMON",
     "label": "Landlocked salmon",
@@ -92836,10 +92836,12 @@
      "/maine/sysladobsis-lake-lower-lakeville/",
      "/maine/tea-pond-jim-pond-twp/",
      "/maine/third-sly-brook-lake-new-canada/",
+     "/maine/thomas-pond-casco/",
      "/maine/thompson-lake-poland/",
      "/maine/toddy-pond-surry/",
      "/maine/togue-pond-t15-r9-wels/",
      "/maine/tricky-pond-naples/",
+     "/maine/tripp-pond-poland/",
      "/maine/tunk-lake-t10-sd/",
      "/maine/upper-cold-stream-pond-west-lincoln/",
      "/maine/upper-jo-mary-lake-ta-r10-wels/",
@@ -92889,9 +92891,9 @@
    "type": "species",
    "path": "/maine/lake-trout/",
    "title": "Where Lake Trout Are Stocked in Maine (2026)",
-   "description": "All 11 Maine waters stocked with lake trout, with the latest dates, numbers and sizes. Searchable by town and county.",
+   "description": "All 12 Maine waters stocked with lake trout, with the latest dates, numbers and sizes. Searchable by town and county.",
    "h1": "Where lake trout are stocked in Maine",
-   "lastmod": "2026-12-01",
+   "lastmod": "2026-12-03",
    "entity": {
     "species": "LAKE TROUT",
     "label": "Lake trout",
@@ -92901,6 +92903,7 @@
      "/maine/glazier-lake-t18-r10-wels/",
      "/maine/green-lake-ellsworth/",
      "/maine/haymock-lake-t7-r11-wels/",
+     "/maine/levenseller-pond-searsmont/",
      "/maine/maranacook-lake-winthrop/",
      "/maine/messalonskee-lake-sidney/",
      "/maine/nahmakanta-lake-t1-r11-wels/",
@@ -92944,7 +92947,7 @@
    "title": "Where Rainbow Trout Are Stocked in Maine (2026)",
    "description": "All 29 Maine waters stocked with rainbow trout, with the latest dates, numbers and sizes. Searchable by town and county.",
    "h1": "Where rainbow trout are stocked in Maine",
-   "lastmod": "2026-11-30",
+   "lastmod": "2026-12-04",
    "entity": {
     "species": "RAINBOW TROUT",
     "label": "Rainbow trout",
@@ -93015,7 +93018,7 @@
    "title": "Where Splake Are Stocked in Maine (2026)",
    "description": "All 50 Maine waters stocked with splake, with the latest dates, numbers and sizes. Searchable by town and county.",
    "h1": "Where splake are stocked in Maine",
-   "lastmod": "2026-12-02",
+   "lastmod": "2026-12-03",
    "entity": {
     "species": "SPLAKE",
     "label": "Splake",
