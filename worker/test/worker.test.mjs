@@ -88,4 +88,12 @@ const other = await worker.fetch(new Request("https://api.test/v1/subscribers"),
 assert.equal(other.status, 404);
 assert.ok(!calls.some(([m, u]) => u.includes("/emails")), "never touches sending");
 
+// 7. A Buttondown failure says which step, and never echoes the key
+const rf = globalThis.fetch;
+globalThis.fetch = async (url) => String(url).includes("/subscribers/") ? new Response("{}", { status: 401 }) : rf(url);
+[s, d] = await call("GET");
+assert.equal(s, 502); assert.equal(d.step, "subscriber_401"); assert.equal(d.has_key, true);
+assert.ok(!JSON.stringify(d).includes("test"), "key never in the response");
+globalThis.fetch = rf;
+
 console.log("worker: all tests passed");
