@@ -4,6 +4,9 @@
 // Friday county email (scraper/county_digest.py): counties are never ticked by default and are NOT
 // carried to other pages, so a county only gets signed up for on the page where the reader chose it.
 // Each county -> tag county:<county>[:lakes|:rivers].
+// Social attribution: a link like ?src=fb-1207 is remembered here for 30 days (newest link wins)
+// and sent as tag src:<value> with any sign-up, so ops/tools/social_results.py can count
+// sign-ups per post. Only touches src: tags; alerts and the manage page ignore them.
 (function () {
   var KEY = "sr_picks", mode = document.body.dataset.alerts;  // open | full | pending
   var load = function () { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
@@ -11,6 +14,21 @@
   // Drop any county saved by an earlier version of this script: counties are page-only now.
   var picks = load().filter(function (p) { return p && p.s && p.s.indexOf("county:") !== 0; });
   save(picks);
+  var SRC_KEY = "sr_src", SRC_DAYS = 30;
+  var src = (function () {
+    var now = Date.now(), v = null;
+    try {
+      var u = new URL(location.href), q = (u.searchParams.get("src") || "").toLowerCase().trim();
+      if (/^[a-z0-9][a-z0-9-]{0,39}$/.test(q)) localStorage.setItem(SRC_KEY, JSON.stringify({ s: q, t: now }));
+      if (u.searchParams.has("src")) {  // keep shared and bookmarked addresses clean
+        u.searchParams.delete("src");
+        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+      }
+      var o = JSON.parse(localStorage.getItem(SRC_KEY) || "null");
+      if (o && o.s && now - o.t < SRC_DAYS * 864e5) v = o.s; else localStorage.removeItem(SRC_KEY);
+    } catch (e) {}
+    return v;
+  })();
   var box = document.getElementById("alert");
   var form = box && box.querySelector("form[data-picks]");
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -66,6 +84,7 @@
     var l = list(), cs = activeC(), btn = form.querySelector("button[type=submit]");
     form.querySelector(".tags").innerHTML = l.map(function (p) { return "water:" + p.s; })
       .concat(cs.map(function (c) { return c.s + (c.k ? ":" + c.k : ""); }))
+      .concat(src && (l.length || cs.length) ? ["src:" + src] : [])
       .map(function (t) { return '<input type="hidden" name="tag" value="' + esc(t) + '">'; }).join("");
     var empty = form.querySelector(".empty");
     if (empty) empty.hidden = l.length > 0;
