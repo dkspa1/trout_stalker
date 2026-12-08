@@ -157,17 +157,19 @@ function pinPopup(i, moved) {
   if (popup) { popup.remove(); popup = null; }
   if (i < 0 || besideMap()) return;
   var p = D.pins[i], slug = p[14].split("/").filter(Boolean).pop();
+  // Always slide the pond to just below the middle, with the popup opening above it, so it's never cut off.
   var pt = map.project([p[15], p[16]]), c = map.getContainer();
-  if (!moved && (pt.x < 120 || pt.x > c.clientWidth - 120 || pt.y < 170 || pt.y > c.clientHeight - 40)) {
-    // near an edge: bring the pond into view first so the popup isn't cut off
-    map.easeTo({ center: [p[15], p[16]], offset: [0, 70], duration: 400 });
+  var tx = c.clientWidth / 2, ty = c.clientHeight * 0.68;
+  if (!moved && (Math.abs(pt.x - tx) > 8 || Math.abs(pt.y - ty) > 8)) {
+    map.easeTo({ center: [p[15], p[16]], offset: [0, ty - c.clientHeight / 2], duration: 350 });
     map.once("moveend", function () { pinPopup(i, true); });
     return;
   }
   var alert = document.body.dataset.alerts === "open"
     ? '<button type="button" class="alert-btn pick" data-s="' + slug + '" data-n="' + esc(p[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
     : '<a class="btn btn-secondary" href="' + p[14] + '#alert">Alert me</a>';
-  popup = new maplibregl.Popup({ offset: 10, maxWidth: "280px", className: "pin-pop" }).setLngLat([p[15], p[16]])
+  var room = map.project([p[15], p[16]]).y;  // the map can't always center (it stops at Maine's edges)
+  popup = new maplibregl.Popup({ offset: 12, anchor: room < 190 ? "top" : "bottom", maxWidth: "280px", className: "pin-pop" }).setLngLat([p[15], p[16]])
     .setHTML('<strong class="pp-name">' + esc(p[0]) + '</strong><span class="pp-sub">' + esc(p[1]) + " · " + esc(p[2]) + " County</span>" +
       '<span class="pp-last">Last stocked ' + fmt(p[6]).replace(/, \d{4}$/, "") + ": " + num(p[7]) + " " + D.species[p[8]][0].toLowerCase() + ", " + p[9] + " in</span>" +
       '<span class="pp-btns"><a class="btn btn-primary" href="' + p[14] + '">Lake page</a>' + alert + "</span>")
@@ -283,8 +285,8 @@ function start() {
   map = window.__map = new maplibregl.Map({
     container: "gl-map", style: style(), bounds: MAINE, fitBoundsOptions: { padding: 10 },
     maxBounds: [[-74.5, 41.8], [-63.8, 48.8]], minZoom: 4.5, maxZoom: 17,
-    // Touch: one finger moves the map, two zoom. Mouse: Ctrl+scroll zooms, so the wheel still scrolls the page.
-    cooperativeGestures: !matchMedia("(pointer: coarse)").matches,
+    // Two fingers to move/zoom on phones and Ctrl+scroll on computers, so the page never gets stuck on the map (Daniel's call).
+    cooperativeGestures: true,
     attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false
   });
   map.touchZoomRotate.disableRotation();
