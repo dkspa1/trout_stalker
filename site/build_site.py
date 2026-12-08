@@ -183,7 +183,7 @@ def season_groups(w: dict, win) -> list[dict]:
         evs = groups.get(s, [])
         out.append({"label": seasons.label(s), "current": s == win[1], "in_window": s in win,
                     "n": len(evs), "fish_txt": f"{sum(ev['n'] for ev in evs):,}",
-                    "rows": [{"date": d_long(ev["date"]), "sp": ev["species"], "size": ev["sz"], "latest": ev is w["events"][0],
+                    "rows": [{"date": d_long(ev["date"]), "sp": ev["species"], "size": ev["sz"], "latest": ev is w["events"][0], "twice": ev["twice"],
                               "qty": f"{ev['n']:,}", "town": ev["town"].title()} for ev in evs]})
     return out
 
@@ -312,6 +312,11 @@ def main() -> int:
         e = p["entity"]
         evs = [ev for wk, tk in e["row_keys"] for ev in ev_by_row[(wk, tk)]]
         evs.sort(key=lambda x: (x["date"], x["n"]), reverse=True)
+        # The state's report sometimes lists the exact same stocking twice. We count both, as the
+        # state does, and mark them (ops/known_issues.md).
+        same = Counter((ev["date"], ev["species"], ev["sz"], ev["n"], ev["town"]) for ev in evs)
+        for ev in evs:
+            ev["twice"] = same[(ev["date"], ev["species"], ev["sz"], ev["n"], ev["town"])] > 1
         win_evs = [ev for ev in evs if ev["season"] in win]
         towns = towns_of(win_evs or evs)
         waters.append({"page": p, "e": e, "path": p["path"], "name": e["name"], "county": e["county"],
@@ -571,6 +576,7 @@ def main() -> int:
         lat, lon = e["lat"], e["lon"]
         ctx = {
             "usual": usual(w["path"]),
+            "twice": any(ev["twice"] for ev in w["events"]),
             "name": w["name"], "slug": w["path"].strip("/").split("/")[-1], "county": e["county"], "kind": w["kind"],
             "county_path": county_path.get(e["county"], f"/{state_slug}/"), "where": where,
             "where_short": f"{w['town']}, {ST['abbr']}" if w["town"] else f"{e['county']} County",
@@ -641,7 +647,8 @@ def main() -> int:
                          "last": d_long(evs[0]["date"]), "last_what": what(evs[0]),
                          "sub": f"{w['county']} County" + (f" · {float(acres):,.0f}\u00a0acres" if acres and float(acres) >= 1 else ""),
                          "sortkeys": [w["name"].lower(), town.lower(), 0, fish, len(wev), evs[0]["date"]],  # sort by the town shown
-                         "log": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"],
+                         "twice": any(ev["twice"] for ev in (wev or evs[:1])),
+                         "log": [{"date": d_long(ev["date"]), "season": seasons.label(ev["season"]), "sp": ev["species"], "twice": ev["twice"],
                                   "size": ev["sz"], "qty": f"{ev['n']:,}", "town": town_name(ev["town"]) if w["multi_town"] and not here else ""}
                                  for ev in (wev or evs[:1])],
                          "log_sum": (f"{len(wev)} stocking{'s' if len(wev) != 1 else ''} · {fish:,} fish · "

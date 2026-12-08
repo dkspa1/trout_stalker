@@ -2,6 +2,7 @@
 // expandable stocking logs. Data comes from /<state>/waters.json (built daily).
 (function () {
   var script = document.currentScript;
+  var TWICE = script.dataset.twice || "";
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -68,12 +69,15 @@
           ? '<button type="button" class="alert-btn pick" data-s="' + w[5].split("/").filter(Boolean).pop() + '" data-n="' + esc(w[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
           : '<a class="alert-btn" href="' + w[5] + '#alert">Alert me</a>') + "</td></tr>";
       if (open) {
+        // The state's report sometimes lists the exact same stocking twice; mark them (we count both, as the state does).
+        var twice = {}, hasTwice = false;
+        m.ev.forEach(function (e) { var k = JSON.stringify(e); twice[k] = (twice[k] || 0) + 1; if (twice[k] > 1) hasTwice = true; });
         var sizes = m.ev.map(function (e) { return e[3]; }), lo = Math.min.apply(null, sizes), hi = Math.max.apply(null, sizes);
         html += '<tr class="detail"><td></td><td colspan="5"><div class="log"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px"><span>' +
           m.n + (m.n === 1 ? " stocking" : " stockings") + " · " + num(m.fish) + " fish · " + (lo === hi ? lo : lo + "–" + hi) + " in · " + esc(v.summary) +
           '</span><a href="' + w[5] + '">Open lake page</a></div><table><thead><tr><th>Date</th><th class="c-season">Season</th><th>Species</th><th class="r">Length</th><th class="r">Fish</th>' + (e0[5] ? "<th>Town</th>" : "") + '</tr></thead><tbody>' +
-          m.ev.map(function (e) { return '<tr><td class="num">' + fmt(e[1]) + '</td><td class="faint c-season">' + D.seasons[e[4]] + '</td><td><span class="sp">' + dot(e[0]) + D.species[e[0]][0] + '</span></td><td class="r num">' + e[3] + ' in</td><td class="r num c-qty">' + num(e[2]) + "</td>" + (e[5] ? '<td class="muted">' + esc(e[5]) + "</td>" : "") + "</tr>"; }).join("") +
-          "</tbody></table></div></td></tr>";
+          m.ev.map(function (e) { return '<tr><td class="num">' + fmt(e[1]) + (twice[JSON.stringify(e)] > 1 ? '<span class="twice">*</span>' : "") + '</td><td class="faint c-season">' + D.seasons[e[4]] + '</td><td><span class="sp">' + dot(e[0]) + D.species[e[0]][0] + '</span></td><td class="r num">' + e[3] + ' in</td><td class="r num c-qty">' + num(e[2]) + "</td>" + (e[5] ? '<td class="muted">' + esc(e[5]) + "</td>" : "") + "</tr>"; }).join("") +
+          "</tbody></table>" + (hasTwice ? '<p class="twice-note">' + esc(TWICE) + "</p>" : "") + "</div></td></tr>";
       }
     });
     $("rows").innerHTML = html || '<tr><td colspan="6" class="muted">No waters match. Try another species, county or search.</td></tr>';

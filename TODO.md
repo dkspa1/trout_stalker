@@ -35,6 +35,7 @@ Decided Dec 7: no Pro tier or paywall. Money later comes from sponsorships (Frid
 - Dropped with the paywall: text alerts (cost per text, no revenue), logins and Stripe.
 
 ## Housekeeping
+- When the 2026 annual report is out (early 2027): check whether the 8 identical pairs (5 of them rainbows on Apr 23) are still listed twice. If the state dropped them, they were repeat entries: drop exact repeats the annual report removes.
 - Stocking estimates (`scraper/estimates.py`): re-run the backtest each fall once the year's annual report is out. New rename candidates go in `scraper/overrides/history_renames.csv` only after Daniel's OK.
 - Before adding NH/VT: subscriber tags have no state in them (`water:<slug>`, `county:penobscot`) and both states have Washington and Franklin counties, so move to state-prefixed tags first with a one-off rename script.
 - Repo stays public (reviewed Dec 7, ~65% confident). Revisit if a copycat appears or the repo starts holding things that are truly ours (e.g. per-water tips).

@@ -40,12 +40,13 @@
 <tbody data-check="season" data-season="{{ g.label }}">
 <tr class="season-row"><td colspan="{{ 5 if w.multi_town else 4 }}"><span class="season-name">{{ g.label }}</span>{% if g.n %}<span class="season-sum"> · {% if g.current %}this season · {% endif %}{{ g.n }} stocking{{ 's' if g.n != 1 }} · <span data-check="season-fish">{{ g.fish_txt }}</span> fish</span>{% else %}<span class="season-sum"> · {% if g.current %}this season · {% endif %}not stocked</span>{% endif %}</td></tr>
 {% for e in g.rows %}
-<tr data-check="hist" data-season="{{ g.label }}"{% if e.latest %} class="latest"{% endif %}><td class="num">{{ e.date }}</td><td>{{ m.sp(e.sp) }}</td><td class="r num">{{ e.size }} in</td><td class="r num" data-check="hist-fish">{{ e.qty }}</td>{% if w.multi_town %}<td class="muted" data-check="hist-town">{{ e.town }}</td>{% endif %}</tr>
+<tr data-check="hist" data-season="{{ g.label }}"{% if e.latest %} class="latest"{% endif %}><td class="num">{{ e.date }}{% if e.twice %}<span class="twice" title="{{ copy.water.twice_note[2:] }}">*</span>{% endif %}</td><td>{{ m.sp(e.sp) }}</td><td class="r num">{{ e.size }} in</td><td class="r num" data-check="hist-fish">{{ e.qty }}</td>{% if w.multi_town %}<td class="muted" data-check="hist-town">{{ e.town }}</td>{% endif %}</tr>
 {% endfor %}
 </tbody>
 {% endfor %}
 </table>
 </div>
+{% if w.twice %}<p class="source twice-note">{{ copy.water.twice_note }}</p>{% endif %}
 <p class="source">From the {{ state.agency }} stocking report, where it's listed as {{ w.report_names }}. Counts and lengths are as the state reports them. Seasons run March–August and September–February.{% if feedback_url %} <a href="{{ feedback_url }}?page={{ page.path | urlencode }}&water={{ w.name | urlencode }}" rel="noopener">Spot something wrong? Tell us</a>.{% endif %}</p>
 </section>
 

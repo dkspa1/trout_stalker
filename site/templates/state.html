@@ -118,5 +118,5 @@
 <div class="steps">{% for s in copy.state.how_steps %}<div class="card"><div class="step-n">{{ loop.index }}</div><h3 style="margin:14px 0 6px">{{ s.title }}</h3><p class="muted" style="margin:0">{{ s.text }}</p></div>{% endfor %}</div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/assets/report.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}"></script>
+{% block scripts %}<script src="/assets/report.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}" data-twice="{{ copy.water.twice_note }}"></script>
 <script>(function () { function open() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; } addEventListener("hashchange", open); open(); })();</script>{% endblock %}

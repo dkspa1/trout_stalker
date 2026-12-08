@@ -500,3 +500,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .coming-more summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 14px; padding: 12px 0; min-height: 44px; box-sizing: border-box; }
 @media (max-width: 720px) { a.how { display: inline-block; padding: 14px 0; margin: -14px 0; } }
 .nw { white-space: nowrap; }
+
+/* Stockings the state's report lists twice with identical details (counted both times, as the state does) */
+.twice { color: var(--muted); margin-left: 2px; font-weight: 400; }
+.twice-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
