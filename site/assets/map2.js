@@ -40,8 +40,9 @@ function style() {
   }).map(function (l) {
     if (l.layout) Object.keys(l.layout).forEach(function (k) { if (k.indexOf("icon-") === 0) delete l.layout[k]; });
     if (l.id.indexOf("roads_") === 0 && l.id !== "roads_runway") l.minzoom = Math.max(l.minzoom || 0, 7);  // drawn look when zoomed out
-    if (l.id === "boundaries") l.filter = ["all", l.filter, ["<=", ["get", "kind_detail"], 4]];  // state lines only, no town lines
-    if (l.id === "places_region") l.filter = ["all", l.filter || true, ["!=", ["get", "name"], "Maine"]];  // pins sit there
+    // (whole filters in expression syntax: the library's are the older syntax, and the two can't be mixed)
+    if (l.id === "boundaries") l.filter = ["all", [">", ["get", "kind_detail"], 2], ["<=", ["get", "kind_detail"], 4]];  // state lines, no town lines
+    if (l.id === "places_region") l.filter = ["all", ["==", ["get", "kind"], "region"], ["!=", ["get", "name"], "Maine"]];  // pins sit there
     return l;
   });
   return {
@@ -288,6 +289,7 @@ function start() {
   map.on("load", init);
   var warned = false;
   map.on("error", function (e) {  // street map unreachable: say so once, keep pins and aerial photos
+    if (e && e.sourceId !== "protomaps" && e.error) console.error("map:", e.error.message || e.error);
     if (warned || !e || e.sourceId !== "protomaps") return;
     warned = true;
     $("gl-note").textContent = tag.dataset.offline || "The street map couldn't load here. Pins and aerial photos still work.";

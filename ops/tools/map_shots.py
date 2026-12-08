@@ -29,7 +29,10 @@ def tiles(route):
 
 
 def wait(pg, ms=2500):
-    pg.wait_for_function("window.__map && window.__map.loaded() && window.__map.areTilesLoaded()", timeout=30000)
+    try:
+        pg.wait_for_function("window.__map && window.__map.loaded() && window.__map.areTilesLoaded()", timeout=30000)
+    except Exception as ex:
+        log.append(f"  wait timed out: {str(ex)[:120]}")
     pg.wait_for_timeout(ms)
 
 
