@@ -8,7 +8,7 @@ Goal: 100 subscribers by April 1, 2027. Growth comes before new features.
 - Waiting: IFW (Liz Latti, emailed Dec 7) on digital depth contours and permission to redraw them. If yes, plan depth maps on lake pages; until then lake pages keep the Lakes of Maine depth map link. Optional: link IFW's lake survey map first.
 
 ## Claude, now
-- [ ] Fishing rules: 87 water pages have a near-miss IFW listing (same name, different town, or a river in sections) in `ops/review/rules_review.csv`. Propose each; Daniel approves; approved ones go in `scraper/overrides/rule_matches.csv` (path, listing = "WATER|Towns" or "none"). Until then those pages show the "couldn't match" note.
+- [x] Fishing rules near misses ruled Dec 8 (68 in `scraper/overrides/rule_matches.csv`). 6 stay "special rules may apply" (Chub Pond Hobbstown, Kennebec Somerset, Mattagodus, Piscataquis River, Souadabscook, Trout Pond Lowell). New near misses show up in `ops/review/rules_review.csv` when IFW's list changes.
 - [ ] Review the 39 uncertain lake matches in `data/waters_review.csv` with `/review-waters` (Daniel approves). They hold under 2% of the fish.
 
 ## Spring 2027 growth
