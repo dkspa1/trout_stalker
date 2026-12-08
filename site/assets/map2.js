@@ -40,6 +40,7 @@ function style() {
   }).map(function (l) {
     if (l.layout) Object.keys(l.layout).forEach(function (k) { if (k.indexOf("icon-") === 0) delete l.layout[k]; });
     if (l.id.indexOf("roads_") === 0 && l.id !== "roads_runway") l.minzoom = Math.max(l.minzoom || 0, 7);  // drawn look when zoomed out
+    if (l.id === "places_region") l.filter = ["all", l.filter || true, ["!=", ["get", "name"], "Maine"]];  // pins sit there
     return l;
   });
   return {
@@ -89,9 +90,10 @@ function addOverlays() {
   map.addLayer({ id: "maine-line", type: "line", source: "outline",
     paint: { "line-color": LINE, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.4, 10, 2.2] } });
   map.addSource("launches", { type: "geojson", data: g.launches });
-  map.addLayer({ id: "launches", type: "circle", source: "launches", minzoom: 9,
-    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 14, 6], "circle-color": "#FFFFFF",
-      "circle-stroke-color": INK, "circle-stroke-width": 1.5 } });
+  map.addImage("launch", diamond(), { pixelRatio: 2 });  // a diamond, so launches never read as round pins
+  map.addLayer({ id: "launches", type: "symbol", source: "launches", minzoom: 9,
+    layout: { "icon-image": "launch", "icon-size": ["interpolate", ["linear"], ["zoom"], 9, 0.8, 14, 1.25],
+      "icon-allow-overlap": true, "icon-ignore-placement": true } });
   map.addSource("pins", { type: "geojson", data: g.pins });
   var c = D.cats;
   map.addLayer({ id: "pins", type: "circle", source: "pins",
@@ -109,7 +111,7 @@ function addOverlays() {
     paint: { "circle-radius": 12, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": INK, "circle-stroke-width": 2 } });
   map.addSource("county-labels", { type: "geojson", data: g.labels });
   map.addLayer({ id: "county-labels", type: "symbol", source: "county-labels", maxzoom: 8.5,
-    layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Medium"], "text-size": 12, "text-allow-overlap": false },
+    layout: { "text-field": ["upcase", ["get", "name"]], "text-font": ["Noto Sans Medium"], "text-size": 11, "text-letter-spacing": 0.08, "text-allow-overlap": false },
     paint: { "text-color": ["case", ["==", ["get", "name"], ""], INK, "#8A8F8B"], "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } });
 
   ["pins", "launches", "county-labels"].forEach(function (id) {
@@ -125,6 +127,15 @@ function addOverlays() {
     else if (ln) { launchPopup(ln.properties.i); }
     else if (cl) { pickCounty(cl.properties.name); }
   });
+}
+
+function diamond() {
+  var n = 22, c = document.createElement("canvas"); c.width = c.height = n;
+  var x = c.getContext("2d");
+  x.translate(n / 2, n / 2); x.rotate(Math.PI / 4);
+  x.fillStyle = "#FFFFFF"; x.strokeStyle = INK; x.lineWidth = 3;
+  x.fillRect(-6, -6, 12, 12); x.strokeRect(-6, -6, 12, 12);
+  return x.getImageData(0, 0, n, n);
 }
 
 function launchPopup(i) {
