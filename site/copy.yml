@@ -102,6 +102,14 @@ water:
 map:
   intro: "Every lake and pond stocked since {since}. Darker pins were stocked more recently. Click a pin for details, or a county name to highlight it."
   rivers_note: "Lakes and ponds only. Rivers and streams are in the list view."
+  aerial: "Aerial photos"
+  near_me: "Near me"
+  reset: "All of Maine"
+  gl_note: "Zoom in for roads, towns and boat launches. Map © OpenStreetMap contributors; aerial photos USGS."
+  launch_legend: "Boat launch (zoom in to see)"
+  near_heading: "Stocked waters near you"
+  near_note: "Your location stays in your browser; we never see it."
+  near_denied: "Couldn't get your location. Check that your browser allows it for this site."
 
 listing:
   county_intro: "Every lake, pond and stream stocked in {county} County since {since}."

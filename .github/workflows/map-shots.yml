@@ -1,0 +1,39 @@
+name: Map screenshots
+
+# Builds the site from staging and screenshots the zoomable map with the real map file
+# (ops/tools/map_shots.py). Pushes the pictures to the throwaway branch qa-shots for review.
+# Staging only; never touches main.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [staging]
+    paths:
+      - "site/assets/map2.js"
+      - "site/templates/map.html"
+      - "ops/tools/map_shots.py"
+      - ".github/workflows/map-shots.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt playwright && python -m playwright install --with-deps chromium
+      - run: python site/build_site.py
+      - run: python ops/tools/map_shots.py shots
+      - name: Push pictures to qa-shots
+        run: |
+          cd shots
+          git init -q -b qa-shots && git add -A
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Map shots for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa-shots

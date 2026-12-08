@@ -504,3 +504,17 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 /* Stockings the state's report lists twice with identical details (counted both times, as the state does) */
 .twice { color: var(--muted); margin-left: 2px; font-weight: 400; }
 .twice-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+/* Zoomable map (map2.js). Recency by shade only; no blue for "you are here" (blue is landlocked salmon). */
+.gl-box { max-width: none; flex: 1 1 560px; }
+.gl-map { width: 100%; height: 640px; border-radius: 5px; overflow: hidden; background: #F1EFE9; }
+.gl-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.gl-btn { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.gl-btn[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.gl-btn:disabled { opacity: .6; cursor: progress; }
+.me-dot { width: 14px; height: 14px; border-radius: 50%; background: #16201B; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px #16201B; }
+.launch-swatch { background: #FFFFFF !important; border: 1.5px solid #16201B !important; }
+.maplibregl-popup-content { font: 14px/1.4 "Libre Franklin", system-ui, sans-serif; color: var(--ink); border-radius: 6px; padding: 10px 12px; }
+.maplibregl-popup-content a { color: var(--green); font-weight: 600; }
+.maplibregl-ctrl-attrib { font-size: 11px; }
+@media (max-width: 720px) { .gl-map { height: 68vh; min-height: 420px; } .gl-btn { min-height: 44px; } }

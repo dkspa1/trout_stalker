@@ -266,15 +266,21 @@ def map_shapes(lakes_xy):
             out.append("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in ring) + "Z")
         return " ".join(out)
 
-    counties, labels = [], []
+    def rings(geom, min_area):  # lon/lat rings for the zoomable map (simplified ~200 m)
+        g = geom.simplify(0.002)
+        return [[[round(x, 4), round(y, 4)] for x, y in poly.exterior.coords]
+                for poly in getattr(g, "geoms", [g]) if poly.area >= min_area]
+
+    counties, labels, geo = [], [], {"maine": rings(whole, 0.0004), "counties": {}}
     for c in sorted(by):
         g = unary_union(by[c])
         counties.append({"name": c, "d": path(g, 6)})
+        geo["counties"][c] = rings(g, 0.0004)
         big = max(getattr(g, "geoms", [g]), key=lambda x: x.area)
         pt = polylabel(big, tolerance=0.002)
         x, y = proj(pt.x, pt.y)
-        labels.append([c, round(x / width * 100, 1), round(y / 10, 1)])
-    return {"w": width, "outline": path(whole, 4), "counties": counties}, labels, proj
+        labels.append([c, round(x / width * 100, 1), round(y / 10, 1), round(pt.x, 4), round(pt.y, 4)])
+    return {"w": width, "outline": path(whole, 4), "counties": counties, "geo": geo}, labels, proj
 
 
 # --------------------------------------------------------------------------- data
@@ -404,7 +410,7 @@ def main() -> int:
     # ---- Jinja
     env = Environment(loader=FileSystemLoader(SITE / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
-    asset_v = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((SITE / "assets").iterdir()))).hexdigest()[:8]
+    asset_v = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((SITE / "assets").iterdir()) if f.is_file())).hexdigest()[:8]  # vendor/ is versioned by folder name
     # Sign-up cap: forms switch to the waitlist once Buttondown's count reaches subscriber_cap.
     cnt_file = SITE / "subscriber_count.json"
     sub_count = json.loads(cnt_file.read_text())["count"] if cnt_file.exists() else None
@@ -695,12 +701,23 @@ def main() -> int:
         x, y = proj(float(e["lon"]), float(e["lat"]))
         pins.append([w["name"], w["town"], w["county"], round(x / shapes["w"] * 100, 2), round(y / 10, 2), cat, last["date"], last["n"],
                      sp_idx[last["species"]], last["sz"], w["win_fish"], len(w["win"]),
-                     sorted({sp_idx[ev["species"]] for ev in w["win"]}), round(float(e["acres"])) if e["acres"] else 0, w["path"]])
+                     sorted({sp_idx[ev["species"]] for ev in w["win"]}), round(float(e["acres"])) if e["acres"] else 0, w["path"],
+                     round(float(e["lon"]), 5), round(float(e["lat"]), 5)])
     pins.sort(key=lambda p: -p[5])  # draw older first so recent pins sit on top
     (OUT / state_slug / "map").mkdir(parents=True, exist_ok=True)
     (OUT / state_slug / "map.json").write_text(json.dumps(
         {"species": table["species"], "cats": cats, "pins": pins, "counties": labels, "since": SINCE}, separators=(",", ":")))
-    write(f"/{state_slug}/map/", "map.html", page=by_path[f"/{state_slug}/map/"], nav="map", map=shapes)
+    map_tiles = CFG.get("map_tiles", "")
+    if map_tiles:  # zoomable map (site/assets/map2.js): shapes and boat launches in lon/lat
+        lw = []
+        for L in launch_rows:
+            d = boat_launches.describe(L)
+            if d["lat"] and d["lon"]:
+                lw.append([round(d["lon"], 5), round(d["lat"], 5), d["title"], (L.get("WATER_BODY") or "").strip(),
+                           d["town"], d["details"]])
+        (OUT / state_slug / "map-geo.json").write_text(json.dumps(
+            {"maine": shapes["geo"]["maine"], "counties": shapes["geo"]["counties"], "launches": lw}, separators=(",", ":")))
+    write(f"/{state_slug}/map/", "map.html", page=by_path[f"/{state_slug}/map/"], nav="map", map=shapes, map_tiles=map_tiles)
 
     # ---- Privacy policy and terms of use (text lives in site/legal.py)
     import legal

@@ -12,7 +12,18 @@
 <div class="pills" role="group" aria-label="Filter by species" id="map-species"></div>
 
 <div class="grid-2" style="margin-top:20px;align-items:flex-start">
-<div class="map-box">
+{% if map_tiles %}
+<div class="map-box gl-box" id="gl-box">
+<div class="gl-map" id="gl-map" role="region" aria-label="Zoomable map of stocked lakes and ponds"></div>
+<div class="gl-tools">
+<button type="button" class="gl-btn" id="gl-aerial" aria-pressed="false">{{ copy.map.aerial }}</button>
+<button type="button" class="gl-btn" id="gl-near">{{ copy.map.near_me }}</button>
+<button type="button" class="gl-btn" id="gl-reset">{{ copy.map.reset }}</button>
+</div>
+<p class="faint" style="font-size:13px;margin:10px 2px 0" id="gl-note">{{ copy.map.gl_note }}</p>
+</div>
+{% endif %}
+<div class="map-box" id="svg-box"{% if map_tiles %} hidden{% endif %}>
 <div class="map" id="map" style="aspect-ratio:{{ map.w }} / 1000">
 <svg viewBox="0 0 {{ map.w }} 1000" preserveAspectRatio="none" aria-hidden="true">
 <path d="{{ map.outline }}" fill="#F1EFE9" stroke="#B9B4A8" stroke-width="2" stroke-linejoin="round"/>
@@ -23,10 +34,12 @@
 </div>
 <div class="side">
 <div class="card" id="pick" hidden></div>
+{% if map_tiles %}<div class="card" id="near" hidden></div>{% endif %}
 {{ m.alert_box(copy.state.alerts_heading, "", copy.water.alert_note) }}
 <div class="card">
 <h2 style="font-size:18px;margin-bottom:6px">Pin colors</h2>
 <div id="legend"></div>
+{% if map_tiles %}<div class="legend-row"><span><span class="swatch launch-swatch"></span>{{ copy.map.launch_legend }}</span></div>{% endif %}
 <p class="faint" style="font-size:13px;margin:8px 0 0">{{ copy.map.rivers_note }}</p>
 </div>
 <div class="card">
@@ -36,4 +49,9 @@
 </div>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/assets/map.js?v={{ asset_v }}" data-src="/{{ state.slug }}/map.json?v={{ data_v }}"></script>{% endblock %}
+{% block scripts %}{% if map_tiles %}
+<link rel="stylesheet" href="/assets/vendor/maplibre-6.21.0/maplibre-gl.css">
+<script src="/assets/vendor/pmtiles-4.5.0.js"></script>
+<script src="/assets/vendor/basemaps-5.7.2.js"></script>
+<script type="module" src="/assets/map2.js?v={{ asset_v }}" id="map2" data-src="/{{ state.slug }}/map.json?v={{ data_v }}" data-geo="/{{ state.slug }}/map-geo.json?v={{ data_v }}" data-tiles="{{ map_tiles }}" data-fallback="/assets/map.js?v={{ asset_v }}" data-near="{{ copy.map.near_heading }}" data-near-note="{{ copy.map.near_note }}" data-denied="{{ copy.map.near_denied }}"></script>
+{% else %}<script src="/assets/map.js?v={{ asset_v }}" data-src="/{{ state.slug }}/map.json?v={{ data_v }}"></script>{% endif %}{% endblock %}
