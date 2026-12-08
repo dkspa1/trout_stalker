@@ -29,7 +29,8 @@ def parse(html: str) -> list[dict]:
     soup = BeautifulSoup(html, "lxml")
     rows = []
     for table in soup.find_all("table"):
-        heads = [th.get_text(" ", strip=True).lower().rstrip("*").strip() for th in table.find_all("th")]
+        head = table.find("thead") or table  # the heading row is repeated at the bottom; use the top one
+        heads = [th.get_text("", strip=True).lower().rstrip("*").strip() for th in head.find("tr").find_all("th")]
         if "water name" not in heads:
             continue
         keys = [COLS.get(h, h) for h in heads]
@@ -37,7 +38,8 @@ def parse(html: str) -> list[dict]:
             cells = tr.find_all("td")
             if len(cells) != len(keys):
                 continue
-            rows.append({k: " ".join(c.get_text(" ", strip=True).split()) for k, c in zip(keys, cells)})
+            # join nested tags without adding spaces ("A (Open ..." not "A ( Open ..."), then tidy whitespace
+            rows.append({k: " ".join(c.get_text("").split()) for k, c in zip(keys, cells)})
     return rows
 
 
