@@ -476,3 +476,21 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .m-done.bad { border-color: #8A2B1E; }
 .m-done.bad .m-done-mark { background: #8A2B1E; }
 .m-done.bad strong { color: #8A2B1E; }
+
+/* Next-stocking estimates: lake page line and Coming up lists (scraper/estimates.py) */
+.usual { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-2); }
+.usual .label { display: flex; align-items: center; gap: 8px; }
+.est-tag { font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; text-transform: none; letter-spacing: 0; }
+.usual-row { margin-top: 4px; font-size: 16px; }
+.u-season { display: inline-block; min-width: 56px; color: var(--muted); }
+.u-range { font-weight: 600; }
+.u-basis { color: var(--muted); font-size: 14px; }
+.u-note { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.coming-list { display: flex; flex-direction: column; margin-top: 8px; }
+.coming-list a { display: flex; flex-direction: column; padding: 7px 0; border-top: 1px solid var(--line-2); text-decoration: none; color: var(--ink); }
+.coming-list a .name { font-weight: 600; color: var(--green); }
+.coming-list a:hover .name { text-decoration: underline; }
+.coming-list .c-sub { font-size: 13px; color: var(--ink-2); }
+.coming-list.wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: 24px; }
+.coming-sec { margin-top: 28px; }
+.nw { white-space: nowrap; }

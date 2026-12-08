@@ -41,3 +41,8 @@ Positioning still: own "stocked fish" — don't copy Fishbrain (social/catch log
 - [ ] Connect stockingreports.com to GitHub Pages: verify the domain in GitHub account Settings → Pages; set repo Settings → Pages → Source = GitHub Actions; re-run "Publish website"; enter the custom domain; add Cloudflare DNS (4 A records → 185.199.108-111.153, CNAME www → dkspa1.github.io, DNS only); enforce HTTPS. A coming-soon page (noindex, no launch date) is staged in site/placeholder.
 - [ ] Redirect thestockingreport.com → stockingreports.com (Cloudflare redirect rule).
 - [ ] Optimize for AI assistants (later): FAQ blocks on water pages, an expanded llms.txt, a public data/API page, citations-friendly summaries.
+
+## Stocking estimates (live on staging Dec 7; method in scraper/estimates.py)
+- Rename list for old water names (e.g. MUD P / OLD TOWN → MUD (PERCH) P): 58 names stocked since 2021 don't match a page, so their history is missing. Needs Daniel's OK per name, like lake matches.
+- Decide: pre-season "Coming up" Friday email. Today the Friday email only goes out when something new was stocked, so the first "coming up" a county follower sees is after their county's first stocking.
+- Re-run the backtest each fall once the year's annual report is out.

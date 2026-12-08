@@ -21,6 +21,13 @@
 <div class="what">{{ w.last.qty_txt }} {{ species_name[w.last.sp]|lower }}, about {{ w.last.size }} inches</div>
 {% endif %}
 <p data-check="answer">{{ w.answer }}</p>
+{% if w.usual %}
+<div class="usual">
+<div class="label">{{ copy.water.usual_heading }} <span class="est-tag">estimate</span></div>
+{% for u in w.usual %}<div class="usual-row"><span class="u-season">{{ u.season }}</span> <span class="u-range num">{{ u.text }}</span> <span class="u-basis">· {{ u.basis }}</span></div>{% endfor %}
+<p class="u-note">{{ copy.water.usual_note }} <a href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
+</div>
+{% endif %}
 </section>
 
 <div class="l-body">

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import os
 import json
 import shutil
 import sys
@@ -32,6 +33,7 @@ sys.path.insert(0, str(SITE))
 import boat_launches  # noqa: E402
 import seasons  # noqa: E402
 from events import load_events  # noqa: E402
+import estimates as EST  # noqa: E402  (next-stocking estimates, scraper/estimates.py)
 from names import SPECIES, town_name  # noqa: E402
 
 CFG = json.loads((SITE / "config.json").read_text())
@@ -318,6 +320,32 @@ def main() -> int:
                        "events": evs, "win": win_evs, "win_fish": sum(ev["n"] for ev in win_evs),
                        "last": evs[0]["date"] if evs else "0000"})
     w_by_path = {w["path"]: w for w in waters}
+    # Next-stocking estimates (scraper/estimates.py), as of the data's date.
+    # ESTIMATES_TODAY=YYYY-MM-DD previews another date (testing only; the live build uses the data's date).
+    est_today = date.fromisoformat(os.environ["ESTIMATES_TODAY"]) if os.environ.get("ESTIMATES_TODAY") else upd
+    est = EST.for_pages(pages, events, est_today)
+
+    def usual(path):  # lake page lines: [{"season", "text", "basis"}]
+        out = []
+        for s, label in (("spring", "Spring"), ("fall", "Fall")):
+            x = (est.get(path) or {}).get(s)
+            if x:
+                out.append({"season": label, "text": COPY["water"]["usual_varies"] if x["varies"] else EST.fmt_range(x),
+                            "basis": EST.basis(x)})
+        return out
+
+    def coming(paths=None, limit=None):  # [{"name", "path", "where", "range"}] due in the next 2 weeks
+        rows = []
+        for path, x in EST.coming_up(est, est_today):
+            w = w_by_path.get(path)
+            if not w or (paths is not None and path not in paths):
+                continue
+            rows.append({"name": w["name"], "path": path, "where": f"{w['town']}" if w["town"] else f"{w['county']} County",
+                         "range": EST.fmt_range(x)})
+        return rows[:limit] if limit else rows
+    spring_starts = sorted(x["spring"]["lo"] for x in est.values() if x.get("spring") and not x["spring"]["varies"])
+    next_start = spring_starts[len(spring_starts) // 10] if spring_starts else None
+    off_season = COPY["state"]["coming_off"].format(date=f"{next_start:%b} {next_start.day}") if next_start else ""
     county_path = {p["entity"]["county"]: p["path"] for p in pages if p["type"] == "county"}
 
     def what(ev):
@@ -442,6 +470,13 @@ def main() -> int:
          "Yes. Pick a county in the sign-up box and you'll get one email every Friday morning listing every water there "
          "that the state added to its report that week. You can choose all waters, only lakes and ponds, or only rivers "
          "and streams. Weeks with nothing new get no email."),
+        ("How do you estimate when a water will be stocked?",
+         "From the state's own stocking reports since 2010. For each water we take the first stocking date of each spring "
+         "and each fall, and look at the last 8 seasons. Waters stocked at least 4 times get a range around their usual date: "
+         "about 3 weeks when the timing is steady, about 4 weeks when it moves around more. Waters whose timing jumps around "
+         "say \"timing varies\" instead. We leave out spring 2020, when stocking ran about 10 days early across the state. "
+         "Tested on 2021 to 2025, using only earlier years each time, the range was right about 4 times in 5. It's an estimate: "
+         "the state doesn't publish a stocking schedule, and weather and hatchery work move the dates."),
         ("How do I change or stop my emails?",
          ("Click Manage my alerts at the bottom of any email to untick waters or counties, add new ones, or switch a county "
           "to lakes only or rivers only. To stop all emails, click unsubscribe at the bottom of any email.")
@@ -456,7 +491,9 @@ def main() -> int:
     state_page["jsonld"] = jl
 
     write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
-    write(f"/{state_slug}/", "state.html", page=state_page, faq=faq, nav="report", new=new, new_range=new_range, new_heading=new_heading,
+    faq_ids = {q: "faq-estimates" for q, _ in faq if q.startswith("How do you estimate")}
+    write(f"/{state_slug}/", "state.html", page=state_page, faq=faq, faq_ids=faq_ids, nav="report", coming=coming(limit=8),
+          coming_total=len(coming()), off_season=off_season, new=new, new_range=new_range, new_heading=new_heading,
           new_counties=new_counties, new_counties_heading=COPY["state"]["county_week_heading"] if new_heading == COPY["state"]["new_heading"] else COPY["state"]["county_recent_heading"],
           stats=stats, counties=counties, species_pages=species_pages, rail=rail)
 
@@ -532,6 +569,7 @@ def main() -> int:
         nearby = [x for x in sorted(waters, key=lambda x: x["last"], reverse=True) if x["county"] == w["county"] and x["path"] != w["path"] and x["events"]][:6]
         lat, lon = e["lat"], e["lon"]
         ctx = {
+            "usual": usual(w["path"]),
             "name": w["name"], "slug": w["path"].strip("/").split("/")[-1], "county": e["county"], "kind": w["kind"],
             "county_path": county_path.get(e["county"], f"/{state_slug}/"), "where": where,
             "where_short": f"{w['town']}, {ST['abbr']}" if w["town"] else f"{e['county']} County",
@@ -630,7 +668,8 @@ def main() -> int:
             intro = COPY["listing"]["species_intro"].format(species=ent["label"].lower())
             crumbs.append((ent["label"], p["path"]))
         write(p["path"], "listing.html", page=p, nav="report", crumbs=crumbs, intro=intro, stats=st, rows=rows,
-              fish_head=f"Total {ent['label'].lower()}" if only else COPY["state"]["col_fish"], towns=towns, county=ent.get("county", ""))
+              fish_head=f"Total {ent['label'].lower()}" if only else COPY["state"]["col_fish"], towns=towns, county=ent.get("county", ""),
+              coming=coming(set(ent.get("members", []))) if p["type"] == "county" else [], off_season=off_season)
 
     # ---- Map
     cur = win[1]

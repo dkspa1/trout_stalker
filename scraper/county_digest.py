@@ -51,6 +51,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import alerts as A  # noqa: E402  (reuses the Buttondown helpers and wording helpers)
 from events import load_events  # noqa: E402
+import estimates as EST  # noqa: E402  (next-stocking estimates)
 
 LEDGER = A.DATA / "county_digests.csv"
 LEDGER_FIELDS = ["week", "county", "status", "stockings", "waters", "email_id", "recipients",
@@ -143,6 +144,25 @@ def content(units, by_county: dict) -> dict:
     return out
 
 
+def soon_by_county(events: list[dict], today) -> dict:
+    """county -> [(water info, estimate)] usually first stocked in the next 2 weeks and not yet
+    stocked this season (scraper/estimates.py). Empty if the page plan isn't there."""
+    f = A.SITE / "seo" / "pages.json"
+    try:  # an estimate problem must never stop the Friday email
+        pages = json.loads(f.read_text())["pages"]
+        est = EST.for_pages(pages, events, today)
+    except Exception as ex:
+        print(f"Coming up section skipped ({ex}).", file=sys.stderr)
+        return {}
+    info = {v["path"]: v for v in A.load_waters().values()}
+    out = defaultdict(list)
+    for path, x in EST.coming_up(est, today):
+        if path in info:
+            i = info[path]
+            out[i["county"]].append(({**i, "k": "rivers" if i["kind"] == "river/stream" else "lakes"}, x))
+    return dict(out)
+
+
 # --------------------------------------------------------------------------- content
 
 def span(start: str, end: str) -> str:
@@ -161,8 +181,8 @@ def plural(n: int, word: str) -> str:
     return f"{n} {word}{'' if n == 1 else 's'}"
 
 
-def compose(got: dict, start: str, end: str, run_date: str) -> tuple[str, str]:
-    """got: county -> (kind label "both"/"lakes"/"rivers", items)."""
+def compose(got: dict, start: str, end: str, run_date: str, soon: dict | None = None) -> tuple[str, str]:
+    """got: county -> (kind label "both"/"lakes"/"rivers", items). soon: soon_by_county()."""
     counties = sorted(got)
     link = "color:#1F5C45;font-weight:600"
     when = span(start, end)
@@ -189,8 +209,22 @@ def compose(got: dict, start: str, end: str, run_date: str) -> tuple[str, str]:
         only = "" if k == "both" else f" · {KIND_TXT[k]} only"
         head = (f'<p style="margin:22px 0 0;font-size:18px"><strong>{h(c)} County</strong> · '
                 f"{plural(len(items), 'water')}{only}</p>") if len(counties) > 1 else ""
-        return head + "\n".join(water(i, evs) for i, evs in items)
+        return head + "\n".join(water(i, evs) for i, evs in items) + coming(c)
 
+    def coming(c):  # "Coming up in X County": up to 8 waters usually stocked in the next 2 weeks
+        k = got[c][0]
+        xs = [(i, x) for i, x in (soon or {}).get(c, []) if k == "both" or i["k"] == k]
+        if not xs:
+            return ""
+        rows = "<br>".join(
+            f'<a href="{h(A.BASE + i["path"])}" style="{link}">{h(i["name"])}</a>'
+            f"{' (' + h(A.town_name(i['town'])) + ')' if i['town'] else ''} · <span style=\"white-space:nowrap\">usually {h(EST.fmt_range(x))}</span>"
+            for i, x in xs[:8])
+        more = f"<br>and {len(xs) - 8} more" if len(xs) > 8 else ""
+        return (f'<p style="margin:18px 0 0"><strong>Coming up in {h(c)} County</strong> · usually stocked in the '
+                f"next 2 weeks*</p><p style=\"margin:6px 0 0\">{rows}{more}</p>")
+
+    any_soon = any(coming(c) for c in counties)
     n = {c: len(got[c][1]) for c in counties}
     if len(counties) == 1:
         c = counties[0]
@@ -210,11 +244,13 @@ def compose(got: dict, start: str, end: str, run_date: str) -> tuple[str, str]:
     if A.CFG.get("support_url"):
         support = (f' Find these emails useful? <a href="{h(A.CFG["support_url"])}">Buy us a lure</a>'
                    " to help cover the costs of running them.")
+    est_note = (f' *Usual dates are estimates from past state reports, not a schedule. '
+                f'<a href="{h(A.BASE)}/{h(A.ST["slug"])}/#faq-estimates">How we estimate</a>.') if any_soon else ""
     body = f"""<!-- buttondown-editor-mode: fancy -->
 <p>{intro}</p>
 {chr(10).join(section(c) for c in counties)}
 <p style="margin-top:20px">Check the <a href="{h(A.ST['rules_page'])}">special fishing laws</a> for any water before you go.</p>
-<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this Friday email because you asked for {h(these)}. It lists every stocking the state posted to its report this week; the fish may have gone in days or weeks earlier, so check each date. Weeks with nothing new get no email. Details come from the state's stocking report dated {h(A.d_long(run_date))}. Always confirm in the <a href="{h(A.ST['source_report'])}">official report</a>. {h(A.CFG['brand'])} isn't affiliated with the State of {h(A.ST['name'])}.{A.manage_line()}{support}</p>
+<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this Friday email because you asked for {h(these)}. It lists every stocking the state posted to its report this week; the fish may have gone in days or weeks earlier, so check each date. Weeks with nothing new get no email. Details come from the state's stocking report dated {h(A.d_long(run_date))}. Always confirm in the <a href="{h(A.ST['source_report'])}">official report</a>. {h(A.CFG['brand'])} isn't affiliated with the State of {h(A.ST['name'])}.{est_note}{A.manage_line()}{support}</p>
 """
     return subject, body
 
@@ -263,7 +299,7 @@ def main() -> int:
         if not got:
             print("Nothing to show.", file=sys.stderr)
             return 1
-        subject, body = compose(got, start, end, run_date)
+        subject, body = compose(got, start, end, run_date, soon_by_county(events, now.astimezone(ET).date()))
         if args.preview:
             print(f"<!-- Subject: {h(subject)} -->\n{body}")
             return 0
@@ -332,9 +368,10 @@ def main() -> int:
         print(f"ERROR: {len(plan)} different emails needed, over the {A.MAX_EMAILS_PER_RUN} safety cap. Nothing sent.")
         return 1
 
+    soon = soon_by_county(events, now.astimezone(ET).date())
     if not live:
         for g, got in sorted(plan.items(), key=lambda x: -groups[x[0]]):
-            print(f"[dry run] to {groups[g]} ({', '.join(sorted(g))}): {compose(got, start, end, run_date)[0]}")
+            print(f"[dry run] to {groups[g]} ({', '.join(sorted(g))}): {compose(got, start, end, run_date, soon)[0]}")
         for c in sorted(set(by_county) - {wt[t][0] for t in tid_of}):
             print(f"[dry run] {c}: {len(by_county[c])} waters, no followers")
         return 0
@@ -343,7 +380,7 @@ def main() -> int:
     ids_for, people_for, failed, send_rows = defaultdict(list), defaultdict(int), set(), []
     for g, got in sorted(plan.items(), key=lambda x: (-groups[x[0]], sorted(x[0]))):
         n = groups[g]
-        subject, body = compose(got, start, end, run_date)
+        subject, body = compose(got, start, end, run_date, soon)
         others = [tid_of[t] for t in tid_of if t not in g]
         try:
             r = A.api("POST", "/emails", {"subject": subject, "body": body, "status": "about_to_send",

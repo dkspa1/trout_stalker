@@ -52,6 +52,18 @@
 <div class="side mint"><h2 style="font-size:22px">{{ copy.water.rules_heading }}</h2><p style="margin:10px 0 14px">{{ copy.site.rules_reminder }}</p><a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a></div>
 </section>
 
+{% if page.type == "county" %}
+<section class="coming-sec">
+<h2 style="margin-bottom:6px">{{ copy.state.coming_heading }} in {{ county }} County</h2>
+{% if coming %}
+<p class="faint" style="margin:0 0 10px;font-size:14px">{{ copy.state.coming_note }} <a href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
+<div class="coming-list wide">{% for c in coming %}<a href="{{ c.path }}"><span class="name">{{ c.name }}</span><span class="c-sub">{{ c.where }} · <span class="nw">usually {{ c.range }}</span></span></a>{% endfor %}</div>
+{% else %}
+<p class="faint" style="margin:0;font-size:14px">{{ off_season }} <a href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
+{% endif %}
+</section>
+{% endif %}
+
 {% if towns %}
 <section>
 <h2 style="margin-bottom:14px">Towns in {{ county }} County</h2>

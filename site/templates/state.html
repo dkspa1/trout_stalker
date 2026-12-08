@@ -62,6 +62,17 @@
 </section>
 
 <div class="rg-charts">
+<section class="rail" aria-labelledby="coming-h">
+<h2 id="coming-h" class="rail-title">{{ copy.state.coming_heading }}</h2>
+{% if coming %}
+<p class="rail-note" style="margin-top:4px">{{ copy.state.coming_note }}</p>
+<div class="coming-list">{% for c in coming %}<a href="{{ c.path }}"><span class="name">{{ c.name }}</span><span class="c-sub">{{ c.where }} · <span class="nw">usually {{ c.range }}</span></span></a>{% endfor %}</div>
+{% if coming_total > coming | length %}<p class="rail-note">{{ copy.state.coming_more | replace("{n}", coming_total - coming | length) }}</p>{% endif %}
+{% else %}
+<p class="rail-note">{{ off_season }}</p>
+{% endif %}
+<p class="rail-note"><a href="#faq-estimates">{{ copy.state.coming_how }}</a></p>
+</section>
 <section class="rail" aria-labelledby="month-h">
 <h2 id="month-h" class="rail-title">{{ copy.state.month_heading }}</h2>
 <div class="mini-bars" role="img" aria-label="{% for b in rail.months %}{{ b.label }} {{ b.fish_txt }}{% if not loop.last %}, {% endif %}{% endfor %} fish">
@@ -98,7 +109,7 @@
 <section id="faq">
 <h2 style="margin-bottom:14px">Common questions</h2>
 <div class="card" style="padding:8px 24px">
-{% for q, a in faq %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a | replace(state.rules_page, '') }}{% if state.rules_page in a %}<a href="{{ state.rules_page }}">Maine fishing laws</a>.{% endif %}</p></details>{% endfor %}
+{% for q, a in faq %}<details class="faq"{% if faq_ids[q] %} id="{{ faq_ids[q] }}"{% endif %}{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a | replace(state.rules_page, '') }}{% if state.rules_page in a %}<a href="{{ state.rules_page }}">Maine fishing laws</a>.{% endif %}</p></details>{% endfor %}
 </div>
 </section>
 
@@ -107,4 +118,5 @@
 <div class="steps">{% for s in copy.state.how_steps %}<div class="card"><div class="step-n">{{ loop.index }}</div><h3 style="margin:14px 0 6px">{{ s.title }}</h3><p class="muted" style="margin:0">{{ s.text }}</p></div>{% endfor %}</div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/assets/report.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}"></script>{% endblock %}
+{% block scripts %}<script src="/assets/report.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}"></script>
+<script>(function () { function open() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; } addEventListener("hashchange", open); open(); })();</script>{% endblock %}
