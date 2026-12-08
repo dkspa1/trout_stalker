@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SLOW_MS = 800
 ORIGIN = "https://stockingreports.com"
+ORIGINS = [ORIGIN, "https://stockingreports-preview.pages.dev"]  # live site and private preview
 
 
 def url() -> str:
@@ -30,8 +31,8 @@ def url() -> str:
     return cfg.get("map_tiles") or "https://maps.stockingreports.com/maine.pmtiles"
 
 
-def get(u: str, start: int, end: int):
-    req = urllib.request.Request(u, headers={"Range": f"bytes={start}-{end}", "Origin": ORIGIN,
+def get(u: str, start: int, end: int, origin: str = ORIGIN):
+    req = urllib.request.Request(u, headers={"Range": f"bytes={start}-{end}", "Origin": origin,
                                              "User-Agent": "stockingreports-check/1.0"})
     t = time.perf_counter()
     with urllib.request.urlopen(req, timeout=20) as r:
@@ -52,11 +53,17 @@ def run() -> list[dict]:
     out.append({"id": "map_reachable", "level": "PASS" if ok else "FAIL",
                 "message": "the map file answers piece-by-piece reads" if ok
                 else f"the map file answered {status} and isn't a PMTiles file"})
-    allow = hdr.get("access-control-allow-origin", "")
-    cors = allow in (ORIGIN, "*")
-    out.append({"id": "map_cors", "level": "PASS" if cors else "FAIL",
-                "message": "the site is allowed to read the map file" if cors
-                else "the map file doesn't allow the site to read it (check the R2 bucket's CORS policy)"})
+    for o in ORIGINS:
+        try:
+            h2 = {k.lower(): v for k, v in get(u, 0, 16383, o)[1].items()}
+        except Exception as ex:
+            h2 = {"error": str(ex)}
+        allow = h2.get("access-control-allow-origin", "")
+        cors = allow in (o, "*")
+        out.append({"id": "map_cors", "level": "PASS" if cors else "FAIL",
+                    "message": (f"{o} is allowed to read the map file" if cors
+                                else f"{o} isn't allowed to read the map file (check the R2 bucket's CORS policy)")
+                    + f" [allow-origin={allow or '-'}, vary={h2.get('vary', '-')}, cache={h2.get('cf-cache-status', '-')}]"})
     if not ok:
         return out
     size = int(hdr.get("content-range", "/0").split("/")[-1] or 0)
