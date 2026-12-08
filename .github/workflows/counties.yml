@@ -1,0 +1,49 @@
+name: Fetch county boundaries
+
+# Downloads official Maine county boundaries (US Census, public domain) into data/reference/counties.geojson
+# for the zoomable map's county lines (scraper/counties_ref.py). Safe to re-run.
+# Saves to the branch it ran on (staging or main).
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [staging, main]
+    paths:
+      - "scraper/counties_ref.py"
+      - ".github/workflows/counties.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: counties-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download county boundaries
+        run: python scraper/counties_ref.py
+      - name: Save to this branch
+        if: always()
+        run: |
+          git config user.name "trout-stalker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/reference/counties.geojson
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Reference: Maine county boundaries (Census)"
+          branch="${GITHUB_REF#refs/heads/}"
+          for i in 1 2 3; do
+            git pull --rebase origin "$branch" && git push origin "HEAD:$branch" && exit 0
+            sleep 5
+          done
+          exit 1
