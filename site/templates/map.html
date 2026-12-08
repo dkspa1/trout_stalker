@@ -53,5 +53,5 @@
 <link rel="stylesheet" href="/assets/vendor/maplibre-6.21.0/maplibre-gl.css">
 <script src="/assets/vendor/pmtiles-4.5.0.js"></script>
 <script src="/assets/vendor/basemaps-5.7.2.js"></script>
-<script type="module" src="/assets/map2.js?v={{ asset_v }}" id="map2" data-src="/{{ state.slug }}/map.json?v={{ data_v }}" data-geo="/{{ state.slug }}/map-geo.json?v={{ data_v }}" data-tiles="{{ map_tiles }}" data-fallback="/assets/map.js?v={{ asset_v }}" data-near="{{ copy.map.near_heading }}" data-near-note="{{ copy.map.near_note }}" data-denied="{{ copy.map.near_denied }}"></script>
+<script type="module" src="/assets/map2.js?v={{ asset_v }}" id="map2" data-src="/{{ state.slug }}/map.json?v={{ data_v }}" data-geo="/{{ state.slug }}/map-geo.json?v={{ data_v }}" data-tiles="{{ map_tiles }}" data-fallback="/assets/map.js?v={{ asset_v }}" data-near="{{ copy.map.near_heading }}" data-near-note="{{ copy.map.near_note }}" data-denied="{{ copy.map.near_denied }}" data-offline="{{ copy.map.offline }}"></script>
 {% else %}<script src="/assets/map.js?v={{ asset_v }}" data-src="/{{ state.slug }}/map.json?v={{ data_v }}"></script>{% endif %}{% endblock %}

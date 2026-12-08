@@ -247,7 +247,11 @@ function start() {
   });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-  map.on("load", function () {
+  // Add our layers as soon as the style is ready, not on "load": "load" waits for the street map,
+  // and if that can't be reached (blocked network) the pins would never draw.
+  var ready = false;
+  var init = function () {
+    if (ready) return; ready = true;
     addOverlays();
     $("map-species").innerHTML = '<button class="pill" type="button" data-sp="-1"><span class="dot" style="background:#CFCBC0"></span>All species</button>' +
       D.species.map(function (s, i) { return '<button class="pill" type="button" data-sp="' + i + '"><span class="dot" style="background:' + s[1] + '"></span>' + s[0] + "</button>"; }).join("");
@@ -270,6 +274,14 @@ function start() {
     $("gl-reset").addEventListener("click", function () { S.county = ""; map.fitBounds(MAINE, { padding: 10, duration: 600 }); update(); });
     S.sel = D.pins.reduce(function (best, p, i) { return best < 0 || p[6] > D.pins[best][6] ? i : best; }, -1);
     update();
+  };
+  map.on("style.load", init);
+  map.on("load", init);
+  var warned = false;
+  map.on("error", function (e) {  // street map unreachable: say so once, keep pins and aerial photos
+    if (warned || !e || e.sourceId !== "protomaps") return;
+    warned = true;
+    $("gl-note").textContent = tag.dataset.offline || "The street map couldn't load here. Pins and aerial photos still work.";
   });
 }
 

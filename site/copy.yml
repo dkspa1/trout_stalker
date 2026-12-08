@@ -110,6 +110,7 @@ map:
   near_heading: "Stocked waters near you"
   near_note: "Your location stays in your browser; we never see it."
   near_denied: "Couldn't get your location. Check that your browser allows it for this site."
+  offline: "The street map couldn't load here (some work networks block it). Pins and aerial photos still work."
 
 listing:
   county_intro: "Every lake, pond and stream stocked in {county} County since {since}."
