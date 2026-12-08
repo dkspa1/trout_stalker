@@ -1,0 +1,52 @@
+name: Fetch special fishing laws
+
+# Downloads IFW's special fishing laws (scraper/special_laws.py) into data/reference/special_laws.csv,
+# for the Fishing rules box on water pages. Weekly on main (Mondays), and on push to staging/main.
+# Saves to the branch it ran on (staging or main).
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "37 11 * * 1"   # Mondays ~7:37am ET (runs on main)
+  push:
+    branches: [staging, main]
+    paths:
+      - "scraper/special_laws.py"
+      - ".github/workflows/special-laws.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: speciallaws-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download special fishing laws
+        run: python scraper/special_laws.py
+      - name: Save to this branch
+        if: always()
+        run: |
+          git config user.name "trout-stalker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/reference/raw/special_laws.html
+          if [ -f data/reference/special_laws.csv ]; then git add data/reference/special_laws.csv; fi
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Reference: IFW special fishing laws"
+          branch="${GITHUB_REF#refs/heads/}"
+          for i in 1 2 3; do
+            git pull --rebase origin "$branch" && git push origin "HEAD:$branch" && exit 0
+            sleep 5
+          done
+          exit 1
