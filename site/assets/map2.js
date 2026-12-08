@@ -131,7 +131,7 @@ function addOverlays() {
     var pin = hit.filter(function (f) { return f.layer.id === "pins"; })[0];
     var ln = hit.filter(function (f) { return f.layer.id === "launches"; })[0];
     var cl = hit.filter(function (f) { return f.layer.id === "county-labels"; })[0];
-    if (pin) { S.sel = pin.properties.i; update(); }
+    if (pin) { S.sel = pin.properties.i; update(); pinPopup(S.sel); }
     else if (ln) { launchPopup(ln.properties.i); }
     else if (cl) { pickCounty(cl.properties.name); }
   });
@@ -144,6 +144,28 @@ function diamond() {
   x.fillStyle = "#FFFFFF"; x.strokeStyle = INK; x.lineWidth = 3;
   x.fillRect(-6, -6, 12, 12); x.strokeRect(-6, -6, 12, 12);
   return x.getImageData(0, 0, n, n);
+}
+
+// Phones (and narrow windows): the details card is below the map, out of sight, so a tapped pin
+// also gets a small popup. On wide screens the card sits beside the map and a popup would only cover pins.
+var popup;
+function besideMap() {
+  var a = $("gl-box").getBoundingClientRect(), b = $("pick").parentNode.getBoundingClientRect();
+  return b.left >= a.right - 4;
+}
+function pinPopup(i) {
+  if (popup) { popup.remove(); popup = null; }
+  if (i < 0 || besideMap()) return;
+  var p = D.pins[i], slug = p[14].split("/").filter(Boolean).pop();
+  var alert = document.body.dataset.alerts === "open"
+    ? '<button type="button" class="alert-btn pick" data-s="' + slug + '" data-n="' + esc(p[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
+    : '<a class="btn btn-secondary" href="' + p[14] + '#alert">Alert me</a>';
+  popup = new maplibregl.Popup({ offset: 10, maxWidth: "280px", className: "pin-pop" }).setLngLat([p[15], p[16]])
+    .setHTML('<strong class="pp-name">' + esc(p[0]) + '</strong><span class="pp-sub">' + esc(p[1]) + " · " + esc(p[2]) + " County</span>" +
+      '<span class="pp-last">Last stocked ' + fmt(p[6]).replace(/, \d{4}$/, "") + ": " + num(p[7]) + " " + D.species[p[8]][0].toLowerCase() + ", " + p[9] + " in</span>" +
+      '<span class="pp-btns"><a class="btn btn-primary" href="' + p[14] + '">Lake page</a>' + alert + "</span>")
+    .addTo(map);
+  if (window.SRPicks) window.SRPicks.sync();
 }
 
 function launchPopup(i) {
@@ -164,6 +186,7 @@ function bboxOf(rings) {
 }
 
 window.__pick = function (n) { pickCounty(n); };  // test hook (ops/tools/map_shots.py)
+window.__tap = function (i) { S.sel = i; update(); pinPopup(i); };  // test hook
 function pickCounty(name) {
   S.county = S.county === name ? "" : name;
   if (S.county) map.fitBounds(bboxOf(G.counties[S.county]), { padding: 30, duration: 600 });
@@ -253,7 +276,9 @@ function start() {
   map = window.__map = new maplibregl.Map({
     container: "gl-map", style: style(), bounds: MAINE, fitBoundsOptions: { padding: 10 },
     maxBounds: [[-74.5, 41.8], [-63.8, 48.8]], minZoom: 4.5, maxZoom: 17,
-    cooperativeGestures: true, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false
+    // Touch: one finger moves the map, two zoom. Mouse: Ctrl+scroll zooms, so the wheel still scrolls the page.
+    cooperativeGestures: !matchMedia("(pointer: coarse)").matches,
+    attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false
   });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
@@ -271,6 +296,7 @@ function start() {
       e.preventDefault(); S.sel = +a.dataset.i; var p = D.pins[S.sel];
       map.flyTo({ center: [p[15], p[16]], zoom: Math.max(map.getZoom(), 10), duration: 700 }); update();
       $("gl-map").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      map.once("moveend", function () { pinPopup(S.sel); });
     };
     $("latest").addEventListener("click", go);
     $("near").addEventListener("click", go);

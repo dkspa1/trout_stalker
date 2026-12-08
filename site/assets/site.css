@@ -515,6 +515,12 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .me-dot { width: 14px; height: 14px; border-radius: 50%; background: #16201B; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px #16201B; }
 .launch-swatch { background: #FFFFFF !important; border: 1.5px solid #16201B !important; border-radius: 1px !important; transform: rotate(45deg) scale(.85); }
 .maplibregl-popup-content { font: 14px/1.4 "Libre Franklin", system-ui, sans-serif; color: var(--ink); border-radius: 6px; padding: 10px 12px; }
-.maplibregl-popup-content a { color: var(--green); font-weight: 600; }
+.maplibregl-popup-content a:not(.btn) { color: var(--green); font-weight: 600; }
 .maplibregl-ctrl-attrib { font-size: 11px; }
-@media (max-width: 720px) { .gl-map { height: 68vh; min-height: 420px; } .gl-btn { min-height: 44px; } }
+@media (max-width: 720px) { .gl-map { height: 55vh; min-height: 340px; } .gl-btn { min-height: 44px; } }
+.pin-pop .maplibregl-popup-content { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; }
+.pin-pop .pp-name { font-size: 16px; }
+.pin-pop .pp-sub, .pin-pop .pp-last { font-size: 13px; color: var(--ink-2); }
+.pin-pop .pp-btns { display: flex; gap: 8px; margin-top: 8px; }
+.pin-pop .pp-btns .btn, .pin-pop .pp-btns .alert-btn { min-height: 40px; font-size: 14px; padding: 6px 12px; }
+.pin-pop .maplibregl-popup-close-button { font-size: 20px; width: 32px; height: 32px; }

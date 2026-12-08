@@ -41,7 +41,7 @@ with sync_playwright() as p:
     br = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
     for w, h, n in ((1280, 1000, "desk"), (390, 844, "phone")):
         ctx = br.new_context(viewport={"width": w, "height": h}, geolocation={"latitude": 44.31, "longitude": -69.78},
-                             permissions=["geolocation"])
+                             permissions=["geolocation"], has_touch=(n == "phone"), is_mobile=(n == "phone"))
         pg = ctx.new_page()
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -63,6 +63,9 @@ with sync_playwright() as p:
         pg.click("#gl-reset"); wait(pg)
         pg.evaluate("window.__pick('Kennebec')"); wait(pg)
         box.screenshot(path=str(out / f"{n}-7-county.png"))
+        pg.evaluate("window.__tap(0)"); pg.wait_for_timeout(800)
+        log.append(f"{n}: popup shown {pg.locator('.pin-pop').count() > 0}, cooperative {pg.evaluate('window.__map.cooperativeGestures.isEnabled()')}")
+        box.screenshot(path=str(out / f"{n}-8-popup.png"))
         pg.screenshot(path=str(out / f"{n}-6-page.png"), full_page=True)
         log.append(f"{n}: errors {errs[:5]}")
         ctx.close()
