@@ -25,6 +25,7 @@ from pathlib import Path
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -364,18 +365,24 @@ def main() -> int:
     est_today = date.fromisoformat(os.environ["ESTIMATES_TODAY"]) if os.environ.get("ESTIMATES_TODAY") else upd
     est = EST.for_pages(pages, events, est_today)
     # IFW's special fishing laws, quoted word for word (scraper/rules_match.py). Only confident matches show.
-    rules_found, _ = rules_match.match(pages)
+    rules_found, rules_near = rules_match.match(pages)
+    rules_near = {x["path"]: x for x in rules_near}  # same-name IFW listings we couldn't confirm
 
     def rules_box(path):
         r = rules_found.get(path)
         if not r:
-            return {"matched": False}
+            near = rules_near.get(path)
+            # a same-name listing exists: say so, and don't quote IFW's "not listed -> general laws" note
+            cands = [c.replace("|", ", ") for c in near["candidates"].split(" || ")][:3] if near else []
+            return {"matched": False, "near": cands}
         parts = rules_match.rules_lines(r["regulation"])
         # a list only when every line is exactly one of IFW's sentences; otherwise IFW's full paragraph,
         # so no rule ever looks tied to (or freed from) a date it isn't
         one_sentence = all(not re.search(r"[.;]\s+[A-Z(]", x) for x in parts["lines"])
         simple = one_sentence and len(parts["lines"]) <= 8 and all(len(x) <= 220 for x in parts["lines"])
         full = r["regulation"].split(").", 1)[1].strip() if "Zone)." in r["regulation"][:200] else r["regulation"]
+        # line breaks before IFW's own section labels and closed-area dashes (words unchanged; check_site ignores <br>)
+        full_html = re.sub(r"\s(?=(?:Ice [Ff]ishing:|Open [Ww]ater [Ff]ishing:|- That portion))", "<br>", str(escape(full)))
         d = date.fromisoformat(r["fetched"])
         defs = rules_match.code_defs()
         # a line that is only a code ("A") gets IFW's definition inside it; codes buried mid-sentence go in a key below
@@ -383,7 +390,7 @@ def main() -> int:
         inline = {x["text"].strip() for x in lines if x["def"]}
         key = [(c, defs[c]) for c in rules_match.bare_codes(r["regulation"]) if c in defs and c not in inline]
         return {"matched": True, "zone": r["zone"], "simple": simple, "lead": parts["lead"], "lines": lines,
-                "full": full, "codes": parts["codes"], "listed_as": f'{r["water"]}, {r["towns"]}',
+                "full": full, "full_html": full_html, "codes": parts["codes"], "listed_as": f'{r["water"]}, {r["towns"]}'.rstrip("."),
                 "checked": f"{d:%b} {d.day}, {d.year}", "key": key}
 
     def usual(path):  # lake page lines: [{"season", "text", "basis"}]

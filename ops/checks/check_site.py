@@ -381,12 +381,13 @@ def main() -> int:
             m = re.search(r"IFW lists it as (.*?)\.</p>", box)
             if not m:
                 continue
-            reg = laws.get(_html.unescape(m.group(1)))
+            nm = _html.unescape(m.group(1))
+            reg = laws.get(nm) or laws.get(nm + ".")  # names ending "etc." are shown without a doubled period
             key = re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", box)
             lis = re.findall(r"<li>(.*?)</li>", box)
             key += [(None, d) for d in re.findall(r'<span class="rules-def">[^<]*?: (.*?)</span>', box)]
             parts = [_html.unescape(re.sub(r'<span class="rules-def">.*?</span>', "", x)) for x in lis]
-            parts += [_html.unescape(x) for x in re.findall(r'<details class="rules-full">.*?<p>(.*?)</p>', box, re.S)]
+            parts += [_html.unescape(x.replace("<br>", " ")) for x in re.findall(r'<details class="rules-full">.*?<p>(.*?)</p>', box, re.S)]
             shown += 1
             if any((_html.unescape(d) not in defs.values()) if c is None else (defs.get(_html.unescape(c)) != _html.unescape(d))
                    for c, d in key):

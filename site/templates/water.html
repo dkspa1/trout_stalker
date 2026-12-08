@@ -77,12 +77,16 @@
 <ul class="rules-list">{% for x in w.rules.lines %}<li>{{ x.text }}{% if x.def %}<span class="rules-def">{{ copy.water.rules_def_label }} {{ x.def }}</span>{% endif %}</li>{% endfor %}</ul>
 {% else %}
 <p class="rules-lead">{{ copy.water.rules_detailed }}</p>
-<details class="rules-full"><summary>{{ copy.water.rules_show_all }}</summary><p>{{ w.rules.full }}</p></details>
+<details class="rules-full"><summary>{{ copy.water.rules_show_all }}</summary><p>{{ w.rules.full_html | safe }}</p></details>
 {% endif %}
 {% if w.rules.key %}<p class="rules-key-head">{{ copy.water.rules_key }}</p>
 <dl class="rules-codes">{% for c, d in w.rules.key %}<dt>{{ c }}</dt><dd>{{ d }}</dd>{% endfor %}</dl>{% endif %}
 <p class="fine">{{ copy.water.rules_source | replace("{date}", w.rules.checked) }} {{ copy.water.rules_listed | replace("{name}", w.rules.listed_as) }}</p>
 <a href="{{ state.rules_page }}">{{ copy.water.rules_button_special }} →</a>
+{% elif w.rules.near %}
+<p>{{ copy.water.rules_near }}</p>
+<ul class="rules-list">{% for c in w.rules.near %}<li>{{ c }}</li>{% endfor %}</ul>
+<p>{{ copy.water.rules_near_check }}</p>
 {% else %}
 <p>{{ copy.water.rules_unmatched }}</p>
 <p class="fine">{{ copy.water.rules_ifw_note }}</p>
