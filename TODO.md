@@ -4,7 +4,6 @@ Goal: 100 subscribers by April 1, 2027. Growth comes before new features.
 
 ## Daniel, now
 - [ ] Feedback form: free Tally form with fields what's this about (wrong info / missing water / feature idea / other), message, optional email, and hidden `page` and `water` fields. Paste its link into `feedback_url` in `site/config.json` (Claude can do the paste). The footer link and a "Spot something wrong? Tell us" link on every lake page then appear, and the privacy policy adds Tally.
-- [ ] Buttondown confirmation email: plain wording, "Confirm your Stocking Reports alerts".
 - [ ] Check that thestockingreport.com redirects to stockingreports.com (Cloudflare redirect rule).
 - Waiting: IFW (Liz Latti, emailed Dec 7) on digital depth contours and permission to redraw them. If yes, plan depth maps on lake pages; until then lake pages keep the Lakes of Maine depth map link. Optional: link IFW's lake survey map first.
 
@@ -21,8 +20,8 @@ Goal: 100 subscribers by April 1, 2027. Growth comes before new features.
 - [ ] Watch unsubscribes in the first spring weeks: a water can repeat in "Usually stocked soon" for up to ~4 weeks.
 
 ## Later features: all free, no paywall
+- Parked (Dec 8): custom Buttondown confirmation email (now a paid Buttondown feature; revisit past ~1,000 subscribers). Radius alerts ("anything within X miles"): tabled because it would crowd the sign-up box; if revisited, offer it only on the Manage my alerts page, as town + distance (not exact location).
 Decided Dec 7: no Pro tier or paywall. Money later comes from sponsorships (Friday county email and county pages are the natural slots), tips (Ko-fi), maybe ads and affiliate links. Buttondown bills by subscriber count, so `subscriber_cap` in `site/config.json` is the cost tripwire. Business setup (EIN, bank account, DBA) comes before any sponsor money. Positioning: own "stocked fish"; don't copy Fishbrain (social, catch logs) or TroutRoutes (stream maps, access points).
-- [ ] "Alert me when anything within X miles is stocked" (radius alerts). Best sign-up hook for ads.
 - [ ] Alerts filtered by species and size (e.g. only brook trout, only 12"+), as a choice on the Manage my alerts page.
 - [ ] Near me: distance sorting and a radius filter on the site.
 - [ ] More metrics: fish per acre (already in `data/waters.csv`, not shown), density rankings, size mix.
