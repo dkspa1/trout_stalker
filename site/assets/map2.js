@@ -3,6 +3,7 @@
 // (recency by shade only; hues belong to species). Zoomed in: roads, towns, boat launches, aerial photos.
 // If the browser can't draw it (no WebGL), it falls back to the old drawn map (map.js).
 import * as maplibregl from "/assets/vendor/maplibre-6.21.0/maplibre-gl.mjs";
+import { style, diamond, INK, PAPER, LINE } from "/assets/mapstyle.js";
 
 var tag = document.getElementById("map2");
 var $ = function (id) { return document.getElementById(id); };
@@ -11,7 +12,6 @@ var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oc
 var fmt = function (d) { return MONTHS[+d.slice(5, 7) - 1] + " " + (+d.slice(8)) + ", " + d.slice(0, 4); };
 var num = function (n) { return n.toLocaleString("en-US"); };
 var MAINE = [[-71.15, 42.95], [-66.9, 47.5]];
-var INK = "#16201B", PAPER = "#F1EFE9", LINE = "#B9B4A8";
 
 function webgl() {
   try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
@@ -22,39 +22,6 @@ function fallback() {  // old drawn map
   var s = document.createElement("script");
   s.src = tag.dataset.fallback; s.dataset.src = tag.dataset.src;
   document.body.appendChild(s);
-}
-
-function style() {
-  var f = Object.assign({}, basemaps.namedFlavor("light"), {
-    background: "#E9E6DE", earth: PAPER, water: "#D3DBDD",
-    park_a: "#E6E8DC", park_b: "#DCE2D2", wood_a: "#E8EADF", wood_b: "#DEE3D5", scrub_a: "#EBEBE1", scrub_b: "#E3E6DA",
-    hospital: "#EDEAE2", industrial: "#E9E7E0", school: "#EDEAE2", pedestrian: "#EEEBE3", sand: "#EEEADF", beach: "#EFEBDD",
-    aerodrome: "#E8E6E0", zoo: "#E8EADF", military: "#E8E6E0", glacier: "#F4F2EC", buildings: "#E2DFD7",
-    ocean_label: "#6F8288", boundaries: "#A8A397", city_label: "#4F5752", subplace_label: "#7A817D", state_label: "#9A9F9B", country_label: "#9A9F9B",
-    city_label_halo: PAPER, subplace_label_halo: PAPER, state_label_halo: PAPER,
-    landcover: { grassland: "rgba(236,236,226,1)", barren: "rgba(241,238,230,1)", urban_area: "rgba(233,230,223,1)",
-      farmland: "rgba(236,236,224,1)", glacier: "rgba(246,245,240,1)", scrub: "rgba(235,236,226,1)", forest: "rgba(228,232,220,1)" }
-  });
-  var layers = basemaps.layers("protomaps", f, { lang: "en" }).filter(function (l) {
-    return ["roads_oneway", "roads_shields", "pois"].indexOf(l.id) < 0;  // no icon sprites
-  }).map(function (l) {
-    if (l.layout) Object.keys(l.layout).forEach(function (k) { if (k.indexOf("icon-") === 0) delete l.layout[k]; });
-    if (l.id.indexOf("roads_") === 0 && l.id !== "roads_runway") l.minzoom = Math.max(l.minzoom || 0, 7);  // drawn look when zoomed out
-    // (whole filters in expression syntax: the library's are the older syntax, and the two can't be mixed)
-    if (l.id === "boundaries") l.filter = ["all", [">", ["get", "kind_detail"], 2], ["<=", ["get", "kind_detail"], 4]];  // state lines, no town lines
-    if (l.id === "places_region") l.filter = ["all", ["==", ["get", "kind"], "region"], ["!=", ["get", "name"], "Maine"]];  // pins sit there
-    return l;
-  });
-  return {
-    version: 8,
-    glyphs: location.origin + "/assets/vendor/fonts/{fontstack}/{range}.pbf",
-    sources: {
-      protomaps: { type: "vector", url: "pmtiles://" + tag.dataset.tiles, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://protomaps.com">Protomaps</a>' },
-      aerial: { type: "raster", tileSize: 256, maxzoom: 16, attribution: "USGS The National Map: Orthoimagery",
-        tiles: ["https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}"] }
-    },
-    layers: layers
-  };
 }
 
 var D, G, map, S = { species: -1, county: "", sel: -1, aerial: false };
@@ -142,14 +109,6 @@ function addOverlays() {
   });
 }
 
-function diamond() {
-  var n = 22, c = document.createElement("canvas"); c.width = c.height = n;
-  var x = c.getContext("2d");
-  x.translate(n / 2, n / 2); x.rotate(Math.PI / 4);
-  x.fillStyle = "#FFFFFF"; x.strokeStyle = INK; x.lineWidth = 3;
-  x.fillRect(-6, -6, 12, 12); x.strokeRect(-6, -6, 12, 12);
-  return x.getImageData(0, 0, n, n);
-}
 
 // Phones (and narrow windows): the details card is below the map, out of sight, so a tapped pin
 // also gets a small popup. On wide screens the card sits beside the map and a popup would only cover pins.
@@ -291,7 +250,7 @@ function start() {
   var protocol = new pmtiles.Protocol();
   maplibregl.addProtocol("pmtiles", protocol.tile);
   map = window.__map = new maplibregl.Map({
-    container: "gl-map", style: style(), bounds: MAINE, fitBoundsOptions: { padding: 10 },
+    container: "gl-map", style: style(tag.dataset.tiles), bounds: MAINE, fitBoundsOptions: { padding: 10 },
     maxBounds: [[-74.5, 41.8], [-63.8, 48.8]], minZoom: 4.5, maxZoom: 17,
     // Two fingers to move/zoom on phones and Ctrl+scroll on computers, so the page never gets stuck on the map (Daniel's call).
     cooperativeGestures: true,

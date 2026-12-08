@@ -10,6 +10,8 @@ on:
     branches: [staging]
     paths:
       - "site/assets/map2.js"
+      - "site/assets/lakemap.js"
+      - "site/assets/mapstyle.js"
       - "site/templates/map.html"
       - "ops/tools/map_shots.py"
       - ".github/workflows/map-shots.yml"

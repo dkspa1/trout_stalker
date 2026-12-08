@@ -87,6 +87,8 @@ water:
   directions_heading: "Getting there"
   depth_map_button: "Depth map at Lakes of Maine"
   twice_note: "* The state's report lists this stocking twice. It might be double counted, but we can't tell, so we count both, like the state does."
+  minimap_launches: "The dot marks the water; diamonds are boat launches (tap one for directions)."
+  minimap_note: "The dot marks the water."
   usual_heading: "Usually stocked"
   usual_varies: "Timing varies"
   usual_note: "Estimate from past state reports, not a schedule."

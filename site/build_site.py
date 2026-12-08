@@ -609,6 +609,12 @@ def main() -> int:
         ctx = {
             "usual": usual(w["path"]),
             "twice": any(ev["twice"] for ev in w["events"]),
+            # small map in "Before you go" (site/assets/lakemap.js): the water and its launches
+            "minimap": ({"lat": float(lat) if lat else None, "lon": float(lon) if lon else None,
+                         "acres": float(e["acres"]) if e.get("acres") else None,
+                         "launches": [[round(l["lon"], 5), round(l["lat"], 5), l["title"], l["details"], l["town"], l["directions"]]
+                                      for l in launches_by_path.get(w["path"], []) if l["lat"] and l["lon"]]}
+                        if CFG.get("map_tiles") and (lat or any(l["lat"] for l in launches_by_path.get(w["path"], []))) else None),
             "name": w["name"], "slug": w["path"].strip("/").split("/")[-1], "county": e["county"], "kind": w["kind"],
             "county_path": county_path.get(e["county"], f"/{state_slug}/"), "where": where,
             "where_short": f"{w['town']}, {ST['abbr']}" if w["town"] else f"{e['county']} County",
@@ -641,7 +647,7 @@ def main() -> int:
             "best_guess_link": CFG.get("feedback_url") or ("mailto:" + CFG.get("contact_email", "") + "?subject="
                                 + quote(f"Lake match: {w['name']} ({w['path']})")),
         }
-        write(w["path"], "water.html", page=w["page"], nav="report", w=ctx)
+        write(w["path"], "water.html", page=w["page"], nav="report", w=ctx, map_tiles=CFG.get("map_tiles", ""))
 
     # ---- County, town and species listing pages
     for p in pages:

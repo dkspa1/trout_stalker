@@ -52,6 +52,13 @@
 
 <section class="before">
 <h2>{{ copy.water.before_heading }}</h2>
+{% if w.minimap %}
+<div class="lake-map-wrap">
+<div class="lake-map" id="lake-map" data-tiles="{{ map_tiles }}" role="region" aria-label="Map of {{ w.name }}{% if w.minimap.launches %} and its boat launches{% endif %}"></div>
+<p class="lake-map-note"><span>{{ copy.water.minimap_launches if w.minimap.launches else copy.water.minimap_note }}</span><button type="button" class="gl-btn" id="lake-aerial" aria-pressed="false" hidden>{{ copy.map.aerial }}</button></p>
+<script type="application/json" id="lake-map-data">{{ w.minimap | tojson }}</script>
+</div>
+{% endif %}
 <div class="before-grid">
 <div>
 <h3>{{ copy.water.launches_heading if w.launches else copy.water.directions_heading }}</h3>
@@ -108,3 +115,4 @@
 </aside>
 </div>
 {% endblock %}
+{% block scripts %}{% if w.minimap %}<script src="/assets/lakemap.js?v={{ asset_v }}" defer></script>{% endif %}{% endblock %}

@@ -67,6 +67,15 @@ with sync_playwright() as p:
         log.append(f"{n}: popup shown {pg.locator('.pin-pop').count() > 0}, cooperative {pg.evaluate('window.__map.cooperativeGestures.isEnabled()')}")
         box.screenshot(path=str(out / f"{n}-8-popup.png"))
         pg.screenshot(path=str(out / f"{n}-6-page.png"), full_page=True)
+        for slug in ("cathance-lake-no-14-twp-cathance", "moosehead-lake-greenville", "pennesseewassee-lake-norway"):
+            pg.goto(f"http://127.0.0.1:8799/maine/{slug}/")
+            pg.locator("#lake-map").scroll_into_view_if_needed()
+            try:
+                pg.wait_for_selector("#lake-map canvas", timeout=15000)
+            except Exception as ex:
+                log.append(f"  {slug}: no lake map ({str(ex)[:80]})")
+            pg.wait_for_timeout(5000)
+            pg.locator(".lake-map-wrap").screenshot(path=str(out / f"{n}-lake-{slug.split('-')[0]}.png"))
         log.append(f"{n}: errors {errs[:5]}")
         ctx.close()
 (out / "log.txt").write_text("\n".join(log) + "\n")

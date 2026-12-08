@@ -535,3 +535,9 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 /* Wide, tall screens: the map stays in view while you read its card and the sign-up box beside it.
    Only when the whole map box fits (about 860px tall), so its key and buttons are never cut off. */
 @media (min-width: 900px) and (min-height: 940px) { .gl-box { position: sticky; top: 16px; } }
+
+/* Small map on lake pages (lakemap.js) */
+.lake-map-wrap { margin: 4px 0 18px; }
+.lake-map { width: 100%; height: 300px; border-radius: 6px; overflow: hidden; background: #F1EFE9; border: 1px solid var(--line-2); }
+.lake-map-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 720px) { .lake-map { height: 260px; } }
