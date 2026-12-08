@@ -36,6 +36,12 @@ SPECIES = {"BROOK TROUT", "BROWN TROUT", "L.L. SALMON", "LAKE TROUT", "RAINBOW T
 results: list[dict] = []
 
 
+
+def latest_pdf(raw: Path, run_date: str) -> Path:
+    """The newest archived version of a report: <run-date>.pdf, or -v2, -v3 ... if the state reissued it."""
+    vs = sorted(raw.glob(f"{run_date}-v*.pdf"), key=lambda q: int(q.stem.rsplit("-v", 1)[1]))
+    return vs[-1] if vs else raw / f"{run_date}.pdf"
+
 def check(cid: str, level: str, msg: str, **details):
     results.append({"id": cid, "level": level, "message": msg, **({"details": details} if details else {})})
 
@@ -154,8 +160,8 @@ def main() -> int:
             check("row_count_change", "PASS", f"Report rows {prev} -> {last} ({change:+.1%})")
 
     # 11. Do we have the source PDF so a person (or agent) can verify rows?
-    pdf = data / "raw" / f"{run_date}.pdf"
-    check("source_pdf_saved", "PASS" if pdf.exists() else "WARN", f"Source PDF {'saved' if pdf.exists() else 'missing'}: raw/{run_date}.pdf")
+    pdf = latest_pdf(data / "raw", run_date)
+    check("source_pdf_saved", "PASS" if pdf.exists() else "WARN", f"Source PDF {'saved' if pdf.exists() else 'missing'}: raw/{pdf.name}")
 
     # 12. How many lakes/ponds are matched to a DEP lake?
     waters = [w for w in read_csv(data / "waters.csv") if w["water_kind"] == "lake/pond"]
