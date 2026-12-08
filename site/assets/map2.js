@@ -121,7 +121,10 @@ function addOverlays() {
   map.addLayer({ id: "county-labels", type: "symbol", source: "county-labels", maxzoom: 8.5,
     // all 16 always shown (they're how the Friday email works); placed first, so town names give way to them
     layout: { "text-field": ["upcase", ["get", "name"]], "text-font": ["Noto Sans Medium"], "text-size": 11, "text-letter-spacing": 0.08,
-      "text-allow-overlap": true, "symbol-sort-key": 0 },
+      "text-allow-overlap": true, "symbol-sort-key": 0,
+      // small neighbours in the southwest would print on top of each other; nudge them apart (ems)
+      "text-offset": ["match", ["get", "name"], "Sagadahoc", ["literal", [1.4, 0.7]], "Cumberland", ["literal", [-1.2, -0.5]],
+        "Androscoggin", ["literal", [-0.6, 0]], "Lincoln", ["literal", [0.9, 0]], ["literal", [0, 0]]] },
     paint: { "text-color": "#6F7672", "text-halo-color": "#FFFFFF", "text-halo-width": 2.2, "text-halo-blur": 0.3 } });
 
   ["pins", "launches", "county-labels"].forEach(function (id) {

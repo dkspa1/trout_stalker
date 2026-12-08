@@ -532,3 +532,6 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .gl-key { display: flex; align-items: center; flex-wrap: wrap; }
 .gl-key .swatch { margin-right: 6px; flex: none; }
 .gl-key .num { margin-left: 5px; }
+/* Wide, tall screens: the map stays in view while you read its card and the sign-up box beside it.
+   Only when the whole map box fits (about 860px tall), so its key and buttons are never cut off. */
+@media (min-width: 900px) and (min-height: 940px) { .gl-box { position: sticky; top: 16px; } }
