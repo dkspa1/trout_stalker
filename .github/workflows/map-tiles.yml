@@ -4,6 +4,7 @@ name: Build Maine map file
 # The file is NOT committed (too big for the repo). It's kept as a download on the run
 # ("Artifacts" → maine-map) and, once set up, uploaded to Cloudflare R2 (maps.stockingreports.com).
 # Map data © OpenStreetMap contributors (ODbL); the site must show that credit on the map.
+# Zoom 14 is the most detailed level kept (~4x smaller than 15; the map enlarges it past that).
 
 on:
   workflow_dispatch: {}
@@ -34,7 +35,7 @@ jobs:
             if curl -fsI "$URL" >/dev/null; then echo "Using $URL"; break; fi
           done
           # Maine plus a small margin (lon/lat): west, south, east, north
-          ./pmtiles extract "$URL" maine.pmtiles --bbox=-71.3,42.8,-66.7,47.6 --maxzoom=15
+          ./pmtiles extract "$URL" maine.pmtiles --bbox=-71.3,42.8,-66.7,47.6 --maxzoom=14
           ls -l maine.pmtiles
           ./pmtiles show maine.pmtiles | head -30
           echo "### Maine map file: $(du -h maine.pmtiles | cut -f1) (from ${URL})" >> "$GITHUB_STEP_SUMMARY"
