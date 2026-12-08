@@ -1,0 +1,46 @@
+name: Build Maine map file
+
+# Cuts Maine out of Protomaps' daily OpenStreetMap build (one .pmtiles file) for the zoomable map.
+# The file is NOT committed (too big for the repo). It's kept as a download on the run
+# ("Artifacts" → maine-map) and, once set up, uploaded to Cloudflare R2 (maps.stockingreports.com).
+# Map data © OpenStreetMap contributors (ODbL); the site must show that credit on the map.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [staging]
+    paths:
+      - ".github/workflows/map-tiles.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Install the pmtiles tool
+        run: |
+          V=1.31.2
+          curl -fsSL -o pm.tgz "https://github.com/protomaps/go-pmtiles/releases/download/v${V}/go-pmtiles_${V}_Linux_x86_64.tar.gz"
+          tar xzf pm.tgz pmtiles && ./pmtiles version
+
+      - name: Cut Maine out of the newest daily build
+        run: |
+          for d in 1 2 3 4; do
+            DAY=$(date -u -d "$d days ago" +%Y%m%d)
+            URL="https://build.protomaps.com/${DAY}.pmtiles"
+            if curl -fsI "$URL" >/dev/null; then echo "Using $URL"; break; fi
+          done
+          # Maine plus a small margin (lon/lat): west, south, east, north
+          ./pmtiles extract "$URL" maine.pmtiles --bbox=-71.3,42.8,-66.7,47.6 --maxzoom=15
+          ls -l maine.pmtiles
+          ./pmtiles show maine.pmtiles | head -30
+          echo "### Maine map file: $(du -h maine.pmtiles | cut -f1) (from ${URL})" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maine-map
+          path: maine.pmtiles
+          retention-days: 7
