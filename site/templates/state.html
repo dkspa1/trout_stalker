@@ -66,12 +66,12 @@
 <h2 id="coming-h" class="rail-title">{{ copy.state.coming_heading }}</h2>
 {% if coming %}
 <p class="rail-note" style="margin-top:4px">{{ copy.state.coming_note }}</p>
-<div class="coming-list">{% for c in coming %}<a href="{{ c.path }}"><span class="name">{{ c.name }}</span><span class="c-sub">{{ c.where }} · <span class="nw">usually {{ c.range }}</span></span></a>{% endfor %}</div>
-{% if coming_total > coming | length %}<p class="rail-note">{{ copy.state.coming_more | replace("{n}", coming_total - coming | length) }}</p>{% endif %}
+<div class="coming-list">{% for c in coming %}<a href="{{ c.path }}"><span class="name">{{ c.name }}</span><span class="c-where">{{ c.where }}</span><span class="c-sub">usually {{ c.range }}</span></a>{% endfor %}</div>
+{% if coming_total > coming | length %}<p class="rail-note">{{ copy.state.coming_more | replace("{n}", coming_total - coming | length) }} <a class="how" href="#counties">{{ copy.state.coming_more_link }}</a></p>{% endif %}
 {% else %}
 <p class="rail-note">{{ off_season }}</p>
 {% endif %}
-<p class="rail-note"><a href="#faq-estimates">{{ copy.state.coming_how }}</a></p>
+<p class="rail-note"><a class="how" href="#faq-estimates">{{ copy.state.coming_how }}</a></p>
 </section>
 <section class="rail" aria-labelledby="month-h">
 <h2 id="month-h" class="rail-title">{{ copy.state.month_heading }}</h2>

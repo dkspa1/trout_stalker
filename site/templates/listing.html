@@ -13,6 +13,19 @@
 <p class="updated">{{ window_label }}. {{ copy.state.seasons_note }}</p>
 <p class="faint" style="margin:4px 0 0;font-size:14px;max-width:640px">{{ copy.state.table_note }}</p>
 
+{% if page.type == "county" %}
+<section class="coming-sec" aria-labelledby="coming-h">
+<h2 id="coming-h">{{ copy.state.coming_heading }} in {{ county }} County</h2>
+{% if coming %}
+<p class="faint">{{ copy.state.coming_note }} <a class="how" href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
+<div class="coming-list wide">{% for c in coming[:8] %}<a href="{{ c.path }}"><span class="name">{{ c.name }}</span><span class="c-where">{{ c.where }}</span><span class="c-sub">usually {{ c.range }}</span></a>{% endfor %}</div>
+{% if coming | length > 8 %}<details class="coming-more"><summary>Show {{ coming | length - 8 }} more</summary><div class="coming-list wide">{% for c in coming[8:] %}<a href="{{ c.path }}"><span class="name">{{ c.name }}</span><span class="c-where">{{ c.where }}</span><span class="c-sub">usually {{ c.range }}</span></a>{% endfor %}</div></details>{% endif %}
+{% else %}
+<p class="faint">{{ off_season }} <a class="how" href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
+{% endif %}
+</section>
+{% endif %}
+
 <div class="table-box" tabindex="0" role="region" aria-label="Stocked waters">
 <table class="sortable">
 <thead><tr class="th-group"><td colspan="3" aria-hidden="true"></td><th colspan="3" class="grp"><span class="grp-label">{{ copy.state.period_all }}</span></th><td colspan="2" aria-hidden="true"></td></tr>
@@ -51,18 +64,6 @@
 <div class="main">{{ m.alert_box(copy.state.alerts_heading, "", copy.water.alert_note, county=county) }}</div>
 <div class="side mint"><h2 style="font-size:22px">{{ copy.water.rules_heading }}</h2><p style="margin:10px 0 14px">{{ copy.site.rules_reminder }}</p><a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a></div>
 </section>
-
-{% if page.type == "county" %}
-<section class="coming-sec">
-<h2 style="margin-bottom:6px">{{ copy.state.coming_heading }} in {{ county }} County</h2>
-{% if coming %}
-<p class="faint" style="margin:0 0 10px;font-size:14px">{{ copy.state.coming_note }} <a href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
-<div class="coming-list wide">{% for c in coming %}<a href="{{ c.path }}"><span class="name">{{ c.name }}</span><span class="c-sub">{{ c.where }} · <span class="nw">usually {{ c.range }}</span></span></a>{% endfor %}</div>
-{% else %}
-<p class="faint" style="margin:0;font-size:14px">{{ off_season }} <a href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
-{% endif %}
-</section>
-{% endif %}
 
 {% if towns %}
 <section>

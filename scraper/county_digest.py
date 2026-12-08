@@ -211,7 +211,7 @@ def compose(got: dict, start: str, end: str, run_date: str, soon: dict | None = 
                 f"{plural(len(items), 'water')}{only}</p>") if len(counties) > 1 else ""
         return head + "\n".join(water(i, evs) for i, evs in items) + coming(c)
 
-    def coming(c):  # "Coming up in X County": up to 8 waters usually stocked in the next 2 weeks
+    def coming(c):  # "Usually stocked soon in X County": up to 8 waters usually stocked in the next 2 weeks
         k = got[c][0]
         xs = [(i, x) for i, x in (soon or {}).get(c, []) if k == "both" or i["k"] == k]
         if not xs:
@@ -221,8 +221,8 @@ def compose(got: dict, start: str, end: str, run_date: str, soon: dict | None = 
             f"{' (' + h(A.town_name(i['town'])) + ')' if i['town'] else ''} · <span style=\"white-space:nowrap\">usually {h(EST.fmt_range(x))}</span>"
             for i, x in xs[:8])
         more = f"<br>and {len(xs) - 8} more" if len(xs) > 8 else ""
-        return (f'<p style="margin:18px 0 0"><strong>Coming up in {h(c)} County</strong> · usually stocked in the '
-                f"next 2 weeks*</p><p style=\"margin:6px 0 0\">{rows}{more}</p>")
+        return (f'<p style="margin:18px 0 0"><strong>Usually stocked soon in {h(c)} County</strong> · '
+                f"in the next 2 weeks*</p><p style=\"margin:6px 0 0\">{rows}{more}</p>")
 
     any_soon = any(coming(c) for c in counties)
     n = {c: len(got[c][1]) for c in counties}

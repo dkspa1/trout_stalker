@@ -137,5 +137,5 @@ def fmt_range(x: dict) -> str:
 
 
 def basis(x: dict) -> str:
-    """'7 of the last 8 springs'."""
-    return f"{x['stocked']} of the last {x['of']} {SEASON_TXT[x['season']]}"
+    """'stocked in 7 of the last 8 springs'."""
+    return f"stocked in {x['stocked']} of the last {x['of']} {SEASON_TXT[x['season']]}"

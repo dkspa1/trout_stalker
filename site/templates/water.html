@@ -24,8 +24,8 @@
 {% if w.usual %}
 <div class="usual">
 <div class="label">{{ copy.water.usual_heading }} <span class="est-tag">estimate</span></div>
-{% for u in w.usual %}<div class="usual-row"><span class="u-season">{{ u.season }}</span> <span class="u-range num">{{ u.text }}</span> <span class="u-basis">· {{ u.basis }}</span></div>{% endfor %}
-<p class="u-note">{{ copy.water.usual_note }} <a href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
+{% for u in w.usual %}<div class="usual-row"><span class="u-season">{{ u.season }}</span> <span class="u-range num">{{ u.text }}</span> <span class="u-basis"><span class="u-dot">· </span>{{ u.basis }}</span></div>{% endfor %}
+<p class="u-note">{{ copy.water.usual_note }} <a class="how" href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
 </div>
 {% endif %}
 </section>
