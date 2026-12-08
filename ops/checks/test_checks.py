@@ -232,6 +232,17 @@ def seo_off(b):
     edit(b, "/maine/somerset-county/", r'(<meta name="description" content="[^"]*?)\d[\d,]* fish', r"\g<1>1 fish")
 
 
+def rule_reworded(b: Path):
+    """Change one word of a quoted IFW rule on one water page (e.g. 'Fly fishing only' -> 'Fly fishing mostly')."""
+    for f in sorted(b.glob("maine/*/index.html")):
+        t = f.read_text()
+        i = t.find('<ul class="rules-list"><li>')
+        if i >= 0:
+            j = i + len('<ul class="rules-list"><li>')
+            f.write_text(t[:j] + "Usually: " + t[j:])
+            return
+
+
 SITE_CASES = [
     # (name, breaker, check id, expected level)
     ("solon river overcount", solon_overcount, "town_pages", "FAIL"),
@@ -244,6 +255,7 @@ SITE_CASES = [
     ("answer sentence total wrong", summary_off, "water_pages", "FAIL"),
     ("season heading total wrong", season_off, "water_pages", "FAIL"),
     ("search description total wrong", seo_off, "seo_numbers", "FAIL"),
+    ("fishing rule reworded", rule_reworded, "rules_verbatim", "FAIL"),
 ]
 
 

@@ -14,6 +14,7 @@ import csv
 import hashlib
 import os
 import json
+import re
 import shutil
 import sys
 from urllib.parse import quote
@@ -34,6 +35,7 @@ import boat_launches  # noqa: E402
 import seasons  # noqa: E402
 from events import load_events  # noqa: E402
 import estimates as EST  # noqa: E402  (next-stocking estimates, scraper/estimates.py)
+import rules_match  # noqa: E402  (IFW special fishing laws matched to water pages)
 from names import SPECIES, town_name  # noqa: E402
 
 CFG = json.loads((SITE / "config.json").read_text())
@@ -361,6 +363,25 @@ def main() -> int:
     # ESTIMATES_TODAY=YYYY-MM-DD previews another date (testing only; the live build uses the data's date).
     est_today = date.fromisoformat(os.environ["ESTIMATES_TODAY"]) if os.environ.get("ESTIMATES_TODAY") else upd
     est = EST.for_pages(pages, events, est_today)
+    # IFW's special fishing laws, quoted word for word (scraper/rules_match.py). Only confident matches show.
+    rules_found, _ = rules_match.match(pages)
+
+    def rules_box(path):
+        r = rules_found.get(path)
+        if not r:
+            return {"matched": False}
+        parts = rules_match.rules_lines(r["regulation"])
+        # a list only when every line is exactly one of IFW's sentences; otherwise IFW's full paragraph,
+        # so no rule ever looks tied to (or freed from) a date it isn't
+        one_sentence = all(not re.search(r"[.;]\s+[A-Z(]", x) for x in parts["lines"])
+        simple = one_sentence and len(parts["lines"]) <= 8 and all(len(x) <= 220 for x in parts["lines"])
+        full = r["regulation"].split(").", 1)[1].strip() if "Zone)." in r["regulation"][:200] else r["regulation"]
+        d = date.fromisoformat(r["fetched"])
+        defs = rules_match.code_defs()
+        key = [(c, defs[c]) for c in rules_match.bare_codes(r["regulation"]) if c in defs]
+        return {"matched": True, "zone": r["zone"], "simple": simple, "lead": parts["lead"], "lines": parts["lines"],
+                "full": full, "codes": parts["codes"], "listed_as": f'{r["water"]}, {r["towns"]}',
+                "checked": f"{d:%b} {d.day}, {d.year}", "key": key}
 
     def usual(path):  # lake page lines: [{"season", "text", "basis"}]
         out = []
@@ -608,6 +629,7 @@ def main() -> int:
         lat, lon = e["lat"], e["lon"]
         ctx = {
             "usual": usual(w["path"]),
+            "rules": rules_box(w["path"]),
             "twice": any(ev["twice"] for ev in w["events"]),
             # small map in "Before you go" (site/assets/lakemap.js): the water and its launches
             "minimap": ({"lat": float(lat) if lat else None, "lon": float(lon) if lon else None,

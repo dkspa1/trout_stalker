@@ -69,10 +69,26 @@
 {% endfor %}
 {% if w.launches %}<p class="fine">{{ copy.water.launches_note }}</p>{% endif %}
 </div>
-<div>
-<h3>{{ copy.water.rules_heading }}</h3>
-<p>{{ copy.site.rules_reminder }}</p>
+<div class="rules-box">
+<h3>{{ copy.water.rules_heading }}*{% if w.rules.matched %} <span class="faint rules-zone">· {{ copy.water.rules_zone | replace("{zone}", w.rules.zone) }}</span>{% endif %}</h3>
+{% if w.rules.matched %}
+{% if w.rules.simple %}
+{% if w.rules.lead %}<p class="rules-lead">{{ w.rules.lead }}</p>{% endif %}
+<ul class="rules-list">{% for x in w.rules.lines %}<li>{{ x }}</li>{% endfor %}</ul>
+{% else %}
+<p class="rules-lead">{{ copy.water.rules_detailed }}</p>
+<details class="rules-full"><summary>{{ copy.water.rules_show_all }}</summary><p>{{ w.rules.full }}</p></details>
+{% endif %}
+{% if w.rules.key %}<p class="rules-key-head">{{ copy.water.rules_key }}</p>
+<dl class="rules-codes">{% for c, d in w.rules.key %}<dt>{{ c }}</dt><dd>{{ d }}</dd>{% endfor %}</dl>{% endif %}
+<p class="fine">{{ copy.water.rules_source | replace("{date}", w.rules.checked) }} {{ copy.water.rules_listed | replace("{name}", w.rules.listed_as) }}</p>
+<a href="{{ state.rules_page }}">{{ copy.water.rules_button_special }} →</a>
+{% else %}
+<p>{{ copy.water.rules_unmatched }}</p>
+<p class="fine">{{ copy.water.rules_ifw_note }}</p>
 <a href="{{ state.rules_page }}">{{ copy.water.rules_button }} →</a>
+{% endif %}
+<p class="fine rules-foot">{{ copy.water.rules_footnote }} <a href="https://www.maine.gov/ifw/fishing-boating/fishing/laws-rules/index.html">Maine fishing laws</a></p>
 </div>
 </div>
 </section>

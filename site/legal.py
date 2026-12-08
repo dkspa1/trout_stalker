@@ -59,6 +59,7 @@ TERMS = """
 
 <h2 style="margin-top:28px">Fishing laws are your responsibility</h2>
 <p>A water appearing on this site does not mean it is open to fishing, that you may access it, or that any method or season applies. Many waters have special laws, closures or access limits. Check the <a href="{rules_page}">official fishing laws</a> and respect private property and posted signs.</p>
+<p>Where a water page quotes the state's special fishing laws, the text is copied from the Maine Department of Inland Fisheries and Wildlife's list on the date shown. It can be out of date, incomplete or matched to the wrong water, and it is not legal advice. The official fishing laws are what count.</p>
 
 <h2 style="margin-top:28px">Limitation of liability</h2>
 <p>To the fullest extent allowed by law, Stocking Reports and its operator are not liable for any loss or damage arising from your use of the site or emails, including missed or inaccurate alerts, trips, fines or citations.</p>

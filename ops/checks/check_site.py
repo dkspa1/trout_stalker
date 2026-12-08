@@ -364,6 +364,36 @@ def main() -> int:
                 rows.append((f"{path} description '{m.group(0)}'", num(m.group(1)), pg.val(hook)))
     foot("seo_numbers", "numbers in search descriptions", rows)
 
+    # ---- Fishing rules are IFW's exact words (CLAUDE.md hard rule: quote, never reword)
+    laws_csv = data / "reference" / "special_laws.csv"
+    if laws_csv.exists():
+        import html as _html
+        laws = {f'{r["water"]}, {r["towns"]}': r["regulation"] for r in read_csv(laws_csv)}
+        codes_csv = data / "reference" / "special_law_codes.csv"
+        defs = {r["code"]: r["definition"] for r in read_csv(codes_csv)} if codes_csv.exists() else {}
+        shown, bad = 0, []
+        for f in sorted((build).glob("*/*/index.html")):
+            t = f.read_text()
+            if 'class="rules-box"' not in t:
+                continue
+            box = t[t.index('class="rules-box"'):]
+            box = box[:box.index("</div>")]
+            m = re.search(r"IFW lists it as (.*?)\.</p>", box)
+            if not m:
+                continue
+            reg = laws.get(_html.unescape(m.group(1)))
+            parts = [_html.unescape(x) for x in re.findall(r"<li>(.*?)</li>", box)]
+            parts += [_html.unescape(x) for x in re.findall(r'<details class="rules-full">.*?<p>(.*?)</p>', box, re.S)]
+            shown += 1
+            key = re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", box)
+            if any(defs.get(_html.unescape(c)) != _html.unescape(d) for c, d in key):
+                bad.append(f.parent.name)
+            elif reg is None or any(x not in reg for x in parts) or not parts:
+                bad.append(f.parent.name)
+        check("rules_verbatim", "FAIL" if bad else "PASS",
+              f"{len(bad)} water pages show fishing rules that aren't IFW's exact words (e.g. {', '.join(bad[:3])})" if bad
+              else f"all {shown} fishing-rule boxes quote IFW's special laws word for word")
+
     # ---- Tie to the state's report
     current = read_csv(data / "stockings_current.csv")
     if current:

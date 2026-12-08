@@ -18,11 +18,11 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `data/stockings_current.csv` | Every row in the state's current report | Scraper only |
 | `data/stocking_events.csv` | Full history. **Rows are only ever added.** Read it through `scraper/events.py`, which folds in the state's size corrections (`data/event_corrections.csv`) | Scraper only |
 | `data/new_stockings.json` | Stockings first seen on the latest run (feeds alerts) | Scraper only |
-| `data/fetch_log.json`, `data/state.json`, `data/report_versions.csv` | What the latest run fetched; one row per report version | Scraper only |
+| `data/raw/<run-date>.pdf`, `data/fetch_log.json`, `data/state.json`, `data/report_versions.csv` | The state's PDF per version (source of truth); what the latest run fetched | Scraper only |
 | `data/history/` | State annual reports 2010–2025 (`raw/`) parsed into `stockings.csv` (`scraper/history_*.py`) | History workflow only |
-| `data/raw/<run-date>.pdf` | The state's PDF for each version (the source of truth) | Scraper only |
+| `data/reference/special_laws*.csv` | IFW's special fishing laws and code definitions, word for word (`scraper/special_laws.py`, weekly) | Workflow only |
 | `data/waters.csv`, `data/waters_review.csv` | Lake matches; uncertain matches for review | Matcher only |
-| `scraper/overrides/` | Daniel's approved decisions: lake matches (`water_matches.csv`), old report names (`history_renames.csv`) | Claude, after Daniel's OK |
+| `scraper/overrides/` | Daniel's approved decisions: lake matches, old report names, rules matches (`rule_matches.csv`) | Claude, after Daniel's OK |
 | `data/alerts_sent.csv`, `data/county_digests.csv` | What the water alerts and Friday county emails handled | Alerts only |
 | `site/copy.yml` | All site wording | Daniel / Claude |
 | `worker/` | Manage my alerts API (Cloudflare Worker; setup in its README) | Claude |
@@ -37,7 +37,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 ## Hard rules
 - Never hand-edit anything under `data/`. It's generated. Fix the code or add an overrides file.
 - Never send emails, post publicly or change what's published without Daniel's explicit OK in chat.
-- Regulations: link to the official rules only. Never reword them (liability).
+- Regulations: quote IFW word for word (dated, with the official link and the "official rules count" note), never reword, summarise or re-split them so a rule loses its date or condition; `check_site.py` enforces it (Dec 8). Only show a water's rules when the match is confident (`scraper/rules_match.py`).
 - No paywall or Pro tier (decided Dec 7): every feature is free.
 - Recency is shown by shade only; colors are reserved for species. Sentence case; 5–8px corners.
 - The repo is public. No secrets, API keys or subscriber emails in files or logs.

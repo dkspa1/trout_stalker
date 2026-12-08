@@ -17,4 +17,7 @@ Agents may add entries under **Proposed**. Only Daniel moves them to **Confirmed
 
 - **Some work networks block stockingreports.com** (seen Dec 8 on a Windows work computer: every *.stockingreports.com address failed while other sites loaded; likely a filter on new domains). The map then shows pins and aerial photos with a note. Not a site bug.
 
+- **IFW's special-laws text has a few garbled characters** (e.g. "WigginÃ­s" in Moosehead's listing, ~15 on the page). They're in IFW's own page; we quote it as is rather than guess. IFW's "Fall Fishing" column isn't explained on their page, so we don't show it.
+- **Waters not on IFW's special-laws list** show "We couldn't match this water…" plus IFW's own note that unlisted waters follow the general laws. That's by design (Daniel, Dec 8): we never state on our own that general laws apply.
+
 ## Proposed

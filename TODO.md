@@ -8,6 +8,7 @@ Goal: 100 subscribers by April 1, 2027. Growth comes before new features.
 - Waiting: IFW (Liz Latti, emailed Dec 7) on digital depth contours and permission to redraw them. If yes, plan depth maps on lake pages; until then lake pages keep the Lakes of Maine depth map link. Optional: link IFW's lake survey map first.
 
 ## Claude, now
+- [ ] Fishing rules: 87 water pages have a near-miss IFW listing (same name, different town, or a river in sections) in `ops/review/rules_review.csv`. Propose each; Daniel approves; approved ones go in `scraper/overrides/rule_matches.csv` (path, listing = "WATER|Towns" or "none"). Until then those pages show the "couldn't match" note.
 - [ ] Review the 39 uncertain lake matches in `data/waters_review.csv` with `/review-waters` (Daniel approves). They hold under 2% of the fish.
 
 ## Spring 2027 growth
@@ -26,7 +27,7 @@ Decided Dec 7: no Pro tier or paywall. Money later comes from sponsorships (Frid
 - [ ] Near me: distance sorting and a radius filter on the site.
 - [ ] More metrics: fish per acre (already in `data/waters.csv`, not shown), density rankings, size mix.
 - [ ] This year vs last year per water and county; long-term trends per water (history is in `data/history/`).
-- [ ] Rules flags per water (kids only, closed to ice fishing, special laws): a flag plus a link to the official rules, never reworded.
+- [ ] Tips by species, season and lake/river in "Before you go" (~25 hand-written tips, Daniel reviews); they must respect each water's rules codes (no bait tips on ALO/FFO waters, no ice tips where CI).
 - [ ] Tips per water (lures, depth by species), probably AI-drafted and checked; a natural place for affiliate links later.
 - [ ] Web push notifications (free): "Allow notifications" on lake pages; Android, and iPhone after "Add to Home Screen". Not Messenger/WhatsApp (per-message charges).
 - [ ] Optimize for AI assistants: FAQ blocks on water pages, a fuller llms.txt, a public data page.
