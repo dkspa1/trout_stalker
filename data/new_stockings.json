@@ -1,7 +1,26 @@
 {
-  "checked_utc": "2026-12-08T16:45:02Z",
-  "report_run_date": "2026-12-07",
+  "checked_utc": "2026-12-08T23:09:34Z",
+  "report_run_date": "2026-12-08",
   "baseline_load": false,
-  "count": 0,
-  "stockings": []
+  "count": 2,
+  "stockings": [
+    {
+      "county": "York",
+      "water": "SACO R",
+      "town": "BUXTON",
+      "species": "BROOK TROUT",
+      "date": "2026-10-14",
+      "qty": 50,
+      "size_in": 13.0
+    },
+    {
+      "county": "Kennebec",
+      "water": "COCHNEWAGON P",
+      "town": "MONMOUTH",
+      "species": "BROOK TROUT",
+      "date": "2026-11-12",
+      "qty": 35,
+      "size_in": 18.0
+    }
+  ]
 }

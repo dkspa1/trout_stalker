@@ -307,7 +307,7 @@ CHINA L,VASSALBORO,Kennebec,lake/pond,5448,China Lake,3938.9,92,196,44.43025,-69
 COBBOSSEECONTEE L,MANCHESTER,Kennebec,lake/pond,5236,Cobbosseecontee Lake,5540.5,100,166,44.2694,-69.92963,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,1,900,900,0.2,0,900,Brown Trout,2026-10-15
 COBBOSSEECONTEE L,MONMOUTH,Kennebec,lake/pond,5236,Cobbosseecontee Lake,5540.5,100,166,44.2694,-69.92963,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,1600,1600,0.3,0,1600,Brown Trout,2026-10-15
 COBBOSSEECONTEE STREAM,GARDINER,Kennebec,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,1000,0,,1000,0,Brook Trout,2026-04-23
-COCHNEWAGON P,MONMOUTH,Kennebec,lake/pond,3814,Cochnewagon Pond,394.2,,270,44.2314,-70.04436,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,1035,1035,2.6,0,1035,"Brook Trout, Brown Trout",2026-11-12
+COCHNEWAGON P,MONMOUTH,Kennebec,lake/pond,3814,Cochnewagon Pond,394.2,,270,44.2314,-70.04436,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,1070,1070,2.7,0,1070,"Brook Trout, Brown Trout",2026-11-12
 ECHO L (CROTCHED P),FAYETTE,Kennebec,lake/pond,5814,Echo Lake,1108.9,117,318,44.43977,-70.02181,name+closest-of-3,medium,Spring/Summer 2026 + Fall/Winter 2026–27,4,1600,600,1.4,1000,600,"Brook Trout, L.L. Salmon, Splake",2026-11-03
 FLYING P,VIENNA,Kennebec,lake/pond,5182,Flying Pond,402.9,80,345,44.52148,-69.99264,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,4,825,625,2.0,200,625,"Brook Trout, Brown Trout, L.L. Salmon",2026-10-30
 GOULD P,SIDNEY,Kennebec,lake/pond,5290,Gould Pond,22.8,,270,44.3986,-69.82684,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,2,200,200,8.8,200,0,Rainbow Trout,2026-04-23
@@ -879,7 +879,7 @@ OSSIPEE R (LITTLE),SHAPLEIGH,York,river/stream,,,,,,,,n/a (flowing water),,Sprin
 PARKER (BARKER) P,LYMAN,York,lake/pond,5036,Parker Pond,24.6,,265,43.53436,-70.60948,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,865,115,35.2,0,865,Brook Trout,2026-11-10
 PENDEXTER B,PARSONSFIELD,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,150,0,,150,0,Brook Trout,2026-04-16
 ROUND P,LYMAN,York,lake/pond,5038,Round Pond,3.9,,215,43.5155,-70.58897,name,high,Spring/Summer 2026 + Fall/Winter 2026–27,3,550,250,141.0,200,350,Brook Trout,2026-10-16
-SACO R,BUXTON,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,5,1650,1400,,950,700,"Brook Trout, Brown Trout",2026-10-14
+SACO R,BUXTON,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,6,1700,1450,,950,750,"Brook Trout, Brown Trout",2026-10-14
 SACO R,DAYTON,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,4,1050,1050,,400,650,"Brook Trout, Brown Trout",2026-10-14
 SACO R,LIMINGTON,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,300,0,,300,0,Brown Trout,2026-05-04
 SMELT B,YORK,York,river/stream,,,,,,,,n/a (flowing water),,Spring/Summer 2026 + Fall/Winter 2026–27,1,100,100,,100,0,Brook Trout,2026-04-28
