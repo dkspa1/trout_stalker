@@ -525,3 +525,9 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .pin-pop .pp-btns { display: flex; gap: 8px; margin-top: 8px; }
 .pin-pop .pp-btns .btn, .pin-pop .pp-btns .alert-btn { min-height: 40px; font-size: 14px; padding: 6px 12px; }
 .pin-pop .maplibregl-popup-close-button { font-size: 20px; width: 32px; height: 32px; }
+.gl-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 16px; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 13px; }
+.gl-legend-head { font-weight: 600; grid-column: 1 / -1; }
+#gl-legend { display: contents; }
+.gl-key { display: flex; align-items: center; white-space: nowrap; }
+.gl-key .swatch { margin-right: 6px; flex: none; }
+.gl-key .num { margin-left: 5px; }

@@ -18,7 +18,7 @@ function webgl() {
 }
 
 function fallback() {  // old drawn map
-  $("gl-box").hidden = true; $("svg-box").hidden = false;
+  $("gl-box").hidden = true; $("svg-box").hidden = false; $("legend-card").hidden = false;
   var s = document.createElement("script");
   s.src = tag.dataset.fallback; s.dataset.src = tag.dataset.src;
   document.body.appendChild(s);
@@ -219,6 +219,9 @@ function update() {
   map.setFilter("pin-sel", ["==", ["get", "i"], shown]);
   map.setFilter("pin-sel-ring", ["==", ["get", "i"], shown]);
   document.querySelectorAll("#map-species button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.sp === S.species); });
+  $("gl-legend").innerHTML = D.cats.map(function (c, i) {
+    return '<span class="gl-key"><span class="swatch" style="background:' + c[1] + ";border-color:" + (c[2] === "#FFFFFF" ? c[1] : c[2]) + '"></span>' + esc(c[0]) + ' <span class="faint num">(' + num(counts[i]) + ")</span></span>";
+  }).join("") + '<span class="gl-key"><span class="swatch launch-swatch"></span>' + esc(tag.dataset.launch || "Boat launch") + "</span>";
   $("legend").innerHTML = D.cats.map(function (c, i) {
     return '<div class="legend-row"><span><span class="swatch" style="background:' + c[1] + ";border-color:" + (c[2] === "#FFFFFF" ? c[1] : c[2]) + '"></span>' + esc(c[0]) + '</span><span class="faint num">' + num(counts[i]) + "</span></div>";
   }).join("");

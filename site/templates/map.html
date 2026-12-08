@@ -15,6 +15,7 @@
 {% if map_tiles %}
 <div class="map-box gl-box" id="gl-box">
 <div class="gl-map" id="gl-map" role="region" aria-label="Zoomable map of stocked lakes and ponds"></div>
+<div class="gl-legend" aria-label="Map key"><span class="gl-legend-head">{{ copy.map.legend_head }}</span><span id="gl-legend"></span></div>
 <div class="gl-tools">
 <button type="button" class="gl-btn" id="gl-aerial" aria-pressed="false">{{ copy.map.aerial }}</button>
 <button type="button" class="gl-btn" id="gl-near">{{ copy.map.near_me }}</button>
@@ -36,10 +37,9 @@
 {% if map_tiles %}<div class="card" id="near" hidden></div>{% endif %}
 <div class="card" id="pick" hidden></div>
 {{ m.alert_box(copy.state.alerts_heading, "", copy.water.alert_note) }}
-<div class="card">
+<div class="card" id="legend-card"{% if map_tiles %} hidden{% endif %}>
 <h2 style="font-size:18px;margin-bottom:6px">Pin colors</h2>
 <div id="legend"></div>
-{% if map_tiles %}<div class="legend-row"><span><span class="swatch launch-swatch"></span>{{ copy.map.launch_legend }}</span></div>{% endif %}
 <p class="faint" style="font-size:13px;margin:8px 0 0">{{ copy.map.rivers_note }}</p>
 </div>
 <div class="card">
@@ -53,5 +53,5 @@
 <link rel="stylesheet" href="/assets/vendor/maplibre-6.21.0/maplibre-gl.css">
 <script src="/assets/vendor/pmtiles-4.5.0.js"></script>
 <script src="/assets/vendor/basemaps-5.7.2.js"></script>
-<script type="module" src="/assets/map2.js?v={{ asset_v }}" id="map2" data-src="/{{ state.slug }}/map.json?v={{ data_v }}" data-geo="/{{ state.slug }}/map-geo.json?v={{ data_v }}" data-tiles="{{ map_tiles }}" data-fallback="/assets/map.js?v={{ asset_v }}" data-near="{{ copy.map.near_heading }}" data-near-note="{{ copy.map.near_note }}" data-denied="{{ copy.map.near_denied }}" data-offline="{{ copy.map.offline }}"></script>
+<script type="module" src="/assets/map2.js?v={{ asset_v }}" id="map2" data-src="/{{ state.slug }}/map.json?v={{ data_v }}" data-geo="/{{ state.slug }}/map-geo.json?v={{ data_v }}" data-tiles="{{ map_tiles }}" data-fallback="/assets/map.js?v={{ asset_v }}" data-near="{{ copy.map.near_heading }}" data-near-note="{{ copy.map.near_note }}" data-denied="{{ copy.map.near_denied }}" data-offline="{{ copy.map.offline }}" data-launch="{{ copy.map.launch_legend }}"></script>
 {% else %}<script src="/assets/map.js?v={{ asset_v }}" data-src="/{{ state.slug }}/map.json?v={{ data_v }}"></script>{% endif %}{% endblock %}
