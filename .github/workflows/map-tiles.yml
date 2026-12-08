@@ -4,7 +4,7 @@ name: Build Maine map file
 # and uploads it to Cloudflare R2 (bucket "maps", served at maps.stockingreports.com) so the map stays current.
 # Runs Mar 1, Jun 1, Sep 1 and Dec 1 (on main), or on demand. The file is never committed to the repo.
 # Upload happens only on main and only if the file looks right; on staging the job just tests the R2 key.
-# Needs repo secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (an R2 token limited to the "maps" bucket).
+# Needs repo secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (R2 token "github-map-upload", Object Read & Write, "maps" bucket only; added Dec 8).
 # Map data © OpenStreetMap contributors (ODbL); the site shows that credit on the map.
 # Zoom 14 is the most detailed level kept (~4x smaller than 15; the map enlarges it past that).
 
