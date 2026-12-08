@@ -11,7 +11,7 @@ Agents may add entries under **Proposed**. Only Daniel moves them to **Confirmed
 - **Big counts of small fish.** Fry and fingerling stockings (about 3–6 inches) can be thousands of fish, e.g. 16,000 brown trout at 3 inches in the Little Androscoggin. That's real.
 - **The report doesn't change every day.** The state updates it on its own schedule (often a few times a week in season, rarely in winter). "0 new stockings" on most runs is normal.
 - **Unmatched lakes.** About 2% of stocked lakes/ponds have no DEP match (mostly small club ponds). They're listed in `data/waters_review.csv`, waiting for Daniel's review (see TODO.md).
-
+- **Old report names in the history.** Most water names in the 2010–2025 annual reports with no page today are simply waters not stocked in the last two seasons. Renamed waters, or town names the old PDFs cut short, are mapped in `scraper/overrides/history_renames.csv` (8 approved by Daniel Dec 7, 2026). Kilgore vs Upper Kilgore, East Spectacle vs Spectacle (Deblois) and the pre-2022 single "Sam Association P" were left unmapped on purpose.
 - **Demo Pond and Long Lake (T17 R4) show an `overrides_nearby` WARN.** Daniel approved them on Dec 4 as `likely`, knowing the check can't measure them: the report cuts off the township name (Rockwood Strip T1 R vs T2 R1), or the township isn't in the boundary data. Their pages carry the best-guess note.
 
 ## Proposed

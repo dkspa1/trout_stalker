@@ -8,7 +8,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 ## How the pipeline works
 1. `.github/workflows/scrape.yml` runs twice daily (~6:17am and ~5:17pm ET). `scraper/run.py` downloads Maine IFW's `current_stocking_report.pdf`, parses it and records new stockings.
 2. `scraper/match_waters.py` matches each water to a DEP lake (MIDAS id) and writes `data/waters.csv`.
-3. `site/build_seo.py` plans the pages. `scraper/alerts.py` emails water followers through Buttondown; `scraper/county_digest.py` sends the Friday county email (tags `county:<name>[:lakes|:rivers]`).
+3. `site/build_seo.py` plans the pages. `scraper/alerts.py` emails water followers through Buttondown; `scraper/county_digest.py` sends the Friday county email (tags `county:<name>[:lakes|:rivers]`), which also lists waters usually stocked soon. `scraper/estimates.py` makes those "usually stocked" ranges from the 2010–2025 annual reports (method in its docstring).
 4. `.github/workflows/pages.yml` builds the site (`site/build_site.py`) and publishes it to GitHub Pages.
 5. `.github/workflows/verify.yml` runs the free checks in `ops/checks/` after every scrape and publish. A failure emails Daniel but doesn't block publishing.
 
@@ -18,11 +18,11 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `data/stockings_current.csv` | Every row in the state's current report | Scraper only |
 | `data/stocking_events.csv` | Full history. **Rows are only ever added.** Read it through `scraper/events.py`, which folds in the state's size corrections (`data/event_corrections.csv`) | Scraper only |
 | `data/new_stockings.json` | Stockings first seen on the latest run (feeds alerts) | Scraper only |
-| `data/fetch_log.json`, `data/state.json` | What the latest run fetched | Scraper only |
-| `data/report_versions.csv` | One row per distinct report version | Scraper only |
+| `data/fetch_log.json`, `data/state.json`, `data/report_versions.csv` | What the latest run fetched; one row per report version | Scraper only |
+| `data/history/` | State annual reports 2010–2025 (`raw/`) parsed into `stockings.csv` (`scraper/history_*.py`) | History workflow only |
 | `data/raw/<run-date>.pdf` | The state's PDF for each version (the source of truth) | Scraper only |
 | `data/waters.csv`, `data/waters_review.csv` | Lake matches; uncertain matches for review | Matcher only |
-| `scraper/overrides/water_matches.csv` | Lake-match decisions Daniel approved | Claude, after Daniel's OK |
+| `scraper/overrides/` | Daniel's approved decisions: lake matches (`water_matches.csv`), old report names (`history_renames.csv`) | Claude, after Daniel's OK |
 | `data/alerts_sent.csv`, `data/county_digests.csv` | What the water alerts and Friday county emails handled | Alerts only |
 | `site/copy.yml` | All site wording | Daniel / Claude |
 | `worker/` | Manage my alerts API (Cloudflare Worker; setup in its README) | Claude |
@@ -31,10 +31,8 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `ops/` | Agent checks, run logs, known issues | Agents |
 
 ## How to work with Daniel
-- Act like a sharp, trusted colleague: give your own opinion, disagree when something's off, then help fix it.
-- Before building an idea (his or yours): does it fix a real problem, is there a cheaper way, what does it cost over time?
-- Trace knock-on effects beyond the obvious: page addresses, subscriber tags, other pages or files that share the same data, names or copy keys.
-- Label guesses and give confidence. Change an answer only for a new fact or argument, not because of pushback.
+- Act like a sharp, trusted colleague: give your own opinion, disagree when something's off, then help fix it. Label guesses and give confidence; change an answer only for a new fact or argument, not because of pushback.
+- Before building an idea (his or yours): does it fix a real problem, is there a cheaper way, what does it cost over time? Trace knock-on effects beyond the obvious: page addresses, subscriber tags, emails, other pages or files that share the same data, names or copy keys.
 
 ## Hard rules
 - Never hand-edit anything under `data/`. It's generated. Fix the code or add an overrides file.
@@ -53,13 +51,10 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 5. Workflow guards: alerts, IndexNow, publishing, status emails and every step that pushes to `main` run only on `main`. Keep those guards in any workflow you add or edit. Don't change the default branch, because schedules only run on it.
 
 ## Agents
-How the agent setup works: `ops/README.md`.
+How the agent setup works: `ops/README.md`. Before reporting anything as a problem, check `ops/known_issues.md`.
 - `report-checker` (`.claude/agents/report-checker.md`) verifies the latest scrape run and writes `ops/runs/report-checker/<date>.md`. Start it with `/check-report`.
 - `data-steward` (`.claude/agents/data-steward.md`) proposes fixes for uncertain lake matches; Daniel approves; approved ones go in `scraper/overrides/water_matches.csv`. Start it with `/review-waters`.
-- `site-qa` (`.claude/agents/site-qa.md`) reviews the built site from screenshots and page text. **Paused:** offered with a change summary before each merge (Branches, step 2) and run (lite) only if Daniel says yes; full audit only when he asks.
-
-## Known quirks
-See `ops/known_issues.md` before reporting anything as a problem.
+- `site-qa` (`.claude/agents/site-qa.md`) reviews the built site from screenshots and page text. **Paused:** lite runs only on Daniel's yes (Branches, step 2); full audit only when he asks.
 
 ## Keeping this file useful
 Every session and agent reads this file, so every extra line costs tokens and attention. Keep it under ~60 lines. Point to other files instead of copying details in. When you edit it, rewrite what's here so it stays short; don't just add to the end. The same goes for agent role files.

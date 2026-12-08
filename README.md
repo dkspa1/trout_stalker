@@ -1,6 +1,6 @@
 # trout_stalker
 
-Email alerts when Maine stocks the waters you fish.
+The code behind [stockingreports.com](https://stockingreports.com): Maine fish stocking reports, a page for every stocked water, and free email alerts when the waters you fish are stocked.
 
 ## How it works
 
@@ -8,7 +8,8 @@ A GitHub Action (`.github/workflows/scrape.yml`) runs twice a day:
 
 1. Downloads Maine IFW's stocking report from every maine.gov hostname. They serve different versions, so it keeps the copy with the newest date in the footer and never goes backwards.
 2. Parses every row: county, water, town, species, date, count and size.
-3. Compares the rows with history and writes any new stockings to `data/new_stockings.json`, which will feed the alert emails.
+3. Compares the rows with history and writes any new stockings to `data/new_stockings.json`.
+4. Emails the people who follow those waters (`scraper/alerts.py`, through Buttondown). On Fridays, `scraper/county_digest.py` sends the county emails, which also list waters usually stocked in the next 2 weeks.
 
 The results are committed back into `data/`. If a run fails (Maine's site is unreachable, or the PDF layout changed), GitHub emails the repo owner.
 
@@ -43,11 +44,15 @@ In December 2026 the window is Spring 2026 + Fall/Winter 2026–27. In May 2027 
 
 `data/waters_review.csv` lists low-confidence matches and unmatched ponds for a person to check.
 
+## Stocking estimates
+
+`data/history/` holds the state's annual stocking reports for 2010–2025 (`raw/`, downloaded by `scraper/history_fetch.py`) and every row parsed from them (`stockings.csv`, by `scraper/history_parse.py`). `scraper/estimates.py` uses them to show when each water is usually first stocked in spring and fall; its docstring explains the method and how it was tested. Old report names that are the same water as a page today are mapped in `scraper/overrides/history_renames.csv`.
+
 ## Search groundwork (`site/`)
 
 `site/build_seo.py` runs after every scrape and builds the plan for every page on the site from the live data:
 
-- **Pages:** the Maine report, 817 waters, 16 counties, 229 towns (towns with 2+ stocked waters) and 6 species. Each gets a permanent web address, a search title, a description and a heading, all in `site/seo/pages.json`.
+- **Pages:** the Maine report, about 820 waters, 16 counties, about 230 towns (towns with 2+ stocked waters) and 6 species. Each gets a permanent web address, a search title, a description and a heading, all in `site/seo/pages.json`.
 - **Structured data (JSON-LD):** each water is marked up as a lake, pond or river with coordinates, acres and depth. The state page is marked up as a Dataset, and every page has breadcrumbs.
 - **`site/public/sitemap.xml`:** every page, with last-updated dates.
 - **`site/public/robots.txt`:** search engines and AI assistants (GPTBot, ClaudeBot, PerplexityBot and others) are all allowed in.
@@ -73,15 +78,14 @@ Web addresses look like `/maine/little-sebago-lake-windham/` and are built from 
 
 ## The website
 
-`site/build_site.py` turns the data into the full website (about 1,070 pages) in
+`site/build_site.py` turns the data into the full website (about 1,080 pages) in
 `site/build/`. It runs in GitHub Actions ("Publish website") after every report
 check, so the site updates itself twice a day. The build is not saved in the repo.
 
 - **Wording:** every sentence written by hand lives in `site/copy.yml`. Edit it on
   github.com (pencil icon) and commit; the site rebuilds in a few minutes.
 - **Look:** `site/assets/site.css` (colors, fonts, spacing). Pages: `site/templates/`.
-- **Launch switch:** until the repo variable `SITE_LIVE` is `true`, the live domain
-  keeps showing the coming-soon page. Each run still builds the full site and keeps a
-  private copy under the run's "Artifacts" (site-build) for review.
-- **Email alerts:** the sign-up forms appear once `buttondown_username` is added to
-  `site/config.json`. Until then pages say alerts are being set up.
+- **Settings:** `site/config.json` (domain, Buttondown account, sign-up cap, links).
+  The repo variable `SITE_LIVE` must stay `true`, or the domain shows the coming-soon page.
+- **Manage my alerts:** a small Cloudflare Worker in `worker/` (see its README).
+- **Checks:** `ops/checks/` runs after every scrape and publish (see `ops/README.md`).
