@@ -513,7 +513,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .gl-btn[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 .gl-btn:disabled { opacity: .6; cursor: progress; }
 .me-dot { width: 14px; height: 14px; border-radius: 50%; background: #16201B; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px #16201B; }
-.launch-swatch { background: #FFFFFF !important; border: 1.5px solid #16201B !important; }
+.launch-swatch { background: #FFFFFF !important; border: 1.5px solid #16201B !important; border-radius: 1px !important; transform: rotate(45deg) scale(.85); }
 .maplibregl-popup-content { font: 14px/1.4 "Libre Franklin", system-ui, sans-serif; color: var(--ink); border-radius: 6px; padding: 10px 12px; }
 .maplibregl-popup-content a { color: var(--green); font-weight: 600; }
 .maplibregl-ctrl-attrib { font-size: 11px; }

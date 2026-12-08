@@ -50,7 +50,7 @@ with sync_playwright() as p:
         box.screenshot(path=str(out / f"{n}-1-maine.png"))
         pg.evaluate("window.__map.jumpTo({center: [-69.95, 44.12], zoom: 9.5})"); wait(pg)
         box.screenshot(path=str(out / f"{n}-2-zoom9.png"))
-        pg.evaluate("window.__map.jumpTo({center: [-70.0, 44.09], zoom: 12.5})"); wait(pg)
+        pg.evaluate("window.__map.jumpTo({center: [-70.55, 43.86], zoom: 12})"); wait(pg)
         box.screenshot(path=str(out / f"{n}-3-zoom12.png"))
         pg.click("#gl-aerial"); wait(pg, 4000)
         box.screenshot(path=str(out / f"{n}-4-aerial.png"))
