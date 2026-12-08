@@ -1,0 +1,4 @@
+desk: popup shown False, cooperative True
+desk: errors []
+phone: popup shown True, cooperative True
+phone: errors []
