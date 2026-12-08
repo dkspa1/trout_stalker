@@ -25,3 +25,14 @@ River pages group the report's rows by river name + county. When two different s
 | `reason`, `approved_on` | Why, and the date Daniel approved it |
 
 `check_waters.py` (`river_spread`) warns when a river page's towns are more than 25 km apart and no row here decides it.
+
+## rule_matches.csv
+
+Daniel's rulings on waters the rules matcher couldn't place (`ops/review/rules_review.csv`). Read by `scraper/rules_match.py`.
+
+| Column | What |
+|---|---|
+| `path` | The water page, e.g. `/maine/saco-river-york-county/` |
+| `listing` | The IFW special-laws listing as `WATER|Towns`, exactly as in `data/reference/special_laws.csv`; or `none` = a different water (the page shows the "couldn't match" note and Maine's link) |
+
+First 68 rows approved Dec 8, 2026. If IFW renames a listing, the row is ignored with a warning and the page is matched normally. Waters with no row and more than one possible listing stay "special rules may apply here".

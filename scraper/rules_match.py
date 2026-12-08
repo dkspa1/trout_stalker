@@ -11,6 +11,7 @@ Everything uncertain is written to ops/review/rules_review.csv for review; those
     python scraper/rules_match.py          # summary + writes ops/review/rules_review.csv
 """
 import csv
+import sys
 import json
 import re
 from collections import defaultdict
@@ -103,10 +104,13 @@ def match(pages: list[dict], laws: list[dict] | None = None) -> tuple[dict, list
         if p["type"] != "water":
             continue
         path, ent = p["path"], p["entity"]
-        if path in ov:
-            if ov[path] != "none" and ov[path] in by_key:
-                found[path] = by_key[ov[path]]
+        if ov.get(path) == "none":
             continue
+        if path in ov:
+            if ov[path] in by_key:
+                found[path] = by_key[ov[path]]
+                continue
+            print(f"rule_matches.csv: {path} points at '{ov[path]}', which IFW no longer lists; matching it normally", file=sys.stderr)
         names = {name_key(w) for w, _ in ent["row_keys"]}
         ptowns = {town_key(t) for _, t in ent["row_keys"]} | {town_key(t) for t in ent.get("towns", [])}
         cands = [r for n in names for r in by_name.get(n, [])]
