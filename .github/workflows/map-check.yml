@@ -1,0 +1,31 @@
+name: Check map file
+
+# Can the site read the zoomable map's file in Cloudflare R2, and how fast? (ops/checks/check_map.py)
+# The Monday status email runs the same check every week.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [staging]
+    paths:
+      - "ops/checks/check_map.py"
+      - ".github/workflows/map-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the map file
+        run: |
+          set -o pipefail
+          python ops/checks/check_map.py | tee out.txt || { while read -r line; do echo "::error title=Map check::$line"; done < out.txt; exit 1; }
+          { echo '### Map file check'; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          while read -r line; do echo "::notice title=Map check::$line"; done < out.txt
