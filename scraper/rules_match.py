@@ -36,16 +36,43 @@ def town_key(s: str) -> str:
     s = re.sub(r"[’'.]", "", s.upper())
     s = re.sub(r"\bTOWNSHIP\b", "TWP", s)
     s = re.sub(r"\bPLANTATION\b", "PLT", s)
-    return " ".join(w for w in re.sub(r"[^A-Z0-9]+", " ", s).split() if w != "AND")
+    s = re.sub(r"\bT (\d)", r"T\1", s)  # "T 28 MD" = "T28 MD"
+    s = re.sub(r"\s+&\s+", " ", s)  # "TAUNTON & RAYNHAM" is a name; only "T1&2" is a range
+    return " ".join(w for w in re.sub(r"[^A-Z0-9&]+", " ", s).split() if w != "AND")
+
+
+def expand(t: str) -> set:
+    """Township ranges IFW writes as one: "T1&2 R11 WELS" -> {"T1 R11 WELS", "T2 R11 WELS"}; "TA&B R10" -> {"TA R10", "TB R10"}."""
+    m = re.match(r"^T(\w+?)((?:&\w+)*) R(\d+)((?:&\d+)*)(.*)$", t)
+    if not m:
+        n = re.match(r"^T(\d+)((?:&\d+)+)( .*)$", t)  # "T5&6 ND BPP"
+        if n:
+            return {f"T{x}{n.group(3)}" for x in [n.group(1)] + [y for y in n.group(2).split("&") if y]}
+        return {t.replace("&", " ")}
+    ts = [m.group(1)] + [x for x in m.group(2).split("&") if x]
+    rs = [m.group(3)] + [x for x in m.group(4).split("&") if x]
+    return {f"T{a} R{b}{m.group(5)}" for a in ts for b in rs}
 
 
 def towns_of(listing: dict) -> set:
-    return {town_key(t) for t in listing["towns"].split(",") if t.strip()}
+    out = set()
+    for t in listing["towns"].split(","):
+        if not t.strip():
+            continue
+        out |= expand(town_key(t))
+        if re.search(r"\sand\s", t, re.I):  # "Wilton and Temple" names two towns ("Taunton and Raynham Academy Grant" is one)
+            for part in re.split(r"\sand\s", t, flags=re.I):
+                out |= expand(town_key(part))
+    return out
 
 
 def same_town(a: str, b: str) -> bool:
     # the stocking report cuts long town names short ("ROCKWOOD STRIP T1 R")
-    return a == b or (len(a) >= 10 and b.startswith(a)) or (len(b) >= 10 and a.startswith(b))
+    if a == b or (len(a) >= 10 and b.startswith(a)) or (len(b) >= 10 and a.startswith(b)):
+        return True
+    # unnamed townships: "T1 R11" (IFW) = "T1 R11 WELS" (report), same township and range
+    ta, tb = re.match(r"^(T\w+ R\d+)\b", a), re.match(r"^(T\w+ R\d+)\b", b)
+    return bool(ta and tb and ta.group(1) == tb.group(1))
 
 
 def load_laws() -> list[dict]:

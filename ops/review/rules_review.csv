@@ -9,7 +9,6 @@ path,page_name,page_towns,why,candidates
 /maine/biscay-pond-bremen/,Biscay Pond,BREMEN,"same name, different town",BISCAY POND|Bristol
 /maine/carrabassett-river-somerset-county/,Carrabassett River,NEW PORTLAND,"same name, different town",CARRABASSETT RIVER|Carrabassett Valley to North Anson
 /maine/cathance-lake-no-14-twp-cathance/,Cathance Lake,NO 14 TWP CATHANCE; NO 14 TWP CATHANCE TWP,"same name, different town","CATHANCE LAKE|Cathance Twp, Cooper"
-/maine/chesuncook-pond-t3-r11-wels/,Chesuncook Pond,T3 R11 WELS,"same name, different town",CHESUNCOOK POND|T2&3 R11 WELS
 /maine/chub-pond-hobbstown-twp/,Chub Pond,HOBBSTOWN TWP,"same name, different town",CHUB POND|Chase Stream Twp
 /maine/cross-lake-t16-r5-wels/,Cross Lake,T16 R5 WELS,"same name, different town","CROSS LAKE|Cross Lake Twp, Square Lake Twp || CROSS LAKE|T18 R10 WELS"
 /maine/crystal-pond-washington/,Crystal Pond,WASHINGTON,"same name, different town",CRYSTAL POND|T40 MD
@@ -24,7 +23,6 @@ path,page_name,page_towns,why,candidates
 /maine/great-pond-belgrade/,Great Pond,BELGRADE,"same name, different town",GREAT POND|Great Pond
 /maine/hale-pond-moro-plt/,Hale Pond,MORO PLT,"same name, different town",HALE POND|Alder Brook Twp || HALE POND|T2 R10 WELS
 /maine/haley-pond-rangeley/,Haley Pond,RANGELEY,"same name, different town",HALEY POND|Dallas Plt
-/maine/haymock-lake-t7-r11-wels/,Haymock Lake,T7 R11 WELS,"same name, different town",HAYMOCK LAKE|T7&8 R11 WELS
 /maine/holbrook-pond-rainbow-twp/,Holbrook Pond,RAINBOW TWP,"same name, different town",HOLBROOK POND|T2&3 R11 WELS
 /maine/kenduskeag-stream-penobscot-county/,Kenduskeag Stream,BANGOR,"same name, different town",KENDUSKEAG STREAM|Garland to Bangor
 /maine/kennebec-river-somerset-county/,Kennebec River,ANSON; EMBDEN; FAIRFIELD; SAPLING TWP; SKOWHEGAN; SOLON,"same name, different town",KENNEBEC RIVER|Indian Stream Twp to Skowhegan || KENNEBEC RIVER|Skowhegan to Augusta
@@ -39,23 +37,18 @@ path,page_name,page_towns,why,candidates
 /maine/little-river-buxton/,Little River,BUXTON,"same name, different town",LITTLE RIVER|Lebanon to Berwick
 /maine/little-river-cumberland-county/,Little River,GORHAM,"same name, different town",LITTLE RIVER|Lebanon to Berwick
 /maine/little-river-york-county/,Little River,BERWICK; LEBANON,"same name, different town",LITTLE RIVER|Lebanon to Berwick
-/maine/long-lake-t17-r4-wels/,Long Lake,T17 R4 WELS,"same name, different town","LONG LAKE|Bridgton, Harrison, Naples || LONG LAKE|Indian Twp Res, Princeton || LONG LAKE|Madawaska, Saint Agatha, T17 R3&4 WELS || LONG LAKE|Marion Twp"
 /maine/long-pond-livermore/,Long Pond,LIVERMORE,"same name, different town","LONG POND|Aurora, Great Pond || LONG POND|Belgrade, Mount Vernon, Rome || LONG POND|Bowdoin College Grant West Twp, Elliottsville Twp, T7 R9 NWP || LONG POND|Denmark"
 /maine/long-pond-t10-sd/,Long Pond,T10 SD,"same name, different town","LONG POND|Aurora, Great Pond || LONG POND|Belgrade, Mount Vernon, Rome || LONG POND|Bowdoin College Grant West Twp, Elliottsville Twp, T7 R9 NWP || LONG POND|Denmark"
 /maine/long-pond-township-e/,Long Pond,TWP E,"same name, different town","LONG POND|Aurora, Great Pond || LONG POND|Belgrade, Mount Vernon, Rome || LONG POND|Bowdoin College Grant West Twp, Elliottsville Twp, T7 R9 NWP || LONG POND|Denmark"
 /maine/mattagodus-stream-penobscot-county/,Mattagodus Stream,SPRINGFIELD,"same name, different town",MATTAGODUS STREAM|Carroll Plt
 /maine/mattawamkeag-river-aroostook-county/,Mattawamkeag River,HAYNESVILLE,"same name, different town",MATTAWAMKEAG RIVER|Bancroft to Mattawamkeag
 /maine/meadow-brook-androscoggin-county/,Meadow Brook,DURHAM,"same name, different town",MEADOW BROOK|Bangor
-/maine/millinocket-lake-t1-r8-wels/,Millinocket Lake,T1 R8 WELS,"same name, different town","MILLINOCKET LAKE|T1&2 R8 WELS, T1&2 R9 WELS"
 /maine/moose-pond-waterford/,Moose Pond,WATERFORD,"same name, different town","MOOSE POND|Acton || MOOSE POND|Bowtown Twp || MOOSE POND|Bridgton, Denmark, Sweden || MOOSE POND|Otisfield"
 /maine/mud-pond-linneus/,Mud Pond,LINNEUS,"same name, different town",MUD POND|Attean Twp || MUD POND|Chesterville || MUD POND|Coburn Gore || MUD POND|Embden
-/maine/nahmakanta-lake-t1-r11-wels/,Nahmakanta Lake,T1 R11 WELS,"same name, different town",NAHMAKANTA LAKE|T1&2 R11 WELS
 /maine/north-pond-woodstock/,North Pond,WOODSTOCK,"same name, different town",NORTH POND|Chesterville || NORTH POND|Elliottsville Twp || NORTH POND|Sumner || NORTH POND|T14 R9 WELS
 /maine/otter-pond-sandwich-academy-g/,Otter Pond,SANDWICH ACADEMY G; SANDWICH ACADEMY GRANT TWP,"same name, different town",OTTER POND|Bowtown Twp || OTTER POND|Bridgton || OTTER POND|Chain of Ponds Twp || OTTER POND|Parmachenee Twp
 /maine/piscataquis-river-piscataquis-county/,Piscataquis River,BLANCHARD TWP; DOVER FOXCROFT; GUILFORD; MONSON,"same name, different town",PISCATAQUIS RIVER|Guilford to Medford || PISCATAQUIS RIVER|Medford to Howland
 /maine/pleasant-lake-kossuth-twp/,Pleasant Lake,KOSSUTH TWP,"same name, different town","PLEASANT LAKE|Alexander || PLEASANT LAKE|Casco, Otisfield || PLEASANT LAKE|Island Falls, T4 R3 WELS || PLEASANT LAKE|T6 R1 NBPP, T7 R2 NBPR"
-/maine/pocumcus-lake-t6-nd-bpp/,Pocumcus Lake,T6 ND BPP,"same name, different town",POCUMCUS LAKE|T5&6 ND BPP
-/maine/ragged-lake-t2-r13-wels/,Ragged Lake,T2 R13 WELS,"same name, different town",RAGGED LAKE|T2&3 R13 WELS
 /maine/ross-pond-bristol/,Ross Pond,BRISTOL,"same name, different town",ROSS POND|Rangeley
 /maine/round-pond-charlotte/,Round Pond,CHARLOTTE,"same name, different town","ROUND LAKE|T18 ED BPP, T19 ED BPP"
 /maine/round-pond-fryeburg/,Round Pond,FRYEBURG,"same name, different town",ROUND POND|Chase Stream Twp || ROUND POND|Chesterville || ROUND POND|Lyman || ROUND POND|Mount Desert
@@ -69,20 +62,14 @@ path,page_name,page_towns,why,candidates
 /maine/saint-george-river-waldo-county/,Saint George River,SEARSMONT,"same name, different town",SAINT GEORGE RIVER|Liberty to Warren
 /maine/sandy-river-franklin-county/,Sandy River,FARMINGTON; MADRID; NEW SHARON; PHILLIPS; STRONG,"same name, different town",SANDY RIVER|Sandy River Plt to Starks
 /maine/sandy-river-somerset-county/,Sandy River,NORRIDGEWOCK,"same name, different town",SANDY RIVER|Sandy River Plt to Starks
-/maine/scopan-lake-t11-r4-wels/,Scopan Lake,SQUAPAN TWP; T11 R4 WELS,"same name, different town","SCOPAN LAKE|T10&11 R4 WELS, Masardis, Ashland"
 /maine/sebasticook-river-east-branch-penobscot-county/,Sebasticook River (East Branch),CORINNA; DEXTER; NEWPORT,"same name, different town","SEBASTICOOK RIVER, EAST BRANCH|Dexter to Detroit"
 /maine/sebasticook-river-kennebec-county/,Sebasticook River,CLINTON,"same name, different town",SEBASTICOOK RIVER|Harmony to Pittsfield || SEBASTICOOK RIVER|Pittsfield to Winslow
 /maine/sebasticook-river-waldo-county/,Sebasticook River,BURNHAM,"same name, different town",SEBASTICOOK RIVER|Harmony to Pittsfield || SEBASTICOOK RIVER|Pittsfield to Winslow
 /maine/selmore-pond-oqiton-twp/,Selmore Pond,OQITON TWP,"same name, different town",KILLMAN (SELMORE) POND|T4 ND
 /maine/shadow-pond-moosehead-junction/,Shadow Pond,MOOSEHEAD JUNCTION; MOOSEHEAD JUNCTION TWP,"same name, different town",SHADOW POND|Greenville
 /maine/silver-lake-sidney/,Silver Lake,SIDNEY,"same name, different town",SILVER LAKE|Katahdin Iron Works Twp || SILVER LAKE|Phippsburg
-/maine/sixth-debsconeag-lake-t1-r11-wels/,Sixth Debsconeag Lake,T1 R11 WELS,"same name, different town","DEBSCONEAG LAKE, 6TH|T1&2 R11"
 /maine/souadabscook-stream-penobscot-county/,Souadabscook Stream,HAMPDEN,"same name, different town",SOUADABSCOOK STREAM|Carmel
 /maine/spectacle-pond-deblois/,Spectacle Pond,DEBLOIS,"same name, different town","SPECTACLE POND|Augusta, Vassalboro || SPECTACLE POND|King and Bartlett Twp"
 /maine/spectacle-ponds-east-monson/,Spectacle Ponds (east),MONSON,"same name, different town","SPECTACLE POND|Augusta, Vassalboro || SPECTACLE POND|King and Bartlett Twp"
 /maine/swift-river-oxford-county/,Swift River,BYRON; ROXBURY,"same name, different town",SWIFT RIVER|Byron to Rumford
 /maine/trout-pond-lowell/,Trout Pond,LOWELL,"same name, different town",TROUT POND|Amherst || TROUT POND|Grand Falls Twp || TROUT POND|Lowelltown Twp || TROUT POND|Mason Twp
-/maine/umcolcus-lake-t7-r5-wels/,Umcolcus Lake,T7 R5 WELS,"same name, different town","UMCOLCUS LAKE|T7 R5&6 WELS, T8 R5&6 WELS"
-/maine/upper-jo-mary-lake-ta-r10-wels/,Upper Jo-Mary Lake,TA R10 WELS,"same name, different town","JO-MARY LAKE, UPPER|TA&B R10 WELS, Veazie Gore"
-/maine/varnum-pond-wilton/,Varnum Pond,WILTON,"same name, different town",VARNUM POND|Wilton and Temple
-/maine/williams-pond-t28-md/,Williams Pond,T28 MD,"same name, different town",WILLIAMS POND|T 28 MD
