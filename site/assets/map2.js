@@ -40,6 +40,7 @@ function style() {
   }).map(function (l) {
     if (l.layout) Object.keys(l.layout).forEach(function (k) { if (k.indexOf("icon-") === 0) delete l.layout[k]; });
     if (l.id.indexOf("roads_") === 0 && l.id !== "roads_runway") l.minzoom = Math.max(l.minzoom || 0, 7);  // drawn look when zoomed out
+    if (l.id === "boundaries") l.filter = ["all", l.filter, ["<=", ["get", "kind_detail"], 4]];  // state lines only, no town lines
     if (l.id === "places_region") l.filter = ["all", l.filter || true, ["!=", ["get", "name"], "Maine"]];  // pins sit there
     return l;
   });
@@ -65,7 +66,8 @@ function geojson() {
   }) };
   var world = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
   var mask = { type: "Feature", geometry: { type: "Polygon", coordinates: [world].concat(G.maine.map(ring)) } };
-  var lines = { type: "FeatureCollection", features: Object.keys(G.counties).map(function (c) {
+  var lines = { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: G.inner } };
+  var picked = { type: "FeatureCollection", features: Object.keys(G.counties).map(function (c) {
     return { type: "Feature", properties: { county: c }, geometry: { type: "MultiLineString", coordinates: G.counties[c] } };
   }) };
   var outline = { type: "Feature", geometry: { type: "MultiLineString", coordinates: G.maine } };
@@ -75,7 +77,7 @@ function geojson() {
   var launches = { type: "FeatureCollection", features: G.launches.map(function (L, i) {
     return { type: "Feature", properties: { i: i }, geometry: { type: "Point", coordinates: [L[0], L[1]] } };
   }) };
-  return { pins: pins, mask: mask, lines: lines, outline: outline, labels: labels, launches: launches };
+  return { pins: pins, mask: mask, lines: lines, picked: picked, outline: outline, labels: labels, launches: launches };
 }
 
 function addOverlays() {
@@ -84,8 +86,13 @@ function addOverlays() {
   map.addSource("mask", { type: "geojson", data: g.mask });
   map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": PAPER, "fill-opacity": 0.55 } });
   map.addSource("counties", { type: "geojson", data: g.lines });
-  map.addLayer({ id: "county-lines", type: "line", source: "counties",
-    paint: { "line-color": "#C9C5BA", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1, 10, 1.6] } });
+  map.addLayer({ id: "county-lines", type: "line", source: "counties", maxzoom: 10,
+    layout: { "line-join": "round", "line-cap": "round" },
+    paint: { "line-color": "#BDB8AC", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.9, 9, 1.3],
+      "line-opacity": ["interpolate", ["linear"], ["zoom"], 8, 1, 10, 0] } });
+  map.addSource("county-picked", { type: "geojson", data: g.picked });
+  map.addLayer({ id: "county-picked", type: "line", source: "county-picked", filter: ["==", ["get", "county"], ""],
+    layout: { "line-join": "round" }, paint: { "line-color": INK, "line-width": 1.8, "line-opacity": 0.7 } });
   map.addSource("outline", { type: "geojson", data: g.outline });
   map.addLayer({ id: "maine-line", type: "line", source: "outline",
     paint: { "line-color": LINE, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.4, 10, 2.2] } });
@@ -155,6 +162,7 @@ function bboxOf(rings) {
   return b;
 }
 
+window.__pick = function (n) { pickCounty(n); };  // test hook (ops/tools/map_shots.py)
 function pickCounty(name) {
   S.county = S.county === name ? "" : name;
   if (S.county) map.fitBounds(bboxOf(G.counties[S.county]), { padding: 30, duration: 600 });
@@ -173,6 +181,7 @@ function update() {
   map.setPaintProperty("pins", "circle-opacity", dim);
   map.setPaintProperty("pins", "circle-stroke-opacity", dim);
   map.setPaintProperty("county-labels", "text-color", ["case", ["==", ["get", "name"], S.county], INK, "#8A8F8B"]);
+  map.setFilter("county-picked", ["==", ["get", "county"], S.county]);
   var shown = S.sel >= 0 && visible.indexOf(S.sel) >= 0 ? S.sel : -1;
   map.setFilter("pin-sel", ["==", ["get", "i"], shown]);
   map.setFilter("pin-sel-ring", ["==", ["get", "i"], shown]);

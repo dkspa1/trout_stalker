@@ -272,10 +272,36 @@ def map_shapes(lakes_xy):
                 for poly in getattr(g, "geoms", [g]) if poly.area >= min_area]
 
     counties, labels, geo = [], [], {"maine": rings(whole, 0.0004), "counties": {}}
+    # County lines for the zoomable map, from the official Census boundaries (scraper/counties_ref.py):
+    # each shared border once, clipped to land (no lines out in the ocean), simplified ~100 m.
+    # The town shapes above leave out big lakes and have small gaps, so lines built from them come out broken.
+    from shapely.geometry import LineString, Polygon
+    from shapely.ops import linemerge
+    cg = {c: unary_union(by[c]) for c in by}
+    land = unary_union([Polygon(q.exterior) for q in getattr(whole, "geoms", [whole])])
+    ref = ROOT / "data" / "reference" / "counties.geojson"
+    if ref.exists():
+        official = {f["properties"]["name"]: shape(f["geometry"]).buffer(0) for f in json.loads(ref.read_text())["features"]}
+        names = sorted(official)
+        shared = []
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                if official[a].intersects(official[b]):
+                    shared.append(official[a].boundary.intersection(official[b].boundary))
+        inner = linemerge(unary_union([g for g in shared if not g.is_empty])).intersection(land)
+        for c in official:
+            geo["counties"][c] = rings(official[c].intersection(land), 0.0004)
+    else:
+        inner = None
+    parts = []
+    for seg in getattr(inner, "geoms", [inner]) if inner is not None else []:
+        if isinstance(seg, LineString) and seg.length > 0.005:
+            parts.append([[round(x, 4), round(y, 4)] for x, y in seg.simplify(0.001).coords])
+    geo["inner"] = parts
     for c in sorted(by):
-        g = unary_union(by[c])
+        g = cg[c]
         counties.append({"name": c, "d": path(g, 6)})
-        geo["counties"][c] = rings(g, 0.0004)
+        geo["counties"].setdefault(c, rings(g, 0.0004))
         big = max(getattr(g, "geoms", [g]), key=lambda x: x.area)
         pt = polylabel(big, tolerance=0.002)
         x, y = proj(pt.x, pt.y)
@@ -716,7 +742,8 @@ def main() -> int:
                 lw.append([round(d["lon"], 5), round(d["lat"], 5), d["title"], (L.get("WATER_BODY") or "").strip(),
                            d["town"], d["details"]])
         (OUT / state_slug / "map-geo.json").write_text(json.dumps(
-            {"maine": shapes["geo"]["maine"], "counties": shapes["geo"]["counties"], "launches": lw}, separators=(",", ":")))
+            {"maine": shapes["geo"]["maine"], "counties": shapes["geo"]["counties"], "inner": shapes["geo"]["inner"],
+             "launches": lw}, separators=(",", ":")))
     write(f"/{state_slug}/map/", "map.html", page=by_path[f"/{state_slug}/map/"], nav="map", map=shapes, map_tiles=map_tiles)
 
     # ---- Privacy policy and terms of use (text lives in site/legal.py)

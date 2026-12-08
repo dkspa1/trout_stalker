@@ -58,6 +58,8 @@ with sync_playwright() as p:
         pg.click("#gl-near"); pg.wait_for_selector("#near:not([hidden]) .list-rows a", timeout=15000); wait(pg)
         pg.screenshot(path=str(out / f"{n}-5-near.png"), full_page=True)
         pg.click("#gl-reset"); wait(pg)
+        pg.evaluate("document.querySelectorAll('.county-label').length"); pg.evaluate("window.__pick         pg.click("#gl-reset"); wait(pg)        pg.click("#gl-reset"); wait(pg) window.__pick('Kennebec')"); wait(pg)
+        box.screenshot(path=str(out / f"{n}-7-county.png"))
         pg.screenshot(path=str(out / f"{n}-6-page.png"), full_page=True)
         log.append(f"{n}: errors {errs[:5]}")
         ctx.close()
