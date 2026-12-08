@@ -30,11 +30,11 @@ Decided Dec 7: no Pro tier or paywall. Money later comes from sponsorships (Frid
 - [ ] Rules flags per water (kids only, closed to ice fishing, special laws): a flag plus a link to the official rules, never reworded.
 - [ ] Tips per water (lures, depth by species), probably AI-drafted and checked; a natural place for affiliate links later.
 - [ ] Web push notifications (free): "Allow notifications" on lake pages; Android, and iPhone after "Add to Home Screen". Not Messenger/WhatsApp (per-message charges).
-- [ ] Zoomable street/satellite map with boat launches and access points (most work; TroutRoutes is strong here).
 - [ ] Optimize for AI assistants: FAQ blocks on water pages, a fuller llms.txt, a public data page.
 - Dropped with the paywall: text alerts (cost per text, no revenue), logins and Stripe.
 
 ## Housekeeping
+- Zoomable map (built Dec 8; `site/assets/map2.js`): the Maine map file lives in Cloudflare R2 at maps.stockingreports.com (no Worker, "option A"). Rebuild it 2–3 times a year: Actions → "Build Maine map file", download `maine-map`, upload `maine.pmtiles` to the `maps` bucket (same name). The Monday email shows its speed; over ~800 ms means move to a Worker in front (Workers paid, ~$5/month). Map screenshots for review: `map-shots.yml` → branch `qa-shots`.
 - When the 2026 annual report is out (early 2027): check whether the 8 identical pairs (5 of them rainbows on Apr 23) are still listed twice. If the state dropped them, they were repeat entries: drop exact repeats the annual report removes.
 - Stocking estimates (`scraper/estimates.py`): re-run the backtest each fall once the year's annual report is out. New rename candidates go in `scraper/overrides/history_renames.csv` only after Daniel's OK.
 - Before adding NH/VT: subscriber tags have no state in them (`water:<slug>`, `county:penobscot`) and both states have Washington and Franklin counties, so move to state-prefixed tags first with a one-off rename script.

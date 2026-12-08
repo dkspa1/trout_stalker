@@ -88,4 +88,5 @@ check, so the site updates itself twice a day. The build is not saved in the rep
 - **Settings:** `site/config.json` (domain, Buttondown account, sign-up cap, links).
   The repo variable `SITE_LIVE` must stay `true`, or the domain shows the coming-soon page.
 - **Manage my alerts:** a small Cloudflare Worker in `worker/` (see its README).
+- **Zoomable map:** `site/assets/map2.js` (MapLibre) reads a Maine map file (OpenStreetMap, cut by `.github/workflows/map-tiles.yml`) from Cloudflare R2 at maps.stockingreports.com; county lines from the Census (`scraper/counties_ref.py`); aerial photos from USGS. Libraries are served from `site/assets/vendor/`.
 - **Checks:** `ops/checks/` runs after every scrape and publish (see `ops/README.md`).

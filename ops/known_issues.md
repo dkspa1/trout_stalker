@@ -15,4 +15,6 @@ Agents may add entries under **Proposed**. Only Daniel moves them to **Confirmed
 - **Demo Pond and Long Lake (T17 R4) show an `overrides_nearby` WARN.** Daniel approved them on Dec 4 as `likely`, knowing the check can't measure them: the report cuts off the township name (Rockwood Strip T1 R vs T2 R1), or the township isn't in the boundary data. Their pages carry the best-guess note.
 - **Identical rows in the state's report.** The report sometimes lists the exact same stocking twice (same water, town, species, date, count and size): 8 pairs, 3,705 fish, in the Dec 2026 report; the 2010–2025 annual reports keep 1–24 a year. We can't tell a second load from a repeat entry, so we count both, as the state's totals do, and the site marks them with an asterisk and a note (Daniel, Dec 7, 2026). Check against the 2026 annual report when it's out (TODO).
 
+- **Some work networks block stockingreports.com** (seen Dec 8 on a Windows work computer: every *.stockingreports.com address failed while other sites loaded; likely a filter on new domains). The map then shows pins and aerial photos with a note. Not a site bug.
+
 ## Proposed

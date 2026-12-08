@@ -171,6 +171,24 @@ def main() -> int:
             todo.append((f"Numbers on the website don't add up ({len(site_failed)} check{'s' if len(site_failed) != 1 else ''}): "
                          + "; ".join(site_failed[:3]) + ".",
                          "Ask Claude in the project to run ops/checks/check_site.py and fix what it finds."))
+    # Zoomable map file in Cloudflare R2 (ops/checks/check_map.py): reachable, allowed for the site, speed
+    map_line = ""
+    if json.loads((ROOT / "site" / "config.json").read_text()).get("map_tiles"):
+        p = subprocess.run([sys.executable, str(ROOT / "ops" / "checks" / "check_map.py"), "--json"], capture_output=True, text=True)
+        try:
+            mc = json.loads(p.stdout)["checks"]
+        except (ValueError, KeyError):
+            mc = [{"id": "map", "level": "FAIL", "message": "the map check couldn't run"}]
+        bad = [c["message"] for c in mc if c["level"] == "FAIL"]
+        speed = next((c for c in mc if c["id"] == "map_speed"), None)
+        if bad:
+            todo.append(("The zoomable map isn't loading: " + "; ".join(bad[:2]) + ".",
+                         'Ask Claude in the project: "the map check failed, can you look?"'))
+        elif speed and speed["level"] == "WARN":
+            todo.append((f"The map is getting slow: pieces take about {speed['ms']} ms (warning line 800 ms).",
+                         "Time to consider putting a Cloudflare Worker in front of the map file (Workers paid plan, about $5/month). Ask Claude."))
+        if speed:
+            map_line = f"Map file loads in about {speed['ms']} ms (fine under 800)."
     agent_lines = []
     for folder in sorted(p_ for p_ in (ROOT / "ops" / "runs").glob("*") if p_.is_dir()):
         logs = sorted(folder.glob("*.md"))
@@ -206,6 +224,8 @@ def main() -> int:
     if chk and not chk["fail"]:
         week.append(f"All {chk['pass'] + chk['warn']} data checks ran"
                     + (f"; {chk['warn']} warning{'s' if chk['warn'] != 1 else ''}, none serious." if chk["warn"] else " and passed."))
+    if map_line:
+        week.append(map_line)
     for line in agent_lines:
         week.append("Agent " + line + ".")
     if follows:
