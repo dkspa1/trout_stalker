@@ -29,6 +29,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "data" / "history" / "stockings.csv"
+# Old report names that are the same water as a page today (renamed, or the old PDF cut the
+# town short). Rows are added only after Daniel approves them.
+RENAMES = ROOT / "scraper" / "overrides" / "history_renames.csv"
 SKIP = {("spring", 2020)}
 SEASON_TXT = {"spring": "springs", "fall": "falls"}
 
@@ -59,9 +62,14 @@ def first_dates(pages: list[dict], events: list[dict]) -> dict:
         if p["type"] == "water":
             for wk, tk in p["entity"]["row_keys"]:
                 keys[(wk, tk)] = p["path"]
+    ren = {}
+    if RENAMES.exists():
+        ren = {(r["history_water"], r["history_town"]): (r["water"], r["town"]) for r in csv.DictReader(RENAMES.open())}
     rows = []
     if HISTORY.exists():
-        rows += [(r["water"], r["town"], r["date"]) for r in csv.DictReader(HISTORY.open())]
+        for r in csv.DictReader(HISTORY.open()):
+            w, t = ren.get((r["water"], r["town"]), (r["water"], r["town"]))
+            rows.append((w, t, r["date"]))
     last_hist = max((d for _, _, d in rows), default="0000")
     rows += [(e["water"], e["town"], e["date"]) for e in events if e["date"] > last_hist[:4] + "-12-31"]
     first = defaultdict(dict)

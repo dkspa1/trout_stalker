@@ -43,6 +43,6 @@ Positioning still: own "stocked fish" — don't copy Fishbrain (social/catch log
 - [ ] Optimize for AI assistants (later): FAQ blocks on water pages, an expanded llms.txt, a public data/API page, citations-friendly summaries.
 
 ## Stocking estimates (live on staging Dec 7; method in scraper/estimates.py)
-- Rename list for old water names (e.g. MUD P / OLD TOWN → MUD (PERCH) P): 58 names stocked since 2021 don't match a page, so their history is missing. Needs Daniel's OK per name, like lake matches.
-- Decide: pre-season "Coming up" Friday email. Today the Friday email only goes out when something new was stocked, so the first "coming up" a county follower sees is after their county's first stocking.
+- Rename list: old report names that are the same water as a page today go in scraper/overrides/history_renames.csv (history_water, history_town, water, town, note), only after Daniel's OK. Most unmatched old names are simply waters with no page now (not stocked in the last two seasons) and need nothing.
+- Friday email also goes out for "Usually stocked soon" alone (decided Dec 7). Watch unsubscribes in the first spring weeks; the same waters can repeat for up to ~4 weeks.
 - Re-run the backtest each fall once the year's annual report is out.

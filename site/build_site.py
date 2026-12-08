@@ -469,7 +469,8 @@ def main() -> int:
         ("Can I get one email for a whole county?",
          "Yes. Pick a county in the sign-up box and you'll get one email every Friday morning listing every water there "
          "that the state added to its report that week. You can choose all waters, only lakes and ponds, or only rivers "
-         "and streams. Weeks with nothing new get no email."),
+         "and streams. In spring and fall it also lists waters there that are usually stocked in the next 2 weeks, so you "
+         "hear before the season starts. Weeks with nothing new and nothing usually due get no email."),
         ("How do you estimate when a water will be stocked?",
          "From the state's own stocking reports since 2010. For each water we take the first stocking date of each spring "
          "and each fall, and look at the last 8 seasons. Waters stocked at least 4 times get a range around their usual date: "

@@ -120,26 +120,33 @@ def gather(events: list[dict], waters: dict, start: str, end: str, run_date: str
     return out
 
 
-def week_tags(by_county: dict) -> dict:
-    """Every county tag this week's stockings could matter to -> (county, kind or None)."""
+def week_tags(by_county: dict, soon: dict | None = None) -> dict:
+    """Every county tag this week's stockings, or waters usually stocked soon, could matter to
+    -> (county, kind or None)."""
+    soon = soon or {}
     out = {}
-    for c, items in by_county.items():
+    for c in set(by_county) | set(soon):
+        ks = {i["k"] for i, _ in by_county.get(c, [])} | {i["k"] for i, _ in soon.get(c, [])}
         out[tag(c)] = (c, None)
         for k in KINDS:
-            if any(i["k"] == k for i, _ in items):
+            if k in ks:
                 out[tag(c, k)] = (c, k)
     return out
 
 
-def content(units, by_county: dict) -> dict:
-    """What one subscriber gets: county -> (kind label, its items), from the tags they follow."""
+def content(units, by_county: dict, soon: dict | None = None) -> dict:
+    """What one subscriber gets: county -> (kind label, its new items), from the tags they follow.
+    A county with nothing new is still included when waters there are usually stocked soon
+    (its items list is then empty and the email shows only the "Usually stocked soon" list)."""
+    soon = soon or {}
     want = defaultdict(set)
     for c, k in units:
         want[c] |= set(KINDS) if k is None else {k}
     out = {}
     for c, kinds in want.items():
-        items = [(i, evs) for i, evs in by_county[c] if i["k"] in kinds]
-        if items:
+        items = [(i, evs) for i, evs in by_county.get(c, []) if i["k"] in kinds]
+        due = [1 for i, _ in soon.get(c, []) if i["k"] in kinds]
+        if items or due:
             out[c] = ("both" if kinds == set(KINDS) else next(iter(kinds)), items)
     return out
 
@@ -207,8 +214,9 @@ def compose(got: dict, start: str, end: str, run_date: str, soon: dict | None = 
     def section(c):
         k, items = got[c]
         only = "" if k == "both" else f" · {KIND_TXT[k]} only"
+        count = plural(len(items), "water") if items else "nothing new this week"
         head = (f'<p style="margin:22px 0 0;font-size:18px"><strong>{h(c)} County</strong> · '
-                f"{plural(len(items), 'water')}{only}</p>") if len(counties) > 1 else ""
+                f"{count}{only}</p>") if len(counties) > 1 else ""
         return head + "\n".join(water(i, evs) for i, evs in items) + coming(c)
 
     def coming(c):  # "Usually stocked soon in X County": up to 8 waters usually stocked in the next 2 weeks
@@ -220,21 +228,38 @@ def compose(got: dict, start: str, end: str, run_date: str, soon: dict | None = 
             f'<a href="{h(A.BASE + i["path"])}" style="{link}">{h(i["name"])}</a>'
             f"{' (' + h(A.town_name(i['town'])) + ')' if i['town'] else ''} · <span style=\"white-space:nowrap\">usually {h(EST.fmt_range(x))}</span>"
             for i, x in xs[:8])
-        more = f"<br>and {len(xs) - 8} more" if len(xs) > 8 else ""
+        page = f'{A.BASE}/{A.ST["slug"]}/{county_slug(c)}-county/'
+        more = (f'<br>and <a href="{h(page)}" style="{link}">{len(xs) - 8} more on the {h(c)} County page</a>'
+                if len(xs) > 8 else "")
         return (f'<p style="margin:18px 0 0"><strong>Usually stocked soon in {h(c)} County</strong> · '
                 f"in the next 2 weeks*</p><p style=\"margin:6px 0 0\">{rows}{more}</p>")
 
     any_soon = any(coming(c) for c in counties)
     n = {c: len(got[c][1]) for c in counties}
-    if len(counties) == 1:
+    news = [c for c in counties if n[c]]
+    if not news:  # only waters usually stocked soon, no new stockings
+        c = counties[0]
+        k = got[c][0]
+        kind = "" if k == "both" else " (" + KIND_TXT[k] + ")"
+        if len(counties) == 1:
+            subject = f"Usually stocked soon in {c} County{kind}"
+            intro = (f"Nothing new for <strong>{h(c)} County</strong>{h(kind)} on the state's stocking report this week. "
+                     "These waters are usually first stocked in the next 2 weeks, going by past years.")
+        else:
+            subject = "Usually stocked soon: " + (", ".join(counties[:-1]) + " and " + counties[-1] if len(counties) < 4
+                                                   else ", ".join(counties[:3]) + f" and {len(counties) - 3} more")
+            intro = ("Nothing new on the state's stocking report this week in the counties you follow. "
+                     "These waters are usually first stocked in the next 2 weeks, going by past years.")
+    elif len(counties) == 1:
         c = counties[0]
         k = got[c][0]
         subject = f"{c} County stocking report{'' if k == 'both' else ' (' + KIND_TXT[k] + ')'}: {plural(n[c], 'water')} this week"
         intro = (f"The state added {plural(n[c], 'water')} {'' if k == 'both' else '(' + KIND_TXT[k] + ') '}in "
                  f"<strong>{h(c)} County</strong> to its stocking report this week ({h(when)}).")
     else:
-        parts = [f"{c} ({n[c]})" for c in counties]
-        subject = "Weekly stocking report: " + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) < 4
+        parts = [f"{c} ({n[c]})" for c in news]
+        subject = "Weekly stocking report: " + (parts[0] if len(parts) == 1 else
+                                                 ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) < 4
                                                  else ", ".join(parts[:3]) + f" and {len(parts) - 3} more")
         intro = f"Here's every water the state added to its stocking report this week ({h(when)}) in the counties you follow."
     names = [what(c) for c in counties]
@@ -250,7 +275,7 @@ def compose(got: dict, start: str, end: str, run_date: str, soon: dict | None = 
 <p>{intro}</p>
 {chr(10).join(section(c) for c in counties)}
 <p style="margin-top:20px">Check the <a href="{h(A.ST['rules_page'])}">special fishing laws</a> for any water before you go.</p>
-<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this Friday email because you asked for {h(these)}. It lists every stocking the state posted to its report this week; the fish may have gone in days or weeks earlier, so check each date. Weeks with nothing new get no email. Details come from the state's stocking report dated {h(A.d_long(run_date))}. Always confirm in the <a href="{h(A.ST['source_report'])}">official report</a>. {h(A.CFG['brand'])} isn't affiliated with the State of {h(A.ST['name'])}.{est_note}{A.manage_line()}{support}</p>
+<p style="font-size:13px;color:#5B655F;border-top:1px solid #E2DED4;padding-top:12px;margin-top:20px">You're getting this Friday email because you asked for {h(these)}. It lists every stocking the state posted to its report this week; the fish may have gone in days or weeks earlier, so check each date. Weeks with nothing new and nothing usually due get no email. Details come from the state's stocking report dated {h(A.d_long(run_date))}. Always confirm in the <a href="{h(A.ST['source_report'])}">official report</a>. {h(A.CFG['brand'])} isn't affiliated with the State of {h(A.ST['name'])}.{est_note}{A.manage_line()}{support}</p>
 """
     return subject, body
 
@@ -261,14 +286,14 @@ def read_ledger() -> list[dict]:
     return list(csv.DictReader(LEDGER.open())) if LEDGER.exists() else []
 
 
-def parse_units(arg: str, by_county: dict) -> list:
-    """'penobscot,hancock:rivers' -> [(county, kind or None)] for counties with stockings."""
-    names = {county_slug(c): c for c in by_county}
+def parse_units(arg: str, by_county: dict, soon: dict | None = None) -> list:
+    """'penobscot,hancock:rivers' -> [(county, kind or None)] for counties with stockings or waters due."""
+    names = {county_slug(c): c for c in set(by_county) | set(soon or {})}
     out = []
     for x in [x.strip().lower() for x in arg.split(",") if x.strip()]:
         slug, _, k = x.partition(":")
         if slug not in names or (k and k not in KINDS):
-            print(f"Skipping {x}: no newly reported stockings there (try a bigger --days) or unknown kind", file=sys.stderr)
+            print(f"Skipping {x}: no newly reported stockings or waters due there (try a bigger --days or --now) or unknown kind", file=sys.stderr)
             continue
         out.append((names[slug], k or None))
     return out
@@ -294,12 +319,13 @@ def main() -> int:
     if args.preview or args.draft:
         start, end = iso(now - timedelta(days=args.days)), iso(now)
         by_county = gather(events, waters, start, end, run_date)
-        units = parse_units(args.preview or args.draft, by_county)
-        got = content(units, by_county)
+        soon = soon_by_county(events, now.astimezone(ET).date())
+        units = parse_units(args.preview or args.draft, by_county, soon)
+        got = content(units, by_county, soon)
         if not got:
             print("Nothing to show.", file=sys.stderr)
             return 1
-        subject, body = compose(got, start, end, run_date, soon_by_county(events, now.astimezone(ET).date()))
+        subject, body = compose(got, start, end, run_date, soon)
         if args.preview:
             print(f"<!-- Subject: {h(subject)} -->\n{body}")
             return 0
@@ -326,8 +352,9 @@ def main() -> int:
     start = max(done) if done else iso(now - timedelta(days=7))
     end = iso(now)
     by_county = gather(events, waters, start, end, run_date)
-    print(f"County digest, week of {week}: window {start} to {end}; "
-          f"{len(by_county)} counties with new stockings. Live sending: {live}")
+    soon = soon_by_county(events, now.astimezone(ET).date())
+    print(f"County digest, week of {week}: window {start} to {end}; {len(by_county)} counties with new "
+          f"stockings, {len(soon)} with waters usually stocked soon. Live sending: {live}")
 
     def mark(status: str, rows: list[dict]) -> None:
         rows.append({"week": week, "county": ALL, "status": status, "window_start": start, "window_end": end,
@@ -336,14 +363,14 @@ def main() -> int:
                      "recipients": "", "handled_utc": A.now()})
         A.append_csv(LEDGER, LEDGER_FIELDS, rows)
 
-    if not by_county:
+    if not by_county and not soon:
         if live:
             mark("nothing_new", [])
-        print("Nothing new this week; no emails.")
+        print("Nothing new and nothing usually due this week; no emails.")
         return 0
 
     # 1. Who follows each of this week's county tags. Any failure: send nothing, retry next run.
-    wt = week_tags(by_county)
+    wt = week_tags(by_county, soon)
     tid_of, follows = {}, defaultdict(set)  # tag -> id; subscriber id -> this week's tags they have
     try:
         for t in sorted(wt):
@@ -362,13 +389,12 @@ def main() -> int:
     groups = defaultdict(int)
     for ts in follows.values():
         groups[frozenset(ts)] += 1
-    plan = {g: content([wt[t] for t in g], by_county) for g in groups}
+    plan = {g: content([wt[t] for t in g], by_county, soon) for g in groups}
     plan = {g: got for g, got in plan.items() if got}
     if len(plan) > A.MAX_EMAILS_PER_RUN:
         print(f"ERROR: {len(plan)} different emails needed, over the {A.MAX_EMAILS_PER_RUN} safety cap. Nothing sent.")
         return 1
 
-    soon = soon_by_county(events, now.astimezone(ET).date())
     if not live:
         for g, got in sorted(plan.items(), key=lambda x: -groups[x[0]]):
             print(f"[dry run] to {groups[g]} ({', '.join(sorted(g))}): {compose(got, start, end, run_date, soon)[0]}")
