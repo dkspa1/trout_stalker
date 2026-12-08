@@ -35,6 +35,12 @@ ROOT = Path(__file__).resolve().parents[2]
 DATE_LINE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4}) ")
 
 
+
+def latest_pdf(raw: Path, run_date: str) -> Path:
+    """The newest archived version of a report: <run-date>.pdf, or -v2, -v3 ... if the state reissued it."""
+    vs = sorted(raw.glob(f"{run_date}-v*.pdf"), key=lambda q: int(q.stem.rsplit("-v", 1)[1]))
+    return vs[-1] if vs else raw / f"{run_date}.pdf"
+
 def pdf_lines(pdf_path: Path) -> list[str]:
     out = []
     with pdfplumber.open(pdf_path) as pdf:
@@ -68,7 +74,7 @@ def main() -> int:
     data = Path(a.data)
 
     run_date = json.loads((data / "state.json").read_text())["last_run_date"]
-    pdf = data / "raw" / f"{run_date}.pdf"
+    pdf = latest_pdf(data / "raw", run_date)
     if not pdf.exists():
         print(f"Source PDF missing: {pdf}")
         return 1

@@ -50,7 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(SITE))
 
 from run import event_key  # noqa: E402
-from events import load_events  # noqa: E402
+from events import load_events, stocking_key  # noqa: E402
 from names import SPECIES, town_name  # noqa: E402
 
 SENT = DATA / "alerts_sent.csv"
@@ -362,9 +362,14 @@ def main() -> int:
     cutoff = (datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     todo = defaultdict(list)  # slug -> new stockings
     info_of = {}
+    handled = {tuple(k.split("|")[:4]) for k in sent}  # water|town|species|date already alerted or recorded
     for e in events:
         k = key_str(e)
         if k in sent or e["first_seen_utc"] < cutoff:
+            continue
+        if tuple(str(x) for x in stocking_key(e)) in handled:
+            # the state edited the count or size, or split the row: same stocking, no new email
+            new_rows.append({"event_key": k, "slug": "", "status": "edited", "handled_utc": now(), "email_id": "", "recipients": ""})
             continue
         if e["date"] > run_date:
             print(f"Holding (dated after report): {e['water']} {e['date']}")

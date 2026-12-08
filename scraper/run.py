@@ -7,7 +7,7 @@ Outputs (all under data/):
   stocking_events.csv     cumulative history; rows are only ever added
   new_stockings.json      stockings first seen on this run (feeds the alerts)
   unparsed_lines.txt      lines the parser couldn't read (should stay empty)
-  raw/<run-date>.pdf      archive of every report version we processed
+  raw/<run-date>.pdf      archive of every report version we processed (-v2, -v3 if reissued)
 
 Exit code 1 means something needs a human look (no usable copy, or the
 parse looks broken). Nothing downstream is updated in that case.
@@ -26,7 +26,7 @@ from pathlib import Path
 
 from fetch import fetch_all, freshest
 from parse import Row, parse_pdf, row_to_dict
-from events import CORRECTION_FIELDS, find_corrections, load_events
+from events import CORRECTION_FIELDS, find_corrections, load_history, stocking_key, update_listed
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -115,7 +115,13 @@ def main() -> int:
 
     # Archive this report version before parsing, so a parse failure can be
     # debugged against the exact file.
+    # The state sometimes reissues a report under the same run date (Dec 8, 2026):
+    # later versions go in <run-date>-v2.pdf, -v3.pdf ... (see latest_pdf).
     archive = RAW / f"{best.run_date.isoformat()}.pdf"
+    n = 1
+    while archive.exists() and archive.read_bytes() != best.content:
+        n += 1
+        archive = RAW / f"{best.run_date.isoformat()}-v{n}.pdf"
     if not archive.exists():
         archive.write_bytes(best.content)
 
@@ -162,7 +168,7 @@ def main() -> int:
     # A row whose only change is the fish size is the state correcting a stocking
     # we already have, not a new one: log it (events.load_events folds it into the
     # original row) and don't alert on it.
-    pairs = [] if baseline else find_corrections(load_events(), [row_to_dict(r) for r in rows], new_rows)
+    pairs = [] if baseline else find_corrections(load_history(), [row_to_dict(r) for r in rows], new_rows)
     corrected = {id(d) for _, d in pairs}
     if pairs:
         new_file = not CORRECTIONS.exists()
@@ -177,6 +183,16 @@ def main() -> int:
         for old, d in pairs:
             print(f"Size correction: {d['water']}, {d['town']} {d['species']} {d['date']} x{d['qty']}: "
                   f"{old['size_in']} -> {d['size_in']} in")
+    # Also not new: a row for a stocking (water, town, species, date) we already had,
+    # i.e. the state edited its count or split it into two rows. History records it;
+    # the site shows the report's current numbers (events.load_events); no alert.
+    if not baseline:
+        with EVENTS.open(newline="") as f:
+            had = {stocking_key(d) for d in csv.DictReader(f)}
+        for d in new_rows:
+            if id(d) not in corrected and stocking_key(d) in had:
+                corrected.add(id(d))
+                print(f"Edited stocking (no alert): {d['water']}, {d['town']} {d['species']} {d['date']} x{d['qty']} at {d['size_in']} in")
     truly_new = [d for d in new_rows if id(d) not in corrected]
 
     write_header = baseline
@@ -186,6 +202,8 @@ def main() -> int:
             w.writeheader()
         for d in new_rows:
             w.writerow({**d, "first_seen_utc": checked, "report_run_date": best.run_date.isoformat()})
+
+    update_listed([row_to_dict(r) for r in rows])
 
     # The very first run loads history; it shouldn't alert on all of it.
     alerts = [] if baseline else truly_new
