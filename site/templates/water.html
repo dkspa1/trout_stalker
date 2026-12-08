@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block content %}
-{# Lake page, Dec 2026 redesign. Order: the answer, every stocking by season, before you go.
-   Right column on desktop: alert box, the lake, nearby. On phones the alert box comes
-   right after the answer (see .lake in site.css). Style sheet rules: name the period
-   every time, show each number once, say what's missing. #}
+{# Water page. Order (Dec 8): every stocking by season (newest row in bold, so no separate
+   "Last stocked" block), then the plain-English summary search engines and AI answers quote,
+   the usual timing and the source, then before you go. Right column on desktop: alert box,
+   the lake, nearby. On phones the alert box comes right after the table (see .lake in site.css).
+   Style sheet rules: name the period every time, show each number once, say what's missing. #}
 <div class="lake">
 <div class="lake-main">
 
@@ -14,24 +15,7 @@
 <p class="where">{{ w.where }}{% if w.kids %} · <span class="kids">Under 16 only</span>{% endif %}</p>
 </div>
 
-<section class="l-answer answer">
-{% if w.last %}
-<div class="label">Last stocked</div>
-<div class="big num">{{ w.last.date_long }}</div>
-<div class="what">{{ w.last.qty_txt }} {{ species_name[w.last.sp]|lower }}, about {{ w.last.size }} inches</div>
-{% endif %}
-<p data-check="answer">{{ w.answer }}</p>
-{% if w.usual %}
-<div class="usual">
-<div class="label">{{ copy.water.usual_heading }} <span class="est-tag">estimate</span></div>
-{% for u in w.usual %}<div class="usual-row"><span class="u-season">{{ u.season }}</span> <span class="u-range num">{{ u.text }}</span> <span class="u-basis"><span class="u-dot">· </span>{{ u.basis }}</span></div>{% endfor %}
-<p class="u-note">{{ copy.water.usual_note }} <a class="how" href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
-</div>
-{% endif %}
-</section>
-
-<div class="l-body">
-<section class="every">
+<section class="every l-every">
 <h2>{{ copy.water.history_heading }}</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Every stocking at {{ w.name }}">
 <table class="seasons-table">
@@ -47,6 +31,18 @@
 </table>
 </div>
 {% if w.twice %}<p class="source twice-note">{{ copy.water.twice_note }}</p>{% endif %}
+</section>
+
+<div class="l-body">
+<section class="l-answer answer">
+<p data-check="answer">{{ w.answer }}</p>
+{% if w.usual %}
+<div class="usual">
+<div class="label">{{ copy.water.usual_heading }} <span class="est-tag">estimate</span></div>
+{% for u in w.usual %}<div class="usual-row"><span class="u-season">{{ u.season }}</span> <span class="u-range num">{{ u.text }}</span> <span class="u-basis"><span class="u-dot">· </span>{{ u.basis }}</span></div>{% endfor %}
+<p class="u-note">{{ copy.water.usual_note }} <a class="how" href="/{{ state.slug }}/#faq-estimates">{{ copy.state.coming_how }}</a></p>
+</div>
+{% endif %}
 <p class="source">From the {{ state.agency }} stocking report, where it's listed as {{ w.report_names }}. Counts and lengths are as the state reports them. Seasons run March–August and September–February.{% if feedback_url %} <a href="{{ feedback_url }}?page={{ page.path | urlencode }}&water={{ w.name | urlencode }}" rel="noopener">Spot something wrong? Tell us</a>.{% endif %}</p>
 </section>
 
@@ -106,7 +102,7 @@
 
 <div class="l-side">
 <section class="side-block">
-<h2>{{ copy.water.lake_heading if w.kind != 'river' else copy.water.river_heading }}</h2>
+<h2>{{ w.about_heading }}</h2>
 {% if w.loc %}
 <svg class="locator" viewBox="0 0 {{ w.loc.w }} 1000" role="img" aria-label="Map of Maine showing {{ w.name }} in {{ w.county }} County">
 <use href="/assets/maine.svg?v={{ asset_v }}#outline" fill="#EAE4D3" stroke="#3A3F3B" stroke-width="3"/>

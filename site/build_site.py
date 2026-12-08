@@ -133,6 +133,29 @@ def since_label(win) -> str:
     return f"March {y}" if kind == "spring" else f"September {y}"
 
 
+WATER_TYPES = [  # (word in the name, singular, plural)
+    (r"ponds?|pd", "Pond", "Ponds"), (r"lakes?", "Lake", "Lakes"), (r"bogs?", "Bog", "Bogs"),
+    (r"quarry", "Quarry", "Quarries"), (r"deadwater", "Deadwater", "Deadwaters"), (r"basin", "Basin", "Basins"),
+    (r"flowage", "Flowage", "Flowages"), (r"reservoir", "Reservoir", "Reservoirs"),
+    (r"rivers?", "River", "Rivers"), (r"brooks?", "Brook", "Brooks"), (r"streams?", "Stream", "Streams"),
+    (r"outlet", "Outlet stream", "Outlet streams"), (r"canal", "Canal", "Canals"),
+]
+
+
+def water_type(name: str) -> str:
+    """What the water is, from its name: 'Pond', 'Lake', 'Brook', 'Ponds' ('Indian & Dam Ponds').
+    The last type word wins ('Grand Lake Stream Canal' is a canal); a bracketed other name is
+    ignored ('Salmon Lake (Ellis Pond)' is a lake). '' when the name doesn't say."""
+    base = re.sub(r"\(.*?\)", "", name)
+    words = re.findall(r"[a-z]+", base.lower())
+    plural = " & " in base or bool(re.search(r"\b(ponds|lakes|bogs|rivers|brooks|streams)\b", base.lower()))
+    found = [(i, one, many) for pat, one, many in WATER_TYPES for i, wd in enumerate(words) if re.fullmatch(pat, wd)]
+    if not found:
+        return ""
+    _, one, many = max(found)
+    return many if plural else one
+
+
 def lake_answer(w: dict, win) -> str:
     """The answer under 'Last stocked', with every period named (style sheet rule 2).
 
@@ -186,7 +209,7 @@ def season_groups(w: dict, win) -> list[dict]:
         evs = groups.get(s, [])
         out.append({"label": seasons.label(s), "current": s == win[1], "in_window": s in win,
                     "n": len(evs), "fish_txt": f"{sum(ev['n'] for ev in evs):,}",
-                    "rows": [{"date": d_long(ev["date"]), "sp": ev["species"], "size": ev["sz"], "latest": ev is w["events"][0], "twice": ev["twice"],
+                    "rows": [{"date": d_long(ev["date"]), "sp": ev["species"], "size": ev["sz"], "latest": ev["date"] == w["events"][0]["date"], "twice": ev["twice"],
                               "qty": f"{ev['n']:,}", "town": ev["town"].title()} for ev in evs]})
     return out
 
@@ -633,8 +656,10 @@ def main() -> int:
         what_rows = [{"sp": c, "fish_txt": f"{sum(x['n'] for x in rows):,}", "sizes": size_range([x["sz"] for x in rows])}
                      for c, rows in sorted(sp_rows.items(), key=lambda kv: -sum(x["n"] for x in kv[1]))]
         all_towns = towns_txt(towns_of(evs), cap=6)
-        kind_txt = "River or stream" if w["kind"] == "river" else "Lake or pond"
-        where = f"{kind_txt} in {all_towns}, {e['county']} County, {ST['name']}" if all_towns else f"{kind_txt} in {e['county']} County, {ST['name']}"
+        # "Pond in Orrington, Penobscot County, Maine"; just "In Norway, ..." when the name doesn't say what it is.
+        wtype = water_type(w["name"])
+        place = f"{all_towns}, {e['county']} County, {ST['name']}" if all_towns else f"{e['county']} County, {ST['name']}"
+        where = f"{wtype} in {place}" if wtype else f"In {place}"
         nearby = [x for x in sorted(waters, key=lambda x: x["last"], reverse=True) if x["county"] == w["county"] and x["path"] != w["path"] and x["events"]][:6]
         lat, lon = e["lat"], e["lon"]
         ctx = {
@@ -649,6 +674,8 @@ def main() -> int:
                         if CFG.get("map_tiles") and (lat or any(l["lat"] for l in launches_by_path.get(w["path"], []))) else None),
             "name": w["name"], "slug": w["path"].strip("/").split("/")[-1], "county": e["county"], "kind": w["kind"],
             "county_path": county_path.get(e["county"], f"/{state_slug}/"), "where": where,
+            # side heading: "The pond", "The brook"; falls back to the lake/river wording
+            "about_heading": f"The {wtype.lower()}" if wtype else (COPY["water"]["river_heading"] if w["kind"] == "river" else COPY["water"]["lake_heading"]),
             "where_short": f"{w['town']}, {ST['abbr']}" if w["town"] else f"{e['county']} County",
             "kids": False, "recent": days <= 30,
             "last": {"sp": last["species"], "date_short": d_short(last["date"]), "date_long": d_long(last["date"]),

@@ -313,9 +313,9 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 @media (max-width: 480px) { .bars, .bar-labels { gap: 3px; } .bar-labels span { font-size: 11px; } .bars .bar span { font-size: 11px; } }
 
 
-/* ---- Lake page (Dec 2026): the answer, every stocking by season, before you go.
+/* ---- Water page (Dec 8): every stocking by season, the summary, before you go.
    Desktop: right column holds the alert box, the lake, nearby. Phones: the alert box
-   comes straight after the answer; the rest of the right column goes last. */
+   comes straight after the table; the rest of the right column goes last. */
 .lake { display: grid; grid-template-columns: minmax(0, 1fr) 290px; column-gap: 44px; align-items: start; }
 .lake-main { grid-column: 1; min-width: 0; }
 .lake-aside { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 26px; padding-top: 34px; }
@@ -327,7 +327,8 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .answer .what { font-size: 18px; }
 .answer p { margin: 12px 0 0; color: var(--ink-2); max-width: 680px; }
 .lake section { margin-top: 36px; }
-.lake .answer { margin-top: 20px; }
+.lake .l-every { margin-top: 20px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.lake .answer { margin-top: 20px; border-top: 0; padding-top: 0; }
 .lake h2 { margin-bottom: 8px; }
 .table-wrap { overflow-x: auto; }
 .seasons-table th { font-size: 13px; font-weight: 500; color: var(--muted); padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); }
@@ -360,7 +361,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 @media (max-width: 900px) {
   .lake { display: flex; flex-direction: column; }
   .lake-main, .lake-aside { display: contents; }
-  .l-head { order: 1; } .l-answer { order: 2; } .l-alert { order: 3; margin-top: 18px; } .l-body { order: 4; } .l-side { order: 5; display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+  .l-head { order: 1; } .l-every { order: 2; } .l-alert { order: 3; margin-top: 28px; } .l-body { order: 4; } .l-side { order: 5; display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
   .lake { align-items: stretch; }
   .before-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .answer .big { font-size: 26px; }
