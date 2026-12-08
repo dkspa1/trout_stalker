@@ -7,6 +7,7 @@ The site shows the regulation text word for word, never reworded (CLAUDE.md, Har
 Run by .github/workflows/special-laws.yml (weekly on main); safe to re-run.
 """
 import csv
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = "https://www.maine.gov/ifw/fishing-boating/fishing/laws-rules/special-laws.html"
 RAW = ROOT / "data" / "reference" / "raw" / "special_laws.html"
 OUT = ROOT / "data" / "reference" / "special_laws.csv"
+CODES = ROOT / "data" / "reference" / "special_law_codes.csv"  # IFW's own definitions of A, B, CI, S-9 ...
+CODE_RE = r"(?:ALO|FFO|CI|CO|[A-F]|S-\d{1,2})"
 COLS = {"water name": "water", "zone": "zone", "county": "county", "town(s)": "towns",
         "special regulation": "regulation", "fall fishing": "fall"}
 
@@ -43,6 +46,20 @@ def parse(html: str) -> list[dict]:
     return rows
 
 
+def parse_codes(html: str) -> dict:
+    """IFW's code definitions from the same page ("S-9: Open to fishing only for persons under 16 ..."), word for word."""
+    soup = BeautifulSoup(html, "lxml")
+    table = soup.find("table")
+    codes = {}
+    for el in soup.find_all(["p", "li", "dt", "dd", "td"]):
+        if table is not None and el.find_parent("table") is table:
+            continue
+        t = " ".join(el.get_text("").split())
+        for m in re.finditer(rf"(?:^|\s)({CODE_RE}):\s*(.+?)(?=\s{CODE_RE}:|$)", t):
+            codes.setdefault(m.group(1), m.group(2).strip())
+    return codes
+
+
 def main() -> int:
     r = requests.get(URL, headers=fetch.HEADERS, timeout=120)
     r.raise_for_status()
@@ -60,6 +77,14 @@ def main() -> int:
         for row in rows:
             w.writerow({**row, "fetched": now})
     print(f"Wrote {OUT.relative_to(ROOT)}")
+    codes = parse_codes(r.text)
+    if len(codes) >= 15:
+        with CODES.open("w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["code", "definition", "fetched"])
+            for k, v in codes.items():
+                w.writerow([k, v, now])
+        print(f"Wrote {len(codes)} code definitions to {CODES.relative_to(ROOT)}")
     return 0
 
 
