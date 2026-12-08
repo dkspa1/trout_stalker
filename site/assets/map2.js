@@ -153,10 +153,17 @@ function besideMap() {
   var a = $("gl-box").getBoundingClientRect(), b = $("pick").parentNode.getBoundingClientRect();
   return b.left >= a.right - 4;
 }
-function pinPopup(i) {
+function pinPopup(i, moved) {
   if (popup) { popup.remove(); popup = null; }
   if (i < 0 || besideMap()) return;
   var p = D.pins[i], slug = p[14].split("/").filter(Boolean).pop();
+  var pt = map.project([p[15], p[16]]), c = map.getContainer();
+  if (!moved && (pt.x < 120 || pt.x > c.clientWidth - 120 || pt.y < 170 || pt.y > c.clientHeight - 40)) {
+    // near an edge: bring the pond into view first so the popup isn't cut off
+    map.easeTo({ center: [p[15], p[16]], offset: [0, 70], duration: 400 });
+    map.once("moveend", function () { pinPopup(i, true); });
+    return;
+  }
   var alert = document.body.dataset.alerts === "open"
     ? '<button type="button" class="alert-btn pick" data-s="' + slug + '" data-n="' + esc(p[0]) + '"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>'
     : '<a class="btn btn-secondary" href="' + p[14] + '#alert">Alert me</a>';
