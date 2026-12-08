@@ -119,8 +119,10 @@ function addOverlays() {
     paint: { "circle-radius": 12, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": INK, "circle-stroke-width": 2 } });
   map.addSource("county-labels", { type: "geojson", data: g.labels });
   map.addLayer({ id: "county-labels", type: "symbol", source: "county-labels", maxzoom: 8.5,
-    layout: { "text-field": ["upcase", ["get", "name"]], "text-font": ["Noto Sans Medium"], "text-size": 11, "text-letter-spacing": 0.08, "text-allow-overlap": false },
-    paint: { "text-color": ["case", ["==", ["get", "name"], ""], INK, "#8A8F8B"], "text-halo-color": "#FFFFFF", "text-halo-width": 1.6 } });
+    // all 16 always shown (they're how the Friday email works); placed first, so town names give way to them
+    layout: { "text-field": ["upcase", ["get", "name"]], "text-font": ["Noto Sans Medium"], "text-size": 11, "text-letter-spacing": 0.08,
+      "text-allow-overlap": true, "symbol-sort-key": 0 },
+    paint: { "text-color": "#6F7672", "text-halo-color": "#FFFFFF", "text-halo-width": 2.2, "text-halo-blur": 0.3 } });
 
   ["pins", "launches", "county-labels"].forEach(function (id) {
     map.on("mouseenter", id, function () { map.getCanvas().style.cursor = "pointer"; });
@@ -171,7 +173,7 @@ function pinPopup(i, moved) {
   var room = map.project([p[15], p[16]]).y;  // the map can't always center (it stops at Maine's edges)
   popup = new maplibregl.Popup({ offset: 12, anchor: room < 190 ? "top" : "bottom", maxWidth: "280px", className: "pin-pop" }).setLngLat([p[15], p[16]])
     .setHTML('<strong class="pp-name">' + esc(p[0]) + '</strong><span class="pp-sub">' + esc(p[1]) + " · " + esc(p[2]) + " County</span>" +
-      '<span class="pp-last">Last stocked ' + fmt(p[6]).replace(/, \d{4}$/, "") + ": " + num(p[7]) + " " + D.species[p[8]][0].toLowerCase() + ", " + p[9] + " in</span>" +
+      '<span class="pp-last">Last stocked ' + fmt(p[6]) + ": " + num(p[7]) + " " + D.species[p[8]][0].toLowerCase() + ", " + p[9] + "\u00a0in</span>" +
       '<span class="pp-btns"><a class="btn btn-primary" href="' + p[14] + '">Lake page</a>' + alert + "</span>")
     .addTo(map);
   if (window.SRPicks) window.SRPicks.sync();
@@ -213,7 +215,7 @@ function update() {
   var dim = S.county ? ["case", ["==", ["get", "county"], S.county], 0.95, 0.18] : 0.9;
   map.setPaintProperty("pins", "circle-opacity", dim);
   map.setPaintProperty("pins", "circle-stroke-opacity", dim);
-  map.setPaintProperty("county-labels", "text-color", ["case", ["==", ["get", "name"], S.county], INK, "#8A8F8B"]);
+  map.setPaintProperty("county-labels", "text-color", ["case", ["==", ["get", "name"], S.county], INK, "#6F7672"]);
   map.setFilter("county-picked", ["==", ["get", "county"], S.county]);
   var shown = S.sel >= 0 && visible.indexOf(S.sel) >= 0 ? S.sel : -1;
   map.setFilter("pin-sel", ["==", ["get", "i"], shown]);

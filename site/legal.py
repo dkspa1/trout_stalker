@@ -80,7 +80,8 @@ MANAGE_OFF = "To change which waters or counties you follow, email us and we'll 
 MANAGE_SERVICE = " It also runs the Manage my alerts page, which looks up and saves your choices with Buttondown when you use it."
 
 # Privacy wording that depends on whether the zoomable map is on (map_tiles in config.json)
-MAP_SERVICE = " It also stores the map you see on the Map page."
+MAP_SERVICE = (" The street map on our Map page is stored with Cloudflare too, so when the map loads, Cloudflare receives your "
+               "IP address and browser details, as any web host does.")
 MAP_ITEM = ('\n<li>The <a href="https://www.usgs.gov/information-policies-and-instructions/privacy-policies-and-notices">U.S. Geological Survey</a> '
             "supplies the map's aerial photos. Your browser requests them from USGS only when you turn aerial photos on.</li>")
 NEAR_ME = ("\n<p>If you tap <strong>Near me</strong> on the map, your browser asks your permission and then gives the page your location "
