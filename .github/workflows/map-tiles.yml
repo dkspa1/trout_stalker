@@ -1,13 +1,17 @@
 name: Build Maine map file
 
-# Cuts Maine out of Protomaps' daily OpenStreetMap build (one .pmtiles file) for the zoomable map.
-# The file is NOT committed (too big for the repo). It's kept as a download on the run
-# ("Artifacts" → maine-map) and, once set up, uploaded to Cloudflare R2 (maps.stockingreports.com).
-# Map data © OpenStreetMap contributors (ODbL); the site must show that credit on the map.
+# Cuts Maine out of Protomaps' daily OpenStreetMap build (one .pmtiles file) for the zoomable map,
+# and uploads it to Cloudflare R2 (bucket "maps", served at maps.stockingreports.com) so the map stays current.
+# Runs Mar 1, Jun 1, Sep 1 and Dec 1 (on main), or on demand. The file is never committed to the repo.
+# Upload happens only on main and only if the file looks right; on staging the job just tests the R2 key.
+# Needs repo secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (an R2 token limited to the "maps" bucket).
+# Map data © OpenStreetMap contributors (ODbL); the site shows that credit on the map.
 # Zoom 14 is the most detailed level kept (~4x smaller than 15; the map enlarges it past that).
 
 on:
   workflow_dispatch: {}
+  schedule:
+    - cron: "41 10 1 3,6,9,12 *"   # 1st of Mar/Jun/Sep/Dec, ~6:41am ET
   push:
     branches: [staging]
     paths:
@@ -16,11 +20,38 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: map-tiles
+  cancel-in-progress: false
+
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  AWS_DEFAULT_REGION: auto
+  # R2 doesn't take the newest AWS CLI checksum headers
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+  R2: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the R2 key (staging)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          if [ -z "$AWS_ACCESS_KEY_ID" ]; then echo "::warning::R2 secrets not set yet; skipping the key test."; exit 0; fi
+          echo "test $(date -u)" > key-test.txt
+          aws s3 cp key-test.txt s3://maps/key-test.txt --endpoint-url "$R2"
+          aws s3 rm s3://maps/key-test.txt --endpoint-url "$R2"
+          echo "::notice title=R2 key::The R2 key works (wrote and deleted a test file)."
+
       - name: Install the pmtiles tool
         run: |
           V=1.31.2
@@ -36,11 +67,29 @@ jobs:
           done
           # Maine plus a small margin (lon/lat): west, south, east, north
           ./pmtiles extract "$URL" maine.pmtiles --bbox=-71.3,42.8,-66.7,47.6 --maxzoom=14
-          ls -l maine.pmtiles
           ./pmtiles show maine.pmtiles | head -30
           echo "### Maine map file: $(du -h maine.pmtiles | cut -f1) (from ${URL})" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Check the file looks right
+        run: |
+          SIZE=$(stat -c %s maine.pmtiles)
+          echo "size $SIZE bytes"
+          if [ "$SIZE" -lt 100000000 ] || [ "$SIZE" -gt 400000000 ]; then echo "::error::Map file is $SIZE bytes, outside 100-400 MB; not uploading."; exit 1; fi
+          ./pmtiles show maine.pmtiles > show.txt
+          grep -qi "max zoom: *14\|maxzoom: *14\|max_zoom.*14" show.txt || { echo "::error::Map file doesn't go to zoom 14; not uploading."; cat show.txt; exit 1; }
+
+      - name: Upload to Cloudflare R2 (main only)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          aws s3 cp maine.pmtiles s3://maps/maine.pmtiles --endpoint-url "$R2" --content-type application/octet-stream
+          echo "::notice title=Map file::Uploaded a fresh maine.pmtiles to R2."
+
+      - name: Check the live map file
+        if: github.ref == 'refs/heads/main'
+        run: python ops/checks/check_map.py
+
       - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('maine.pmtiles') != ''
         with:
           name: maine-map
           path: maine.pmtiles
