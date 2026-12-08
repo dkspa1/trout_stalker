@@ -1,7 +1,7 @@
 """Privacy policy and terms of use. Plain-language drafts; review before relying on them.
 Edit the text here (HTML). Update LEGAL_UPDATED when you change either page."""
 
-LEGAL_UPDATED = "December 7, 2026"
+LEGAL_UPDATED = "December 8, 2026"
 
 PRIVACY = """
 <p>Stocking Reports is a free website that republishes the Maine Department of Inland Fisheries and Wildlife (IFW) fish stocking report and sends email alerts when waters you choose are stocked. This page explains what we collect and what we do with it. The short version: we collect only what we need to send your alerts, and we never sell it.</p>
@@ -12,7 +12,7 @@ PRIVACY = """
 <li><strong>Basic email statistics,</strong> such as whether an alert was delivered, opened or clicked, which our email provider may record to keep delivery working.</li>
 <li><strong>Standard web server logs</strong> (such as IP address, browser type and pages requested) kept by our website host when you visit.</li>
 </ul>
-<p>We do not ask for your name, location, phone number or payment details, and the site does not use advertising or tracking cookies.</p>
+<p>We do not ask for your {no_ask}, and the site does not use advertising or tracking cookies.</p>{near_me}
 
 <h2 style="margin-top:28px">How we use it</h2>
 <ul>
@@ -26,7 +26,7 @@ PRIVACY = """
 <ul>
 <li><a href="https://buttondown.com/legal/privacy">Buttondown</a> stores subscriber emails and sends our alerts.</li>
 <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts the website.</li>
-<li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides our domain name service.{manage_service}</li>
+<li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides our domain name service.{manage_service}{map_service}</li>{map_item}
 <li><a href="https://policies.google.com/privacy">Google Fonts</a> supplies the site's typefaces, so your browser requests them from Google.</li>
 {support_item}
 </ul>
@@ -78,3 +78,11 @@ MANAGE_ON = ("To change which waters and counties you follow, use the <strong>Ma
              "it opens a private page that only works with your link.")
 MANAGE_OFF = "To change which waters or counties you follow, email us and we'll update it."
 MANAGE_SERVICE = " It also runs the Manage my alerts page, which looks up and saves your choices with Buttondown when you use it."
+
+# Privacy wording that depends on whether the zoomable map is on (map_tiles in config.json)
+MAP_SERVICE = " It also stores the map you see on the Map page."
+MAP_ITEM = ('\n<li>The <a href="https://www.usgs.gov/information-policies-and-instructions/privacy-policies-and-notices">U.S. Geological Survey</a> '
+            "supplies the map's aerial photos. Your browser requests them from USGS only when you turn aerial photos on.</li>")
+NEAR_ME = ("\n<p>If you tap <strong>Near me</strong> on the map, your browser asks your permission and then gives the page your location "
+           "so it can list the closest stocked waters. Your location stays on your device: it is never sent to us or stored.</p>")
+

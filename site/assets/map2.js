@@ -30,7 +30,7 @@ function style() {
     park_a: "#E6E8DC", park_b: "#DCE2D2", wood_a: "#E8EADF", wood_b: "#DEE3D5", scrub_a: "#EBEBE1", scrub_b: "#E3E6DA",
     hospital: "#EDEAE2", industrial: "#E9E7E0", school: "#EDEAE2", pedestrian: "#EEEBE3", sand: "#EEEADF", beach: "#EFEBDD",
     aerodrome: "#E8E6E0", zoo: "#E8EADF", military: "#E8E6E0", glacier: "#F4F2EC", buildings: "#E2DFD7",
-    boundaries: "#A8A397", city_label: "#4F5752", subplace_label: "#7A817D", state_label: "#9A9F9B", country_label: "#9A9F9B",
+    ocean_label: "#6F8288", boundaries: "#A8A397", city_label: "#4F5752", subplace_label: "#7A817D", state_label: "#9A9F9B", country_label: "#9A9F9B",
     city_label_halo: PAPER, subplace_label_halo: PAPER, state_label_halo: PAPER,
     landcover: { grassland: "rgba(236,236,226,1)", barren: "rgba(241,238,230,1)", urban_area: "rgba(233,230,223,1)",
       farmland: "rgba(236,236,224,1)", glacier: "rgba(246,245,240,1)", scrub: "rgba(235,236,226,1)", forest: "rgba(228,232,220,1)" }

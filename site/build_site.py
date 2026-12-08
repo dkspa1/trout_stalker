@@ -731,7 +731,10 @@ def main() -> int:
              else "reply to any email from Stocking Reports")
     for path, h1, desc, html in [
         ("/privacy/", "Privacy policy", "How Stocking Reports handles your email address and data. We collect only what we need to send alerts and never sell it.",
-         legal.PRIVACY.replace("{support_item}", support_item).replace("{manage_item}", legal.MANAGE_ON if CFG.get("manage_api") else legal.MANAGE_OFF).replace("{manage_service}", legal.MANAGE_SERVICE if CFG.get("manage_api") else "").replace("{reach}", reach)),
+         legal.PRIVACY.replace("{support_item}", support_item).replace("{manage_item}", legal.MANAGE_ON if CFG.get("manage_api") else legal.MANAGE_OFF).replace("{manage_service}", legal.MANAGE_SERVICE if CFG.get("manage_api") else "")
+         .replace("{map_service}", legal.MAP_SERVICE if CFG.get("map_tiles") else "").replace("{map_item}", legal.MAP_ITEM if CFG.get("map_tiles") else "")
+         .replace("{near_me}", legal.NEAR_ME if CFG.get("map_tiles") else "")
+         .replace("{no_ask}", "name, phone number or payment details" if CFG.get("map_tiles") else "name, location, phone number or payment details").replace("{reach}", reach)),
         ("/terms/", "Terms of use", "Terms for using Stocking Reports, an independent site that republishes Maine IFW stocking data. Always check official sources.",
          legal.TERMS.replace("{source_report}", ST["source_report"]).replace("{rules_page}", ST["rules_page"]).replace("{reach}", reach)),
     ]:
