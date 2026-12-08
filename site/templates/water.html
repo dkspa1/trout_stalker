@@ -74,7 +74,7 @@
 {% if w.rules.matched %}
 {% if w.rules.simple %}
 {% if w.rules.lead %}<p class="rules-lead">{{ w.rules.lead }}</p>{% endif %}
-<ul class="rules-list">{% for x in w.rules.lines %}<li>{{ x }}</li>{% endfor %}</ul>
+<ul class="rules-list">{% for x in w.rules.lines %}<li>{{ x.text }}{% if x.def %}<span class="rules-def">{{ copy.water.rules_def_label }} {{ x.def }}</span>{% endif %}</li>{% endfor %}</ul>
 {% else %}
 <p class="rules-lead">{{ copy.water.rules_detailed }}</p>
 <details class="rules-full"><summary>{{ copy.water.rules_show_all }}</summary><p>{{ w.rules.full }}</p></details>

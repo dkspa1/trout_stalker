@@ -382,11 +382,14 @@ def main() -> int:
             if not m:
                 continue
             reg = laws.get(_html.unescape(m.group(1)))
-            parts = [_html.unescape(x) for x in re.findall(r"<li>(.*?)</li>", box)]
+            key = re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", box)
+            lis = re.findall(r"<li>(.*?)</li>", box)
+            key += [(None, d) for d in re.findall(r'<span class="rules-def">[^<]*?: (.*?)</span>', box)]
+            parts = [_html.unescape(re.sub(r'<span class="rules-def">.*?</span>', "", x)) for x in lis]
             parts += [_html.unescape(x) for x in re.findall(r'<details class="rules-full">.*?<p>(.*?)</p>', box, re.S)]
             shown += 1
-            key = re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", box)
-            if any(defs.get(_html.unescape(c)) != _html.unescape(d) for c, d in key):
+            if any((_html.unescape(d) not in defs.values()) if c is None else (defs.get(_html.unescape(c)) != _html.unescape(d))
+                   for c, d in key):
                 bad.append(f.parent.name)
             elif reg is None or any(x not in reg for x in parts) or not parts:
                 bad.append(f.parent.name)

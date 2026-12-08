@@ -378,8 +378,11 @@ def main() -> int:
         full = r["regulation"].split(").", 1)[1].strip() if "Zone)." in r["regulation"][:200] else r["regulation"]
         d = date.fromisoformat(r["fetched"])
         defs = rules_match.code_defs()
-        key = [(c, defs[c]) for c in rules_match.bare_codes(r["regulation"]) if c in defs]
-        return {"matched": True, "zone": r["zone"], "simple": simple, "lead": parts["lead"], "lines": parts["lines"],
+        # a line that is only a code ("A") gets IFW's definition inside it; codes buried mid-sentence go in a key below
+        lines = [{"text": x, "def": defs.get(x.strip()) if x.strip() in defs else None} for x in parts["lines"]]
+        inline = {x["text"].strip() for x in lines if x["def"]}
+        key = [(c, defs[c]) for c in rules_match.bare_codes(r["regulation"]) if c in defs and c not in inline]
+        return {"matched": True, "zone": r["zone"], "simple": simple, "lead": parts["lead"], "lines": lines,
                 "full": full, "codes": parts["codes"], "listed_as": f'{r["water"]}, {r["towns"]}',
                 "checked": f"{d:%b} {d.day}, {d.year}", "key": key}
 

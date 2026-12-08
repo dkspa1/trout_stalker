@@ -554,3 +554,4 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .rules-codes { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 8px; font-size: 13px; }
 .rules-codes dt { font-weight: 600; }
 .rules-codes dd { margin: 0; }
+.rules-def { display: block; font-size: 13px; color: var(--ink-2); }

@@ -89,6 +89,7 @@ water:
   rules_detailed: "This water has detailed rules (sections, closed areas or seasons). Read them in full:"
   rules_show_all: "Show IFW's full rules for this water"
   rules_key: "Code key (IFW's definitions):"
+  rules_def_label: "IFW defines it as:"
   rules_unmatched: "We couldn't match this water to IFW's list of special fishing laws. The state's files sometimes name or place waters differently, and some waters are listed under a larger lake, river or park."
   rules_ifw_note: "IFW's note: \"If the body of water is not listed, then the General Fishing Seasons and Bag Limits and General Fishing Laws apply.\""
   rules_footnote: "* Fishing laws change and our copy can lag or be matched to the wrong water. The official Maine fishing laws are what count; check them before you fish."
