@@ -582,12 +582,18 @@ def main() -> int:
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     state_page["jsonld"] = jl
 
+    # Stockings in the state's current report that are older than our two seasons. They're on their
+    # water pages but not in the totals; the note under the Maine table says so (check_site source_tie).
+    cur_path = ROOT / "data" / "stockings_current.csv"
+    old_rows = [r for r in csv.DictReader(cur_path.open()) if seasons.season_of(date.fromisoformat(r["date"])) not in win] if cur_path.exists() else []
+    outside = {"n": len(old_rows), "fish": f"{sum(int(r['qty']) for r in old_rows):,}"} if old_rows else None
+
     write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
     faq_ids = {q: "faq-estimates" for q, _ in faq if q.startswith("How do you estimate")}
     write(f"/{state_slug}/", "state.html", page=state_page, faq=faq, faq_ids=faq_ids, nav="report", coming=coming(limit=8),
           coming_total=len(coming()), off_season=off_season, new=new, new_range=new_range, new_heading=new_heading,
           new_counties=new_counties, new_counties_heading=COPY["state"]["county_week_heading"] if new_heading == COPY["state"]["new_heading"] else COPY["state"]["county_recent_heading"],
-          stats=stats, counties=counties, species_pages=species_pages, rail=rail)
+          stats=stats, counties=counties, species_pages=species_pages, rail=rail, outside=outside)
 
     # ---- waters.json for the report table
     views = [{"label": COPY["state"]["period_all"], "summary": f"{seasons.label(win[0])} + {seasons.label(win[1])}", "seasons": [s_idx[win[0]], s_idx[win[1]]]}]

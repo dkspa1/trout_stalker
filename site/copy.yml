@@ -45,6 +45,8 @@ state:
   col_fish: "Total fish"
   period_all: "Since {since_short}"
   table_note: "Species, total fish and stockings add up every stocking in the period shown above them. Last stocked is the most recent one. Open a row to see each stocking."
+  # Only shown when the state's report lists stockings older than our two seasons. {n}, {fish} etc. are filled in.
+  outside_note: "The state's report also lists {n} stocking{s} from before {since} ({fish} fish). {they} on {its} water page{s} but not in these totals."
   counties_heading: "Browse by county"
   how_heading: "How it works"
   how_steps:

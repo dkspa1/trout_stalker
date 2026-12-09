@@ -408,7 +408,13 @@ def main() -> int:
         # Our period also holds older reports' stockings the state has since dropped; compare like with like.
         gap_n, gap_f = len(cur_in) - total_n, sum(int(r["qty"]) for r in cur_in) - total_fish
         if gap_n == 0 and gap_f == 0:
-            if outside:
+            note = re.search(r'data-check="outside-n">([\d,]+)<.*?data-check="outside-fish">([\d,]+)<',
+                             (build / "maine" / "index.html").read_text(), re.S) if outside and (build / "maine" / "index.html").exists() else None
+            if outside and note and (int(note.group(1).replace(",", "")), int(note.group(2).replace(",", ""))) == (len(outside), out_fish):
+                check("source_tie", "PASS",
+                      f"site matches the state report: {total_n:,} stockings, {total_fish:,} fish; the {len(outside)} older ones "
+                      f"({out_fish:,} fish) are explained under the Maine table")
+            elif outside:
                 check("source_tie", "WARN",
                       f"state report: {len(current):,} stockings, {cur_fish:,} fish; site shows {total_n:,} / {total_fish:,}. "
                       f"The {len(outside)} not shown ({out_fish:,} fish) are older than the last two seasons, which is correct, "

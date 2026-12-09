@@ -58,6 +58,7 @@
 <div class="table-meta">
 <p class="muted" id="summary" aria-live="polite">{{ stats.waters }} waters, {{ stats.stockings }} stockings, {{ stats.fish }} fish</p>
 <p class="faint">{{ copy.state.table_note }}</p>
+{% if outside %}<p class="faint" data-check="outside">{{ copy.state.outside_note | replace("{n}", '<span class="num" data-check="outside-n">' ~ outside.n ~ '</span>') | replace("{s}", "" if outside.n == 1 else "s") | replace("{fish}", '<span class="num" data-check="outside-fish">' ~ outside.fish ~ '</span>') | replace("{since}", since) | replace("{they}", "It's" if outside.n == 1 else "They're") | replace("{its}", "its" if outside.n == 1 else "their") | safe }}</p>{% endif %}
 </div>
 </section>
 
