@@ -53,6 +53,9 @@ def main() -> int:
         ls = sorted(ls, key=lambda L: ((L.get("S_or_L") or "").lower() != "state", -float(L.get("RIGPARK") or 0)))
         launches[pages[i]["path"]] = "the " + boat_launches.describe(ls[0])["title"].split(" (")[0].lower()
     cards, safety = tips.load_cards(), tips.load_safety()
+    by_name = defaultdict(list)  # every IFW listing by name, any town (for unmatched rivers)
+    for L in csv.DictReader((ROOT / "data" / "reference" / "special_laws.csv").open()):
+        by_name[rules_match.name_key(L["water"])].append(L["regulation"])
     if "--explicit-only" in sys.argv:  # compare: ice tips only where IFW's text says open (A, B)
         tips.SOUTH_GENERAL_LAW = False
 
@@ -63,7 +66,9 @@ def main() -> int:
             evs = [ev for k in p["entity"]["row_keys"] for ev in by_row[tuple(k)]]
             reg = found.get(p["path"], {}).get("regulation")
             zone = found.get(p["path"], {}).get("zone", "")
-            t = tips.tags(p, evs, reg, launches.get(p["path"]), day, zone)
+            keys = {rules_match.name_key(n) for n in [p["entity"]["name"], *p["entity"].get("report_names", [])]}
+            same = [x for k in keys for x in by_name.get(k, [])]
+            t = tips.tags(p, evs, reg, launches.get(p["path"]), day, zone, same)
             picked = tips.pick(t, p, cards, safety)
             blocks[p["path"]] = " ".join(x["text"] for x in picked)
             sets[tuple(x["id"] for x in picked)] += 1

@@ -8,9 +8,10 @@
 #               kind: still | river          phase: ice | ice_out | spring | summer | fall | freeze_up
 #               fresh: fresh (≤2 wks since last stocking) | settling (2–6 wks) | none
 #               size: small (<30 ac) | mid | big (300+ ac)    depth: shallow (<20 ft max) | mid | deep (40+ ft)
-#               species_any / main_in: report species codes     cold: true = north of ~45°N or above 1,200 ft
+#               species_any / species_all / main_in: report species codes     cold: true = north of ~45°N or above 1,200 ft
 #               big_fish: true = a 14 in+ fish stocked in the past year      codes_any: IFW codes active that day
-#   methods   bait | lure | fly | live_bait. A card with methods shows ONLY where a confident rules match
+#   methods   bait | lure | fly | live_bait | fly_general (flies on a river we can't read rule by rule, when
+#             fly_general_ok() in tips.py finds it legal: hatch cards only). A card with methods shows ONLY where a confident rules match
 #             allows one of them that day (site/tips.py). Cards without methods are safe anywhere.
 #   text      1–3 phrasings; each page gets one, picked by its address. Tokens: {name} {species} {Species}
 #             {water} (pond/lake/river/brook/stream) {town} {launch}. A phrasing with {launch} is used only
@@ -243,7 +244,6 @@ cards:
   when: {kind: still, phase: ice, main_in: ["BROOK TROUT", "SPLAKE", "RAINBOW TROUT", "BROWN TROUT"], ice_open: true}
   text:
     - "Once there's safe ice, {species} often cruise close to shore in fairly shallow water, especially near drop-offs and inlets."
-    - "When the ice is safe, start shallow and near shore for {species}, then move out toward the first drop-off."
     - "Under safe ice, {species} cruise {d:3-10} of water close to shore, especially where a weed edge or drop-off is nearby."
     - "Through safe ice, try {d:4-12} near shore first, close to weed beds, rocky edges or the top of the first drop-off."
 
@@ -252,8 +252,8 @@ cards:
   priority: 6
   when: {kind: still, phase: ice, main_in: ["L.L. SALMON", "LAKE TROUT"], ice_open: true}
   text:
-    - "Once there's safe ice, {species} roam and often hold deeper. Spread your lines over a range of depths near the deep basin."
-    - "Through safe ice, salmon often cruise within 15 feet of the surface over deeper water. Set baits high, just under the ice, as well as deeper."
+    - "Once there's safe ice, {species} roam widely. Set up over deeper water near points and the edges of the deep basin."
+    - "Through safe ice, look for {species} around points, islands and the edges of the deep basin rather than in the shallow coves."
 
 - id: ice-laker-where
   slot: where
@@ -395,14 +395,23 @@ cards:
   methods: [lure]
   when: {kind: still, phase: ice, ice_open: true, main_in: ["BROOK TROUT", "SPLAKE", "RAINBOW TROUT", "BROWN TROUT"]}
   text:
-    - "For {species} through the ice, a small jig head with a soft plastic, or a tiny jigging spoon, worked gently a foot or two off bottom near shore is hard to beat."
-    - "Keep it small for {species}: little jig heads with soft plastics or small spoons, jigged lightly and paused often."
+    - "{Species} often hit high under the ice. Start a few feet below the ice and work down to just off bottom with a small jig head and soft plastic, or a tiny spoon."
+    - "Don't fish only the bottom for {species}: they often cruise just under the ice. A small jig head with a soft plastic, jigged gently and paused, covers top to bottom."
+
+- id: ice-mixed-jig
+  slot: how
+  priority: 6
+  methods: [lure]
+  when: {kind: still, phase: ice, ice_open: true, species_all: ["BROOK TROUT", "L.L. SALMON"]}
+  text:
+    - "Brook trout and salmon here both often cruise just under the ice. Jig a small spoon or a jig head with a soft plastic a few feet down first, then work deeper."
+    - "With both brook trout and salmon in {name}, fish the upper part of the water first: small spoons and soft plastics a few feet under the ice."
 
 - id: ice-laker-jig
   slot: how
   priority: 6
   methods: [lure]
-  when: {kind: still, phase: ice, ice_open: true, species_any: ["LAKE TROUT"], depth: [mid, deep, null]}
+  when: {kind: still, phase: ice, ice_open: true, main_in: ["LAKE TROUT"], depth: [mid, deep, null]}
   text:
     - "For lake trout, jig a lipless rattle bait, tube jig or bucktail jig near bottom in the deep basin. Lift it sharply and let it fall; they often hit on the drop."
 
@@ -430,8 +439,8 @@ cards:
   methods: [live_bait]
   when: {kind: still, phase: ice, ice_open: true}
   text:
-    - "Tip-ups with live smelts or shiners are a Maine ice-fishing staple. Set some just under the ice and some near bottom until you find the {species}."
-    - "Live shiners or smelts on tip-ups, spread over a few depths, are the classic way to locate {species} through the ice."
+    - "Tip-ups with live smelts or shiners are a Maine ice-fishing staple. Spread them along the drop-off and over nearby flats until you find the {species}."
+    - "Live shiners or smelts on tip-ups, spread out along drop-offs and points, are the classic way to locate {species} through the ice."
 
 
 # ---------------- WHEN: timing ----------------
@@ -494,7 +503,7 @@ cards:
 - id: hatch-stoneflies
   slot: when
   priority: 4
-  methods: [fly]
+  methods: [fly, fly_general]
   when: {kind: river, fresh: [settling, none], days: ["04-01", "05-05"]}
   text:
     - "Little black stoneflies are often the first bugs on Maine rivers in spring. A small dark stonefly nymph or a size 14 to 16 black stonefly dry covers it."
@@ -503,7 +512,7 @@ cards:
 - id: hatch-hendrickson
   slot: when
   priority: 5
-  methods: [fly]
+  methods: [fly, fly_general]
   when: {kind: river, fresh: [settling, none], days: ["05-01", "06-10"]}
   text:
     - "Hendricksons usually hatch on Maine rivers from early May into June, often in the early afternoon. A size 12 to 14 Hendrickson or Red Quill dry, or a Hendrickson nymph, matches them."
@@ -512,7 +521,7 @@ cards:
 - id: hatch-caddis
   slot: when
   priority: 4
-  methods: [fly]
+  methods: [fly, fly_general]
   when: {kind: river, fresh: [settling, none], days: ["05-20", "08-31"]}
   text:
     - "Caddis hatch on most Maine rivers from late spring through summer, best toward evening. A size 14 to 16 Elk Hair Caddis cast down and across the current is the go-to."
@@ -521,7 +530,7 @@ cards:
 - id: hatch-march-brown
   slot: when
   priority: 5
-  methods: [fly]
+  methods: [fly, fly_general]
   when: {kind: river, fresh: [settling, none], days: ["06-01", "06-30"]}
   text:
     - "June usually brings March Browns to Maine rivers, a big mayfly that hatches off and on all day. A size 10 to 12 March Brown dry or wet fly matches it."
@@ -529,7 +538,7 @@ cards:
 - id: hatch-bwo
   slot: when
   priority: 4
-  methods: [fly]
+  methods: [fly, fly_general]
   when: {kind: river, fresh: [settling, none], days: ["08-15", "10-31"]}
   text:
     - "Late summer into fall, small blue-winged olives often hatch late in the morning. Bring size 18 to 20 olive dries and Pheasant Tail nymphs."
@@ -538,7 +547,7 @@ cards:
 - id: hatch-terrestrials
   slot: when
   priority: 3
-  methods: [fly]
+  methods: [fly, fly_general]
   when: {fresh: [settling, none], days: ["07-10", "09-15"]}
   text:
     - "Mid to late summer is terrestrial season: ants, beetles and hoppers blown onto the water. Fish them tight to the banks and overhanging trees."

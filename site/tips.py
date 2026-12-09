@@ -112,6 +112,17 @@ def rules_today(reg: str | None, day: date, zone: str = "", still: bool = True) 
             "south_general": south_general, "methods": methods}
 
 
+def fly_general_ok(day: date, listings: list[str] | None) -> bool:
+    """Flies on a river we can't read rule by rule (unmatched, or listed in stretches). General law: rivers
+    open Apr 1 - Sep 30, and flies are legal all of it (Aug 16 - Sep 30 is lures/flies only; Maine law counts
+    flies as artificial lures, so ALO and FFO allow them too). `listings` = every IFW listing with this water's
+    name, any town: if any of them closes fishing, limits who may fish (S-9) or changes the season, we can't
+    tell which stretch it is, so nothing shows."""
+    if not _in(day, (4, 1), (9, 30)):
+        return False
+    return not any(re.search(r"[Cc]losed|S-9|S-10|(?<![\w-])CO(?= \()|(?<![\w-])[AB](?= \()", x) for x in (listings or []))
+
+
 # ---------- phase of the year ----------
 
 def phase(day: date, kind: str, cold: bool) -> str:
@@ -141,7 +152,8 @@ def phase(day: date, kind: str, cold: bool) -> str:
 
 # ---------- tags ----------
 
-def tags(page: dict, events: list[dict], reg: str | None, launch: str | None, day: date, zone: str = "") -> dict:
+def tags(page: dict, events: list[dict], reg: str | None, launch: str | None, day: date, zone: str = "",
+         same_name: list[str] | None = None) -> dict:
     """page = pages.json water entry; events = its stockings (dicts with date, species, qty, size_in)."""
     e = page["entity"]
     kind = "river" if e["kind"] == "river/stream" else "still"
@@ -163,6 +175,8 @@ def tags(page: dict, events: list[dict], reg: str | None, launch: str | None, da
     days = (day - date.fromisoformat(catchable[0]["date"])).days if catchable else None
     ph = phase(day, kind, cold)
     r = rules_today(reg, day, zone, kind == "still")
+    if kind == "river" and (not r["matched"] or r["sectioned"]) and fly_general_ok(day, same_name):
+        r["methods"] = r["methods"] | {"fly_general"}  # hatch cards only (they list fly_general)
     return {
         "kind": kind,
         "size": None if acres is None else "small" if acres < 30 else "mid" if acres < 300 else "big",
@@ -211,6 +225,8 @@ def matches(card: dict, t: dict) -> bool:
     for key in ("kind", "phase", "fresh", "size", "depth"):
         if key in w and t[key] not in (w[key] if isinstance(w[key], list) else [w[key]]):  # null in the list = unknown
             return False
+    if "species_all" in w and not set(w["species_all"]) <= set(t["species"]):
+        return False
     if "species_any" in w and not set(w["species_any"]) & set(t["species"]):
         return False
     if "main_in" in w and t["main"] not in w["main_in"]:
