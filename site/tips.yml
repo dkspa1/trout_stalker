@@ -75,7 +75,7 @@ cards:
     - "Ice usually goes out around now. Once it does, landlocked salmon chase smelt near the surface, along shorelines and off the mouths of inlet streams."
     - "Ice-out is prime salmon time: once the water opens, they feed near the top, close to shore and around inlets where smelt gather."
     - "When the ice goes out on {name}, the salmon follow the smelt: look near the surface along shorelines and at inlet mouths."
-    - "Once the ice goes out, salmon chase smelt within about 15 feet of the surface. Troll or cast along rocky shorelines and off inlet mouths, where smelt run."
+    - "Once the ice goes out, salmon chase smelt within about 15 feet of the surface, along rocky shorelines and off inlet mouths where smelt run."
 
 - id: iceout-still
   slot: where
@@ -87,7 +87,7 @@ cards:
     - "Around ice-out, {species} in {name} feed near shore and near the surface. Cover the shallows before going deeper."
     - "Ice-out is usually close. Once the water opens up, try the shallows and sun-warmed coves first."
     - "Once the ice is out, {species} cruise the top few feet. Work rocky shorelines, sun-warmed coves and inlet mouths in {d:2-10} of water."
-    - "When {name} opens up, start shallow: {d:2-8} along gravel or rocky shorelines and near inlets, where the water warms first."
+    - "Right after ice-out, start shallow: {d:2-8} along gravel or rocky shorelines and near inlets, where the water warms first."
     - "After ice-out, {species} hunt the edges in {d:3-12}. Points, coves and the first drop-off off shore are all worth a cast."
 
 - id: highwater-river
@@ -139,7 +139,7 @@ cards:
   priority: 7
   when: {kind: still, phase: summer, depth: deep, main_in: ["BROOK TROUT", "RAINBOW TROUT", "BROWN TROUT", "SPLAKE"]}
   text:
-    - "In summer {name} layers up: warm on top, cold below. {Species} usually hold around {d:15-30}, at the top of the cold water, often off rocky points and drop-offs."
+    - "In summer deep lakes layer up: warm on top, cold below. {Species} typically hold in {d:15-30}, at the top of the cold water, often off rocky points and drop-offs."
     - "Summer {species} here sit just below the warm surface layer, often {d:15-30}. Fish or troll at that depth along drop-offs and over humps."
 
 - id: summer-deep-salmon
@@ -147,7 +147,7 @@ cards:
   priority: 7
   when: {kind: still, phase: summer, depth: deep, main_in: ["L.L. SALMON"]}
   text:
-    - "Summer salmon in {name} go down to the cold water, usually {d:25-45}, and roam open water over the deep basin rather than hugging shore."
+    - "Summer salmon go down to the cold water, typically {d:25-45}, and roam open water over the deep basin rather than hugging shore."
     - "By July, landlocked salmon here are often {d:25-45} deep, following schools of smelt over deep water. Depth matters more than spot."
 
 - id: summer-laketrout
@@ -166,7 +166,7 @@ cards:
     - "By midsummer the shallows are too warm for trout. Focus on the deepest part of the {water} and any spring-fed spots."
     - "Summer trout here hold in the deeper water during the day and only come shallow at first light and dusk."
     - "In midsummer the {species} in {name} retreat to the deepest water during the day. Early and late they may cruise the edges."
-    - "By midsummer, trout in {name} hold near the deepest water, usually {d:15-30} and close to the bottom. Early and late they may slide up to the edges of the drop-off."
+    - "By midsummer, trout in ponds like this hold near the deepest water, typically {d:15-30} and close to the bottom. Early and late they may slide up to the edges of the drop-off."
 
 - id: summer-shallow
   slot: where
@@ -201,7 +201,7 @@ cards:
     - "Fall brings trout back up from the deep. Work the shoreline, points and inlet areas."
     - "Cooler water brings the {species} in {name} back toward shore. Points, inlets and shallow flats are worth fishing again."
     - "Cooler water brings {species} back into {d:3-10} of water along rocky shorelines, gravel bars and inlet mouths."
-    - "In fall the {species} in {name} move up onto {d:2-8} flats and rocky shorelines to feed. Inlets are worth a look too."
+    - "In fall, {species} typically move up onto {d:2-8} flats and rocky shorelines to feed. Inlets are worth a look too."
 
 - id: fall-brook
   slot: where
@@ -229,7 +229,7 @@ cards:
     - "In early winter, trout stay near shore in the cold water. Slow everything down and fish midday, and don't trust new ice."
     - "Late in the season the {species} in {name} stay near shore but move slowly. Slow your retrieve and fish midday."
     - "Late in the season trout stay shallow, often in {d:3-10} along rocky or gravel shorelines. Fish slowly, in the warmest part of the day."
-    - "Cold water keeps the {species} in {name} near shore, often in {d:4-12} along rocky points and drop-offs. Fish slowly at midday."
+    - "Cold water keeps {species} near shore, typically in {d:4-12} along rocky points and drop-offs. Fish slowly at midday."
 
 - id: late-season-river
   slot: where
@@ -440,8 +440,8 @@ cards:
   methods: [live_bait]
   when: {kind: still, phase: ice, ice_open: true}
   text:
-    - "Tip-ups with live smelts or shiners are a Maine ice-fishing staple. Spread them along the drop-off and over nearby flats until you find the {species}."
-    - "Live shiners or smelts on tip-ups, spread out along drop-offs and points, are the classic way to locate {species} through the ice."
+    - "Where live bait is allowed, tip-ups with smelts or shiners are a Maine ice-fishing staple. Spread them along the drop-off and over nearby flats until you find the {species}."
+    - "Where live bait is allowed, shiners or smelts on tip-ups, spread along drop-offs and points, are the classic way to locate {species} through the ice."
 
 
 # ---------------- WHEN: timing ----------------
@@ -527,6 +527,7 @@ cards:
 
 - id: hatch-iceout-streamer
   slot: when
+  avoid_with: [iceout-troll]  # both say smelt patterns near the surface; show one
   priority: 5
   methods: [fly]
   when: {kind: still, phase: ice_out, species_any: ["L.L. SALMON", "BROOK TROUT"]}

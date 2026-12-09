@@ -272,7 +272,7 @@ def _depths(text: str, maxd: float | None) -> str | None:
             hi = min(hi, int((maxd - 2) // 5 * 5))  # stay a little off the deepest point, round down to 5 ft
             if hi < lo + 5:
                 raise ValueError
-        return f"{lo} to {hi} feet"
+        return f"about {lo} to {hi} feet"  # "about": typical for the species and season, not measured here
     try:
         return DEPTH.sub(one, text)
     except ValueError:
@@ -308,6 +308,8 @@ def pick(t: dict, page: dict, cards: list[dict], safety: dict | None = None) -> 
     for slot in SLOTS:
         cands = [c for c in cards if c["slot"] == slot and matches(c, t)
                  and (slot in ("where", "how", "rig") or c.get("priority", 1) >= MIN_EXTRA)]
+        chosen = {x["id"] for x in out}
+        cands = [c for c in cands if not chosen & set(c.get("avoid_with", []))]  # no near-duplicate pairs
         if not cands:
             continue
         top = max(c.get("priority", 1) for c in cands)

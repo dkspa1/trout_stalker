@@ -1,0 +1,18 @@
+# Site QA — 2026-12-09 12:00 UTC — lite: Fishing tips block on water pages
+
+**Headline:** 1 to fix before pushing (0 Blockers, 1 Major)
+**Scripts:** check_site 18/0/0 · check_layout PASS · compare_builds 6 passed, 0 differences
+**Looked at:** 3 crops (York Pond early winter desktop+phone, York Jan phone, Upper Jo-Mary May desktop), tip text of all 7 page/state/width combos, 1 no-tips page diffed against before build (only the CSS cache hash differs). Build left on today's date (219 pages with tips).
+
+| # | Severity | Page · width | What's wrong | What a reader would assume | Fix (file) | Confidence | Image |
+|---|---|---|---|---|---|---|---|
+| 1 | Major | /maine/york-pond-eliot/ with TIPS_TODAY=2027-01-20 · all | Tip "Tip-ups with live smelts or shiners are a Maine ice-fishing staple" sits directly above a rules box that says nothing about live bait. Live baitfish use is restricted on many waters (Upper Jo-Mary's box has to say S-11 "permitted"), and the tip never says to check. | Live bait is OK here. | Drop the live-bait tip, or only show it where the rules text confirms live bait (S-11 or similar), or reword to "Where live bait is allowed (check the rules below), ..." (site/tips.yml, site/tips.py) | Medium (rules for live bait are my reading of IFW) | jan-york-pond-eliot-390.png |
+| 2 | Minor | Youngs Pond · all | "in Youngs Pond ... often in 4 to 12 feet" reads as a measured fact about this pond. | Depth data for this pond. | Say "in ponds this size" or "often in shallow water, around 4 to 12 feet" (tips.yml) | Medium | text only |
+| 3 | Minor | Upper Jo-Mary, May · all | Tips 2 and 3 say almost the same thing (smelt streamer/spoon, near surface, along shore); tip 1 also says "troll or cast along shore". Block feels repetitive. | Padding. | Don't pick two tips with the same tag in one block (tips.py) | High | may-upper-jo-mary-lake-ta-r10-wels-1280.png |
+| 4 | Minor | Upper Jo-Mary, May 22 test date · all | Heading says "around ice-out" on May 22 while the bold line says "if there's still ice". Ice-out phase may run late for a May 22 pond; probably the north-zone window. Test-date artifact, guessing. | Slightly odd but fine. | Check the phase window for northern waters (tips.py) | Low | same |
+| 5 | Minor | York Pond today (Dec 9) · all | Ice-safety line shows, but the page's rules box has no ice-fishing code, so the page doesn't itself show the water is open to ice fishing. Wording ("No ice is ever guaranteed safe...") is safe and does not imply open or safe. | Fine. | Confirm the "open to ice" source for York (general law) is what tips.py uses; no change needed if so. | Low | today-york-pond-eliot-1280.png |
+
+**What reads well:** the block sits above the rules box, is body-weight, has hairline dividers, and the grey note "They're not rules: check the fishing rules below first" is clear. The bold ice line is distinct but not alarming; peers and spacing match "Getting there" / "Fishing rules" at 1280 and 390 (no crowding or odd wraps). Heading "Fishing tips · early winter" is clear. "No ice is ever guaranteed safe" avoids implying safety. Methods in York (ALO Oct 1–Nov 30) and Dead River (ALO sections) are spoons/spinners/flies, so they're artificial lures anyway.
+**Not checked:** Youngs Pond screenshot (text only; its fly tips are fine for fly-only), Dead River image (text only, hatch tip reads fine: "usually ... matches them").
+**Suggested checks:** For any tip tagged live-bait, check_site could confirm the water's rules text mentions live bait/S-11. Also a check that no block has two tips with the same tag.
+**Role file feedback:** None
