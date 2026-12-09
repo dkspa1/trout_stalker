@@ -17,6 +17,12 @@
 # Writing rules: one or two plain sentences; no data numbers (they're already on the page once);
 # never restate or summarise a fishing law — point to the rules box at most.
 
+# Always added (not one of the 3 tips) to a still water's tips in ice season, December and ice-out.
+# Our phases are calendar estimates, not observed ice, so this line never says ice is safe or gone.
+safety:
+  ice: "No ice is ever guaranteed safe. Check it yourself as you go, and stay off ice near inlets, outlets, springs and pressure ridges."
+  ice_out: "Ice goes out at a different time on every water. If there's still ice, late-season ice is weak and can't be trusted: stay off it."
+
 cards:
 
 # ---------------- WHERE: where the fish are likely to be now ----------------
@@ -62,19 +68,19 @@ cards:
   priority: 7
   when: {kind: still, phase: ice_out, species_any: ["L.L. SALMON"]}
   text:
-    - "Right after ice-out, landlocked salmon chase smelt near the surface, often along shorelines and off the mouths of inlet streams."
-    - "Ice-out is prime salmon time: they feed near the top, close to shore and around inlets where smelt gather."
-    - "Salmon in {name} follow the smelt right after ice-out: look near the surface along shorelines and at inlet mouths."
+    - "Ice usually goes out around now. Once it does, landlocked salmon chase smelt near the surface, along shorelines and off the mouths of inlet streams."
+    - "Ice-out is prime salmon time: once the water opens, they feed near the top, close to shore and around inlets where smelt gather."
+    - "When the ice goes out on {name}, the salmon follow the smelt: look near the surface along shorelines and at inlet mouths."
 
 - id: iceout-still
   slot: where
   priority: 3
   when: {kind: still, phase: ice_out}
   text:
-    - "Just after ice-out the water is cold from top to bottom, so {species} roam the shallows and near the surface. No need to fish deep yet."
-    - "Early in the season fish are often shallow and close to shore, where the sun warms the water first."
-    - "With the ice just off {name}, {species} feed close to shore and near the surface. Cover water along the shallows before going deeper."
-    - "Cold, clear water after ice-out keeps fish high in the water. Try the shallows and sun-warmed coves first."
+    - "Ice usually goes out around this time of year here. Once it's off, the water is cold top to bottom and {species} roam the shallows near the surface."
+    - "If the ice is out, fish stay shallow and close to shore at first, where the sun warms the water. No need to fish deep yet."
+    - "Around ice-out, {species} in {name} feed near shore and near the surface. Cover the shallows before going deeper."
+    - "Ice-out is usually close. Once the water opens up, try the shallows and sun-warmed coves first."
 
 - id: highwater-river
   slot: where
@@ -188,9 +194,9 @@ cards:
   priority: 3
   when: {kind: still, phase: freeze_up}
   text:
-    - "Cold late-season water slows trout down but keeps them shallow. Fish slowly along the shoreline, ideally in the warmest part of the day."
-    - "In late fall, trout stay near shore in the cold water. Slow everything down and fish midday."
-    - "Late in the season the {species} in {name} stay near shore but move slowly. Slow down your retrieve and fish midday."
+    - "Ice usually starts forming about now. Until it does, cold water keeps trout shallow but slow: fish slowly along the shore in the warmest part of the day."
+    - "In early winter, trout stay near shore in the cold water. Slow everything down and fish midday, and don't trust new ice."
+    - "Late in the season the {species} in {name} stay near shore but move slowly. Slow your retrieve and fish midday."
 
 - id: late-season-river
   slot: where
@@ -204,15 +210,15 @@ cards:
   priority: 5
   when: {kind: still, phase: ice, main_in: ["BROOK TROUT", "SPLAKE", "RAINBOW TROUT", "BROWN TROUT"], ice_open: true}
   text:
-    - "Under the ice, {species} often cruise close to shore in fairly shallow water, especially near drop-offs and inlets."
-    - "Through the ice, start shallow and near shore for {species}, then move out toward the first drop-off."
+    - "Once there's safe ice, {species} often cruise close to shore in fairly shallow water, especially near drop-offs and inlets."
+    - "When the ice is safe, start shallow and near shore for {species}, then move out toward the first drop-off."
 
 - id: ice-salmon-togue
   slot: where
   priority: 6
   when: {kind: still, phase: ice, main_in: ["L.L. SALMON", "LAKE TROUT"], ice_open: true}
   text:
-    - "Through the ice, {species} roam and often hold deeper. Spread your lines over a range of depths near the deep basin."
+    - "Once there's safe ice, {species} roam and often hold deeper. Spread your lines over a range of depths near the deep basin."
 
 # ---------------- HOW: method (only where rules allow it today) ----------------
 
@@ -266,7 +272,7 @@ cards:
   methods: [lure]
   when: {kind: still, phase: ice_out, species_any: ["L.L. SALMON", "LAKE TROUT"]}
   text:
-    - "Trolling a smelt-imitating spoon or streamer near the surface along the shoreline is the classic Maine approach after ice-out."
+    - "Once the water is open, trolling a smelt-imitating spoon or streamer near the surface along the shoreline is the classic Maine approach."
 
 - id: summer-troll
   slot: how
@@ -418,14 +424,6 @@ cards:
   when: {phase: summer, depth: [shallow, null]}  # null = depth unknown (small ponds, rivers); deep lakes stay cold
   text:
     - "Trout tire fast in warm water. Land them quickly, and release any you aren't keeping without lifting them out of the water."
-
-- id: ice-safety
-  slot: care
-  priority: 5
-  when: {phase: [ice, freeze_up], kind: still}
-  text:
-    - "No ice is ever guaranteed safe. Check it yourself as you go, and stay away from inlets, outlets and pressure ridges where ice is thinner."
-    - "Ice thickness can change a lot across one water. Check it as you go and avoid inlets, outlets and pressure ridges."
 
 - id: river-wading
   slot: care

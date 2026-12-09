@@ -52,7 +52,10 @@ def main() -> int:
     for i, ls in boat_launches.match([p["entity"] for p in pages], boat_launches.load()).items():
         ls = sorted(ls, key=lambda L: ((L.get("S_or_L") or "").lower() != "state", -float(L.get("RIGPARK") or 0)))
         launches[pages[i]["path"]] = "the " + boat_launches.describe(ls[0])["title"].split(" (")[0].lower()
-    cards = tips.load_cards()
+    cards, safety = tips.load_cards(), tips.load_safety()
+    if "--south" in sys.argv:  # preview the South Zone general-law option
+        tips.SOUTH_GENERAL_LAW = True
+        tips.SOUTH_MIN_ACRES = 0 if "--any-size" in sys.argv else tips.SOUTH_MIN_ACRES
 
     rows, stats = [], {}
     for label, day in DATES.items():
@@ -60,8 +63,9 @@ def main() -> int:
         for p in pages:
             evs = [ev for k in p["entity"]["row_keys"] for ev in by_row[tuple(k)]]
             reg = found.get(p["path"], {}).get("regulation")
-            t = tips.tags(p, evs, reg, launches.get(p["path"]), day)
-            picked = tips.pick(t, p, cards)
+            zone = found.get(p["path"], {}).get("zone", "")
+            t = tips.tags(p, evs, reg, launches.get(p["path"]), day, zone)
+            picked = tips.pick(t, p, cards, safety)
             blocks[p["path"]] = " ".join(x["text"] for x in picked)
             sets[tuple(x["id"] for x in picked)] += 1
             ids.update(x["id"] for x in picked)
@@ -90,6 +94,8 @@ def main() -> int:
             "boilerplate_share_avg": round(sum(boiler) / len(boiler), 3) if boiler else 0,
             "how_card_pages": sum(1 for r in rows if r["date"] == label and "how" in "".join(
                 c["slot"] for c in cards if c["id"] in r["cards"].split(" | "))),
+            "ice_tip_pages": sum(1 for r in rows if r["date"] == label and r["kind"] == "still" and r["cards"]
+                                 and r["phase"] in ("ice", "freeze_up")),
             "top_cards": ids.most_common(8),
         }
     out = ROOT / "ops" / "review"

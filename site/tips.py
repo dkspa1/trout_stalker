@@ -36,7 +36,12 @@ import yaml
 
 SITE = Path(__file__).resolve().parent
 MAX_TIPS = 3
-MIN_EXTRA = 3  # "when" and "care" cards show only at this priority or higher (the generic ones add little)
+MIN_EXTRA = 3
+# South Zone general law: lakes and ponds open to ice and open water fishing all year unless IFW's listing
+# says otherwise (CI, closed seasons). North Zone: closed Oct 1 - Mar 31 unless coded A or B.
+# Off until Daniel decides; MIN_ACRES guards IFW's "over 10 acres" wording in one of its own posts.
+SOUTH_GENERAL_LAW = False
+SOUTH_MIN_ACRES = 10  # "when" and "care" cards show only at this priority or higher (the generic ones add little)
 SLOTS = ("where", "how", "when", "care")
 
 SP_WORD = {"BROOK TROUT": "brook trout", "BROWN TROUT": "brown trout", "RAINBOW TROUT": "rainbow trout",
@@ -63,11 +68,11 @@ CLAUSE = re.compile(r"From ([A-Z][a-z]+ \d+) ?- ?([A-Z][a-z]+ \d+):")
 CLOSED = re.compile(r"Closed to all fishing from ([A-Z][a-z]+ \d+) ?- ?([A-Z][a-z]+ \d+)")
 
 
-def rules_today(reg: str | None, day: date) -> dict:
+def rules_today(reg: str | None, day: date, zone: str = "", still: bool = True, acres: float | None = None) -> dict:
     """{'matched', 'sectioned', 'codes' (active today), 'closed', 'ice_open', 'methods'}"""
     if not reg:
         return {"matched": False, "sectioned": False, "codes": set(), "closed": False, "ice_open": False,
-                "clause_today": False, "methods": set()}
+                "clause_today": False, "south_general": False, "methods": set()}
     body = reg.split("except:", 1)[1] if "except:" in reg else ""
     # rivers listed in stretches ("- From its source ... downstream to ..."), or separate ice/open-water sections.
     # (A dash inside a date range, "October 1 - November 30", is not a section.)
@@ -87,7 +92,12 @@ def rules_today(reg: str | None, day: date) -> dict:
     closed |= "S-10" in codes and _in(day, (12, 1), (3, 31))
     closed |= "closed-clause" in codes
     open_water_closed = "CO" in codes and _in(day, (10, 1), (3, 31))
-    ice_open = "CI" not in CODE.findall(body) and bool({"A", "B"} & codes or re.search(r"[Oo]pen to ice fishing", body))
+    no_ci = "CI" not in CODE.findall(body)
+    ice_open = no_ci and bool({"A", "B"} & codes or re.search(r"[Oo]pen to ice fishing", body))
+    south_general = bool(SOUTH_GENERAL_LAW and zone == "South" and still and not sectioned and not closed
+                         and (acres or 0) > SOUTH_MIN_ACRES)  # open all year under general law
+    if south_general and no_ci:
+        ice_open = True  # IFW's listing for this water doesn't close it to ice fishing
     methods = set()
     if not (closed or sectioned):
         methods = {"fly"}
@@ -99,7 +109,7 @@ def rules_today(reg: str | None, day: date) -> dict:
                     methods.add("live_bait")
     return {"matched": True, "sectioned": sectioned, "codes": codes, "closed": closed,
             "open_water_closed": open_water_closed, "ice_open": ice_open, "clause_today": clause_today,
-            "methods": methods}
+            "south_general": south_general, "methods": methods}
 
 
 # ---------- phase of the year ----------
@@ -131,7 +141,7 @@ def phase(day: date, kind: str, cold: bool) -> str:
 
 # ---------- tags ----------
 
-def tags(page: dict, events: list[dict], reg: str | None, launch: str | None, day: date) -> dict:
+def tags(page: dict, events: list[dict], reg: str | None, launch: str | None, day: date, zone: str = "") -> dict:
     """page = pages.json water entry; events = its stockings (dicts with date, species, qty, size_in)."""
     e = page["entity"]
     kind = "river" if e["kind"] == "river/stream" else "still"
@@ -152,7 +162,7 @@ def tags(page: dict, events: list[dict], reg: str | None, launch: str | None, da
     catchable = [ev for ev in past if float(ev["size_in"] or 0) >= 8]
     days = (day - date.fromisoformat(catchable[0]["date"])).days if catchable else None
     ph = phase(day, kind, cold)
-    r = rules_today(reg, day)
+    r = rules_today(reg, day, zone, kind == "still", acres)
     return {
         "kind": kind,
         "size": None if acres is None else "small" if acres < 30 else "mid" if acres < 300 else "big",
@@ -175,6 +185,10 @@ def load_cards(path: Path = SITE / "tips.yml") -> list[dict]:
     return yaml.safe_load(path.read_text())["cards"]
 
 
+def load_safety(path: Path = SITE / "tips.yml") -> dict:
+    return yaml.safe_load(path.read_text())["safety"]
+
+
 def _h(*xs) -> int:
     return int(hashlib.sha1("|".join(map(str, xs)).encode()).hexdigest()[:8], 16)
 
@@ -189,7 +203,7 @@ def matches(card: dict, t: dict) -> bool:
     if t["phase"] == "ice" and t["kind"] == "still" and not (r["matched"] and r["ice_open"]):
         return False
     if (t["phase"] == "freeze_up" or (t["phase"] == "ice" and t["kind"] == "river")) and not (
-            r["matched"] and not r["sectioned"] and (r["clause_today"] or "A" in r["codes"])):
+            r["matched"] and not r["sectioned"] and (r["clause_today"] or "A" in r["codes"] or r["south_general"])):
         return False
     if r.get("open_water_closed") and t["phase"] not in ("ice",):
         return False
@@ -237,8 +251,10 @@ def fill(text: str, t: dict, page: dict) -> str | None:
     return text.format(**vals)
 
 
-def pick(t: dict, page: dict, cards: list[dict]) -> list[dict]:
-    """[{'id', 'slot', 'text'}] in slot order, at most MAX_TIPS. 'how' is skipped when no method is allowed."""
+def pick(t: dict, page: dict, cards: list[dict], safety: dict | None = None) -> list[dict]:
+    """[{'id', 'slot', 'text'}] in slot order, at most MAX_TIPS, plus a fixed ice-safety line (outside the
+    limit) whenever a still water's tips fall in ice season, December or ice-out. 'how' is skipped when no
+    method is allowed."""
     path = page["path"]
     out = []
     for slot in SLOTS:
@@ -259,4 +275,7 @@ def pick(t: dict, page: dict, cards: list[dict]) -> list[dict]:
         extra = sorted((x for x in out if x["slot"] in ("when", "care")),
                        key=lambda x: -next(c.get("priority", 1) for c in cards if c["id"] == x["id"]))
         out = core + extra[: MAX_TIPS - len(core)]
+    key = {"ice": "ice", "freeze_up": "ice", "ice_out": "ice_out"}.get(t["phase"])
+    if out and safety and key and t["kind"] == "still":
+        out.append({"id": f"safety-{key}", "slot": "safety", "text": safety[key]})
     return out
