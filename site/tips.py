@@ -326,6 +326,9 @@ def pick(t: dict, page: dict, cards: list[dict], safety: dict | None = None) -> 
                        key=lambda x: -next(c.get("priority", 1) for c in cards if c["id"] == x["id"]))
         out = core + extra[: MAX_TIPS - len(core)]
     key = {"ice": "ice", "freeze_up": "ice", "ice_out": "ice_out"}.get(t["phase"])
+    # winter line only where people may be on the ice to fish (not on CI waters); ice-out line everywhere
+    if key == "ice" and not t["rules"]["ice_open"]:
+        key = None
     if out and safety and key and t["kind"] == "still":
         out.append({"id": f"safety-{key}", "slot": "safety", "text": safety[key]})
     return out

@@ -55,6 +55,13 @@
 <script type="application/json" id="lake-map-data">{{ w.minimap | tojson }}</script>
 </div>
 {% endif %}
+{% if w.tips %}
+<div class="tips">
+<h3>{{ copy.water.tips_heading }} <span class="faint">· {{ w.tips.phase }}</span></h3>
+<ul class="tips-list">{% for x in w.tips.lines %}<li{% if x.slot == "safety" %} class="tip-safety"{% endif %}>{{ x.text }}</li>{% endfor %}</ul>
+<p class="fine">{{ copy.water.tips_note }}</p>
+</div>
+{% endif %}
 <div class="before-grid">
 <div>
 <h3>{{ copy.water.launches_heading if w.launches else copy.water.directions_heading }}</h3>

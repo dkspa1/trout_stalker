@@ -1,4 +1,4 @@
-# Fishing tips for water pages ("Before you go"). DRAFT, Dec 9, 2026 — not on the site yet.
+# Fishing tips for water pages ("Before you go"), picked by site/tips.py at every build. Dec 9, 2026.
 #
 # Each card:
 #   slot      where | how | rig | when | care. A page shows at most one card per slot, 3 cards in all
@@ -284,14 +284,6 @@ cards:
     - "Fresh stockers take worms readily. Fish them on a light line with a small hook, just off the bottom."
     - "Freshly stocked {species} bite well on worms. A small hook and a light sinker near the release area is all you need."
 
-- id: fresh-fly
-  slot: how
-  priority: 4
-  methods: [fly]
-  when: {fresh: fresh, phase: [ice_out, spring, summer, fall]}
-  text:
-    - "On a fly rod, a small woolly bugger or streamer stripped slowly catches fresh stockers that haven't learned natural food yet."
-
 - id: ffo-river
   slot: how
   priority: 7
@@ -329,10 +321,19 @@ cards:
   slot: how
   priority: 1
   methods: [fly]
-  when: {fresh: [settling, none], phase: [ice_out, spring, summer, fall, freeze_up]}
+  when: {fresh: [settling, none], phase: [ice_out, spring, summer, fall]}
   text:
     - "Fish that have been in a while eat what the water offers. Match what's hatching, or try small nymphs and soft hackles."
     - "Once fish have settled in, natural-looking flies outfish flashy ones. Small nymphs, soft hackles or whatever is hatching."
+
+- id: cold-fly
+  slot: how
+  priority: 2
+  methods: [fly]
+  when: {phase: freeze_up}
+  text:
+    - "In cold water, fish slowly and deep: a small nymph or a slow-stripped woolly bugger near the bottom."
+    - "Late in the year, trout won't chase far. Small dark nymphs or a woolly bugger crawled along the bottom work best."
 
 - id: river-lure
   slot: how
@@ -460,34 +461,6 @@ cards:
   text:
     - "Brown trout feed most at dawn, dusk and on cloudy days. Bright midday sun is usually the slowest time for them."
 
-- id: summer-hours
-  slot: when
-  priority: 2
-  when: {phase: summer}
-  text:
-    - "In summer, the first and last hours of daylight are your best chance."
-
-- id: iceout-midday
-  slot: when
-  priority: 2
-  when: {phase: ice_out, kind: still}
-  text:
-    - "Early in the season, the warmest part of the day is often the most active, once the sun takes the chill off the surface."
-
-- id: fall-anytime
-  slot: when
-  priority: 1
-  when: {phase: fall}
-  text:
-    - "Fall fishing can be good all day. Cool, cloudy days are often best."
-
-- id: ice-hours
-  slot: when
-  priority: 2
-  when: {phase: ice, kind: still, ice_open: true}
-  text:
-    - "Through the ice, early morning and the last hour before dark are usually the most active times."
-
 - id: big-fish
   slot: when
   priority: 3
@@ -596,13 +569,6 @@ cards:
   text:
     - "Trout tire fast in warm water. Land them quickly, and release any you aren't keeping without lifting them out of the water."
 
-- id: river-wading
-  slot: care
-  priority: 2
-  when: {kind: river, phase: ice_out}
-  text:
-    - "Spring flows are cold and fast. Wade carefully or fish from the bank."
-
 - id: kids-water
   slot: care
   priority: 6
@@ -610,9 +576,3 @@ cards:
   text:
     - "A good place to bring kids. Check the special rules below for who may fish here."
 
-- id: brook-spawn
-  slot: care
-  priority: 2
-  when: {phase: fall, species_any: ["BROOK TROUT"]}
-  text:
-    - "Brook trout spawn in the fall. If you see fish paired up over gravel, give them space."

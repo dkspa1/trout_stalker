@@ -84,6 +84,9 @@ water:
   what_heading: "What went in"
   chart_heading: "Fish stocked by month"
   nearby_heading: "Also stocked in {county} County"
+  tips_heading: "Fishing tips"
+  tips_phase: {ice: "winter", freeze_up: "early winter", ice_out: "around ice-out", spring: "late spring", summer: "summer", fall: "fall"}
+  tips_note: "General tips for this time of year, picked from what's stocked here and how deep it is. They're not rules: check the fishing rules below first."
   rules_heading: "Fishing rules"
   rules_zone: "{zone} Zone"
   rules_listed: "IFW lists it as {name}."

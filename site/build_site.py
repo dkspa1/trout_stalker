@@ -37,6 +37,7 @@ import seasons  # noqa: E402
 from events import load_events  # noqa: E402
 import estimates as EST  # noqa: E402  (next-stocking estimates, scraper/estimates.py)
 import rules_match  # noqa: E402  (IFW special fishing laws matched to water pages)
+import tips as TIPS  # noqa: E402  (fishing tips for "Before you go": site/tips.py + site/tips.yml)
 from names import SPECIES, town_name  # noqa: E402
 
 CFG = json.loads((SITE / "config.json").read_text())
@@ -415,6 +416,23 @@ def main() -> int:
                 "full": full, "full_html": full_html, "codes": parts["codes"], "listed_as": f'{r["water"]}, {r["towns"]}'.rstrip("."),
                 "checked": f"{d:%b} {d.day}, {d.year}", "key": key}
 
+    # Fishing tips (site/tips.py): picked from each water's own data on the data's date, so they follow the
+    # season and fresh stockings. TIPS_TODAY=YYYY-MM-DD previews another day (testing only).
+    tips_today = date.fromisoformat(os.environ["TIPS_TODAY"]) if os.environ.get("TIPS_TODAY") else upd
+    tip_cards, tip_safety = TIPS.load_cards(), TIPS.load_safety()
+    laws_by_name = defaultdict(list)  # every IFW listing by name, any town (unmatched rivers' hatch check)
+    for L in csv.DictReader((ROOT / "data" / "reference" / "special_laws.csv").open()):
+        laws_by_name[rules_match.name_key(L["water"])].append(L["regulation"])
+
+    def tips_box(w):
+        e, r = w["e"], rules_found.get(w["path"]) or {}
+        same = [x for n in {e["name"], *e.get("report_names", [])} for x in laws_by_name.get(rules_match.name_key(n), [])]
+        ls = launches_by_path.get(w["path"]) or []
+        launch = "the " + ls[0]["title"].split(" (")[0].lower() if ls else None
+        t = TIPS.tags(w["page"], w["events"], r.get("regulation"), launch, tips_today, r.get("zone", ""), same)
+        picked = TIPS.pick(t, w["page"], tip_cards, tip_safety)
+        return {"phase": COPY["water"]["tips_phase"][t["phase"]], "lines": picked} if picked else None
+
     def usual(path):  # lake page lines: [{"season", "text", "basis"}]
         out = []
         for s, label in (("spring", "Spring"), ("fall", "Fall")):
@@ -670,6 +688,7 @@ def main() -> int:
         ctx = {
             "usual": usual(w["path"]),
             "rules": rules_box(w["path"]),
+            "tips": tips_box(w),
             "twice": any(ev["twice"] for ev in w["events"]),
             # small map in "Before you go" (site/assets/lakemap.js): the water and its launches
             "minimap": ({"lat": float(lat) if lat else None, "lon": float(lon) if lon else None,
