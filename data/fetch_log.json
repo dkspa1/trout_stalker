@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-08T23:09:34Z",
+  "checked_utc": "2026-12-09T00:21:52Z",
   "chosen_host": "www1.maine.gov",
   "hosts": [
     {
@@ -48,5 +48,5 @@
       "bytes": 266337
     }
   ],
-  "result": "OK: report run 2026-12-08 from www1.maine.gov, 1841 rows, 2 new (will alert), 19 size corrections, 0 unparsed lines"
+  "result": "OK: report run 2026-12-08 from www1.maine.gov, 1841 rows, 0 new (will alert), 0 size corrections, 0 unparsed lines"
 }
