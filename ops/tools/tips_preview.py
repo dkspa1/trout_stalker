@@ -53,9 +53,8 @@ def main() -> int:
         ls = sorted(ls, key=lambda L: ((L.get("S_or_L") or "").lower() != "state", -float(L.get("RIGPARK") or 0)))
         launches[pages[i]["path"]] = "the " + boat_launches.describe(ls[0])["title"].split(" (")[0].lower()
     cards, safety = tips.load_cards(), tips.load_safety()
-    if "--south" in sys.argv:  # preview the South Zone general-law option
-        tips.SOUTH_GENERAL_LAW = True
-        tips.SOUTH_MIN_ACRES = 0 if "--any-size" in sys.argv else tips.SOUTH_MIN_ACRES
+    if "--explicit-only" in sys.argv:  # compare: ice tips only where IFW's text says open (A, B)
+        tips.SOUTH_GENERAL_LAW = False
 
     rows, stats = [], {}
     for label, day in DATES.items():

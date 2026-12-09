@@ -39,10 +39,10 @@ MAX_TIPS = 3
 MIN_EXTRA = 3
 # South Zone general law: lakes and ponds open to ice and open water fishing all year unless IFW's listing
 # says otherwise (CI, closed seasons). North Zone: closed Oct 1 - Mar 31 unless coded A or B.
-# Off until Daniel decides; MIN_ACRES guards IFW's "over 10 acres" wording in one of its own posts.
-SOUTH_GENERAL_LAW = False
-SOUTH_MIN_ACRES = 10  # "when" and "care" cards show only at this priority or higher (the generic ones add little)
-SLOTS = ("where", "how", "when", "care")
+# On (Daniel, Dec 9): based on the lawbook's statewide general law, which has no size limit. (One IFW blog
+# post says "over 10 acres"; nothing official closes smaller ponds.) Waters we couldn't match stay tip-free.
+SOUTH_GENERAL_LAW = True  # "when" and "care" cards show only at this priority or higher (the generic ones add little)
+SLOTS = ("where", "how", "rig", "when", "care")  # rig = ice tip-ups, shown beside a jigging tip
 
 SP_WORD = {"BROOK TROUT": "brook trout", "BROWN TROUT": "brown trout", "RAINBOW TROUT": "rainbow trout",
            "L.L. SALMON": "landlocked salmon", "SPLAKE": "splake", "LAKE TROUT": "lake trout",
@@ -68,7 +68,7 @@ CLAUSE = re.compile(r"From ([A-Z][a-z]+ \d+) ?- ?([A-Z][a-z]+ \d+):")
 CLOSED = re.compile(r"Closed to all fishing from ([A-Z][a-z]+ \d+) ?- ?([A-Z][a-z]+ \d+)")
 
 
-def rules_today(reg: str | None, day: date, zone: str = "", still: bool = True, acres: float | None = None) -> dict:
+def rules_today(reg: str | None, day: date, zone: str = "", still: bool = True) -> dict:
     """{'matched', 'sectioned', 'codes' (active today), 'closed', 'ice_open', 'methods'}"""
     if not reg:
         return {"matched": False, "sectioned": False, "codes": set(), "closed": False, "ice_open": False,
@@ -94,8 +94,7 @@ def rules_today(reg: str | None, day: date, zone: str = "", still: bool = True, 
     open_water_closed = "CO" in codes and _in(day, (10, 1), (3, 31))
     no_ci = "CI" not in CODE.findall(body)
     ice_open = no_ci and bool({"A", "B"} & codes or re.search(r"[Oo]pen to ice fishing", body))
-    south_general = bool(SOUTH_GENERAL_LAW and zone == "South" and still and not sectioned and not closed
-                         and (acres or 0) > SOUTH_MIN_ACRES)  # open all year under general law
+    south_general = bool(SOUTH_GENERAL_LAW and zone == "South" and still and not sectioned and not closed)
     if south_general and no_ci:
         ice_open = True  # IFW's listing for this water doesn't close it to ice fishing
     methods = set()
@@ -105,7 +104,8 @@ def rules_today(reg: str | None, day: date, zone: str = "", still: bool = True, 
             methods.add("lure")
             if "ALO" not in codes:
                 methods.add("bait")
-                if "S-11" in codes and "S-4" not in codes:
+                # live baitfish/smelts: South Zone general law allows them; North Zone only with S-11. S-4 bans them.
+                if "S-4" not in codes and ("S-11" in codes or zone == "South"):
                     methods.add("live_bait")
     return {"matched": True, "sectioned": sectioned, "codes": codes, "closed": closed,
             "open_water_closed": open_water_closed, "ice_open": ice_open, "clause_today": clause_today,
@@ -162,7 +162,7 @@ def tags(page: dict, events: list[dict], reg: str | None, launch: str | None, da
     catchable = [ev for ev in past if float(ev["size_in"] or 0) >= 8]
     days = (day - date.fromisoformat(catchable[0]["date"])).days if catchable else None
     ph = phase(day, kind, cold)
-    r = rules_today(reg, day, zone, kind == "still", acres)
+    r = rules_today(reg, day, zone, kind == "still")
     return {
         "kind": kind,
         "size": None if acres is None else "small" if acres < 30 else "mid" if acres < 300 else "big",
@@ -234,10 +234,36 @@ def matches(card: dict, t: dict) -> bool:
     return True
 
 
+DEPTH = re.compile(r"\{d:(\d+)-(\d+)\}")
+
+
+def _depths(text: str, maxd: float | None) -> str | None:
+    """{d:15-30} -> '15 to 30 feet', a typical range for that species and season (advice, not data).
+    Capped to the water's mapped max depth; dropped (None) when the water is too shallow for it, or when
+    depth is unknown and the range starts at 10 ft or deeper (another phrasing is used instead)."""
+    def one(m):
+        lo, hi = int(m.group(1)), int(m.group(2))
+        if maxd is None:
+            if lo >= 10:
+                raise ValueError
+        else:
+            hi = min(hi, int((maxd - 2) // 5 * 5))  # stay a little off the deepest point, round down to 5 ft
+            if hi < lo + 5:
+                raise ValueError
+        return f"{lo} to {hi} feet"
+    try:
+        return DEPTH.sub(one, text)
+    except ValueError:
+        return None
+
+
 def fill(text: str, t: dict, page: dict) -> str | None:
     if "{launch}" in text and not t["launch"]:
         return None
     e = page["entity"]
+    text = _depths(text, float(e["max_depth_ft"]) if e.get("max_depth_ft") else None)
+    if text is None:
+        return None
     main = SP_WORD.get(t["main"] or "", "trout")
     vals = {"name": e["name"], "species": main, "Species": main[0].upper() + main[1:],
             "town": (e.get("towns") or [""])[0], "launch": t["launch"] or "",
@@ -259,19 +285,21 @@ def pick(t: dict, page: dict, cards: list[dict], safety: dict | None = None) -> 
     out = []
     for slot in SLOTS:
         cands = [c for c in cards if c["slot"] == slot and matches(c, t)
-                 and (slot in ("where", "how") or c.get("priority", 1) >= MIN_EXTRA)]
+                 and (slot in ("where", "how", "rig") or c.get("priority", 1) >= MIN_EXTRA)]
         if not cands:
             continue
         top = max(c.get("priority", 1) for c in cands)
         cands = sorted((c for c in cands if c.get("priority", 1) == top), key=lambda c: _h(path, c["id"]))
         for c in cands:
-            texts = [x for x in (fill(v, t, page) for v in sorted(c["text"], key=lambda v: _h(path, c["id"], v))) if x]
+            # phrasings with depth ranges first when they fit this water; then by page address
+            vs = sorted(c["text"], key=lambda v: (not DEPTH.search(v), _h(path, c["id"], v)))
+            texts = [x for x in (fill(v, t, page) for v in vs) if x]
             if texts:
                 out.append({"id": c["id"], "slot": slot, "text": texts[0]})
                 break
     # keep where + how when both exist; then the higher-priority of when/care
     if len(out) > MAX_TIPS:
-        core = [x for x in out if x["slot"] in ("where", "how")]
+        core = [x for x in out if x["slot"] in ("where", "how", "rig")]
         extra = sorted((x for x in out if x["slot"] in ("when", "care")),
                        key=lambda x: -next(c.get("priority", 1) for c in cards if c["id"] == x["id"]))
         out = core + extra[: MAX_TIPS - len(core)]

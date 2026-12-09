@@ -1,7 +1,8 @@
 # Fishing tips for water pages ("Before you go"). DRAFT, Dec 9, 2026 — not on the site yet.
 #
 # Each card:
-#   slot      where | how | when | care. A page shows at most one card per slot, 3 cards in all.
+#   slot      where | how | rig | when | care. A page shows at most one card per slot, 3 cards in all
+#             (rig = ice tip-ups, so a jigging tip can show beside them). Plus a fixed safety line, below.
 #   priority  higher wins inside a slot (more specific cards get higher numbers).
 #   when      conditions; leave a key out to mean "any". Keys:
 #               kind: still | river          phase: ice | ice_out | spring | summer | fall | freeze_up
@@ -54,6 +55,8 @@ cards:
     - "A few weeks after stocking, {species} spread out and start eating natural food. Try drop-offs, inlets and weed edges rather than the launch area."
     - "By now the stocked fish have scattered. Points, inlets and the edges where shallow water drops off are better bets than where they were released."
     - "The stocked {species} in {name} have had time to spread out. Look along inlets, points and weed edges, where natural food collects."
+    - "Settled-in {species} hang where the shallows drop into {d:8-15}: rocky points, weed edges and inlet mouths are the spots to try."
+    - "A few weeks in, {species} spread to the drop-offs: try where the shallows fall into {d:10-20}, near weed edges and rocky points."
 
 - id: settling-river
   slot: where
@@ -71,6 +74,7 @@ cards:
     - "Ice usually goes out around now. Once it does, landlocked salmon chase smelt near the surface, along shorelines and off the mouths of inlet streams."
     - "Ice-out is prime salmon time: once the water opens, they feed near the top, close to shore and around inlets where smelt gather."
     - "When the ice goes out on {name}, the salmon follow the smelt: look near the surface along shorelines and at inlet mouths."
+    - "Once the ice goes out, salmon chase smelt within about 15 feet of the surface. Troll or cast along rocky shorelines and off inlet mouths, where smelt run."
 
 - id: iceout-still
   slot: where
@@ -81,6 +85,9 @@ cards:
     - "If the ice is out, fish stay shallow and close to shore at first, where the sun warms the water. No need to fish deep yet."
     - "Around ice-out, {species} in {name} feed near shore and near the surface. Cover the shallows before going deeper."
     - "Ice-out is usually close. Once the water opens up, try the shallows and sun-warmed coves first."
+    - "Once the ice is out, {species} cruise the top few feet. Work rocky shorelines, sun-warmed coves and inlet mouths in {d:2-10} of water."
+    - "When {name} opens up, start shallow: {d:2-8} along gravel or rocky shorelines and near inlets, where the water warms first."
+    - "After ice-out, {species} hunt the edges in {d:3-12}. Points, coves and the first drop-off off shore are all worth a cast."
 
 - id: highwater-river
   slot: where
@@ -99,6 +106,7 @@ cards:
     - "As the {water} warms in late spring, {species} move from the shallows toward deeper edges by midday. Mornings and evenings, try shallower."
     - "Late spring: shallow early and late in the day, along drop-offs and deeper edges when the sun is high."
     - "By late spring, the {species} in {name} start moving toward deeper edges as the sun gets high. Fish shallow early and late."
+    - "By late spring, {species} slide out to drop-offs in {d:8-20}, especially where a rocky point or gravel bar runs into deeper water. Early and late in the day they come back up onto the flats."
 
 - id: spring-river
   slot: where
@@ -114,15 +122,32 @@ cards:
   text:
     - "On a lake this size, fish are where the food and cool water are, rarely by the launch. Points, inlets and drop-offs near deep water are the places to start."
     - "{name} is big water. Narrow it down: look for points, inlets and steep drop-offs close to the deep basins."
+    - "On big water, start with structure: rocky humps, points and drop-offs running from {d:10-30} near the deep basins. Skip the featureless flats until you find fish."
 
 - id: summer-deep
   slot: where
   priority: 6
-  when: {kind: still, phase: summer, depth: deep}
+  when: {kind: still, phase: summer, depth: deep}  # fallback; species-specific cards below give depths
   text:
     - "In summer {name} layers up: warm water on top, cold water below. Trout and salmon hold just under the warm layer, so fish deep or troll with weight."
     - "Summer pushes {species} down to the cold layer, often well below the surface by July. Fishing deep matters more than where on the lake you are."
     - "{name} is deep enough to stay cold at the bottom all summer. That's where the {species} go, so get your bait or lure down to them."
+
+- id: summer-deep-trout
+  slot: where
+  priority: 7
+  when: {kind: still, phase: summer, depth: deep, main_in: ["BROOK TROUT", "RAINBOW TROUT", "BROWN TROUT", "SPLAKE"]}
+  text:
+    - "In summer {name} layers up: warm on top, cold below. {Species} usually hold around {d:15-30}, at the top of the cold water, often off rocky points and drop-offs."
+    - "Summer {species} here sit just below the warm surface layer, often {d:15-30}. Fish or troll at that depth along drop-offs and over humps."
+
+- id: summer-deep-salmon
+  slot: where
+  priority: 7
+  when: {kind: still, phase: summer, depth: deep, main_in: ["L.L. SALMON"]}
+  text:
+    - "Summer salmon in {name} go down to the cold water, usually {d:25-45}, and roam open water over the deep basin rather than hugging shore."
+    - "By July, landlocked salmon here are often {d:25-45} deep, following schools of smelt over deep water. Depth matters more than spot."
 
 - id: summer-laketrout
   slot: where
@@ -130,6 +155,7 @@ cards:
   when: {kind: still, phase: summer, depth: [mid, deep], species_any: ["LAKE TROUT"]}
   text:
     - "Lake trout go deepest of all in summer, usually near the bottom in the deepest basins."
+    - "Summer lake trout hold near bottom in {d:40-80}, along steep drop-offs and humps next to the deepest basin."
 
 - id: summer-mid
   slot: where
@@ -139,6 +165,7 @@ cards:
     - "By midsummer the shallows are too warm for trout. Focus on the deepest part of the {water} and any spring-fed spots."
     - "Summer trout here hold in the deeper water during the day and only come shallow at first light and dusk."
     - "In midsummer the {species} in {name} retreat to the deepest water during the day. Early and late they may cruise the edges."
+    - "By midsummer, trout in {name} hold near the deepest water, usually {d:15-30} and close to the bottom. Early and late they may slide up to the edges of the drop-off."
 
 - id: summer-shallow
   slot: where
@@ -172,6 +199,8 @@ cards:
     - "As the water cools in fall, {species} move back into the shallows to feed, and any fall-stocked fish join them. Shorelines and inlets are worth a look again."
     - "Fall brings trout back up from the deep. Work the shoreline, points and inlet areas."
     - "Cooler water brings the {species} in {name} back toward shore. Points, inlets and shallow flats are worth fishing again."
+    - "Cooler water brings {species} back into {d:3-10} of water along rocky shorelines, gravel bars and inlet mouths."
+    - "In fall the {species} in {name} move up onto {d:2-8} flats and rocky shorelines to feed. Inlets are worth a look too."
 
 - id: fall-brook
   slot: where
@@ -180,6 +209,7 @@ cards:
   text:
     - "Brook trout color up in fall and drift toward inlets and gravel shorelines. Cooler water also brings them shallow to feed."
     - "Fall is when brook trout look their best. In {name}, check inlets and gravel shorelines as the water cools."
+    - "Fall brook trout move onto gravel shorelines and inlets, often in just {d:2-6} of water. Approach quietly."
 
 - id: fall-river
   slot: where
@@ -197,6 +227,8 @@ cards:
     - "Ice usually starts forming about now. Until it does, cold water keeps trout shallow but slow: fish slowly along the shore in the warmest part of the day."
     - "In early winter, trout stay near shore in the cold water. Slow everything down and fish midday, and don't trust new ice."
     - "Late in the season the {species} in {name} stay near shore but move slowly. Slow your retrieve and fish midday."
+    - "Late in the season trout stay shallow, often in {d:3-10} along rocky or gravel shorelines. Fish slowly, in the warmest part of the day."
+    - "Cold water keeps the {species} in {name} near shore, often in {d:4-12} along rocky points and drop-offs. Fish slowly at midday."
 
 - id: late-season-river
   slot: where
@@ -212,6 +244,8 @@ cards:
   text:
     - "Once there's safe ice, {species} often cruise close to shore in fairly shallow water, especially near drop-offs and inlets."
     - "When the ice is safe, start shallow and near shore for {species}, then move out toward the first drop-off."
+    - "Under safe ice, {species} cruise {d:3-10} of water close to shore, especially where a weed edge or drop-off is nearby."
+    - "Through safe ice, try {d:4-12} near shore first, close to weed beds, rocky edges or the top of the first drop-off."
 
 - id: ice-salmon-togue
   slot: where
@@ -219,6 +253,14 @@ cards:
   when: {kind: still, phase: ice, main_in: ["L.L. SALMON", "LAKE TROUT"], ice_open: true}
   text:
     - "Once there's safe ice, {species} roam and often hold deeper. Spread your lines over a range of depths near the deep basin."
+    - "Through safe ice, salmon often cruise within 15 feet of the surface over deeper water. Set baits high, just under the ice, as well as deeper."
+
+- id: ice-laker-where
+  slot: where
+  priority: 7
+  when: {kind: still, phase: ice, ice_open: true, main_in: ["LAKE TROUT"]}
+  text:
+    - "Through the ice, lake trout hold near bottom in {d:30-70}, along steep drop-offs and rocky humps next to the deep basin."
 
 # ---------------- HOW: method (only where rules allow it today) ----------------
 
@@ -341,19 +383,56 @@ cards:
 
 - id: ice-jig
   slot: how
-  priority: 4
+  priority: 3
   methods: [lure]
   when: {kind: still, phase: ice, ice_open: true}
   text:
     - "Small jigging spoons work well through the ice. If nothing bites in half an hour, move to a new hole."
 
-- id: ice-tipup
+- id: ice-trout-jig
+  slot: how
+  priority: 5
+  methods: [lure]
+  when: {kind: still, phase: ice, ice_open: true, main_in: ["BROOK TROUT", "SPLAKE", "RAINBOW TROUT", "BROWN TROUT"]}
+  text:
+    - "For {species} through the ice, a small jig head with a soft plastic, or a tiny jigging spoon, worked gently a foot or two off bottom near shore is hard to beat."
+    - "Keep it small for {species}: little jig heads with soft plastics or small spoons, jigged lightly and paused often."
+
+- id: ice-laker-jig
   slot: how
   priority: 6
-  methods: [live_bait]
-  when: {kind: still, phase: ice, ice_open: true, species_any: ["L.L. SALMON", "LAKE TROUT", "SPLAKE"]}
+  methods: [lure]
+  when: {kind: still, phase: ice, ice_open: true, species_any: ["LAKE TROUT"], depth: [mid, deep, null]}
   text:
-    - "Tip-ups with smelts or shiners are the traditional setup for salmon, togue and splake through the ice."
+    - "For lake trout, jig a lipless rattle bait, tube jig or bucktail jig near bottom in the deep basin. Lift it sharply and let it fall; they often hit on the drop."
+
+- id: ice-salmon-jig
+  slot: how
+  priority: 5
+  methods: [lure]
+  when: {kind: still, phase: ice, ice_open: true, main_in: ["L.L. SALMON"]}
+  text:
+    - "Salmon often cruise just under the ice. Jig a small spoon or minnow-shaped jig in the upper part of the water, not just near bottom."
+
+# Tip-ups: bait only, so they never show where today's rules say artificial lures or flies only.
+- id: ice-tipup-dead
+  slot: rig
+  priority: 6
+  methods: [bait]
+  when: {kind: still, phase: ice, ice_open: true}
+  text:
+    - "Tip-ups baited with a dead smelt, a dead minnow or a piece of cut bait, set near bottom along a drop-off, let you cover water while you jig."
+    - "Set tip-ups with dead bait such as smelt or cut bait at a few depths along the drop-off, and jig a spoon nearby while you wait."
+
+- id: ice-tipup-live
+  slot: rig
+  priority: 7
+  methods: [live_bait]
+  when: {kind: still, phase: ice, ice_open: true}
+  text:
+    - "Tip-ups with live smelts or shiners are a Maine ice-fishing staple. Set some just under the ice and some near bottom until you find the {species}."
+    - "Live shiners or smelts on tip-ups, spread over a few depths, are the classic way to locate {species} through the ice."
+
 
 # ---------------- WHEN: timing ----------------
 
