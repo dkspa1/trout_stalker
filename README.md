@@ -35,12 +35,12 @@ The results are committed back into `data/`. If a run fails (Maine's site is unr
 
 ### Seasons
 
-Totals run over a rolling window of the **last two stocking seasons** (`scraper/seasons.py`), not the calendar year:
+Totals run over a rolling window of the **last two stocking seasons** (`scraper/seasons.py`):
 
-- **Spring:** March 1 to August 31
-- **Fall/Winter:** September 1 to the end of February
+- **Spring:** January 1 to June 30
+- **Fall:** July 1 to December 31
 
-In December 2026 the window is Spring 2026 + Fall/Winter 2026–27. In May 2027 it becomes Fall/Winter 2026–27 + Spring 2027. The state's report resets every January, but the window still works because `data/stocking_events.csv` keeps every stocking.
+In December 2026 the window is Spring 2026 + Fall 2026 (the calendar year, so totals tie to the state's report). On Jan 1, 2027 it becomes Fall 2026 + Spring 2027. Older seasons stay on each water's page but leave the totals. The window works across the state's January reset because `data/stocking_events.csv` keeps every stocking.
 
 `data/waters_review.csv` lists low-confidence matches and unmatched ponds for a person to check.
 

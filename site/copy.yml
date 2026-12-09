@@ -40,7 +40,7 @@ state:
   alerts_heading: "Get an email when your waters are stocked"
   alerts_text: "Tap Alert me on every water you fish. When the state reports a new stocking at any of them, you'll get one email with the details. The state can post a stocking days or weeks after the fish go in, so we email as soon as it's posted. Free, and follow as many as you like."
   picks_empty: "Tap Alert me on any water to add it here, then enter your email once for all of them."
-  seasons_note: "Spring/Summer runs March to August. Fall/Winter runs September to February."
+  seasons_note: "Seasons follow the calendar: spring runs January to June and fall runs July to December, so two seasons make a full year."
   col_species: "Species"
   col_fish: "Total fish"
   period_all: "Since {since_short}"

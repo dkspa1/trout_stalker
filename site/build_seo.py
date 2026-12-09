@@ -362,7 +362,7 @@ def main() -> int:
         f"checked twice a day and published within hours of each new state report.",
         "",
         f"Data last updated from the state's report of {fmt_date(updated)}. "
-        f"Totals on the site cover the last two stocking seasons ({win_label}); spring runs March to August, fall/winter September to February.",
+        f"Totals on the site cover the last two stocking seasons ({win_label}); spring runs January to June and fall July to December, so two seasons make a calendar year.",
         "",
         "## Key pages",
         f"- [{ST['name']} stocking report]({BASE}{state_path}): every stocked water, searchable by species, county and town",

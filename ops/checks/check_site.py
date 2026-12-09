@@ -405,8 +405,11 @@ def main() -> int:
         outside = [r for r in current if seasons.season_of(date.fromisoformat(r["date"])) not in win]
         out_fish = sum(int(r["qty"]) for r in outside)
         cur_in = [r for r in current if r not in outside]
-        # Our period also holds older reports' stockings the state has since dropped; compare like with like.
-        gap_n, gap_f = len(cur_in) - total_n, sum(int(r["qty"]) for r in cur_in) - total_fish
+        # The state's report covers one calendar year; our window can also hold last year's fall
+        # (Jan-Jun), which the state has since dropped. Compare like with like: only the year(s) it covers.
+        rep_years = {r["date"][:4] for r in current}
+        same = [ev for ev in events if ev["date"][:4] in rep_years]
+        gap_n, gap_f = len(cur_in) - len(same), sum(int(r["qty"]) for r in cur_in) - sum(ev["n"] for ev in same)
         if gap_n == 0 and gap_f == 0:
             note = re.search(r'data-check="outside-n">([\d,]+)<.*?data-check="outside-fish">([\d,]+)<',
                              (build / "maine" / "index.html").read_text(), re.S) if outside and (build / "maine" / "index.html").exists() else None
@@ -420,7 +423,8 @@ def main() -> int:
                       f"The {len(outside)} not shown ({out_fish:,} fish) are older than the last two seasons, which is correct, "
                       "but no page tells a reader comparing with the state's PDF why (audit #16)")
             else:
-                check("source_tie", "PASS", f"site matches the state report: {total_n:,} stockings, {total_fish:,} fish")
+                check("source_tie", "PASS", f"site matches the state report: {len(same):,} stockings, {sum(ev['n'] for ev in same):,} fish"
+                      + (f" (totals also hold {total_n - len(same):,} from last year's fall, which the state's new report drops)" if total_n > len(same) else ""))
         else:
             check("source_tie", "FAIL",
                   f"site and state report differ by {gap_n:+,} stockings / {gap_f:+,} fish within the last two seasons, unexplained")

@@ -128,9 +128,8 @@ def external_new_tab(html: str, base_url: str) -> str:
 
 
 def since_label(win) -> str:
-    """Plain start of the two-season window: 'March 2026' or 'September 2026'."""
-    kind, y = win[0]
-    return f"March {y}" if kind == "spring" else f"September {y}"
+    """Plain start of the two-season window: 'January 2026' or 'July 2026'."""
+    return seasons.since(win)
 
 
 WATER_TYPES = [  # (word in the name, singular, plural)
@@ -356,7 +355,7 @@ def main() -> int:
         ev["sz"] = size_num(ev["size_in"])
         ev_by_row[(ev["water"], ev["town"])].append(ev)
 
-    season_list = sorted({ev["season"] for ev in events} | set(win), key=lambda s: (s[1], s[0] == "fallwinter"))
+    season_list = sorted({ev["season"] for ev in events} | set(win), key=lambda s: (s[1], s[0] == "fall"))
     s_idx = {s: i for i, s in enumerate(season_list)}
     sp_codes = [c for c in SPECIES_ORDER if any(ev["species"] == c for ev in events)]
     sp_codes += sorted({ev["species"] for ev in events} - set(sp_codes))
@@ -785,7 +784,7 @@ def main() -> int:
     # ---- Map
     cur = win[1]
     cats = [["Stocked in the last 30 days", "#16201B", "#FFFFFF"],
-            [f"Stocked earlier this {'spring/summer' if cur[0] == 'spring' else 'fall/winter'}", "#7D8781", "#FFFFFF"],
+            [f"Stocked earlier in {seasons.label(cur).lower()}", "#7D8781", "#FFFFFF"],
             [f"Stocked in {seasons.label(win[0]).lower()}", "#E4E2DB", "#8F9892"]]
     pins = []
     for w in waters:
