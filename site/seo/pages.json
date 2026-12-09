@@ -24,7 +24,7 @@
    "type": "state",
    "path": "/maine/",
    "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 8",
-   "description": "Every water Maine stocked since March 2026: 819 waters, 952,948 fish. Search by lake, town, county or species. Updated Dec 8, 2026.",
+   "description": "Every water Maine stocked since March 2026: 819 waters, 952,843 fish. Search by lake, town, county or species. Updated Dec 8, 2026.",
    "h1": "Maine fish stocking report",
    "lastmod": "2026-12-08",
    "jsonld": {
@@ -11630,7 +11630,7 @@
    "type": "water",
    "path": "/maine/cochnewagon-pond-monmouth/",
    "title": "Cochnewagon Pond Trout Stocking 2026 \u00b7 Monmouth, ME",
-   "description": "Cochnewagon Pond (Monmouth, Maine) was last stocked Nov 12, 2026 with 135 brook trout (18 in). 1,070 fish in 4 stockings since March 2026.",
+   "description": "Cochnewagon Pond (Monmouth, Maine) was last stocked Nov 12, 2026 with 100 brook trout (18 in). 1,035 fish in 4 stockings since March 2026.",
    "h1": "Cochnewagon Pond",
    "lastmod": "2026-11-12",
    "entity": {
@@ -51920,7 +51920,7 @@
    "type": "water",
    "path": "/maine/pennesseewassee-lake-norway/",
    "title": "Pennesseewassee Lake Trout & Salmon Stocking 2026 \u00b7 Norway, ME",
-   "description": "Pennesseewassee Lake (Norway, Maine) was last stocked Dec 3, 2026 with 40 landlocked salmon (17 in). 2,255 fish in 7 stockings since March 2026.",
+   "description": "Pennesseewassee Lake (Norway, Maine) was last stocked Dec 3, 2026 with 20 landlocked salmon (17 in). 2,235 fish in 7 stockings since March 2026.",
    "h1": "Pennesseewassee Lake",
    "lastmod": "2026-12-03",
    "entity": {
@@ -58523,7 +58523,7 @@
    "type": "water",
    "path": "/maine/saco-river-york-county/",
    "title": "Saco River Trout Stocking 2026 \u00b7 York County, ME",
-   "description": "Saco River (Buxton, Dayton, Limington, Maine) was last stocked Oct 14, 2026 with 500 brown trout (13 in). 3,050 fish in 11 stockings since March 2026.",
+   "description": "Saco River (Buxton, Dayton, Limington, Maine) was last stocked Oct 14, 2026 with 500 brown trout (13 in). 3,000 fish in 11 stockings since March 2026.",
    "h1": "Saco River",
    "lastmod": "2026-10-14",
    "entity": {
@@ -78959,7 +78959,7 @@
    "type": "county",
    "path": "/maine/kennebec-county/",
    "title": "Kennebec County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Kennebec County, Maine: 38 waters and 40,049 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Kennebec County, Maine: 38 waters and 40,014 fish since March 2026, with dates, species and sizes.",
    "h1": "Kennebec County",
    "lastmod": "2026-12-01",
    "entity": {
@@ -79156,7 +79156,7 @@
    "type": "county",
    "path": "/maine/oxford-county/",
    "title": "Oxford County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Oxford County, Maine: 87 waters and 121,976 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Oxford County, Maine: 87 waters and 121,956 fish since March 2026, with dates, species and sizes.",
    "h1": "Oxford County",
    "lastmod": "2026-12-04",
    "entity": {
@@ -79856,7 +79856,7 @@
    "type": "county",
    "path": "/maine/york-county/",
    "title": "York County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in York County, Maine: 58 waters and 43,440 fish since March 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in York County, Maine: 58 waters and 43,390 fish since March 2026, with dates, species and sizes.",
    "h1": "York County",
    "lastmod": "2026-12-01",
    "entity": {
