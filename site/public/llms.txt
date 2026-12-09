@@ -2,24 +2,24 @@
 
 > Searchable fish stocking reports. Covers Maine today: every trout and salmon stocking reported by the Maine Department of Inland Fisheries and Wildlife, checked twice a day and published within hours of each new state report.
 
-Data last updated from the state's report of Dec 8, 2026. Totals on the site cover the last two stocking seasons (Spring 2026 + Fall 2026); spring runs January to June and fall July to December, so two seasons make a calendar year.
+Data last updated from the state's report of Dec 9, 2026. Totals on the site cover the last two stocking seasons (Spring 2026 + Fall 2026); spring runs January to June and fall July to December, so two seasons make a calendar year.
 
 ## Key pages
 - [Maine stocking report](https://stockingreports.com/maine/): every stocked water, searchable by species, county and town
 - [This year's stockings as CSV](https://stockingreports.com/data/maine-stocking.csv): date, water, town, county, species, number of fish, length in inches
-- Each water has its own page, e.g. [Androscoggin River](https://stockingreports.com/maine/androscoggin-river-oxford-county/), with every stocking, lake size and depth
+- Each water has its own page, e.g. [Lower Range Pond](https://stockingreports.com/maine/lower-range-pond-poland/), with every stocking, lake size and depth
 
 ## Most recently stocked
+- [Lower Range Pond, Poland](https://stockingreports.com/maine/lower-range-pond-poland/): Dec 8, 2026, 300 brook trout (13 in)
+- [Otter Pond 4, Standish](https://stockingreports.com/maine/otter-pond-4-standish/): Dec 8, 2026, 100 brook trout (14 in)
+- [Presumpscot River, Windham](https://stockingreports.com/maine/presumpscot-river-cumberland-county/): Dec 6, 2026, 150 brook trout (13 in)
+- [Sand Pond, Baldwin](https://stockingreports.com/maine/sand-pond-baldwin/): Dec 4, 2026, 200 brook trout (14 in)
 - [Androscoggin River, Hanover](https://stockingreports.com/maine/androscoggin-river-oxford-county/): Dec 4, 2026, 75 rainbow trout (21 in)
 - [Nequassett Lake, Woolwich](https://stockingreports.com/maine/nequassett-lake-woolwich/): Dec 4, 2026, 100 rainbow trout (21 in)
 - [Eagle Lake, Bar Harbor](https://stockingreports.com/maine/eagle-lake-bar-harbor/): Dec 3, 2026, 100 landlocked salmon (15 in)
 - [Jacob Buck Pond, Bucksport](https://stockingreports.com/maine/jacob-buck-pond-bucksport/): Dec 3, 2026, 50 landlocked salmon (15 in)
 - [Phillips Lake, Dedham](https://stockingreports.com/maine/phillips-lake-dedham/): Dec 3, 2026, 100 landlocked salmon (15 in)
 - [Pennesseewassee Lake, Norway](https://stockingreports.com/maine/pennesseewassee-lake-norway/): Dec 3, 2026, 20 landlocked salmon (17 in)
-- [Brewer Lake, Orrington](https://stockingreports.com/maine/brewer-lake-orrington/): Dec 3, 2026, 50 landlocked salmon (15 in)
-- [Levenseller Pond, Searsmont](https://stockingreports.com/maine/levenseller-pond-searsmont/): Dec 3, 2026, 50 lake trout (32 in)
-- [Little Androscoggin River, Minot](https://stockingreports.com/maine/little-androscoggin-river-androscoggin-county/): Dec 2, 2026, 25 rainbow trout (21 in)
-- [Middle Range Pond, Poland](https://stockingreports.com/maine/middle-range-pond-poland/): Dec 2, 2026, 50 rainbow trout (21 in)
 
 ## Source
 - Official report: https://www.maine.gov/ifw/docs/current_stocking_report.pdf (Maine Department of Inland Fisheries and Wildlife)

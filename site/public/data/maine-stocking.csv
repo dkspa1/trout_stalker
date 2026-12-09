@@ -1,6 +1,11 @@
 date,water,town,county,species,fish,length_in,season,report_name,page
+2026-12-08,Lower Range Pond,Poland,Androscoggin,Brook trout,300,13,Fall 2026,RANGE P (LOWER),https://stockingreports.com/maine/lower-range-pond-poland/
+2026-12-08,Otter Pond 4,Standish,Cumberland,Brook trout,100,14,Fall 2026,OTTER P #4,https://stockingreports.com/maine/otter-pond-4-standish/
+2026-12-06,Presumpscot River,Windham,Cumberland,Brook trout,150,13,Fall 2026,PRESUMPSCOT R,https://stockingreports.com/maine/presumpscot-river-cumberland-county/
 2026-12-04,Androscoggin River,Gilead,Oxford,Rainbow trout,75,21,Fall 2026,ANDROSCOGGIN R,https://stockingreports.com/maine/androscoggin-river-oxford-county/
 2026-12-04,Nequassett Lake,Woolwich,Sagadahoc,Rainbow trout,100,21,Fall 2026,NEQUASSET L,https://stockingreports.com/maine/nequassett-lake-woolwich/
+2026-12-04,Sand Pond,Baldwin,Cumberland,Brook trout,200,14,Fall 2026,SAND P,https://stockingreports.com/maine/sand-pond-baldwin/
+2026-12-04,Sand Pond,Baldwin,Cumberland,Brook trout,15,18,Fall 2026,SAND P,https://stockingreports.com/maine/sand-pond-baldwin/
 2026-12-03,Eagle Lake,Bar Harbor,Hancock,Landlocked salmon,100,15,Fall 2026,EAGLE L,https://stockingreports.com/maine/eagle-lake-bar-harbor/
 2026-12-03,Jacob Buck Pond,Bucksport,Hancock,Landlocked salmon,50,15,Fall 2026,JACOB BUCK P,https://stockingreports.com/maine/jacob-buck-pond-bucksport/
 2026-12-03,Jacob Buck Pond,Bucksport,Hancock,Landlocked salmon,22,18,Fall 2026,JACOB BUCK P,https://stockingreports.com/maine/jacob-buck-pond-bucksport/
@@ -22,6 +27,7 @@ date,water,town,county,species,fish,length_in,season,report_name,page
 2026-12-02,Middle Range Pond,Poland,Androscoggin,Rainbow trout,50,21,Fall 2026,RANGE P (MIDDLE),https://stockingreports.com/maine/middle-range-pond-poland/
 2026-12-02,Upper Range Pond,Poland,Androscoggin,Rainbow trout,50,21,Fall 2026,RANGE P (UPPER),https://stockingreports.com/maine/upper-range-pond-poland/
 2026-12-02,Worthley Pond,Peru,Oxford,Rainbow trout,25,21,Fall 2026,WORTHLEY P,https://stockingreports.com/maine/worthley-pond-peru/
+2026-12-02,Abbotts Pond,Sumner,Oxford,Brook trout,650,7,Fall 2026,ABBOTTS P,https://stockingreports.com/maine/abbotts-pond-sumner/
 2026-12-01,Maranacook Lake,Winthrop,Kennebec,Lake trout,70,32,Fall 2026,MARANACOOK L,https://stockingreports.com/maine/maranacook-lake-winthrop/
 2026-12-01,Messalonskee Lake,Oakland,Kennebec,Lake trout,47,32,Fall 2026,MESSALONSKEE L,https://stockingreports.com/maine/messalonskee-lake-sidney/
 2026-12-01,Charles Pond,Georgetown,Sagadahoc,Brook trout,50,18,Fall 2026,CHARLES P,https://stockingreports.com/maine/charles-pond-georgetown/
