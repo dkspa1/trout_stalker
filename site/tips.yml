@@ -487,6 +487,89 @@ cards:
     - "Recent stockings here included some bigger fish. Bring a net and line strong enough to land one."
     - "Not every fish here is pan-sized: some recent stockings were bigger fish. A net helps."
 
+# ---------------- WHEN: fly hatches (fly-allowed waters, settled fish; fresh stockers don't key on bugs) ----
+# Windows are typical for southern Maine and shift ~2 weeks later on cold waters; real timing moves with the
+# weather, so the wording says "usually" and never promises a hatch on a given water.
+
+- id: hatch-stoneflies
+  slot: when
+  priority: 4
+  methods: [fly]
+  when: {kind: river, fresh: [settling, none], days: ["04-01", "05-05"]}
+  text:
+    - "Little black stoneflies are often the first bugs on Maine rivers in spring. A small dark stonefly nymph or a size 14 to 16 black stonefly dry covers it."
+    - "Early in the season, fly anglers here usually do best with small dark stonefly nymphs fished along the bottom."
+
+- id: hatch-hendrickson
+  slot: when
+  priority: 5
+  methods: [fly]
+  when: {kind: river, fresh: [settling, none], days: ["05-01", "06-10"]}
+  text:
+    - "Hendricksons usually hatch on Maine rivers from early May into June, often in the early afternoon. A size 12 to 14 Hendrickson or Red Quill dry, or a Hendrickson nymph, matches them."
+    - "Mid-May is Hendrickson time on many Maine rivers. Watch for rises after lunch and try a size 12 to 14 Red Quill or Hendrickson."
+
+- id: hatch-caddis
+  slot: when
+  priority: 4
+  methods: [fly]
+  when: {kind: river, fresh: [settling, none], days: ["05-20", "08-31"]}
+  text:
+    - "Caddis hatch on most Maine rivers from late spring through summer, best toward evening. A size 14 to 16 Elk Hair Caddis cast down and across the current is the go-to."
+    - "Summer evenings bring caddis. Swing a soft hackle or skate a size 14 to 16 Elk Hair Caddis through the riffles."
+
+- id: hatch-march-brown
+  slot: when
+  priority: 5
+  methods: [fly]
+  when: {kind: river, fresh: [settling, none], days: ["06-01", "06-30"]}
+  text:
+    - "June usually brings March Browns to Maine rivers, a big mayfly that hatches off and on all day. A size 10 to 12 March Brown dry or wet fly matches it."
+
+- id: hatch-bwo
+  slot: when
+  priority: 4
+  methods: [fly]
+  when: {kind: river, fresh: [settling, none], days: ["08-15", "10-31"]}
+  text:
+    - "Late summer into fall, small blue-winged olives often hatch late in the morning. Bring size 18 to 20 olive dries and Pheasant Tail nymphs."
+    - "Fall fly fishing here often means tiny blue-winged olives. Size 18 to 20 olive patterns, and a long, light leader."
+
+- id: hatch-terrestrials
+  slot: when
+  priority: 3
+  methods: [fly]
+  when: {fresh: [settling, none], days: ["07-10", "09-15"]}
+  text:
+    - "Mid to late summer is terrestrial season: ants, beetles and hoppers blown onto the water. Fish them tight to the banks and overhanging trees."
+
+- id: hatch-iceout-streamer
+  slot: when
+  priority: 5
+  methods: [fly]
+  when: {kind: still, phase: ice_out, species_any: ["L.L. SALMON", "BROOK TROUT"]}
+  text:
+    - "Right after ice-out, Maine's classic smelt streamers come out: a Grey Ghost or Black Ghost, cast or trolled near the surface along the shore."
+    - "Ice-out fly fishing here is streamer fishing. Smelt patterns like the Grey Ghost, fished near the surface, are the Maine standard."
+
+- id: hatch-pond-damsel
+  slot: when
+  priority: 4
+  methods: [fly]
+  when: {kind: still, fresh: [settling, none], days: ["05-25", "07-10"]}
+  text:
+    - "In early summer, damselfly nymphs swimming toward the weeds draw trout in ponds. Retrieve a small olive damsel nymph slowly along weed edges."
+    - "Early summer evenings on ponds often bring midges and damselflies. A small olive nymph or a midge pupa just under the surface works when fish are dimpling."
+
+- id: hatch-hex
+  slot: when
+  priority: 3
+  methods: [fly]
+  when: {kind: still, fresh: [settling, none], days: ["06-20", "07-20"]}
+  text:
+    - "Late June into July is Hex hatch season on many Maine ponds: huge mayflies that bring big trout up at dusk. If {name} has one, a size 6 Hex dry or Hex nymph is the fly."
+    - "Many Maine ponds with soft, silty bottoms get a Hex hatch around early July, often at last light. If it's on here, go big: a size 6 Hex dry, a large Wulff or a Hornberg."
+
 # ---------------- CARE: handling, safety, heads-up ----------------
 
 - id: release-cr
@@ -499,7 +582,7 @@ cards:
 
 - id: warm-release
   slot: care
-  priority: 3
+  priority: 4
   when: {phase: summer, depth: [shallow, null]}  # null = depth unknown (small ponds, rivers); deep lakes stay cold
   text:
     - "Trout tire fast in warm water. Land them quickly, and release any you aren't keeping without lifting them out of the water."

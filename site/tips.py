@@ -173,6 +173,7 @@ def tags(page: dict, events: list[dict], reg: str | None, launch: str | None, da
         "big_fish": any(float(ev["size_in"] or 0) >= 14 for ev in recent),
         "launch": launch,  # name of the main matched boat launch, or None
         "phase": ph,
+        "day": day,
         # fresh = stocked in the last 2 weeks; settling = 2-6 weeks; else none
         "fresh": "none" if days is None else "fresh" if days <= 14 else "settling" if days <= 42 else "none",
         "rules": r,
@@ -214,6 +215,11 @@ def matches(card: dict, t: dict) -> bool:
         return False
     if "main_in" in w and t["main"] not in w["main_in"]:
         return False
+    if "days" in w:  # e.g. ["05-01", "06-10"]: a hatch window, ~2 weeks later on cold (north or high) waters
+        shift = 15 if t["cold"] else 0
+        lo, hi = (date.fromordinal(date(2001, int(x[:2]), int(x[3:])).toordinal() + shift) for x in w["days"])
+        if not _in(t["day"], (lo.month, lo.day), (hi.month, hi.day)):
+            return False
     if w.get("cold") is not None and t["cold"] != w["cold"]:
         return False
     if w.get("big_fish") and not t["big_fish"]:
