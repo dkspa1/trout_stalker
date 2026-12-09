@@ -396,7 +396,7 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 
 /* State report page: table first, with a side rail (New this week, two small charts). */
 .report-sum { margin: 10px 0 0; font-size: 17px; color: var(--ink-2); }
-.report-sum b { font-family: var(--head); font-weight: 600; font-size: 19px; color: var(--ink); }
+.report-sum b { font-weight: 600; font-size: 15px; color: var(--ink); }
 .report-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; grid-template-rows: auto 1fr; grid-template-areas: "main new" "main charts"; gap: 20px 24px; align-items: start; margin-top: 24px; }
 @media (min-width: 1101px) { .rg-main #waters td, .rg-main #waters th { padding-left: 8px; padding-right: 8px; } }
 .report-grid section { margin-top: 0; }
@@ -480,14 +480,14 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 
 /* Next-stocking estimates: lake page line and Coming up lists (scraper/estimates.py) */
 .usual { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-2); }
-.usual .label { display: flex; align-items: center; gap: 8px; font-family: var(--head); font-weight: 600; font-size: 19px; color: var(--ink); }
+.usual .label { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--ink); }
 .est-tag { font-family: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; text-transform: none; letter-spacing: 0; }
-.usual-row { margin-top: 6px; font-size: 18px; }
-.u-season { display: inline-block; min-width: 66px; color: var(--muted); }
+.usual-row { margin-top: 4px; font-size: 16px; }
+.u-season { display: inline-block; min-width: 60px; color: var(--muted); }
 .u-range { font-weight: 600; }
-.u-basis { color: var(--muted); font-size: 15px; }
-@media (max-width: 720px) { .u-basis { display: block; padding-left: 70px; } .u-dot { display: none; } }
-.usual .u-note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.u-basis { color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) { .u-basis { display: block; padding-left: 64px; } .u-dot { display: none; } }
+.usual .u-note { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .coming-list { display: flex; flex-direction: column; margin-top: 8px; }
 .coming-list a { display: flex; flex-direction: column; padding: 7px 0; border-top: 1px solid var(--line-2); text-decoration: none; color: var(--ink); }
 .coming-list a .name { font-weight: 600; color: var(--green); }
