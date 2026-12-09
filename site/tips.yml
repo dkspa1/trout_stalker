@@ -1,0 +1,449 @@
+# Fishing tips for water pages ("Before you go"). DRAFT, Dec 9, 2026 — not on the site yet.
+#
+# Each card:
+#   slot      where | how | when | care. A page shows at most one card per slot, 3 cards in all.
+#   priority  higher wins inside a slot (more specific cards get higher numbers).
+#   when      conditions; leave a key out to mean "any". Keys:
+#               kind: still | river          phase: ice | ice_out | spring | summer | fall | freeze_up
+#               fresh: fresh (≤2 wks since last stocking) | settling (2–6 wks) | none
+#               size: small (<30 ac) | mid | big (300+ ac)    depth: shallow (<20 ft max) | mid | deep (40+ ft)
+#               species_any / main_in: report species codes     cold: true = north of ~45°N or above 1,200 ft
+#               big_fish: true = a 14 in+ fish stocked in the past year      codes_any: IFW codes active that day
+#   methods   bait | lure | fly | live_bait. A card with methods shows ONLY where a confident rules match
+#             allows one of them that day (site/tips.py). Cards without methods are safe anywhere.
+#   text      1–3 phrasings; each page gets one, picked by its address. Tokens: {name} {species} {Species}
+#             {water} (pond/lake/river/brook/stream) {town} {launch}. A phrasing with {launch} is used only
+#             where we've matched a boat launch.
+# Writing rules: one or two plain sentences; no data numbers (they're already on the page once);
+# never restate or summarise a fishing law — point to the rules box at most.
+
+cards:
+
+# ---------------- WHERE: where the fish are likely to be now ----------------
+
+- id: fresh-still
+  slot: where
+  priority: 5
+  when: {kind: still, fresh: fresh, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "Freshly stocked {species} usually stay in loose schools near where the truck let them go for the first week or two. Start near {launch} and work along the shore from there."
+    - "Fresh stockers don't wander far at first. Look near the main access points and along the nearest shoreline before trying anywhere else on the {water}."
+    - "For the first couple of weeks after a stocking, fish tend to hang around the release spot, often the launch or a road access. Start there."
+    - "New fish in {name} will still be close to where they were released. Fish near {launch} and the closest shoreline first."
+
+- id: fresh-river
+  slot: where
+  priority: 5
+  when: {kind: river, fresh: fresh, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "Freshly stocked trout in a {water} usually hold close to where they were let go, often at bridges and road crossings, then slide down into the next slow pools."
+    - "New stockers rarely travel far at first. Fish the pools just below the road crossings and bridges, then work downstream."
+    - "Stocked fish in this stretch near {town} usually stay close to the road access points at first. Fish the first few pools below them."
+
+- id: settling-still
+  slot: where
+  priority: 4
+  when: {kind: still, fresh: settling, phase: [ice_out, spring, fall]}
+  text:
+    - "A few weeks after stocking, {species} spread out and start eating natural food. Try drop-offs, inlets and weed edges rather than the launch area."
+    - "By now the stocked fish have scattered. Points, inlets and the edges where shallow water drops off are better bets than where they were released."
+    - "The stocked {species} in {name} have had time to spread out. Look along inlets, points and weed edges, where natural food collects."
+
+- id: settling-river
+  slot: where
+  priority: 4
+  when: {kind: river, fresh: settling, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "Once stocked fish have been in the {water} a few weeks, they move into the best holding water: the heads of pools, deeper runs and undercut banks."
+    - "Stocked trout spread out after a few weeks. Fish the deeper runs and the slower water behind rocks and logs, not just the obvious release spots."
+
+- id: iceout-salmon
+  slot: where
+  priority: 7
+  when: {kind: still, phase: ice_out, species_any: ["L.L. SALMON"]}
+  text:
+    - "Right after ice-out, landlocked salmon chase smelt near the surface, often along shorelines and off the mouths of inlet streams."
+    - "Ice-out is prime salmon time: they feed near the top, close to shore and around inlets where smelt gather."
+    - "Salmon in {name} follow the smelt right after ice-out: look near the surface along shorelines and at inlet mouths."
+
+- id: iceout-still
+  slot: where
+  priority: 3
+  when: {kind: still, phase: ice_out}
+  text:
+    - "Just after ice-out the water is cold from top to bottom, so {species} roam the shallows and near the surface. No need to fish deep yet."
+    - "Early in the season fish are often shallow and close to shore, where the sun warms the water first."
+    - "With the ice just off {name}, {species} feed close to shore and near the surface. Cover water along the shallows before going deeper."
+    - "Cold, clear water after ice-out keeps fish high in the water. Try the shallows and sun-warmed coves first."
+
+- id: highwater-river
+  slot: where
+  priority: 3
+  when: {kind: river, phase: ice_out}
+  text:
+    - "Spring runoff keeps rivers high and fast. Fish the softer water along the edges and behind boulders, where trout get out of the current."
+    - "In high spring water, trout hug the banks and slack spots. Skip the fast middle and fish the edges."
+    - "High spring water on this {water} pushes trout to the edges. Fish the slack water near the banks."
+
+- id: spring-still
+  slot: where
+  priority: 2
+  when: {kind: still, phase: spring}
+  text:
+    - "As the {water} warms in late spring, {species} move from the shallows toward deeper edges by midday. Mornings and evenings, try shallower."
+    - "Late spring: shallow early and late in the day, along drop-offs and deeper edges when the sun is high."
+    - "By late spring, the {species} in {name} start moving toward deeper edges as the sun gets high. Fish shallow early and late."
+
+- id: spring-river
+  slot: where
+  priority: 2
+  when: {kind: river, phase: spring}
+  text:
+    - "As flows drop in late spring, trout settle into riffles, runs and the heads of pools where food drifts to them."
+
+- id: big-still
+  slot: where
+  priority: 3
+  when: {kind: still, size: big, fresh: none, phase: [spring, fall]}
+  text:
+    - "On a lake this size, fish are where the food and cool water are, rarely by the launch. Points, inlets and drop-offs near deep water are the places to start."
+    - "{name} is big water. Narrow it down: look for points, inlets and steep drop-offs close to the deep basins."
+
+- id: summer-deep
+  slot: where
+  priority: 6
+  when: {kind: still, phase: summer, depth: deep}
+  text:
+    - "In summer {name} layers up: warm water on top, cold water below. Trout and salmon hold just under the warm layer, so fish deep or troll with weight."
+    - "Summer pushes {species} down to the cold layer, often well below the surface by July. Fishing deep matters more than where on the lake you are."
+    - "{name} is deep enough to stay cold at the bottom all summer. That's where the {species} go, so get your bait or lure down to them."
+
+- id: summer-laketrout
+  slot: where
+  priority: 7
+  when: {kind: still, phase: summer, depth: [mid, deep], species_any: ["LAKE TROUT"]}
+  text:
+    - "Lake trout go deepest of all in summer, usually near the bottom in the deepest basins."
+
+- id: summer-mid
+  slot: where
+  priority: 5
+  when: {kind: still, phase: summer, depth: mid}
+  text:
+    - "By midsummer the shallows are too warm for trout. Focus on the deepest part of the {water} and any spring-fed spots."
+    - "Summer trout here hold in the deeper water during the day and only come shallow at first light and dusk."
+    - "In midsummer the {species} in {name} retreat to the deepest water during the day. Early and late they may cruise the edges."
+
+- id: summer-shallow
+  slot: where
+  priority: 5
+  when: {kind: still, phase: summer, depth: [shallow]}
+  text:
+    - "This is a shallow {water}, so trout get sluggish in summer heat and tuck into spring holes and the deepest spots. First light is your best chance, or come back in fall."
+    - "Shallow water warms fast in summer. Fish early in the morning, or save this {water} for fall when trout get active again."
+
+- id: summer-small-unknown
+  slot: where
+  priority: 4
+  when: {kind: still, phase: summer, size: small}
+  text:
+    - "Small ponds warm up quickly in summer. Trout look for cold spring seeps and the deepest water; early mornings are best."
+
+- id: summer-river
+  slot: where
+  priority: 4
+  when: {kind: river, phase: summer}
+  text:
+    - "In summer's low, warm water, trout tuck into deeper pools and shaded runs. Fish early in the day."
+    - "Low summer flows concentrate trout in the deeper, shaded pools. Approach quietly; they spook easily in clear water."
+    - "By midsummer, trout in this {water} gather in the deeper pools and shaded runs. Early morning is the time to fish."
+
+- id: fall-still
+  slot: where
+  priority: 3
+  when: {kind: still, phase: fall}
+  text:
+    - "As the water cools in fall, {species} move back into the shallows to feed, and any fall-stocked fish join them. Shorelines and inlets are worth a look again."
+    - "Fall brings trout back up from the deep. Work the shoreline, points and inlet areas."
+    - "Cooler water brings the {species} in {name} back toward shore. Points, inlets and shallow flats are worth fishing again."
+
+- id: fall-brook
+  slot: where
+  priority: 4
+  when: {kind: still, phase: fall, main_in: ["BROOK TROUT", "SPLAKE"]}
+  text:
+    - "Brook trout color up in fall and drift toward inlets and gravel shorelines. Cooler water also brings them shallow to feed."
+    - "Fall is when brook trout look their best. In {name}, check inlets and gravel shorelines as the water cools."
+
+- id: fall-river
+  slot: where
+  priority: 3
+  when: {kind: river, phase: fall}
+  text:
+    - "Cooling water wakes rivers up in fall. Fish the heads and tails of pools and the slower water behind rocks."
+    - "Fall is a good time on this {water}: trout feed more as it cools. Work the head and tail of each pool."
+
+- id: late-season-still
+  slot: where
+  priority: 3
+  when: {kind: still, phase: freeze_up}
+  text:
+    - "Cold late-season water slows trout down but keeps them shallow. Fish slowly along the shoreline, ideally in the warmest part of the day."
+    - "In late fall, trout stay near shore in the cold water. Slow everything down and fish midday."
+    - "Late in the season the {species} in {name} stay near shore but move slowly. Slow down your retrieve and fish midday."
+
+- id: late-season-river
+  slot: where
+  priority: 3
+  when: {kind: river, phase: [freeze_up, ice]}
+  text:
+    - "In cold water, river trout sit in the slowest, deepest pools and barely move to feed. Fish slowly and close to the bottom."
+
+- id: ice-brook
+  slot: where
+  priority: 5
+  when: {kind: still, phase: ice, main_in: ["BROOK TROUT", "SPLAKE", "RAINBOW TROUT", "BROWN TROUT"], ice_open: true}
+  text:
+    - "Under the ice, {species} often cruise close to shore in fairly shallow water, especially near drop-offs and inlets."
+    - "Through the ice, start shallow and near shore for {species}, then move out toward the first drop-off."
+
+- id: ice-salmon-togue
+  slot: where
+  priority: 6
+  when: {kind: still, phase: ice, main_in: ["L.L. SALMON", "LAKE TROUT"], ice_open: true}
+  text:
+    - "Through the ice, {species} roam and often hold deeper. Spread your lines over a range of depths near the deep basin."
+
+# ---------------- HOW: method (only where rules allow it today) ----------------
+
+- id: fresh-lure
+  slot: how
+  priority: 5
+  methods: [lure]
+  when: {fresh: fresh, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "Fresh stockers are used to being fed and aren't picky. Small inline spinners and little spoons are hard to beat for the first couple of weeks."
+    - "Small, flashy lures like inline spinners catch fresh stockers well. Keep the retrieve slow."
+    - "A small inline spinner or little spoon is all you need for freshly stocked {species}."
+
+- id: fresh-bait
+  slot: how
+  priority: 6
+  methods: [bait]
+  when: {fresh: fresh, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "A worm or scented dough bait just off the bottom near the release spot works well on fresh stockers."
+    - "Fresh stockers take worms readily. Fish them on a light line with a small hook, just off the bottom."
+    - "Freshly stocked {species} bite well on worms. A small hook and a light sinker near the release area is all you need."
+
+- id: fresh-fly
+  slot: how
+  priority: 4
+  methods: [fly]
+  when: {fresh: fresh, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "On a fly rod, a small woolly bugger or streamer stripped slowly catches fresh stockers that haven't learned natural food yet."
+
+- id: ffo-river
+  slot: how
+  priority: 7
+  methods: [fly]
+  when: {kind: river, phase: [ice_out, spring, summer, fall], codes_any: [FFO]}
+  text:
+    - "Nymphs drifted along the bottom of runs are the steady choice here. Switch to dry flies when you see fish rising."
+
+- id: ffo-still
+  slot: how
+  priority: 7
+  methods: [fly]
+  when: {kind: still, phase: [ice_out, spring, summer, fall], codes_any: [FFO]}
+  text:
+    - "Cast along the shoreline and let a nymph or wet fly sink before a slow retrieve. Watch for rises at dawn and dusk."
+
+- id: iceout-troll
+  slot: how
+  priority: 6
+  methods: [lure]
+  when: {kind: still, phase: ice_out, species_any: ["L.L. SALMON", "LAKE TROUT"]}
+  text:
+    - "Trolling a smelt-imitating spoon or streamer near the surface along the shoreline is the classic Maine approach after ice-out."
+
+- id: summer-troll
+  slot: how
+  priority: 5
+  methods: [lure]
+  when: {kind: still, phase: summer, depth: deep}
+  text:
+    - "To reach summer trout and salmon, troll with lead-core line or a downrigger so your lure runs down where the water is cold."
+    - "In summer the fish are deep, so your lure has to be too: lead-core line or a downrigger gets it there."
+
+- id: settled-fly
+  slot: how
+  priority: 1
+  methods: [fly]
+  when: {fresh: [settling, none], phase: [ice_out, spring, summer, fall, freeze_up]}
+  text:
+    - "Fish that have been in a while eat what the water offers. Match what's hatching, or try small nymphs and soft hackles."
+    - "Once fish have settled in, natural-looking flies outfish flashy ones. Small nymphs, soft hackles or whatever is hatching."
+
+- id: river-lure
+  slot: how
+  priority: 3
+  methods: [lure]
+  when: {kind: river, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "Cast small spinners across and slightly upstream, and let them swing through the run."
+    - "Small spinners cast upstream and reeled just faster than the current work well in this {water}."
+  # river-lure also used in winter where the river is open then (gated in tips.py)
+
+- id: river-bait
+  slot: how
+  priority: 4
+  methods: [bait]
+  when: {kind: river, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "A worm drifted naturally along the bottom of pools is still the most reliable way to catch stocked trout in a {water}."
+    - "Let a worm tumble naturally with the current into the deeper pools. Use just enough weight to reach the bottom."
+
+- id: still-lure
+  slot: how
+  priority: 3
+  methods: [lure]
+  when: {kind: still, phase: [ice_out, spring, fall, freeze_up]}
+  text:
+    - "Cast small spoons and spinners along drop-offs and let them sink a few seconds before you start reeling."
+    - "Let small spoons or spinners sink near drop-offs before you start reeling, and keep the retrieve slow."
+
+- id: settled-bait
+  slot: how
+  priority: 4
+  methods: [bait]
+  when: {kind: still, fresh: [settling, none], phase: [ice_out, spring, summer, fall]}
+  text:
+    - "A worm under a small bobber, set so it hangs just above the weeds or the drop-off, is a simple way to find settled-in trout."
+    - "Once stocked fish spread out, still-fishing a worm off the bottom near a drop-off lets them come to you."
+    - "Try a worm on a light line along the edge where shallow water drops off. Move every half hour if nothing bites."
+
+- id: fall-streamer
+  slot: how
+  priority: 4
+  methods: [fly, lure]
+  when: {phase: fall}
+  text:
+    - "Fall is streamer season. Bigger flies and spinners draw strikes from fish feeding up before winter."
+    - "Fish feed hard before winter. Go bigger in fall: larger streamers or spinners get more attention."
+
+- id: ice-jig
+  slot: how
+  priority: 4
+  methods: [lure]
+  when: {kind: still, phase: ice, ice_open: true}
+  text:
+    - "Small jigging spoons work well through the ice. If nothing bites in half an hour, move to a new hole."
+
+- id: ice-tipup
+  slot: how
+  priority: 6
+  methods: [live_bait]
+  when: {kind: still, phase: ice, ice_open: true, species_any: ["L.L. SALMON", "LAKE TROUT", "SPLAKE"]}
+  text:
+    - "Tip-ups with smelts or shiners are the traditional setup for salmon, togue and splake through the ice."
+
+# ---------------- WHEN: timing ----------------
+
+- id: weekday-fresh
+  slot: when
+  priority: 4
+  when: {fresh: fresh, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "Freshly stocked waters get busy the first weekend after a stocking. A weekday visit usually means more room and fish that haven't seen every lure yet."
+    - "Right after a stocking, weekends get crowded. If you can, go on a weekday."
+
+- id: brown-lowlight
+  slot: when
+  priority: 3
+  when: {main_in: ["BROWN TROUT"], phase: [ice_out, spring, summer, fall]}
+  text:
+    - "Brown trout feed most at dawn, dusk and on cloudy days. Bright midday sun is usually the slowest time for them."
+
+- id: summer-hours
+  slot: when
+  priority: 2
+  when: {phase: summer}
+  text:
+    - "In summer, the first and last hours of daylight are your best chance."
+
+- id: iceout-midday
+  slot: when
+  priority: 2
+  when: {phase: ice_out, kind: still}
+  text:
+    - "Early in the season, the warmest part of the day is often the most active, once the sun takes the chill off the surface."
+
+- id: fall-anytime
+  slot: when
+  priority: 1
+  when: {phase: fall}
+  text:
+    - "Fall fishing can be good all day. Cool, cloudy days are often best."
+
+- id: ice-hours
+  slot: when
+  priority: 2
+  when: {phase: ice, kind: still, ice_open: true}
+  text:
+    - "Through the ice, early morning and the last hour before dark are usually the most active times."
+
+- id: big-fish
+  slot: when
+  priority: 3
+  when: {big_fish: true, phase: [ice_out, spring, summer, fall]}
+  text:
+    - "Recent stockings here included some bigger fish. Bring a net and line strong enough to land one."
+    - "Not every fish here is pan-sized: some recent stockings were bigger fish. A net helps."
+
+# ---------------- CARE: handling, safety, heads-up ----------------
+
+- id: release-cr
+  slot: care
+  priority: 5
+  when: {codes_any: ["S-7"]}
+  text:
+    - "If you release fish, keep them in the water, wet your hands before touching them, and unhook them quickly. Barbless hooks make it easier."
+    - "Catch-and-release matters here. Keep fish in the water, use wet hands and unhook them quickly; barbless hooks help."
+
+- id: warm-release
+  slot: care
+  priority: 3
+  when: {phase: summer, depth: [shallow, null]}  # null = depth unknown (small ponds, rivers); deep lakes stay cold
+  text:
+    - "Trout tire fast in warm water. Land them quickly, and release any you aren't keeping without lifting them out of the water."
+
+- id: ice-safety
+  slot: care
+  priority: 5
+  when: {phase: [ice, freeze_up], kind: still}
+  text:
+    - "No ice is ever guaranteed safe. Check it yourself as you go, and stay away from inlets, outlets and pressure ridges where ice is thinner."
+    - "Ice thickness can change a lot across one water. Check it as you go and avoid inlets, outlets and pressure ridges."
+
+- id: river-wading
+  slot: care
+  priority: 2
+  when: {kind: river, phase: ice_out}
+  text:
+    - "Spring flows are cold and fast. Wade carefully or fish from the bank."
+
+- id: kids-water
+  slot: care
+  priority: 6
+  when: {codes_any: ["S-9"]}
+  text:
+    - "A good place to bring kids. Check the special rules below for who may fish here."
+
+- id: brook-spawn
+  slot: care
+  priority: 2
+  when: {phase: fall, species_any: ["BROOK TROUT"]}
+  text:
+    - "Brook trout spawn in the fall. If you see fish paired up over gravel, give them space."
