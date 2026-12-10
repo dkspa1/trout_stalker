@@ -58,7 +58,7 @@
 {% if w.tips %}
 <div class="tips">
 <h3>{{ copy.water.tips_heading }} <span class="faint">· {{ w.tips.phase }}</span></h3>
-<ul class="tips-list">{% for x in w.tips.lines %}<li{% if x.slot == "safety" %} class="tip-safety"{% endif %}>{{ x.text }}</li>{% endfor %}</ul>
+<ul class="tips-list">{% for x in w.tips.lines %}{% if x.slot == "safety" %}<li class="tip-safety"><b>{{ copy.water.tips_safety_label }}</b> {{ x.text[:1] | lower }}{{ x.text[1:] }}</li>{% else %}<li>{{ x.text }}</li>{% endif %}{% endfor %}</ul>
 <p class="fine">{{ copy.water.tips_note }}</p>
 </div>
 {% endif %}
