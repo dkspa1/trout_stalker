@@ -63,6 +63,11 @@ jobs:
         run: python site/build_site.py
       - name: Numbers on every page foot to the data
         run: python ops/checks/check_site.py
+      # Fishing tips never name bait, lures, flies or ice fishing where IFW's rules don't allow them,
+      # and depth ranges never exceed a water's depth (24 days across the year; free, no AI).
+      - name: Fishing tips respect the rules
+        if: always()
+        run: python ops/checks/check_tips.py
       # Does any text run out of its box? Opens ~70 pages in a headless browser
       # at desktop, laptop and phone widths (~2 minutes). Free, no AI.
       - name: Install headless browser

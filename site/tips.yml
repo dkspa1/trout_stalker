@@ -130,7 +130,7 @@ cards:
   priority: 6
   when: {kind: still, phase: summer, depth: deep}  # fallback; species-specific cards below give depths
   text:
-    - "In summer {name} layers up: warm water on top, cold water below. Trout and salmon hold just under the warm layer, so fish deep or troll with weight."
+    - "In summer {name} layers up: warm water on top, cold water below. Trout and salmon hold just under the warm layer, so fish deep."
     - "Summer pushes {species} down to the cold layer, often well below the surface by July. Fishing deep matters more than where on the lake you are."
     - "{name} is deep enough to stay cold at the bottom all summer. That's where the {species} go, so get your bait or lure down to them."
 
@@ -140,7 +140,7 @@ cards:
   when: {kind: still, phase: summer, depth: deep, main_in: ["BROOK TROUT", "RAINBOW TROUT", "BROWN TROUT", "SPLAKE"]}
   text:
     - "In summer deep lakes layer up: warm on top, cold below. {Species} typically hold in {d:15-30}, at the top of the cold water, often off rocky points and drop-offs."
-    - "Summer {species} here sit just below the warm surface layer, often {d:15-30}. Fish or troll at that depth along drop-offs and over humps."
+    - "Summer {species} here sit just below the warm surface layer, often {d:15-30}. Fish at that depth along drop-offs and over humps."
 
 - id: summer-deep-salmon
   slot: where
@@ -532,7 +532,7 @@ cards:
   methods: [fly]
   when: {kind: still, phase: ice_out, species_any: ["L.L. SALMON", "BROOK TROUT"]}
   text:
-    - "Right after ice-out, Maine's classic smelt streamers come out: a Grey Ghost or Black Ghost, cast or trolled near the surface along the shore."
+    - "Right after ice-out, Maine's classic smelt streamers come out: a Grey Ghost or Black Ghost, cast near the surface along the shore."
     - "Ice-out fly fishing here is streamer fishing. Smelt patterns like the Grey Ghost, fished near the surface, are the Maine standard."
 
 - id: hatch-pond-damsel

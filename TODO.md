@@ -4,12 +4,12 @@ Goal: 100 subscribers by April 1, 2027. Growth comes before new features.
 
 ## Daniel, now
 - [ ] Feedback form: free Tally form with fields what's this about (wrong info / missing water / feature idea / other), message, optional email, and hidden `page` and `water` fields. Paste its link into `feedback_url` in `site/config.json` (Claude can do the paste). The footer link and a "Spot something wrong? Tell us" link on every lake page then appear, and the privacy policy adds Tally.
-- [ ] Check that thestockingreport.com redirects to stockingreports.com (Cloudflare redirect rule).
 - Waiting: IFW (Liz Latti, emailed Dec 7) on digital depth contours and permission to redraw them. If yes, plan depth maps on lake pages; until then lake pages keep the Lakes of Maine depth map link. Optional: link IFW's lake survey map first.
 
 ## Claude, now
 - [x] Fishing rules near misses ruled Dec 8 (68 in `scraper/overrides/rule_matches.csv`). 6 stay "special rules may apply" (Chub Pond Hobbstown, Kennebec Somerset, Mattagodus, Piscataquis River, Souadabscook, Trout Pond Lowell). New near misses show up in `ops/review/rules_review.csv` when IFW's list changes.
-- [ ] Review the 39 uncertain lake matches in `data/waters_review.csv` with `/review-waters` (Daniel approves). They hold under 2% of the fish.
+- Flagged for later (Daniel, Dec 9): review the 39 uncertain lake matches in `data/waters_review.csv` with `/review-waters` (Daniel approves; under 2% of the fish), and the 286 water pages without a confident IFW rules match (each one fixed unlocks bait/lure/fly tips there).
+- [x] Fishing tips live Dec 9 (`site/tips.yml`, `site/tips.py`); `ops/checks/check_tips.py` runs after every publish and re-reads IFW's text on 24 days a year.
 
 ## Spring 2027 growth
 - [ ] Early March: an unsent Buttondown draft of the first "Usually stocked soon" Friday email for Daniel to check. The first real ones go out around mid-March (Cumberland, York).
@@ -21,14 +21,14 @@ Goal: 100 subscribers by April 1, 2027. Growth comes before new features.
 - [ ] Watch unsubscribes in the first spring weeks: a water can repeat in "Usually stocked soon" for up to ~4 weeks.
 
 ## Later features: all free, no paywall
-- Parked (Dec 8): custom Buttondown confirmation email (now a paid Buttondown feature; revisit past ~1,000 subscribers). Radius alerts ("anything within X miles"): tabled because it would crowd the sign-up box; if revisited, offer it only on the Manage my alerts page, as town + distance (not exact location).
+- Parked (Dec 8): custom Buttondown confirmation email (now a paid Buttondown feature; revisit past ~1,000 subscribers). Radius alerts ("anything within X miles"): dropped Dec 9; county alerts cover it (Daniel: one or the other, not both).
 Decided Dec 7: no Pro tier or paywall. Money later comes from sponsorships (Friday county email and county pages are the natural slots), tips (Ko-fi), maybe ads and affiliate links. Buttondown bills by subscriber count, so `subscriber_cap` in `site/config.json` is the cost tripwire. Business setup (EIN, bank account, DBA) comes before any sponsor money. Positioning: own "stocked fish"; don't copy Fishbrain (social, catch logs) or TroutRoutes (stream maps, access points).
 - [ ] Alerts filtered by species and size (e.g. only brook trout, only 12"+), as a choice on the Manage my alerts page.
 - [ ] Near me: distance sorting and a radius filter on the site.
 - [ ] More metrics: fish per acre (already in `data/waters.csv`, not shown), density rankings, size mix.
 - [ ] This year vs last year per water and county; long-term trends per water (history is in `data/history/`).
-- [ ] Tips by species, season and lake/river in "Before you go" (~25 hand-written tips, Daniel reviews); they must respect each water's rules codes (no bait tips on ALO/FFO waters, no ice tips where CI).
-- [ ] Tips per water (lures, depth by species), probably AI-drafted and checked; a natural place for affiliate links later.
+- [ ] Tips wording pass (Daniel, over time): reword cards in `site/tips.yml` or add his own go-to setups, so "what's worked for us around Maine" stays true. Later: affiliate links on tips (no brand names yet).
+- Decided Dec 9: alert emails stay short and don't link to tips; the site carries the value.
 - [ ] Web push notifications (free): "Allow notifications" on lake pages; Android, and iPhone after "Add to Home Screen". Not Messenger/WhatsApp (per-message charges).
 - [ ] Optimize for AI assistants: FAQ blocks on water pages, a fuller llms.txt, a public data page.
 - Dropped with the paywall: text alerts (cost per text, no revenue), logins and Stripe.

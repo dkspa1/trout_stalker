@@ -1,7 +1,7 @@
 """Test the checks: plant one known problem at a time and make sure it gets caught.
 
-Covers check_run.py, spot_check.py, check_waters.py, check_site.py and
-compare_builds.py. The site cases plant real bugs we've had (Solon's river
+Covers check_run.py, spot_check.py, check_waters.py, check_site.py,
+compare_builds.py and check_tips.py (its own --self-test). The site cases plant real bugs we've had (Solon's river
 overcount, Thompson Lake falling off Otisfield, Moosehead's county offset)
 into a copy of site/build/, so run python site/build_site.py first.
 
@@ -361,7 +361,11 @@ def main() -> int:
         site_failures, site_total = site_tests(Path(tmp))
         failures += site_failures
 
-    total = len(CASES) + 3 + len(WATERS_CASES) + site_total
+        # Fishing tips: check_tips.py plants its own problems in a copy of site/tips.yml
+        tips_code = subprocess.run([sys.executable, str(CHECKS / "check_tips.py"), "--self-test"]).returncode
+        failures += tips_code != 0
+
+    total = len(CASES) + 3 + len(WATERS_CASES) + site_total + 1  # +1: the fishing tips self-test
     print(f"\n{total - failures} of {total} tests passed")
     return 1 if failures else 0
 

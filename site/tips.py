@@ -296,7 +296,10 @@ def fill(text: str, t: dict, page: dict) -> str | None:
         vals["water"] = "lake"
     elif re.search(r"\bPond\b", e["name"]):
         vals["water"] = "pond"
-    return text.format(**vals)
+    class Keep(dict):  # an unknown {token} stays visible (check_tips.py fails on it) instead of crashing the build
+        def __missing__(self, k):
+            return "{" + k + "}"
+    return text.format_map(Keep(vals))
 
 
 def pick(t: dict, page: dict, cards: list[dict], safety: dict | None = None) -> list[dict]:
