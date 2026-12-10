@@ -1,62 +1,7 @@
 {
-  "checked_utc": "2026-12-09T23:18:10Z",
+  "checked_utc": "2026-12-10T12:52:24Z",
   "report_run_date": "2026-12-09",
   "baseline_load": false,
-  "count": 6,
-  "stockings": [
-    {
-      "county": "Oxford",
-      "water": "ABBOTTS P",
-      "town": "SUMNER",
-      "species": "BROOK TROUT",
-      "date": "2026-12-02",
-      "qty": 650,
-      "size_in": 7.0
-    },
-    {
-      "county": "Cumberland",
-      "water": "SAND P",
-      "town": "BALDWIN",
-      "species": "BROOK TROUT",
-      "date": "2026-12-04",
-      "qty": 200,
-      "size_in": 14.0
-    },
-    {
-      "county": "Cumberland",
-      "water": "SAND P",
-      "town": "BALDWIN",
-      "species": "BROOK TROUT",
-      "date": "2026-12-04",
-      "qty": 15,
-      "size_in": 18.0
-    },
-    {
-      "county": "Cumberland",
-      "water": "PRESUMPSCOT R",
-      "town": "WINDHAM",
-      "species": "BROOK TROUT",
-      "date": "2026-12-06",
-      "qty": 150,
-      "size_in": 13.0
-    },
-    {
-      "county": "Androscoggin",
-      "water": "RANGE P (LOWER)",
-      "town": "POLAND",
-      "species": "BROOK TROUT",
-      "date": "2026-12-08",
-      "qty": 300,
-      "size_in": 13.0
-    },
-    {
-      "county": "Cumberland",
-      "water": "OTTER P #4",
-      "town": "STANDISH",
-      "species": "BROOK TROUT",
-      "date": "2026-12-08",
-      "qty": 100,
-      "size_in": 14.0
-    }
-  ]
+  "count": 0,
+  "stockings": []
 }
