@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "window": "Spring 2026 + Fall 2026",
  "pages": [
   {
@@ -8,7 +8,7 @@
    "title": "Fish Stocking Reports, Searchable and Updated Daily",
    "description": "Find where trout and salmon were just stocked. Maine's official stocking report, searchable by lake, town, county and species, with free email alerts.",
    "h1": "Fish stocking reports, searchable and updated daily",
-   "lastmod": "2026-12-09",
+   "lastmod": "2026-12-10",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -23,10 +23,10 @@
   {
    "type": "state",
    "path": "/maine/",
-   "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 9",
-   "description": "Every water Maine stocked since January 2026: 821 waters, 954,698 fish. Search by lake, town, county or species. Updated Dec 9, 2026.",
+   "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 10",
+   "description": "Every water Maine stocked since January 2026: 821 waters, 954,698 fish. Search by lake, town, county or species. Updated Dec 10, 2026.",
    "h1": "Maine fish stocking report",
-   "lastmod": "2026-12-09",
+   "lastmod": "2026-12-10",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -46,7 +46,7 @@
        "@type": "Place",
        "name": "Maine, USA"
       },
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-10",
       "isBasedOn": "https://www.maine.gov/ifw/docs/current_stocking_report.pdf",
       "license": "https://stockingreports.com/terms/#data",
       "creator": {
@@ -88,7 +88,7 @@
    "title": "Maine Trout Stocking Map 2026",
    "description": "Map of every lake and pond Maine stocked since January 2026, shaded by how recently. Click a pin for the latest stocking date, species and size.",
    "h1": "Maine stocking map",
-   "lastmod": "2026-12-09",
+   "lastmod": "2026-12-10",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -56151,7 +56151,7 @@
     "row_keys": [
      [
       "RICHARDSON LAKES",
-      "RICHARDSONTOWN TW"
+      "RICHARDSONTOWN TWP"
      ],
      [
       "RICHARDSON LAKES",
