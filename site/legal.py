@@ -1,7 +1,7 @@
 """Privacy policy and terms of use. Plain-language drafts; review before relying on them.
 Edit the text here (HTML). Update LEGAL_UPDATED when you change either page."""
 
-LEGAL_UPDATED = "December 8, 2026"
+LEGAL_UPDATED = "December 11, 2026"
 
 PRIVACY = """
 <p>Stocking Reports is a free website that republishes the Maine Department of Inland Fisheries and Wildlife (IFW) fish stocking report and sends email alerts when waters you choose are stocked. This page explains what we collect and what we do with it. The short version: we collect only what we need to send your alerts, and we never sell it.</p>
@@ -11,6 +11,7 @@ PRIVACY = """
 <li><strong>Your email address and the waters and counties you follow,</strong> when you sign up for alerts. Each one is stored as a label on your subscription so we only email you about those.</li>
 <li><strong>Basic email statistics,</strong> such as whether an alert was delivered, opened or clicked, which our email provider may record to keep delivery working.</li>
 <li><strong>Standard web server logs</strong> (such as IP address, browser type and pages requested) kept by our website host when you visit.</li>
+<li><strong>Which of our links brought you,</strong> if you arrived from one of our posts, ads or flyers (for example a Facebook post or a QR code). Your browser keeps this note for up to 30 days, in its own storage rather than a cookie, and if you sign up it is saved as a label on your subscription. We use it only to count which posts bring sign-ups, and we only ever share those counts, never who signed up.</li>
 </ul>
 <p>We do not ask for your {no_ask}, and the site does not use advertising or tracking cookies.</p>{near_me}
 
@@ -19,7 +20,7 @@ PRIVACY = """
 <li>To send the stocking alerts you asked for, and occasional notes about the service (for example, a new feature or a new state).</li>
 <li>To keep the site and emails working and to understand, in aggregate, which waters people follow.</li>
 </ul>
-<p>We do not sell, rent or trade your information, and we do not share it with advertisers.</p>
+<p>We do not sell, rent or trade your information, and we do not share it with advertisers. We sometimes run ads on Facebook and Instagram, but we don't put Meta's tracking code on this site and we don't give Meta your email address.</p>
 
 <h2 style="margin-top:28px">Services we use</h2>
 <p>These companies handle parts of the service on our behalf, under their own privacy policies:</p>
