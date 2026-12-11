@@ -727,7 +727,7 @@ def main() -> int:
             "launches": launches_by_path.get(w["path"], []),
             "depth_map": f"https://lakesofmaine.org/lake-overview.html?m={e['midas']}" if e.get("midas") and w["kind"] == "lake" else "",
             "best_guess": bool(e.get("best_guess")) and bool(lat),
-            "best_guess_link": CFG.get("feedback_url") or ("mailto:" + CFG.get("contact_email", "") + "?subject="
+            "best_guess_link": (CFG["feedback_url"] + "?page=" + quote(w["path"]) + "&water=" + quote(w["name"])) if CFG.get("feedback_url") else ("mailto:" + CFG.get("contact_email", "") + "?subject="
                                 + quote(f"Lake match: {w['name']} ({w['path']})")),
         }
         write(w["path"], "water.html", page=w["page"], nav="report", w=ctx, map_tiles=CFG.get("map_tiles", ""))
