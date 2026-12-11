@@ -26,7 +26,7 @@ PRIVACY = """
 <ul>
 <li><a href="https://buttondown.com/legal/privacy">Buttondown</a> stores subscriber emails and sends our alerts.</li>
 <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts the website.</li>
-<li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides our domain name service.{manage_service}{map_service}</li>{map_item}
+<li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides our domain name service.{manage_service}{map_service}{analytics_service}</li>{map_item}
 <li><a href="https://policies.google.com/privacy">Google Fonts</a> supplies the site's typefaces, so your browser requests them from Google.</li>
 {support_item}
 </ul>
@@ -79,6 +79,10 @@ MANAGE_ON = ("To change which waters and counties you follow, use the <strong>Ma
              "it opens a private page that only works with your link.")
 MANAGE_OFF = "To change which waters or counties you follow, email us and we'll update it."
 MANAGE_SERVICE = " It also runs the Manage my alerts page, which looks up and saves your choices with Buttondown when you use it."
+
+# Privacy wording when Cloudflare Web Analytics is on (cf_analytics_token in config.json)
+ANALYTICS_SERVICE = (" We also use Cloudflare Web Analytics to count visits: which pages are viewed and which site sent you there. "
+                     "It uses no cookies and doesn't follow you to other sites, and we see only totals, never who you are.")
 
 # Privacy wording that depends on whether the zoomable map is on (map_tiles in config.json)
 MAP_SERVICE = (" The street map on our Map page is stored with Cloudflare too, so when the map loads, Cloudflare receives your "

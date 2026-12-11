@@ -517,7 +517,7 @@ def main() -> int:
     common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
-              "window_label": win_label, "since": SINCE, "since_short": SINCE_SHORT, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False,
+              "window_label": win_label, "since": SINCE, "since_short": SINCE_SHORT, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "cf_analytics_token": CFG.get("cf_analytics_token", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False,
               "county_names": sorted(county_path), "manage_api": CFG.get("manage_api", "")}
 
     if OUT.exists():
@@ -850,6 +850,7 @@ def main() -> int:
          legal.PRIVACY.replace("{support_item}", support_item).replace("{manage_item}", legal.MANAGE_ON if CFG.get("manage_api") else legal.MANAGE_OFF).replace("{manage_service}", legal.MANAGE_SERVICE if CFG.get("manage_api") else "")
          .replace("{map_service}", legal.MAP_SERVICE if CFG.get("map_tiles") else "").replace("{map_item}", legal.MAP_ITEM if CFG.get("map_tiles") else "")
          .replace("{near_me}", legal.NEAR_ME if CFG.get("map_tiles") else "")
+         .replace("{analytics_service}", legal.ANALYTICS_SERVICE if CFG.get("cf_analytics_token") else "")
          .replace("{no_ask}", "name, phone number or payment details" if CFG.get("map_tiles") else "name, location, phone number or payment details").replace("{reach}", reach)),
         ("/terms/", "Terms of use", "Terms for using Stocking Reports, an independent site that republishes Maine IFW stocking data. Always check official sources.",
          legal.TERMS.replace("{source_report}", ST["source_report"]).replace("{rules_page}", ST["rules_page"]).replace("{reach}", reach)),
@@ -876,7 +877,7 @@ def main() -> int:
 
     # ---- Manage my alerts (only once the Worker in worker/ is live and manage_api is set)
     if CFG.get("manage_api"):
-        write("/manage/", "manage.html", page={"title": f"Manage my alerts · {CFG['brand']}", "description": "", "path": "/manage/",
+        write("/manage/", "manage.html", no_analytics=True, page={"title": f"Manage my alerts · {CFG['brand']}", "description": "", "path": "/manage/",
                                                "h1": "Manage my alerts", "jsonld": None}, nav="", noindex=True)
 
     # ---- 404, assets, crawler files, data download, custom domain
