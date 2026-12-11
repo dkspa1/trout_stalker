@@ -57,6 +57,6 @@
 </footer>
 <script src="/assets/picks.js?v={{ asset_v }}"></script>
 {% block scripts %}{% endblock %}
-{% if cf_analytics_token and not no_analytics %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cf_analytics_token }}"}'></script>{% endif %}
+{% if cf_analytics_token and not no_analytics %}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cf_analytics_token }}"}'></script>{% endif %}
 </body>
 </html>
