@@ -51,7 +51,7 @@ DATE WATER City/Town SPECIES QTY SIZE (inch)
 4/21/2026 LITTLE R LISBON BROOK TROUT 150 10
 4/27/2026 LITTLE R LISBON BROOK TROUT 150 10
 5/14/2026 LITTLE R LISBON BROWN TROUT 500 10
-Page 1 of 48 Preliminary Stocking Receipt Data - This data is correct to the best of our 12/10/2026
+Page 1 of 48 Preliminary Stocking Receipt Data - This data is correct to the best of our 12/11/2026
 knowledge at this time. Our data verification and quality review process
 may find and correct errors.
 
@@ -109,6 +109,6 @@ DATE WATER City/Town SPECIES QTY SIZE (inch)
 10/15/2026 WORTHLEY P POLAND BROOK TROUT 750 8
 10/23/2026 WORTHLEY P POLAND BROWN TROUT 75 14
 10/29/2026 WORTHLEY P POLAND BROOK TROUT 15 18
-Page 2 of 48 Preliminary Stocking Receipt Data - This data is correct to the best of our 12/10/2026
+Page 2 of 48 Preliminary Stocking Receipt Data - This data is correct to the best of our 12/11/2026
 knowledge at this time. Our data verification and quality review process
 may find and correct errors.
