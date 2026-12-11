@@ -173,15 +173,12 @@ def soon_by_county(events: list[dict], today) -> dict:
 # --------------------------------------------------------------------------- content
 
 def span(start: str, end: str) -> str:
-    """'Dec 5–11' for the days the window covers (Eastern time)."""
-    a = datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(ET).date() + timedelta(days=1)
-    b = datetime.fromisoformat(end.replace("Z", "+00:00")).astimezone(ET).date()
-    a = min(a, b)
-    if a == b:
-        return f"{A.MONTHS[b.month - 1]} {b.day}"
-    if a.month == b.month:
-        return f"{A.MONTHS[a.month - 1]} {a.day}–{b.day}"
-    return f"{A.MONTHS[a.month - 1]} {a.day}–{A.MONTHS[b.month - 1]} {b.day}"
+    """'Friday morning, Dec 4': when the window starts (Eastern time). The window runs from
+    the last digest's send time (Friday morning), so a stocking we saw later that Friday is in
+    it. A plain 'Dec 5–11' range hid that day (Dec 11, 2026 email: a Dec 4 posting looked wrong)."""
+    a = datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(ET)
+    part = "morning" if a.hour < 12 else "afternoon" if a.hour < 17 else "evening"
+    return f"{a.strftime('%A')} {part}, {A.MONTHS[a.month - 1]} {a.day}"
 
 
 def plural(n: int, word: str) -> str:
@@ -255,13 +252,13 @@ def compose(got: dict, start: str, end: str, run_date: str, soon: dict | None = 
         k = got[c][0]
         subject = f"{c} County stocking report{'' if k == 'both' else ' (' + KIND_TXT[k] + ')'}: {plural(n[c], 'water')} this week"
         intro = (f"The state added {plural(n[c], 'water')} {'' if k == 'both' else '(' + KIND_TXT[k] + ') '}in "
-                 f"<strong>{h(c)} County</strong> to its stocking report this week ({h(when)}).")
+                 f"<strong>{h(c)} County</strong> to its stocking report since {h(when)}.")
     else:
         parts = [f"{c} ({n[c]})" for c in news]
         subject = "Weekly stocking report: " + (parts[0] if len(parts) == 1 else
                                                  ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) < 4
                                                  else ", ".join(parts[:3]) + f" and {len(parts) - 3} more")
-        intro = f"Here's every water the state added to its stocking report this week ({h(when)}) in the counties you follow."
+        intro = f"Here's every water the state added to its stocking report in the counties you follow since {h(when)}."
     names = [what(c) for c in counties]
     these = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
