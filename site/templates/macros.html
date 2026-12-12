@@ -37,6 +37,14 @@
 {% if slug %}<button type="button" class="alert-btn pick on-dark" data-s="{{ slug }}" data-n="{{ name }}" data-off="Add {{ name }}" data-on="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Add {{ name }}</span></button>{% endif %}
 <div class="chips"></div>
 {% if not slug %}<p class="note empty">{{ copy.state.picks_empty }}</p>{% endif %}
+{# Water search inside the box: people who land here (ads, "Get alerts") can add a water without hunting
+   for its Alert me button. Picks go through picks.js like any other Alert me. #}
+<div class="wp" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}" data-none="{{ copy.water.wp_none }}" data-add="{{ copy.water.wp_add }}" data-added="{{ copy.water.wp_added }}">
+<label class="wp-label" for="wp-q">{{ copy.water.wp_label if not slug else copy.water.wp_label_more }}</label>
+<input id="wp-q" type="search" autocomplete="off" placeholder="{{ copy.water.wp_placeholder }}" aria-controls="wp-results" aria-describedby="wp-status">
+<ul id="wp-results" class="wp-list" hidden></ul>
+<p id="wp-status" class="sr-only" aria-live="polite"></p>
+</div>
 {# Friday county email: never ticked by default, and not carried to other pages (only waters are).
    Once a county is ticked or added, its chip asks which waters: all, lakes and ponds, or rivers and streams. #}
 {% set cslug = "county:" ~ (county | lower | replace(' ', '-')) %}
@@ -58,7 +66,6 @@
 <input id="alert-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
 <button class="btn btn-accent" type="submit">Alert me</button>
 <p class="note">{{ note }} By signing up you agree to our <a href="/privacy/">privacy policy</a>.</p>
-{% if slug %}<p class="note"><a href="/{{ state.slug }}/#table">+ Add more waters</a></p>{% endif %}
 <p class="note fine">{{ copy.water.alert_footnote }}</p>
 </form>
 {% else %}

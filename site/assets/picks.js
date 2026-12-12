@@ -189,5 +189,62 @@
   });
 
   window.SRPicks = { sync: renderButtons };
+
+  // Water search inside the alert box: type a water or town, pick a result, and it joins the
+  // list like an Alert me tap. Loads the same waters.json the report uses, on first focus.
+  var wp = form && form.querySelector(".wp");
+  if (wp) {
+    var wq = wp.querySelector("input"), wout = wp.querySelector(".wp-list"), wst = wp.querySelector("#wp-status");
+    var norm = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); };
+    var rows = null, loading = null, hits = [];
+    var loadW = function () {
+      if (!loading) loading = fetch(wp.dataset.src).then(function (r) { return r.json(); }).then(function (d) {
+        rows = d.waters.map(function (w) {
+          return { n: w[0], where: w[1] + ", " + w[2] + " County", s: w[5].split("/").filter(Boolean).pop(),
+                   name: norm(w[0]), town: norm(w[9] || w[1]), fish: w[7].reduce(function (a, e) { return a + e[2]; }, 0) };
+        });
+      }).catch(function () { loading = null; });
+      return loading;
+    };
+    var score = function (r, q) {  // name starts with it, a word in the name, the town, then anywhere
+      if (r.name.indexOf(q) === 0) return 0;
+      if (r.name.indexOf(" " + q) >= 0) return 1;
+      if (r.town.indexOf(q) === 0 || r.town.indexOf(" " + q) >= 0) return 2;
+      if (r.name.indexOf(q) >= 0 || r.town.indexOf(q) >= 0) return 3;
+      return -1;
+    };
+    var renderW = function () {
+      var q = norm(wq.value);
+      if (!q) { wout.hidden = true; wout.innerHTML = ""; hits = []; return; }
+      if (!rows) { loadW().then(renderW); return; }
+      hits = [];
+      rows.forEach(function (r) { var s = score(r, q); if (s >= 0) hits.push({ r: r, s: s }); });
+      hits.sort(function (a, b) { return a.s - b.s || b.r.fish - a.r.fish; });
+      hits = hits.slice(0, 6).map(function (h) { return h.r; });
+      wout.innerHTML = hits.length ? hits.map(function (r, i) {
+        var on = has(r.s) || (ownBtn && ownBtn.dataset.s === r.s && ownOn);
+        return '<li><button type="button" class="wp-opt" data-i="' + i + '"' + (on ? " disabled" : "") + '><span class="wp-n">' + esc(r.n) +
+          '</span><span class="wp-w">' + esc(r.where) + '</span><span class="wp-add">' + esc(on ? wp.dataset.added : wp.dataset.add) + "</span></button></li>";
+      }).join("") : '<li class="wp-none">' + esc(wp.dataset.none) + "</li>";
+      wout.hidden = false;
+    };
+    var pickW = function (r) {
+      if (!r) return;
+      if (!has(r.s)) { picks.push({ s: r.s, n: r.n }); save(picks); }
+      all();
+      wq.value = ""; renderW(); wq.focus();
+      wst.textContent = r.n + " added.";
+    };
+    wq.addEventListener("focus", loadW, { once: true });
+    wq.addEventListener("input", renderW);
+    wq.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); pickW(hits.filter(function (r) { return !has(r.s); })[0]); }  // never submits the form
+      if (e.key === "Escape") { wq.value = ""; renderW(); }
+    });
+    wout.addEventListener("click", function (e) {
+      var b = e.target.closest("button.wp-opt");
+      if (b && !b.disabled) pickW(hits[+b.dataset.i]);
+    });
+  }
   all();
 })();
