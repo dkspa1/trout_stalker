@@ -11,10 +11,15 @@ site:
   rules_reminder: "Season dates, bag limits and ice-fishing rules are set water by water. Check the official rules before you go."
 
 home:
-  heading: "Fish stocking reports, searchable and checked twice a day"
-  intro: "Find where trout and salmon were stocked. We check the state's official stocking report twice a day and turn it into something you can search, sort and map."
+  heading: "Where Maine stocked trout and salmon"
+  intro: "Every lake, pond and river stocked since {since}, from the state's report, checked twice a day."
   search_label: "Look up a lake, pond or river"
-  search_placeholder: "Water name or town, like Sebago or Rangeley"
+  search_placeholder: "Lake, pond, river or town"
+  alerts_heading: "Get an email when your waters are stocked"
+  picks_empty: "Tap Alert me on any search result above, or pick a county. Free."
+  map_link: "See every stocked water on the map"
+  map_alt: "Map of Maine with a dot for each stocked lake, pond and river"
+  new_more: "See every stocking"
 
 state:
   intro: "Every lake, pond and stream Maine stocked since {since} ({seasons}). Search by water or town, filter by species and county, and open any row to see each stocking."

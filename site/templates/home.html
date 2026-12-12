@@ -1,30 +1,30 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block content %}
-<div style="padding:24px 0 8px">
-<h1 style="max-width:820px">{{ copy.home.heading }}</h1>
-<p class="lede">{{ copy.home.intro }}</p>
+<div class="home-top">
+<h1>{{ copy.home.heading }}</h1>
+<p class="lede">{{ copy.home.intro.replace("{since}", since) }}</p>
 </div>
-<section class="card home-search" style="margin-top:8px">
+<div class="home-grid">
+<section class="card home-search hg-search">
 <form role="search" action="/{{ state.slug }}/" autocomplete="off">
 <label for="home-q" class="hs-label">{{ copy.home.search_label }}</label>
 <input id="home-q" name="q" type="search" placeholder="{{ copy.home.search_placeholder }}" autocomplete="off" aria-controls="home-results">
 </form>
 <div id="home-results" aria-live="polite" hidden></div>
-</section>
 <p class="muted home-stats"><span data-check="waters">{{ stats.waters }}</span> waters · <span data-check="fish">{{ stats.fish }}</span> fish since {{ since }} · Updated {{ updated_long }}</p>
-<section>
-<div class="section-head"><h2>{{ new_heading }} in {{ state.name }}</h2></div>
-<div class="new-cards">
-{% for n in new %}
-<a class="new-card" href="{{ n.path }}"><span class="faint num" style="font-size:13px">{{ n.date }}</span><span class="name">{{ n.name }}</span><span class="muted" style="font-size:14px">{{ n.town }}</span><span class="sp" style="font-size:14px;margin-top:4px">{{ m.fish(n.sp) }}{{ n.what }}</span></a>
-{% endfor %}
+</section>
+<div class="hg-side">
+<div class="hg-alert">{{ m.alert_box(copy.home.alerts_heading, "", copy.water.alert_note, search=False, empty_text=copy.home.picks_empty) }}</div>
+<a class="map-card hg-map" href="/{{ state.slug }}/map/"><img src="/home-map.svg" width="651" height="1000" alt="{{ copy.home.map_alt }}" loading="lazy"><span>{{ copy.home.map_link }}&nbsp;→</span></a>
 </div>
+<section class="hg-new">
+<h2 class="hn-head">{{ new_heading }}</h2>
+<ul class="hn-list">
+{% for n in new[:5] %}<li><a href="{{ n.path }}"><span class="nl-name">{{ n.name }}</span><span class="nl-date faint num">{{ n.date }}</span><span class="nl-sub"><span class="muted">{{ n.town }}</span> · <span class="sp">{{ m.fish(n.sp) }}{{ n.what }}</span></span></a></li>
+{% endfor %}</ul>
+<p class="nl-more"><a href="/{{ state.slug }}/#table">{{ copy.home.new_more }} →</a></p>
 </section>
-<section>
-<h2 style="margin-bottom:14px">{{ copy.state.how_heading }}</h2>
-<div class="steps">{% for st in copy.state.how_steps %}<div class="card"><div class="step-n">{{ loop.index }}</div><h3 style="margin:14px 0 6px">{{ st.title }}</h3><p class="muted" style="margin:0">{{ st.text }}</p></div>{% endfor %}</div>
-<p style="margin-top:18px"><a class="btn btn-accent" href="/{{ state.slug }}/#table">Pick your waters</a></p>
-</section>
+</div>
 {% endblock %}
 {% block scripts %}<script src="/assets/search.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}"></script>{% endblock %}
