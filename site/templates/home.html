@@ -6,6 +6,7 @@
 <p class="lede">{{ copy.home.intro.replace("{since}", since) }}</p>
 </div>
 <div class="home-grid">
+<div class="hg-col">
 <section class="card home-search hg-search">
 <form role="search" action="/{{ state.slug }}/" autocomplete="off">
 <label for="home-q" class="hs-label">{{ copy.home.search_label }}</label>
@@ -14,10 +15,13 @@
 <div id="home-results" aria-live="polite" hidden></div>
 <p class="muted home-stats"><span data-check="waters">{{ stats.waters }}</span> waters · <span data-check="fish">{{ stats.fish }}</span> fish since {{ since }} · Updated {{ updated_long }}</p>
 </section>
-<div class="hg-side">
-<div class="hg-alert">{{ m.alert_box(copy.home.alerts_heading, "", copy.water.alert_note, search=False, empty_text=copy.home.picks_empty) }}</div>
-<a class="map-card hg-map" href="/{{ state.slug }}/map/"><img src="/home-map.svg" width="651" height="1000" alt="{{ copy.home.map_alt }}" loading="lazy"><span>{{ copy.home.map_link }}&nbsp;→</span></a>
+<a class="map-card hg-map" href="/{{ state.slug }}/map/">
+<img src="/home-map.svg" width="651" height="1000" alt="{{ copy.home.map_alt }}" loading="lazy">
+<span class="mc-text"><span class="mc-head">{{ copy.home.map_heading }}</span><span class="mc-sub">{{ copy.home.map_text }}</span><span class="btn mc-btn">{{ copy.home.map_link }}&nbsp;→</span></span>
+</a>
 </div>
+<div class="hg-col">
+<div class="hg-alert">{{ m.alert_box(copy.home.alerts_heading, "", copy.water.alert_note, empty_text=copy.home.picks_empty) }}</div>
 <section class="hg-new">
 <h2 class="hn-head">{{ new_heading }}</h2>
 <ul class="hn-list">
@@ -25,6 +29,7 @@
 {% endfor %}</ul>
 <p class="nl-more"><a href="/{{ state.slug }}/#table">{{ copy.home.new_more }} →</a></p>
 </section>
+</div>
 </div>
 {% endblock %}
 {% block scripts %}<script src="/assets/search.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}"></script>{% endblock %}

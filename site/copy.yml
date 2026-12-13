@@ -16,8 +16,10 @@ home:
   search_label: "Look up a lake, pond or river"
   search_placeholder: "Lake, pond, river or town"
   alerts_heading: "Get an email when your waters are stocked"
-  picks_empty: "Tap Alert me on any search result above, or pick a county. Free."
-  map_link: "See every stocked water on the map"
+  picks_empty: "Search for your waters below, or tap Alert me on any search result. Free."
+  map_heading: "Find stocked water near you"
+  map_text: "Every stocked lake and pond on one map. Darker pins were stocked more recently. Tap a pin to see what went in and when."
+  map_link: "Open the map"
   map_alt: "Map of Maine with a dot for each stocked lake, pond and river"
   new_more: "See every stocking"
 
