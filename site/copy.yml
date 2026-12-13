@@ -38,6 +38,7 @@ state:
   coming_how: "How we estimate"
   since_text: "since {since}"
   updated_line: "Updated {date} from the state's report. We check it twice a day."
+  checked: "Last checked {when}"
   month_heading: "Fish stocked by month since {since_short}"
   month_note: "Busiest months: {m1} ({n1} fish) and {m2} ({n2})."
   mix_heading: "Share of fish stocked since {since_short}"

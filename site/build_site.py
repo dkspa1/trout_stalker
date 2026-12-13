@@ -514,7 +514,17 @@ def main() -> int:
     cap = int(CFG.get("subscriber_cap") or 0)
     alerts_full = bool(cap and sub_count is not None and sub_count >= cap)
     print(f"subscribers: {sub_count if sub_count is not None else 'unknown'} / cap {cap or 'none'}{' -> WAITLIST' if alerts_full else ''}")
-    common = {"base_url": CFG["base_url"].rstrip("/"), "brand": CFG["brand"], "state": ST, "copy": COPY,
+    # When the scraper last checked the state's report (ET), shown on the report page so readers see it's fresh.
+    from datetime import datetime as _dt, timezone as _tz
+    from zoneinfo import ZoneInfo as _Z
+    _st = ROOT / "data" / "state.json"
+    _ck = json.loads(_st.read_text()).get("last_processed_utc") if _st.exists() else None
+    if _ck:
+        _t = _dt.fromisoformat(_ck.replace("Z", "+00:00")).astimezone(_Z("America/New_York"))
+        checked_short = f"{_t:%b} {_t.day}, {_t.hour % 12 or 12}:{_t:%M}{'am' if _t.hour < 12 else 'pm'}"
+    else:
+        checked_short = ""
+    common = {"base_url": CFG["base_url"].rstrip("/"), "checked_short": checked_short, "brand": CFG["brand"], "state": ST, "copy": COPY,
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
               "window_label": win_label, "since": SINCE, "since_short": SINCE_SHORT, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "cf_analytics_token": CFG.get("cf_analytics_token", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False,

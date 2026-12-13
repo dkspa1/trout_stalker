@@ -1,10 +1,8 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block content %}
-<h1>{{ page.h1 }}</h1>
-<p class="report-sum"><b class="num" data-check="waters">{{ stats.waters }}</b> waters · <b class="num" data-check="stockings">{{ stats.stockings }}</b> stockings · <b class="num" data-check="fish">{{ stats.fish }}</b> fish {{ copy.state.since_text }}</p>
-<p class="updated">{{ copy.state.updated_line | replace("{date}", updated_long) }} <a class="map-link" href="/{{ state.slug }}/map/">{{ copy.state.map_link }}&nbsp;→</a></p>
-
+<div class="report-head"><h1>{{ page.h1 }}</h1><a class="map-link" href="/{{ state.slug }}/map/">{{ copy.state.map_link }}&nbsp;→</a></div>
+<p class="report-sum"><b class="num" data-check="waters">{{ stats.waters }}</b> waters · <b class="num" data-check="stockings">{{ stats.stockings }}</b> stockings · <b class="num" data-check="fish">{{ stats.fish }}</b> fish {{ copy.state.since_text }}{% if checked_short %}<span class="ck-sep"> · </span><span class="checked">{{ copy.state.checked | replace("{when}", checked_short) }}</span>{% endif %}</p>
 <div class="report-grid">
 <section id="table" class="rg-main">
 <h2 class="sr-only">{{ copy.state.table_heading }}</h2>

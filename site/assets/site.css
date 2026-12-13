@@ -417,6 +417,9 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .rg-side .alert-box { margin: 0; }
 @media (min-width: 1101px) and (min-height: 640px) { .rg-side .alert-box { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; } }
 .map-link { font-weight: 600; color: var(--green); white-space: nowrap; }
+.report-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
+.report-sum .checked, .report-sum .ck-sep { color: var(--faint); white-space: nowrap; }
+@media (max-width: 640px) { .report-sum .ck-sep { display: none; } .report-sum .checked { display: block; font-size: 15px; } }
 .report-grid { margin-top: 18px; }
 .rg-main .controls { margin-top: 0; }
 .ctl-btns { display: flex; gap: 10px; }
