@@ -416,7 +416,9 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 .rg-main { grid-area: main; min-width: 0; } .rg-side { grid-area: side; align-self: stretch; min-width: 0; }
 .rg-side .alert-box { margin: 0; }
 @media (min-width: 1101px) and (min-height: 640px) { .rg-side .alert-box { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; } }
-.map-link { font-weight: 600; color: var(--green); }
+.map-link { font-weight: 600; color: var(--green); white-space: nowrap; }
+.report-grid { margin-top: 18px; }
+.rg-main .controls { margin-top: 0; }
 .ctl-btns { display: flex; gap: 10px; }
 .ctl-btns .btn { min-height: 44px; }
 #table:not(.show-filters) .filters { display: none; }

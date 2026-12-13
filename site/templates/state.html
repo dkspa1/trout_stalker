@@ -3,14 +3,11 @@
 {% block content %}
 <h1>{{ page.h1 }}</h1>
 <p class="report-sum"><b class="num" data-check="waters">{{ stats.waters }}</b> waters · <b class="num" data-check="stockings">{{ stats.stockings }}</b> stockings · <b class="num" data-check="fish">{{ stats.fish }}</b> fish {{ copy.state.since_text }}</p>
-<p class="updated">{{ copy.state.updated_line | replace("{date}", updated_long) }}</p>
+<p class="updated">{{ copy.state.updated_line | replace("{date}", updated_long) }} <a class="map-link" href="/{{ state.slug }}/map/">{{ copy.state.map_link }}&nbsp;→</a></p>
 
 <div class="report-grid">
 <section id="table" class="rg-main">
-<div class="table-top">
-<h2 class="table-title">{{ copy.state.table_heading }}</h2>
-<a class="map-link" href="/{{ state.slug }}/map/">{{ copy.state.map_link }}&nbsp;→</a>
-</div>
+<h2 class="sr-only">{{ copy.state.table_heading }}</h2>
 <div class="controls">
 <div class="field grow"><label for="q">Search</label><input id="q" type="search" placeholder="Lake, pond, river or town" autocomplete="off"></div>
 <div class="ctl-btns">
