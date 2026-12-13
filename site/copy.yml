@@ -29,6 +29,7 @@ state:
   county_week_heading: "Stocked this week"
   county_recent_heading: "Most recently stocked"
   county_week_link: "Get your county every Friday →"
+  map_link: "View on map"
   coming_heading: "Usually stocked soon"
   coming_note: "Waters usually first stocked in the next 2 weeks. Estimates from past state reports, not a schedule."
   coming_more: "{n} more waters statewide."

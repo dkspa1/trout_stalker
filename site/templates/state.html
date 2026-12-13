@@ -6,39 +6,27 @@
 <p class="updated">{{ copy.state.updated_line | replace("{date}", updated_long) }}</p>
 
 <div class="report-grid">
-<section class="rg-new rail" aria-labelledby="new-h">
-{# By county, not by water: the table beside it already lists the newest waters (Dec 7). #}
-<div class="rail-head"><h2 id="new-h">{{ new_counties_heading }}</h2><span class="faint">{{ new_range }}</span></div>
-<div class="new-list">
-{% for c in new_counties %}
-<a class="new-item county-item" href="{{ c.path }}"><span class="name">{{ c.name }} County</span><span class="ci-n num" data-check="week-county-waters">{{ c.n }} water{{ "" if c.n == 1 else "s" }}</span></a>
-{% endfor %}
-</div>
-<p class="ci-foot"><a href="#alert">{{ copy.state.county_week_link }}</a></p>
-</section>
-
 <section id="table" class="rg-main">
 <div class="table-top">
 <h2 class="table-title">{{ copy.state.table_heading }}</h2>
-<div class="table-tools">
-<div class="seg" role="group" aria-label="Season" id="seasons"></div>
-<div class="seg" role="group" aria-label="View"><span aria-current="page">List</span><a href="/{{ state.slug }}/map/">Map</a></div>
-</div>
+<a class="map-link" href="/{{ state.slug }}/map/">{{ copy.state.map_link }}&nbsp;→</a>
 </div>
 <div class="controls">
 <div class="field grow"><label for="q">Search</label><input id="q" type="search" placeholder="Lake, pond, river or town" autocomplete="off"></div>
-<div class="m-only m-tools">
-<button type="button" class="btn btn-secondary" id="filters-btn" aria-expanded="false">Filters</button>
+<div class="ctl-btns">
+<button type="button" class="btn btn-secondary" id="filters-btn" aria-expanded="false" aria-controls="filters">Filters</button>
 <label class="sr-only" for="sort-m">Sort by</label>
-<select id="sort-m"><option value="last">Newest stocking</option><option value="fish">Most fish</option><option value="n">Most stockings</option><option value="name">Name A–Z</option><option value="town">Town A–Z</option></select>
+<select id="sort-m" class="m-only"><option value="last">Newest stocking</option><option value="fish">Most fish</option><option value="n">Most stockings</option><option value="name">Name A–Z</option><option value="town">Town A–Z</option></select>
 </div>
-<div class="field"><label for="county">County</label><select id="county"><option value="">All counties</option>{% for c in counties %}<option>{{ c.name }}</option>{% endfor %}</select></div>
-<div class="seg" role="group" aria-label="Type of water" id="kinds">
+</div>
+<div class="filters" id="filters">
+<div class="f-row"><span class="f-label">Season</span><div class="seg" role="group" aria-label="Season" id="seasons"></div></div>
+<div class="f-row"><label class="f-label" for="county">County</label><select id="county"><option value="">All counties</option>{% for c in counties %}<option>{{ c.name }}</option>{% endfor %}</select></div>
+<div class="f-row"><span class="f-label">Water</span><div class="seg" role="group" aria-label="Type of water" id="kinds">
 <button type="button" data-kind="" aria-pressed="true">All</button><button type="button" data-kind="lake" aria-pressed="false">Lakes &amp; ponds</button><button type="button" data-kind="river" aria-pressed="false">Rivers &amp; streams</button>
+</div></div>
+<div class="f-row"><span class="f-label">Species</span><div class="pills" role="group" aria-label="Filter by species" id="species"></div></div>
 </div>
-</div>
-<div class="pills" role="group" aria-label="Filter by species" id="species"></div>
-
 <div class="table-box" tabindex="0" role="region" aria-label="Every stocked water">
 <table id="waters">
 <thead><tr class="th-group"><td colspan="2" aria-hidden="true"></td><th colspan="2" class="grp"><span class="grp-label">{{ copy.state.period_all }}</span></th><td colspan="2" aria-hidden="true"></td></tr>
@@ -60,9 +48,19 @@
 <p class="faint">{{ copy.state.table_note }}</p>
 {% if outside %}<p class="faint" data-check="outside">{{ copy.state.outside_note | replace("{n}", '<span class="num" data-check="outside-n">' ~ outside.n ~ '</span>') | replace("{s}", "" if outside.n == 1 else "s") | replace("{fish}", '<span class="num" data-check="outside-fish">' ~ outside.fish ~ '</span>') | replace("{since}", since) | replace("{they}", "It's" if outside.n == 1 else "They're") | replace("{its}", "its" if outside.n == 1 else "their") | safe }}</p>{% endif %}
 </div>
+<p class="rules-line">{{ copy.site.rules_reminder }} <a href="{{ state.rules_page }}">{{ copy.water.rules_button }}&nbsp;→</a></p>
 </section>
+<aside class="rg-side">{{ m.alert_box(copy.state.alerts_heading, "", copy.water.alert_note) }}</aside>
+</div>
 
-<div class="rg-charts">
+<div class="week-row">
+<section class="rail" aria-labelledby="new-h">
+<div class="rail-head"><h2 id="new-h">{{ new_counties_heading }}</h2><span class="faint">{{ new_range }}</span></div>
+<div class="wk-list">
+{% for c in new_counties %}<a class="wk-item" href="{{ c.path }}"><span class="name">{{ c.name }} County</span><span class="ci-n num" data-check="week-county-waters">{{ c.n }} water{{ "" if c.n == 1 else "s" }}</span></a>
+{% endfor %}</div>
+<p class="ci-foot"><a href="#alert">{{ copy.state.county_week_link }}</a></p>
+</section>
 <section class="rail" aria-labelledby="coming-h">
 <h2 id="coming-h" class="rail-title">{{ copy.state.coming_heading }}</h2>
 {% if coming %}
@@ -74,26 +72,7 @@
 {% endif %}
 <p class="rail-note"><a class="how" href="#faq-estimates">{{ copy.state.coming_how }}</a></p>
 </section>
-<section class="rail" aria-labelledby="month-h">
-<h2 id="month-h" class="rail-title">{{ copy.state.month_heading }}</h2>
-<div class="mini-bars" role="img" aria-label="{% for b in rail.months %}{{ b.label }} {{ b.fish_txt }}{% if not loop.last %}, {% endif %}{% endfor %} fish">
-{% for b in rail.months %}<span style="height:{{ [b.pct, 1.5] | max if b.fish else 0 }}%"></span>{% endfor %}
 </div>
-<div class="mini-labels" aria-hidden="true">{% for b in rail.months %}<span>{{ b.label[0] }}</span>{% endfor %}</div>
-<p class="rail-note">{{ copy.state.month_note | replace("{m1}", rail.peaks[0].label) | replace("{n1}", rail.peaks[0].fish_txt) | replace("{m2}", rail.peaks[1].label) | replace("{n2}", rail.peaks[1].fish_txt) }}</p>
-</section>
-<section class="rail" aria-labelledby="mix-h">
-<h2 id="mix-h" class="rail-title">{{ copy.state.mix_heading }}</h2>
-<div class="mix-bar" role="img" aria-label="{% for s in rail.mix %}{{ s.name }} {{ s.pct_txt }}{% if not loop.last %}, {% endif %}{% endfor %}">{% for s in rail.mix %}<span style="width:{{ s.pct }}%;background:{{ s.color }}"></span>{% endfor %}</div>
-<ul class="mix-legend">{% for s in rail.mix %}<li><span class="dot" style="background:{{ s.color }}"></span>{{ s.name }} <span class="faint">{{ s.pct_txt }}</span></li>{% endfor %}</ul>
-</section>
-</div>
-</div>
-
-<section class="grid-2" style="align-items:flex-start">
-<div class="main">{{ m.alert_box(copy.state.alerts_heading, "", copy.water.alert_note) }}</div>
-<div class="side mint"><h2 style="font-size:22px">{{ copy.water.rules_heading }}</h2><p style="margin:10px 0 14px">{{ copy.site.rules_reminder }}</p><a class="btn btn-primary" href="{{ state.rules_page }}">{{ copy.water.rules_button }}</a></div>
-</section>
 
 <section id="counties">
 <h2 style="margin-bottom:14px">{{ copy.state.counties_heading }}</h2>
@@ -114,10 +93,6 @@
 </div>
 </section>
 
-<section>
-<h2 style="margin-bottom:14px">{{ copy.state.how_heading }}</h2>
-<div class="steps">{% for s in copy.state.how_steps %}<div class="card"><div class="step-n">{{ loop.index }}</div><h3 style="margin:14px 0 6px">{{ s.title }}</h3><p class="muted" style="margin:0">{{ s.text }}</p></div>{% endfor %}</div>
-</section>
 {% endblock %}
 {% block scripts %}<script src="/assets/report.js?v={{ asset_v }}" data-src="/{{ state.slug }}/waters.json?v={{ data_v }}" data-twice="{{ copy.water.twice_note }}"></script>
 <script>(function () { function open() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; } addEventListener("hashchange", open); open(); })();</script>{% endblock %}
