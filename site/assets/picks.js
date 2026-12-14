@@ -67,7 +67,7 @@
       opt("", cpd.all || "All waters") + opt("lakes", cpd.lakes || "Lakes and ponds") + opt("rivers", cpd.rivers || "Rivers and streams") + "</select>";
   }
 
-  var shownW = null;  // waters drawn last time, so a newly added one can pop in
+  var shownW = null, shownC = null;  // waters/counties drawn last time, so a newly added one can pop in
   function renderForm() {
     if (!form) return;
     var l = list();
@@ -85,11 +85,14 @@
         cToggle.setAttribute("aria-pressed", on);
       }
       // A ticked county shows "Which waters"; an added one is a chip with the same choice and a ×.
+      var nowC = {};
       cp.querySelector(".cp-chips").innerHTML = activeC().map(function (c) {
         if (c.toggle) return '<div class="cp-kind"><span aria-hidden="true">' + esc(cpd.which || "Which waters") + ":</span>" + kindSelect(c) + "</div>";
-        return '<span class="chip chip-county"><span>' + esc((cpd.chip || "{county}, every Friday").replace("{county}", c.n)) + "</span>" + kindSelect(c) +
+        var isNew = shownC && !shownC[c.s]; nowC[c.s] = 1;
+        return '<span class="chip chip-w chip-county' + (isNew ? " chip-new" : "") + '"><span class="ck" aria-hidden="true">✓</span><span class="cc-n">' + esc((cpd.chip || "{county}, every Friday").replace("{county}", c.n)) + "</span>" + kindSelect(c) +
           '<button type="button" data-rm-c="' + esc(c.s) + '" aria-label="Remove ' + esc(c.n) + '">×</button></span>';
       }).join("");
+      shownC = nowC;
     }
     renderTags();
   }

@@ -146,9 +146,9 @@ input::placeholder { color: #75746C; opacity: 1; }
 .alert-btn.pick.on-dark, .alert-btn.cpick.on-dark { background: var(--card); color: var(--ink); border-color: var(--field); min-height: 44px; justify-content: flex-start; align-self: flex-start; }
 /* Long water names ("Clark Brook (Magurrewock Stream)") wrap inside the alert box instead of running out of it. */
 .alert-btn.pick.on-dark, .alert-btn.cpick.on-dark { white-space: normal; text-align: left; max-width: 100%; padding-top: 8px; padding-bottom: 8px; }
-.alert-btn.pick.on-dark[aria-pressed="true"], .alert-btn.cpick.on-dark[aria-pressed="true"] { background: var(--pick); color: var(--ink); border-color: var(--field); }
-.alert-btn.pick.on-dark[aria-pressed="true"] .box, .alert-btn.cpick.on-dark[aria-pressed="true"] .box { background: var(--ink); border-color: var(--ink); }
-.alert-btn.pick.on-dark[aria-pressed="true"] .box::after, .alert-btn.cpick.on-dark[aria-pressed="true"] .box::after { border-color: #FFFFFF; }
+.alert-btn.pick.on-dark[aria-pressed="true"], .alert-btn.cpick.on-dark[aria-pressed="true"] { background: var(--green); color: #FFFFFF; border-color: var(--green); }
+.alert-btn.pick.on-dark[aria-pressed="true"] .box, .alert-btn.cpick.on-dark[aria-pressed="true"] .box { background: #FFFFFF; border-color: #FFFFFF; }
+.alert-btn.pick.on-dark[aria-pressed="true"] .box::after, .alert-btn.cpick.on-dark[aria-pressed="true"] .box::after { border-color: var(--green); }
 .near-row { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line-2); }
 .near-row:first-child { border-top: 0; }
 .near-row > a { flex: 1; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; text-decoration: none; color: var(--ink); min-height: 44px; }
@@ -205,11 +205,8 @@ input::placeholder { color: #75746C; opacity: 1; }
 .cp-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
 .cp-kind select { flex: 0 1 auto; min-width: 0; max-width: 100%; min-height: 36px; padding: 0 8px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 14px; }
 .cp-chips { display: flex; flex-direction: column; gap: 8px; }
-.cp-chips:has(> .chip-county) { display: grid; grid-template-columns: max-content minmax(0, max-content) auto; justify-content: start; }
 /* Added counties line up in columns (name | which waters | ×) whatever the name's length */
-.cp-chips > .chip-county { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .cp-chips > .cp-kind { grid-column: 1 / -1; }
-@media (max-width: 600px) { .cp-chips:has(> .chip-county) { display: flex; flex-direction: column; } .cp-chips > .chip-county { display: flex; flex-wrap: wrap; } }
 .cp-chips:empty { display: none; }
 .cp-link { background: none; border: 0; padding: 0; color: var(--green); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; text-align: left; }
 /* Water search inside the alert box (picks.js) */
@@ -233,7 +230,10 @@ input::placeholder { color: #75746C; opacity: 1; }
 .cp-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .cp-row select { flex: 1 1 160px; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 15px; }
 .cp-row .btn { flex: 0 0 auto; min-height: 44px; }
-.chip-county { flex-wrap: wrap; row-gap: 4px; max-width: 100%; }
+.chip-county { flex-wrap: wrap; row-gap: 6px; max-width: 100%; align-self: flex-start; }
+.chip-county .cc-n { flex: 1 1 0; min-width: 0; }
+.chip-county button { order: 1; }
+.chip-county select { order: 2; flex: 1 0 100%; min-height: 34px; border-color: transparent; }
 .chip-county select { min-height: 32px; max-width: 100%; padding: 0 6px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 14px; font-weight: 400; }
 .mint { background: var(--mint); border-radius: var(--radius-lg); padding: 24px; }
 .steps { display: flex; flex-wrap: wrap; gap: 16px; }
