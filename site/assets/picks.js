@@ -1,8 +1,9 @@
 // "My alerts" picker: choose several waters, sign up once.
 // Water picks live in this browser (localStorage) until the form is submitted, so a reader can
 // collect waters across pages. Each water -> tag water:<slug>.
-// Friday county email (scraper/county_digest.py): counties are never ticked by default and are NOT
-// carried to other pages, so a county only gets signed up for on the page where the reader chose it.
+// Friday county email (scraper/county_digest.py): counties are never ticked by default. A county the
+// reader adds or ticks themselves is kept (sr_counties) and follows them like waters, with an x to
+// remove it; it's cleared once the form is sent.
 // Each county -> tag county:<county>[:lakes|:rivers].
 // Social attribution: a link like ?src=fb-1207 is remembered here for 30 days (newest link wins)
 // and sent as tag src:<value> with any sign-up, so ops/tools/social_results.py can count
@@ -11,7 +12,7 @@
   var KEY = "sr_picks", mode = document.body.dataset.alerts;  // open | full | pending
   var load = function () { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   var save = function (l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} };
-  // Drop any county saved by an earlier version of this script: counties are page-only now.
+  // Old versions kept counties inside sr_picks; drop those (counties now live in sr_counties).
   var picks = load().filter(function (p) { return p && p.s && p.s.indexOf("county:") !== 0; });
   save(picks);
   var SRC_KEY = "sr_src", SRC_DAYS = 30;
@@ -50,6 +51,14 @@
   var counties = cToggle ? [{ s: cToggle.dataset.c, n: cToggle.dataset.n, k: "", on: false, toggle: true }] : [];
   var activeC = function () { return counties.filter(function (c) { return c.on; }); };
   var findC = function (s) { return counties.filter(function (c) { return c.s === s; })[0]; };
+  var CKEY = "sr_counties";
+  var saveC = function () { try { localStorage.setItem(CKEY, JSON.stringify(activeC().map(function (c) { return { s: c.s, n: c.n, k: c.k }; }))); } catch (e) {} };
+  try { (JSON.parse(localStorage.getItem(CKEY)) || []).forEach(function (c) {
+    if (!c || !/^county:/.test(c.s || "")) return;
+    var x = findC(c.s);
+    if (x) { x.on = true; x.k = c.k || ""; }
+    else counties.push({ s: c.s, n: c.n, k: c.k || "", on: true, toggle: false });
+  }); } catch (e) {}
 
   function kindSelect(c) {
     var opt = function (v, t) { return '<option value="' + v + '"' + (c.k === v ? " selected" : "") + ">" + esc(t) + "</option>"; };
@@ -138,7 +147,7 @@
     var ct = e.target.closest("button.cpick");
     if (ct && cp) {
       counties[0].on = !counties[0].on;
-      renderForm(); return;
+      saveC(); renderForm(); return;
     }
     var add = e.target.closest("button.cp-add");
     if (add && cp) {
@@ -148,13 +157,13 @@
       if (c) c.on = true;
       else counties.push({ s: v, n: sel.options[sel.selectedIndex].text, k: "", on: true, toggle: false });
       sel.value = "";
-      renderForm(); return;
+      saveC(); renderForm(); return;
     }
     var rmc = e.target.closest("button[data-rm-c]");
     if (rmc) {
       var x = findC(rmc.dataset.rmC);
       if (x) x.on = false;
-      renderForm(); return;
+      saveC(); renderForm(); return;
     }
     var b = e.target.closest("button.pick");
     if (b && b === ownBtn) {
@@ -178,13 +187,13 @@
     var c = e.target.dataset && e.target.dataset.ckind && findC(e.target.dataset.ckind);
     if (!c) return;
     c.k = e.target.value;
-    renderTags();
+    saveC(); renderTags();
   });
   if (form) form.addEventListener("submit", function () {
     picks = []; save(picks);
     setTimeout(function () {  // after the browser has sent the form (it opens in a new tab)
       counties.forEach(function (c) { c.on = false; c.k = ""; });
-      all();
+      saveC(); all();
       var email = form.querySelector("input[type=email]");
       var done = form.querySelector(".sent") || document.createElement("p");
       done.className = "note sent"; done.setAttribute("role", "status");
