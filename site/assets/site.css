@@ -230,7 +230,7 @@ input::placeholder { color: #75746C; opacity: 1; }
 .cp-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .cp-row select { flex: 1 1 160px; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 15px; }
 .cp-row .btn { flex: 0 0 auto; min-height: 44px; }
-.chip-county { flex-wrap: wrap; row-gap: 6px; max-width: 100%; align-self: flex-start; }
+.chip-county { flex-wrap: wrap; row-gap: 6px; max-width: 100%; align-self: stretch; }
 .chip-county .cc-n { flex: 1 1 0; min-width: 0; }
 .chip-county button { order: 1; }
 .chip-county select { order: 2; flex: 1 0 100%; min-height: 34px; border-color: transparent; }
