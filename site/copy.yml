@@ -87,7 +87,7 @@ water:
   county_kind_label: "Which waters"
   county_choose: "Choose a county"
   county_add: "Add county"
-  county_chip: "{county}, every Friday"
+  county_chip: "{county}"
   county_kind_all: "All waters"
   county_kind_lakes: "Lakes and ponds"
   county_kind_rivers: "Rivers and streams"

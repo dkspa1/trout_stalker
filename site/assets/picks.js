@@ -89,7 +89,7 @@
       cp.querySelector(".cp-chips").innerHTML = activeC().map(function (c) {
         if (c.toggle) return '<div class="cp-kind"><span aria-hidden="true">' + esc(cpd.which || "Which waters") + ":</span>" + kindSelect(c) + "</div>";
         var isNew = shownC && !shownC[c.s]; nowC[c.s] = 1;
-        return '<span class="chip chip-county' + (isNew ? " chip-new" : "") + '"><span class="cc-n">' + esc((cpd.chip || "{county}, every Friday").replace("{county}", c.n)) + "</span>" + kindSelect(c) +
+        return '<span class="chip chip-w chip-county' + (isNew ? " chip-new" : "") + '"><span class="ck" aria-hidden="true">✓</span><span class="cc-n">' + esc((cpd.chip || "{county}").replace("{county}", c.n)) + "</span>" + kindSelect(c) +
           '<button type="button" data-rm-c="' + esc(c.s) + '" aria-label="Remove ' + esc(c.n) + '">×</button></span>';
       }).join("");
       shownC = nowC;

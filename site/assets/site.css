@@ -146,9 +146,9 @@ input::placeholder { color: #75746C; opacity: 1; }
 .alert-btn.pick.on-dark, .alert-btn.cpick.on-dark { background: var(--card); color: var(--ink); border-color: var(--field); min-height: 44px; justify-content: flex-start; align-self: flex-start; }
 /* Long water names ("Clark Brook (Magurrewock Stream)") wrap inside the alert box instead of running out of it. */
 .alert-btn.pick.on-dark, .alert-btn.cpick.on-dark { white-space: normal; text-align: left; max-width: 100%; padding-top: 8px; padding-bottom: 8px; }
-.alert-btn.pick.on-dark[aria-pressed="true"], .alert-btn.cpick.on-dark[aria-pressed="true"] { background: var(--pick); color: var(--ink); border-color: var(--field); }
-.alert-btn.pick.on-dark[aria-pressed="true"] .box, .alert-btn.cpick.on-dark[aria-pressed="true"] .box { background: var(--ink); border-color: var(--ink); }
-.alert-btn.pick.on-dark[aria-pressed="true"] .box::after, .alert-btn.cpick.on-dark[aria-pressed="true"] .box::after { border-color: #FFFFFF; }
+.alert-btn.pick.on-dark[aria-pressed="true"], .alert-btn.cpick.on-dark[aria-pressed="true"] { background: var(--green); color: #FFFFFF; border-color: var(--green); }
+.alert-btn.pick.on-dark[aria-pressed="true"] .box, .alert-btn.cpick.on-dark[aria-pressed="true"] .box { background: #FFFFFF; border-color: #FFFFFF; }
+.alert-btn.pick.on-dark[aria-pressed="true"] .box::after, .alert-btn.cpick.on-dark[aria-pressed="true"] .box::after { border-color: var(--green); }
 .near-row { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line-2); }
 .near-row:first-child { border-top: 0; }
 .near-row > a { flex: 1; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; text-decoration: none; color: var(--ink); min-height: 44px; }
@@ -233,7 +233,7 @@ input::placeholder { color: #75746C; opacity: 1; }
 .chip-county { flex-wrap: wrap; row-gap: 6px; max-width: 100%; align-self: flex-start; }
 .chip-county .cc-n { flex: 1 1 0; min-width: 0; }
 .chip-county button { order: 1; }
-.chip-county select { order: 2; flex: 1 0 100%; min-height: 34px; }
+.chip-county select { order: 2; flex: 1 0 100%; min-height: 34px; border-color: transparent; }
 .chip-county select { min-height: 32px; max-width: 100%; padding: 0 6px; border: 1px solid var(--field); border-radius: 5px; background: #FFFFFF; color: var(--ink); font-size: 14px; font-weight: 400; }
 .mint { background: var(--mint); border-radius: var(--radius-lg); padding: 24px; }
 .steps { display: flex; flex-wrap: wrap; gap: 16px; }
