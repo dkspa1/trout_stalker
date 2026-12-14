@@ -11,7 +11,7 @@ site:
   rules_reminder: "Season dates, bag limits and ice-fishing rules are set water by water. Check the official rules before you go."
 
 home:
-  heading: "Maine stocked trout and salmon"
+  heading: "Maine trout and salmon stocking"
   intro: "Every lake, pond and river stocked since {since}, straight from the state's report."
   search_label: "Look up a lake, pond or river"
   search_placeholder: "Lake, pond, river or town"
