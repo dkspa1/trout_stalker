@@ -13,7 +13,7 @@
 <input id="home-q" name="q" type="search" placeholder="{{ copy.home.search_placeholder }}" autocomplete="off" aria-controls="home-results">
 </form>
 <div id="home-results" aria-live="polite" hidden></div>
-<p class="muted home-stats"><span data-check="waters">{{ stats.waters }}</span> waters · <span data-check="fish">{{ stats.fish }}</span> fish since {{ since }} · Updated {{ updated_long }}</p>
+<p class="muted home-stats"><span data-check="waters">{{ stats.waters }}</span> waters · <span data-check="fish">{{ stats.fish }}</span> fish since {{ since }} {% if checked_short %}· {{ copy.state.checked | replace("{when}", checked_short) }}{% else %}· Updated {{ updated_long }}{% endif %}</p>
 </section>
 <a class="map-card hg-map" href="/{{ state.slug }}/map/">
 <img src="/home-map.svg" width="651" height="1000" alt="{{ copy.home.map_alt }}" loading="lazy">
