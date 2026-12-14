@@ -43,7 +43,7 @@
 <label class="wp-label" for="wp-q">{{ copy.water.wp_label if not slug else copy.water.wp_label_more }}</label>
 <input id="wp-q" type="search" autocomplete="off" placeholder="{{ copy.water.wp_placeholder }}" aria-controls="wp-results" aria-describedby="wp-status">
 <ul id="wp-results" class="wp-list" hidden></ul>
-<p id="wp-status" class="sr-only" aria-live="polite"></p>
+<p id="wp-status" class="wp-done" aria-live="polite"></p>
 </div>{% endif %}
 {# Friday county email: never ticked by default, and not carried to other pages (only waters are).
    Once a county is ticked or added, its chip asks which waters: all, lakes and ponds, or rivers and streams. #}

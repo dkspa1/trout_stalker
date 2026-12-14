@@ -58,12 +58,17 @@
       opt("", cpd.all || "All waters") + opt("lakes", cpd.lakes || "Lakes and ponds") + opt("rivers", cpd.rivers || "Rivers and streams") + "</select>";
   }
 
+  var shownW = null;  // waters drawn last time, so a newly added one can pop in
   function renderForm() {
     if (!form) return;
     var l = list();
     var ownS = ownBtn && ownBtn.dataset.s;
+    var seen = shownW || {}, first = !shownW;
+    shownW = {};
     form.querySelector(".chips").innerHTML = l.filter(function (p) { return p.s !== ownS; }).map(function (p) {
-      return '<span class="chip">' + esc(p.n) + '<button type="button" data-rm="' + esc(p.s) + '" aria-label="Remove ' + esc(p.n) + '">×</button></span>';
+      shownW[p.s] = 1;
+      return '<span class="chip chip-w' + (first || seen[p.s] ? "" : " chip-new") + '"><span class="ck" aria-hidden="true">✓</span>' + esc(p.n) +
+        '<button type="button" data-rm="' + esc(p.s) + '" aria-label="Remove ' + esc(p.n) + '">×</button></span>';
     }).join("");
     if (cp) {
       if (cToggle) {
@@ -224,7 +229,7 @@
       wout.innerHTML = hits.length ? hits.map(function (r, i) {
         var on = has(r.s) || (ownBtn && ownBtn.dataset.s === r.s && ownOn);
         return '<li><button type="button" class="wp-opt" data-i="' + i + '"' + (on ? " disabled" : "") + '><span class="wp-n">' + esc(r.n) +
-          '</span><span class="wp-w">' + esc(r.where) + '</span><span class="wp-add">' + esc(on ? wp.dataset.added : wp.dataset.add) + "</span></button></li>";
+          '</span><span class="wp-w">' + esc(r.where) + '</span><span class="wp-add">' + esc(on ? "✓ " + wp.dataset.added : "+ " + wp.dataset.add) + "</span></button></li>";
       }).join("") : '<li class="wp-none">' + esc(wp.dataset.none) + "</li>";
       wout.hidden = false;
     };
@@ -233,7 +238,8 @@
       if (!has(r.s)) { picks.push({ s: r.s, n: r.n }); save(picks); }
       all();
       wq.value = ""; renderW(); wq.focus();
-      wst.textContent = r.n + " added.";
+      wst.textContent = "✓ " + r.n + " added";
+      clearTimeout(wst._t); wst._t = setTimeout(function () { wst.textContent = ""; }, 3500);
     };
     wq.addEventListener("focus", loadW, { once: true });
     wq.addEventListener("input", renderW);
