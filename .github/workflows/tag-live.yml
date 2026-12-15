@@ -1,0 +1,56 @@
+# Labels each version of the live site so it's easy to see what changed between merges.
+# Every push to main that isn't only the bot's data commits gets a tag: live-YYYY-MM-DD
+# (Eastern date; -2, -3 if there's more than one that day). Tags trigger no other workflow.
+# Rolling back: revert the commits between two tags; never reset main to a tag, since that
+# would also wipe the scraper's newer data commits.
+name: Tag live version
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit to tag (blank = latest on main)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tag-live
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Skip bot-only pushes
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n=$(jq '[.commits[] | select(.author.name != "trout-stalker-bot")] | length' "$GITHUB_EVENT_PATH")
+          echo "Non-bot commits in this push: $n"
+          [ "$n" -gt 0 ] && echo "go=1" >> "$GITHUB_OUTPUT" || echo "go=0" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.go == '1'
+        with:
+          fetch-depth: 50
+      - name: Tag it
+        if: steps.check.outputs.go == '1'
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          target="${COMMIT:-$GITHUB_SHA}"
+          git cat-file -e "$target^{commit}"
+          d="live-$(TZ=America/New_York date +%F)"
+          name="$d"; i=2
+          while git ls-remote --exit-code --tags origin "refs/tags/$name" >/dev/null; do name="$d-$i"; i=$((i+1)); done
+          git config user.name "trout-stalker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git tag -a "$name" "$target" -m "Live site version ($(git log -1 --format=%s "$target" | cut -c1-120))"
+          git push origin "refs/tags/$name"
+          echo "Tagged $target as $name"
