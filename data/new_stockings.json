@@ -1,26 +1,7 @@
 {
-  "checked_utc": "2026-12-14T23:33:14Z",
+  "checked_utc": "2026-12-15T12:51:12Z",
   "report_run_date": "2026-12-14",
   "baseline_load": false,
-  "count": 2,
-  "stockings": [
-    {
-      "county": "Penobscot",
-      "water": "ETNA P",
-      "town": "ETNA",
-      "species": "BROOK TROUT",
-      "date": "2026-12-10",
-      "qty": 125,
-      "size_in": 13.0
-    },
-    {
-      "county": "Penobscot",
-      "water": "HERMON P",
-      "town": "HERMON",
-      "species": "BROOK TROUT",
-      "date": "2026-12-10",
-      "qty": 400,
-      "size_in": 13.0
-    }
-  ]
+  "count": 0,
+  "stockings": []
 }
