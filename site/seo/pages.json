@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "window": "Spring 2026 + Fall 2026",
  "pages": [
   {
@@ -8,7 +8,7 @@
    "title": "Fish Stocking Reports, Searchable and Updated Daily",
    "description": "Find where trout and salmon were just stocked. Maine's official stocking report, searchable by lake, town, county and species, with free email alerts.",
    "h1": "Fish stocking reports, searchable and updated daily",
-   "lastmod": "2026-12-11",
+   "lastmod": "2026-12-14",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -23,10 +23,10 @@
   {
    "type": "state",
    "path": "/maine/",
-   "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 11",
-   "description": "Every water Maine stocked since January 2026: 821 waters, 954,698 fish. Search by lake, town, county or species. Updated Dec 11, 2026.",
+   "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 14",
+   "description": "Every water Maine stocked since January 2026: 821 waters, 955,223 fish. Search by lake, town, county or species. Updated Dec 14, 2026.",
    "h1": "Maine fish stocking report",
-   "lastmod": "2026-12-11",
+   "lastmod": "2026-12-14",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -41,12 +41,12 @@
        "fish stocking",
        "stocked ponds"
       ],
-      "temporalCoverage": "2026-01-29/2026-12-08",
+      "temporalCoverage": "2026-01-29/2026-12-10",
       "spatialCoverage": {
        "@type": "Place",
        "name": "Maine, USA"
       },
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-14",
       "isBasedOn": "https://www.maine.gov/ifw/docs/current_stocking_report.pdf",
       "license": "https://stockingreports.com/terms/#data",
       "creator": {
@@ -88,7 +88,7 @@
    "title": "Maine Trout Stocking Map 2026",
    "description": "Map of every lake and pond Maine stocked since January 2026, shaded by how recently. Click a pin for the latest stocking date, species and size.",
    "h1": "Maine stocking map",
-   "lastmod": "2026-12-11",
+   "lastmod": "2026-12-14",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -18284,9 +18284,9 @@
    "type": "water",
    "path": "/maine/etna-pond-etna/",
    "title": "Etna Pond Trout Stocking 2026 \u00b7 Etna, ME",
-   "description": "Etna Pond (Etna, Maine) was last stocked Oct 29, 2026 with 350 brook trout (13 in). 350 fish in 1 stocking since January 2026.",
+   "description": "Etna Pond (Etna, Maine) was last stocked Dec 10, 2026 with 125 brook trout (13 in). 475 fish in 2 stockings since January 2026.",
    "h1": "Etna Pond",
-   "lastmod": "2026-10-29",
+   "lastmod": "2026-12-10",
    "entity": {
     "name": "Etna Pond",
     "kind": "lake/pond",
@@ -25074,9 +25074,9 @@
    "type": "water",
    "path": "/maine/hermon-pond-hermon/",
    "title": "Hermon Pond Trout Stocking 2026 \u00b7 Hermon, ME",
-   "description": "Hermon Pond (Hermon, Maine) was last stocked Oct 29, 2026 with 500 brook trout (13 in). 500 fish in 1 stocking since January 2026.",
+   "description": "Hermon Pond (Hermon, Maine) was last stocked Dec 10, 2026 with 400 brook trout (13 in). 900 fish in 2 stockings since January 2026.",
    "h1": "Hermon Pond",
-   "lastmod": "2026-10-29",
+   "lastmod": "2026-12-10",
    "entity": {
     "name": "Hermon Pond",
     "kind": "lake/pond",
@@ -79482,9 +79482,9 @@
    "type": "county",
    "path": "/maine/penobscot-county/",
    "title": "Penobscot County, Maine Fish Stocking 2026",
-   "description": "Every stocked lake, pond and stream in Penobscot County, Maine: 47 waters and 55,747 fish since January 2026, with dates, species and sizes.",
+   "description": "Every stocked lake, pond and stream in Penobscot County, Maine: 47 waters and 56,272 fish since January 2026, with dates, species and sizes.",
    "h1": "Penobscot County",
-   "lastmod": "2026-12-03",
+   "lastmod": "2026-12-10",
    "entity": {
     "county": "Penobscot",
     "members": [
@@ -92040,7 +92040,7 @@
    "title": "Where Brook Trout Are Stocked in Maine (2026)",
    "description": "All 691 Maine waters stocked with brook trout, with the latest dates, numbers and sizes. Searchable by town and county.",
    "h1": "Where brook trout are stocked in Maine",
-   "lastmod": "2026-12-08",
+   "lastmod": "2026-12-10",
    "entity": {
     "species": "BROOK TROUT",
     "label": "Brook trout",
