@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "window": "Spring 2026 + Fall 2026",
  "pages": [
   {
@@ -8,7 +8,7 @@
    "title": "Fish Stocking Reports, Searchable and Updated Daily",
    "description": "Find where trout and salmon were just stocked. Maine's official stocking report, searchable by lake, town, county and species, with free email alerts.",
    "h1": "Fish stocking reports, searchable and updated daily",
-   "lastmod": "2026-12-14",
+   "lastmod": "2026-12-16",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -23,10 +23,10 @@
   {
    "type": "state",
    "path": "/maine/",
-   "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 14",
-   "description": "Every water Maine stocked since January 2026: 821 waters, 955,223 fish. Search by lake, town, county or species. Updated Dec 14, 2026.",
+   "title": "Maine Fish Stocking Report 2026 \u00b7 Updated Dec 16",
+   "description": "Every water Maine stocked since January 2026: 821 waters, 955,223 fish. Search by lake, town, county or species. Updated Dec 16, 2026.",
    "h1": "Maine fish stocking report",
-   "lastmod": "2026-12-14",
+   "lastmod": "2026-12-16",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -46,7 +46,7 @@
        "@type": "Place",
        "name": "Maine, USA"
       },
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-16",
       "isBasedOn": "https://www.maine.gov/ifw/docs/current_stocking_report.pdf",
       "license": "https://stockingreports.com/terms/#data",
       "creator": {
@@ -88,7 +88,7 @@
    "title": "Maine Trout Stocking Map 2026",
    "description": "Map of every lake and pond Maine stocked since January 2026, shaded by how recently. Click a pin for the latest stocking date, species and size.",
    "h1": "Maine stocking map",
-   "lastmod": "2026-12-14",
+   "lastmod": "2026-12-16",
    "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
@@ -14483,7 +14483,7 @@
    "type": "water",
    "path": "/maine/damariscotta-lake-jefferson/",
    "title": "Damariscotta Lake Trout Stocking 2026 \u00b7 Jefferson, ME",
-   "description": "Damariscotta Lake (Jefferson, Maine) was last stocked Nov 23, 2026 with 125 lake trout (32 in). 1,725 fish in 4 stockings since January 2026.",
+   "description": "Damariscotta Lake (Jefferson, Maine) was last stocked Nov 23, 2026 with 125 lake trout (28 in). 1,725 fish in 4 stockings since January 2026.",
    "h1": "Damariscotta Lake",
    "lastmod": "2026-11-23",
    "entity": {
@@ -31853,7 +31853,7 @@
    "type": "water",
    "path": "/maine/levenseller-pond-searsmont/",
    "title": "Levenseller Pond Trout Stocking 2026 \u00b7 Searsmont, ME",
-   "description": "Levenseller Pond (Searsmont, Maine) was last stocked Dec 3, 2026 with 50 lake trout (32 in). 1,000 fish in 5 stockings since January 2026.",
+   "description": "Levenseller Pond (Searsmont, Maine) was last stocked Dec 3, 2026 with 50 lake trout (28 in). 1,000 fish in 5 stockings since January 2026.",
    "h1": "Levenseller Pond",
    "lastmod": "2026-12-03",
    "entity": {
@@ -41059,7 +41059,7 @@
    "type": "water",
    "path": "/maine/maranacook-lake-winthrop/",
    "title": "Maranacook Lake Trout & Salmon Stocking 2026 \u00b7 Winthrop, ME",
-   "description": "Maranacook Lake (Winthrop, Maine) was last stocked Dec 1, 2026 with 70 lake trout (32 in). 1,020 fish in 4 stockings since January 2026.",
+   "description": "Maranacook Lake (Winthrop, Maine) was last stocked Dec 1, 2026 with 70 lake trout (28 in). 1,020 fish in 4 stockings since January 2026.",
    "h1": "Maranacook Lake",
    "lastmod": "2026-12-01",
    "entity": {
@@ -42881,7 +42881,7 @@
    "type": "water",
    "path": "/maine/messalonskee-lake-sidney/",
    "title": "Messalonskee Lake Trout Stocking 2026 \u00b7 Sidney, ME",
-   "description": "Messalonskee Lake (Sidney, Oakland, Maine) was last stocked Dec 1, 2026 with 47 lake trout (32 in). 4,647 fish in 9 stockings since January 2026.",
+   "description": "Messalonskee Lake (Sidney, Oakland, Maine) was last stocked Dec 1, 2026 with 47 lake trout (28 in). 4,647 fish in 9 stockings since January 2026.",
    "h1": "Messalonskee Lake",
    "lastmod": "2026-12-01",
    "entity": {
