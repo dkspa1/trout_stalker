@@ -189,6 +189,11 @@ def main() -> int:
     for path in ("/", "/maine/"):
         if path in loaded:
             rows.append((f"{path} waters", loaded[path].val("waters"), len(stocked_pages)))
+    # The report page's built-in table rows (crawlers see these): one per stocked water, adding up to the total.
+    if "/maine/" in loaded:
+        cells = loaded["/maine/"].tags("ssr-fish")
+        rows.append(("/maine/ built-in table rows", len(cells), len(stocked_pages)))
+        rows.append(("/maine/ built-in table fish", sum(num(c.get_text()) or 0 for c in cells), total_fish))
     foot("state_totals", "home and report totals", rows)
 
     # ---- Report table data (waters.json drives the filterable table)

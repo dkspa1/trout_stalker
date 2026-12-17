@@ -615,12 +615,26 @@ def main() -> int:
     old_rows = [r for r in csv.DictReader(cur_path.open()) if seasons.season_of(date.fromisoformat(r["date"])) not in win] if cur_path.exists() else []
     outside = {"n": len(old_rows), "fish": f"{sum(int(r['qty']) for r in old_rows):,}"} if old_rows else None
 
+    # The report table's rows, built into the page itself (Dec 17). Crawlers that don't run JavaScript
+    # (most AI crawlers, and Google before it renders) now see and follow every water from the report page
+    # instead of "Loading…". report.js redraws the table from waters.json as soon as it loads; until then CSS
+    # shows only the first 10, which match its default view (both seasons, all species, newest first).
+    def table_row(w):
+        ev0, counties_in = w["win"][0], sorted({ev["county"] for ev in w["win"]})
+        sp_seen = list(dict.fromkeys(ev["species"] for ev in w["win"]))
+        where = (" and ".join(counties_in) + " counties") if len(counties_in) > 1 else f"{(counties_in or [w['county']])[0]} County"
+        last_sub = f"{ev0['n']:,} {sp_name(ev0['species']).lower()}, {ev0['sz']}\u00a0in" + (f", at\u00a0{town_name(ev0['town'])}" if w["multi_town"] else "")
+        return {"name": w["name"], "path": w["path"], "sub": (f"{w['town']} · " if w["town"] else "") + where,
+                "species": sp_seen, "fish": f"{w['win_fish']:,}", "last": d_long(ev0["date"]), "last_sub": last_sub}
+    table_rows = [table_row(w) for w in sorted((w for w in waters if w["win"]),
+                                               key=lambda w: (w["win"][0]["date"], w["win_fish"]), reverse=True)]
+
     write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
     faq_ids = {q: "faq-estimates" for q, _ in faq if q.startswith("How do you estimate")}
     write(f"/{state_slug}/", "state.html", page=state_page, faq=faq, faq_ids=faq_ids, nav="report", coming=coming(limit=8),
           coming_total=len(coming()), off_season=off_season, new=new, new_range=new_range, new_heading=new_heading,
           new_counties=new_counties, new_counties_heading=COPY["state"]["county_week_heading"] if new_heading == COPY["state"]["new_heading"] else COPY["state"]["county_recent_heading"],
-          stats=stats, counties=counties, species_pages=species_pages, rail=rail, outside=outside)
+          stats=stats, counties=counties, species_pages=species_pages, rail=rail, outside=outside, table_rows=table_rows)
 
     # ---- waters.json for the report table
     views = [{"label": COPY["state"]["period_all"], "summary": f"{seasons.label(win[0])} + {seasons.label(win[1])}", "seasons": [s_idx[win[0]], s_idx[win[1]]]}]

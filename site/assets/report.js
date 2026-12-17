@@ -52,6 +52,7 @@
     $("fish-head").textContent = S.species < 0 ? $("fish-head").dataset.label : "Total " + D.species[S.species][0].toLowerCase();
     // The label over Species, Total fish and Stockings follows the season view.
     document.querySelectorAll("#waters .grp-label").forEach(function (el) { el.textContent = v.label; });
+    $("rows").classList.remove("ssr");  // the page's own built-in rows (crawlers, first paint) give way to the live table
     var html = "";
     rows.slice(0, S.limit).forEach(function (m) {
       var w = m.w, open = !!S.open[m.i], e0 = m.ev[0];
@@ -135,7 +136,9 @@
     render();
   }
 
+  // If the data can't load, show every built-in row instead (no search, filters or sorting).
   fetch(script.dataset.src).then(function (r) { return r.json(); }).then(function (d) { D = d; setup(); }).catch(function () {
-    $("rows").innerHTML = '<tr><td colspan="6" class="muted">The table could not load. Every water is also listed on the county pages below.</td></tr>';
+    $("rows").classList.remove("ssr");
+    $("shown").textContent = "Search and filters couldn't load; showing every water, newest stocking first.";
   });
 })();

@@ -90,6 +90,9 @@ section { margin-top: 44px; }
 .pill[aria-pressed="true"] { background: var(--green); color: #FFFFFF; border-color: var(--green); }
 
 /* Tables */
+/* Report table: the page carries every row for crawlers and no-JavaScript readers; with JavaScript on, show the
+   first 10 (report.js's default) until it takes over, so nothing jumps. */
+.js #rows.ssr > tr:nth-child(n+11) { display: none; }
 .table-box { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; margin-top: 18px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th { text-align: left; font-size: 14px; font-weight: 600; color: var(--faint); padding: 10px 16px; white-space: nowrap; }

@@ -33,9 +33,11 @@
 <th aria-sort="descending" data-key="last"><button class="sort" type="button">Last stocked</button></th>
 <th class="c-alert"><span class="th-label">Alert</span></th>
 </tr></thead>
-<tbody id="rows"><tr><td colspan="6" class="muted">Loading every stocked water…</td></tr></tbody>
+<script>document.documentElement.classList.add("js")</script>
+{% set open_alerts = buttondown and not alerts_full %}<tbody id="rows" class="ssr">{% for r in table_rows %}<tr><td><span class="expand" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></td><td><a class="water-link" href="{{ r.path }}">{{ r.name }}</a><span class="sub">{{ r.sub }}</span></td><td class="c-sp"><span class="sp-list">{% for s in r.species %}{{ m.sp(s) }}{% endfor %}</span></td><td class="r num c-fish" data-check="ssr-fish">{{ r.fish }}</td><td class="c-last"><span class="num">{{ r.last }}</span><span class="sub">{{ r.last_sub }}</span></td><td class="c-alert">{% if open_alerts %}<a class="alert-btn pick" href="{{ r.path }}#alert"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></a>{% else %}<a class="alert-btn" href="{{ r.path }}#alert">Alert me</a>{% endif %}</td></tr>
+{% endfor %}</tbody>
 </table>
-<noscript><p style="padding:16px">This table needs JavaScript. Every water is also listed on the county pages below.</p></noscript>
+<noscript><p style="padding:16px">Search, filters and sorting need JavaScript. Every water is listed above and on the county pages below.</p></noscript>
 <div class="table-foot"><span class="tf-left"><span id="shown"></span><span id="per-box"><label for="per">Show</label> <select id="per"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select> <span>at a time</span></span></span><button class="btn btn-secondary" type="button" id="more" hidden>Show 10 more</button></div>
 </div>
 <div class="table-meta">
