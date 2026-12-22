@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-22T11:57:40Z",
+  "checked_utc": "2026-12-22T22:46:17Z",
   "chosen_host": "www1.maine.gov",
   "hosts": [
     {
@@ -7,46 +7,46 @@
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": "2026-12-21",
+      "run_date": "2026-12-22",
       "pages": 48,
-      "bytes": 268383
+      "bytes": 268375
     },
     {
       "host": "www11.maine.gov",
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": "2026-12-21",
+      "run_date": "2026-12-22",
       "pages": 48,
-      "bytes": 268383
+      "bytes": 268375
     },
     {
       "host": "www3.maine.gov",
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": "2026-12-21",
+      "run_date": "2026-12-22",
       "pages": 48,
-      "bytes": 268383
+      "bytes": 268375
     },
     {
       "host": "www.maine.gov",
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": "2026-12-21",
+      "run_date": "2026-12-22",
       "pages": 48,
-      "bytes": 268383
+      "bytes": 268375
     },
     {
       "host": "maine.gov",
       "ok": true,
       "status": 200,
       "error": null,
-      "run_date": "2026-12-21",
+      "run_date": "2026-12-22",
       "pages": 48,
-      "bytes": 268383
+      "bytes": 268375
     }
   ],
-  "result": "OK: report run 2026-12-21 from www1.maine.gov, 1849 rows, 0 new (will alert), 0 size corrections, 0 unparsed lines"
+  "result": "OK: report run 2026-12-22 from www1.maine.gov, 1849 rows, 0 new (will alert), 0 size corrections, 0 unparsed lines"
 }
