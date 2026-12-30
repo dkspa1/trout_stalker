@@ -1,6 +1,19 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block content %}
+{% if map_tiles %}{# Start the map's big downloads together, right after the page's text is on screen; otherwise the browser finds
+   each one only once the last has arrived. Any earlier and they slow the text down (both measured Dec 30).
+   The addresses must match the ones map2.js asks for, or files download twice. #}
+<script>
+requestAnimationFrame(function () { setTimeout(function () {
+  [["modulepreload", "/assets/vendor/maplibre-6.21.0/maplibre-gl.mjs"], ["modulepreload", "/assets/mapstyle.js"],
+   ["preload", "/{{ state.slug }}/map.json?v={{ data_v }}"], ["preload", "/{{ state.slug }}/map-geo.json?v={{ data_v }}"],
+   ["preconnect", "{{ map_tiles.split('/')[:3] | join('/') }}"]].forEach(function (x) {
+    var l = document.createElement("link"); l.rel = x[0]; l.crossOrigin = "anonymous"; if (x[0] === "preload") l.as = "fetch"; l.href = x[1];
+    document.head.appendChild(l);
+  });
+}); });
+</script>{% endif %}
 {{ m.crumbs([(state.name, "/" ~ state.slug ~ "/"), ("Map", page.path)]) }}
 <div class="section-head" style="align-items:flex-end;margin-bottom:0">
 <div>

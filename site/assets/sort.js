@@ -8,6 +8,15 @@
     row.classList.toggle("open", open);
     if (d && d.classList.contains("detail")) d.hidden = !open;
   });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button.show-all"); if (!b) return;
+    var box = b.closest(".table-box"), table = box.querySelector("table.capped"), note = b.parentNode.querySelector("[role=status]");
+    var next = table.tBodies[0].rows[100];  // first water that was hidden: keyboard readers carry on from there
+    table.classList.remove("capped");
+    note.textContent = note.textContent.replace(/^Showing \d+ of /, "Showing all ");
+    b.hidden = true;
+    if (next) next.querySelector("button.expand").focus({ preventScroll: true });
+  });
   document.querySelectorAll("table.sortable").forEach(function (table) {
     var tbody = table.tBodies[0];
     table.querySelectorAll("th button.sort").forEach(function (btn) {
