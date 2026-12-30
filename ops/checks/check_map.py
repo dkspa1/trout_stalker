@@ -27,7 +27,7 @@ ORIGINS = [ORIGIN, "https://stockingreports-preview.pages.dev"]  # live site and
 
 
 def url() -> str:
-    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    cfg = json.loads((ROOT / "states" / "maine" / "state.json").read_text())
     return cfg.get("map_tiles") or "https://maps.stockingreports.com/maine.pmtiles"
 
 

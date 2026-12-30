@@ -16,6 +16,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import states  # noqa: E402,F401  (makes this state's fetch.py and parse.py importable)
 import fetch  # noqa: E402  (browser-like headers the state's site accepts)
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -96,4 +96,24 @@ assert.equal(s, 502); assert.equal(d.step, "subscriber_401"); assert.equal(d.has
 assert.ok(!JSON.stringify(d).includes("test"), "key never in the response");
 globalThis.fetch = rf;
 
+// 8. A second state: its ids name the state, and same-named places never mix with Maine's
+const VT = { waters: [["Bog Lake", "Z", "Oxford", "lake", 1, "/vermont/bog-lake-x/", 0, [], ["Oxford"], "Z"]] };
+const env2 = { ...env, STATES: "maine, vermont" };
+const f8 = globalThis.fetch;
+globalThis.fetch = async (url, init = {}) => String(url) === "https://site.test/vermont/waters.json" ? new Response(JSON.stringify(VT)) : f8(url, init);
+const fresh = (await import("../src/index.js?second-state")).default;  // its own cache
+const call2 = async (...a) => { const r = await fresh.fetch(req(...a), env2); return [r.status, await r.json()]; };
+reset(["water:bog-lake-x", "water:vermont:bog-lake-x", "county:oxford:lakes", "county:vermont:oxford:rivers", "county:a:b:c"]);
+[s, d] = await call2("GET");
+assert.deepEqual(d.waters, ["bog-lake-x", "vermont:bog-lake-x"]);
+assert.deepEqual(d.counties, [{ county: "oxford", kind: "lakes" }, { county: "vermont:oxford", kind: "rivers" }]);
+[s, d] = await call2("PUT", ID, { waters: ["vermont:bog-lake-x"], counties: [{ county: "vermont:oxford", kind: "" }] });
+assert.equal(s, 200, JSON.stringify(d));
+assert.deepEqual([...sub.tags].sort(), ["county:a:b:c", "county:vermont:oxford", "water:vermont:bog-lake-x"], "Maine's dropped, Vermont's kept, unknown tag left alone");
+[s, d] = await call2("PUT", ID, { waters: ["vermont:fish-river-y"], counties: [] });
+assert.equal(s, 400, "a Maine water isn't a Vermont one");
+reset([]); [s, d] = await call("PUT", ID, { waters: ["vermont:bog-lake-x"], counties: [] });
+assert.equal(s, 400, "a state that isn't live is refused");
+globalThis.fetch = f8;
+
 console.log("worker: all tests passed");

@@ -4,20 +4,21 @@
 // "Manage my alerts" link in each email. It can do exactly two things with the Buttondown key:
 //   GET  /v1/manage/<id>  -> that subscriber's waters and Friday counties
 //   PUT  /v1/manage/<id>  -> replace that subscriber's waters and counties
-// It only touches tags named water:<slug> and county:<county>[:lakes|:rivers]. Every other tag,
+// It only touches tags named water:<id> and county:<id>[:lakes|:rivers]. An id is a page slug or county,
+// with the state in front except for Maine: "bog-lake-x", "vermont:bog-lake-x" (rule: scraper/states.py). Every other tag,
 // the email address, the subscription status and sending are left alone. New waters and counties
-// must exist on the site (checked against /maine/waters.json); ones a subscriber already has are
+// must exist on the site (checked against each state's waters.json); ones a subscriber already has are
 // kept even if they've since dropped off the site. After a save it reads the subscriber back and
 // fails loudly if Buttondown didn't store exactly what was asked.
 //
-// Secret: BUTTONDOWN_API_KEY. Vars (wrangler.toml): SITE, ALLOWED_ORIGINS.
+// Secret: BUTTONDOWN_API_KEY. Vars (wrangler.toml): SITE, ALLOWED_ORIGINS, STATES (live states, comma-separated).
 
 const BD = "https://api.buttondown.com/v1";
 // Buttondown ids look like sub_xxxxx (subscribers) and tag_xxxxx (tags); older ones may be UUIDs.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ID = (s) => /^sub_[A-Za-z0-9]{8,64}$/.test(s) || UUID.test(s);
 const TAG_ID = (s) => /^tag_[A-Za-z0-9]{8,64}$/.test(s) || UUID.test(s);
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SLUG = /^(?:[a-z]+(?:-[a-z]+)*:)?[a-z0-9]+(?:-[a-z0-9]+)*$/;  // optional state in front
 const KINDS = ["", "lakes", "rivers"];
 const MAX_WATERS = 300, MAX_COUNTIES = 60;
 
@@ -54,13 +55,15 @@ async function bd(env, method, path, body) {
 // Waters and counties that exist on the site (cached for an hour).
 async function site(env) {
   if (siteCache.waters && Date.now() - siteCache.at < 3600e3) return siteCache;
-  const r = await fetch(`${env.SITE}/maine/waters.json`, { cf: { cacheTtl: 3600 } });
-  if (!r.ok) throw new Error(`waters_json_${r.status}`);
-  const d = await r.json();
   const waters = new Set(), counties = new Set();
-  for (const w of d.waters) {
-    waters.add(String(w[5]).split("/").filter(Boolean).pop());
-    for (const c of [w[2], ...(w[8] || [])]) if (c) counties.add(countySlug(c));
+  for (const st of (env.STATES || "maine").split(",").map((s) => s.trim()).filter(Boolean)) {
+    const r = await fetch(`${env.SITE}/${st}/waters.json`, { cf: { cacheTtl: 3600 } });
+    if (!r.ok) throw new Error(`waters_json_${r.status}`);
+    const d = await r.json(), prefix = st === "maine" ? "" : st + ":";
+    for (const w of d.waters) {
+      waters.add(prefix + String(w[5]).split("/").filter(Boolean).pop());
+      for (const c of [w[2], ...(w[8] || [])]) if (c) counties.add(prefix + countySlug(c));
+    }
   }
   siteCache = { at: Date.now(), waters, counties };
   return siteCache;
@@ -90,9 +93,12 @@ async function tagNames(env, tags) {
 function split(tags) {
   const waters = [], other = [], kinds = {};
   for (const t of tags) {
-    let m;
-    if ((m = /^water:(.+)$/.exec(t))) waters.push(m[1]);
-    else if ((m = /^county:([^:]+)(?::(lakes|rivers))?$/.exec(t))) (kinds[m[1]] = kinds[m[1]] || new Set()).add(m[2] || "");
+    const [what, ...rest] = String(t).split(":");
+    if (what === "water" && rest[0]) { waters.push(rest.join(":")); continue; }
+    // county:<county>, county:<state>:<county>, either with :lakes or :rivers on the end
+    const kind = what === "county" && rest.length > 1 && ["lakes", "rivers"].includes(rest[rest.length - 1]) ? rest.pop() : "";
+    const id = rest.join(":");
+    if (what === "county" && id && rest.length < 3) (kinds[id] = kinds[id] || new Set()).add(kind);
     else other.push(t);
   }
   // county:x, or both :lakes and :rivers, means all waters.

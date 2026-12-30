@@ -24,6 +24,7 @@ BAD = HIST / "unparsed.csv"
 FIELDS = ["year", "county", "water", "town", "species", "date", "qty", "size_in"]
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import states  # noqa: E402,F401  (makes this state's fetch.py and parse.py importable)
 from parse import parse_pdf, row_to_dict  # noqa: E402
 
 

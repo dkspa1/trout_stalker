@@ -24,12 +24,13 @@ from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from states import S  # first: it makes this state's fetch.py and parse.py importable
 from fetch import fetch_all, freshest
 from parse import Row, parse_pdf, row_to_dict
 from events import CORRECTION_FIELDS, find_corrections, load_history, stocking_key, update_listed
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+DATA = S.data
 STATE = DATA / "state.json"
 EVENTS = DATA / "stocking_events.csv"
 CURRENT = DATA / "stockings_current.csv"
@@ -73,7 +74,7 @@ def event_key(d: dict) -> tuple:
 
 
 def main() -> int:
-    DATA.mkdir(exist_ok=True)
+    DATA.mkdir(parents=True, exist_ok=True)
     RAW.mkdir(exist_ok=True)
     state = load_json(STATE, {})
     checked = now_utc()

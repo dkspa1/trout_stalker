@@ -1,0 +1,35 @@
+{
+  "live": true,
+  "state": {
+    "slug": "maine",
+    "name": "Maine",
+    "abbr": "ME",
+    "agency": "Maine Department of Inland Fisheries and Wildlife",
+    "agency_short": "Maine IFW",
+    "source_report": "https://www.maine.gov/ifw/docs/current_stocking_report.pdf",
+    "source_page": "https://www.maine.gov/ifw/fishing-boating/fishing/fish-stocking-report.html",
+    "rules_page": "https://www.maine.gov/ifw/fishing-boating/fishing/laws-rules/special-laws.html"
+  },
+  "map_tiles": "https://maps.stockingreports.com/maine.pmtiles",
+  "data_dir": "data",
+  "overrides_dir": "scraper/overrides",
+  "town_names": "site/town_names.csv",
+  "county_fips": {
+    "001": "Androscoggin",
+    "003": "Aroostook",
+    "005": "Cumberland",
+    "007": "Franklin",
+    "009": "Hancock",
+    "011": "Kennebec",
+    "013": "Knox",
+    "015": "Lincoln",
+    "017": "Oxford",
+    "019": "Penobscot",
+    "021": "Piscataquis",
+    "023": "Sagadahoc",
+    "025": "Somerset",
+    "027": "Waldo",
+    "029": "Washington",
+    "031": "York"
+  }
+}

@@ -6,9 +6,10 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CFG = json.loads((ROOT / "site" / "config.json").read_text())
-plan = json.loads((ROOT / "site" / "seo" / "pages.json").read_text())
+from states import S, config
+
+CFG = config()
+plan = json.loads(S.plan.read_text())
 key, base = CFG.get("indexnow_key"), CFG["base_url"].rstrip("/")
 if not key:
     print("No indexnow_key; skipping."); sys.exit(0)

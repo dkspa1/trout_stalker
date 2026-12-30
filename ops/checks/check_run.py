@@ -24,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scraper"))
+from states import S  # noqa: E402
 from run import event_key  # noqa: E402  same "is this the same stocking?" rule the scraper uses
 
 COUNTIES = {
@@ -52,7 +53,7 @@ def read_csv(p: Path) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(ROOT / "data"))
+    ap.add_argument("--data", default=str(S.data))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--now")
     a = ap.parse_args()

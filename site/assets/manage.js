@@ -11,7 +11,10 @@
   var KIND = { "": d.all, lakes: d.lakes, rivers: d.rivers };
   var waters = [], counties = [];        // [{s, on}] and [{c, k, on}]
   var info = {}, byLabel = {};            // slug -> {n, where}; datalist label -> slug
-  var cname = function (c) { return c.split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ") + " County"; };
+  var title = function (s) { return s.split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" "); };
+  // Ids name the state except Maine's: "washington" or "vermont:washington" (scraper/states.py).
+  var stateOf = function (x) { return x.indexOf(":") > 0 ? ", " + title(x.split(":")[0]) : ""; };
+  var cname = function (c) { return title(c.split(":").pop()) + " County" + stateOf(c); };
 
   function msg(el, text, bad) { el.textContent = text; el.hidden = !text; el.classList.toggle("bad", !!bad); }
   // The save result: a clear box under the button (ticks for success, plain text for problems).
@@ -51,11 +54,12 @@
     if (!/^(sub_[A-Za-z0-9]{8,64}|[0-9a-f-]{36})$/i.test(id)) return fail("This link is missing its code. Use the Manage my alerts link at the bottom of any alert email.");
     Promise.all([
       fetch(api + "/v1/manage/" + id).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }),
-      fetch(d.waters).then(function (r) { return r.json(); }).catch(function () { return { waters: [] }; }),
-    ]).then(function (res) {
+    ].concat(d.waters.split(" ").map(function (u) {  // one waters.json per state
+      return fetch(u).then(function (r) { return r.json(); }).catch(function () { return { waters: [] }; });
+    }))).then(function (res) {
       var r = res[0];
-      (res[1].waters || []).forEach(function (w) {
-        var s = String(w[5]).split("/").filter(Boolean).pop(), where = [w[1], w[2] ? w[2] + " County" : ""].filter(Boolean).join(", ");
+      res.slice(1).reduce(function (all, x) { return all.concat(x.waters || []); }, []).forEach(function (w) {
+        var s = window.SRPicks.id(w[5]), where = [w[1], w[2] ? w[2] + " County" : ""].filter(Boolean).join(", ") + stateOf(s);
         info[s] = { n: w[0], where: where };
       });
       var opts = Object.keys(info).sort(function (a, b) { return info[a].n.localeCompare(info[b].n); }).map(function (s) {

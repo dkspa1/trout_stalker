@@ -20,6 +20,7 @@ from pathlib import Path
 
 import requests
 
+import states  # noqa: E402,F401  (makes this state's fetch.py and parse.py importable)
 from fetch import read_footer
 from parse import parse_pdf
 

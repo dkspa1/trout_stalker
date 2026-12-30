@@ -27,13 +27,15 @@ sys.path.insert(0, str(ROOT / "scraper"))
 sys.path.insert(0, str(ROOT / "site"))
 
 import seasons  # noqa: E402
+import states  # noqa: E402
+from states import S  # noqa: E402
 from events import load_events  # noqa: E402
 from names import SPECIES, slug, town_name, water_name  # noqa: E402
 
-CFG = json.loads((ROOT / "site" / "config.json").read_text())
+CFG = states.config()
 BASE = CFG["base_url"].rstrip("/")
 ST = CFG["state"]
-OUT_SEO = ROOT / "site" / "seo"
+OUT_SEO = S.seo
 OUT_PUB = ROOT / "site" / "public"
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -79,9 +81,9 @@ def crumbs(items: list[tuple[str, str]]) -> dict:
 
 
 def main() -> int:
-    waters = list(csv.DictReader((ROOT / "data" / "waters.csv").open()))
-    events = load_events(ROOT / "data")  # size corrections folded in (scraper/events.py)
-    state = json.loads((ROOT / "data" / "state.json").read_text())
+    waters = list(csv.DictReader((S.data / "waters.csv").open()))
+    events = load_events(S.data)  # size corrections folded in (scraper/events.py)
+    state = json.loads((S.data / "state.json").read_text())
     updated = state["last_run_date"]  # the state's report date: how fresh the data is
     year = date.today().year
     win = seasons.window()
@@ -92,7 +94,7 @@ def main() -> int:
     # Rivers group by name + county, which wrongly merges two different streams
     # that share a name in one county. scraper/overrides/river_splits.csv lists
     # the towns that are a separate water; each gets its own page (named by town).
-    splits = {(r["water"], r["county"], r["town"]) for r in csv.DictReader((ROOT / "scraper" / "overrides" / "river_splits.csv").open())
+    splits = {(r["water"], r["county"], r["town"]) for r in csv.DictReader((S.overrides / "river_splits.csv").open())
               if r["decision"] == "split"}
     w_by_key = {(w["water"], w["town"]): w for w in waters}
     entities: dict[tuple, dict] = {}
@@ -154,16 +156,17 @@ def main() -> int:
     csv_url = f"/data/{ST['slug']}-stocking.csv"
 
     # ---- Home (multi-state hub; Maine for now)
-    pages.append({
-        "type": "home", "path": "/",
-        "title": "Fish Stocking Reports, Searchable and Updated Daily",
-        "description": f"Find where trout and salmon were just stocked. {ST['name']}'s official stocking report, searchable by lake, town, county and species, with free email alerts.",
-        "h1": "Fish stocking reports, searchable and updated daily",
-        "lastmod": updated,
-        "jsonld": {"@context": "https://schema.org", "@graph": [
-            {"@type": "WebSite", "name": CFG["brand"], "url": BASE + "/"},
-        ]},
-    })
+    if S.primary:
+        pages.append({
+            "type": "home", "path": "/",
+            "title": "Fish Stocking Reports, Searchable and Updated Daily",
+            "description": f"Find where trout and salmon were just stocked. {ST['name']}'s official stocking report, searchable by lake, town, county and species, with free email alerts.",
+            "h1": "Fish stocking reports, searchable and updated daily",
+            "lastmod": updated,
+            "jsonld": {"@context": "https://schema.org", "@graph": [
+                {"@type": "WebSite", "name": CFG["brand"], "url": BASE + "/"},
+            ]},
+        })
 
     # ---- State report page (the #1 search: "maine stocking report")
     pages.append({
@@ -339,45 +342,47 @@ def main() -> int:
     (OUT_PUB / "data").mkdir(parents=True, exist_ok=True)
     (OUT_SEO / "pages.json").write_text(json.dumps({"updated": updated, "window": win_label, "pages": pages}, indent=1))
 
-    urls = "\n".join(
-        f"  <url><loc>{escape(BASE + p['path'])}</loc><lastmod>{p['lastmod']}</lastmod></url>" for p in pages
-    )
-    (OUT_PUB / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
-    )
+    if S.primary:  # site-wide files: one sitemap for every live state (the others' plans were just built)
+        sitemap = pages + [p for x in states.live_states() if not x.primary for p in json.loads(x.plan.read_text())["pages"]]
+        urls = "\n".join(
+            f"  <url><loc>{escape(BASE + p['path'])}</loc><lastmod>{p['lastmod']}</lastmod></url>" for p in sitemap
+        )
+        (OUT_PUB / "sitemap.xml").write_text(
+            f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
+        )
 
-    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
-               "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"]
-    robots = ["# Search engines and AI assistants are welcome: this is public stocking data.", "User-agent: *", "Allow: /", ""]
-    for b in ai_bots:
-        robots += [f"User-agent: {b}", "Allow: /", ""]
-    robots.append(f"Sitemap: {BASE}/sitemap.xml")
-    (OUT_PUB / "robots.txt").write_text("\n".join(robots) + "\n")
+        ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+                   "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"]
+        robots = ["# Search engines and AI assistants are welcome: this is public stocking data.", "User-agent: *", "Allow: /", ""]
+        for b in ai_bots:
+            robots += [f"User-agent: {b}", "Allow: /", ""]
+        robots.append(f"Sitemap: {BASE}/sitemap.xml")
+        (OUT_PUB / "robots.txt").write_text("\n".join(robots) + "\n")
 
-    top = sorted((e for e in entities.values() if e["win_events"]), key=lambda e: e["events"][0]["date"], reverse=True)[:10]
-    llms = [
-        f"# {CFG['brand']}",
-        "",
-        f"> Searchable fish stocking reports. Covers {ST['name']} today: every trout and salmon stocking reported by the {ST['agency']}, "
-        f"checked twice a day and published within hours of each new state report.",
-        "",
-        f"Data last updated from the state's report of {fmt_date(updated)}. "
-        f"Totals on the site cover the last two stocking seasons ({win_label}); spring runs January to June and fall July to December, so two seasons make a calendar year.",
-        "",
-        "## Key pages",
-        f"- [{ST['name']} stocking report]({BASE}{state_path}): every stocked water, searchable by species, county and town",
-        f"- [This year's stockings as CSV]({BASE}{csv_url}): date, water, town, county, species, number of fish, length in inches",
-        f"- Each water has its own page, e.g. [{top[0]['name']}]({BASE}{top[0]['path']}), with every stocking, lake size and depth",
-        "",
-        "## Most recently stocked",
-    ]
-    for e in top:
-        ev = e["events"][0]
-        llms.append(f"- [{e['name']}, {e['towns'][0] if e['towns'] else e['county']}]({BASE}{e['path']}): "
-                    f"{fmt_date(ev['date'])}, {int(ev['qty']):,} {SPECIES.get(ev['species'], (ev['species'].title(),))[0].lower()} ({size_txt(float(ev['size_in']))} in)")
-    llms += ["", "## Source", f"- Official report: {ST['source_report']} ({ST['agency']})",
-             "- This site is independent and not affiliated with the State of Maine. Check official fishing rules before you go: " + ST["rules_page"]]
-    (OUT_PUB / "llms.txt").write_text("\n".join(llms) + "\n")
+        top = sorted((e for e in entities.values() if e["win_events"]), key=lambda e: e["events"][0]["date"], reverse=True)[:10]
+        llms = [
+            f"# {CFG['brand']}",
+            "",
+            f"> Searchable fish stocking reports. Covers {ST['name']} today: every trout and salmon stocking reported by the {ST['agency']}, "
+            f"checked twice a day and published within hours of each new state report.",
+            "",
+            f"Data last updated from the state's report of {fmt_date(updated)}. "
+            f"Totals on the site cover the last two stocking seasons ({win_label}); spring runs January to June and fall July to December, so two seasons make a calendar year.",
+            "",
+            "## Key pages",
+            f"- [{ST['name']} stocking report]({BASE}{state_path}): every stocked water, searchable by species, county and town",
+            f"- [This year's stockings as CSV]({BASE}{csv_url}): date, water, town, county, species, number of fish, length in inches",
+            f"- Each water has its own page, e.g. [{top[0]['name']}]({BASE}{top[0]['path']}), with every stocking, lake size and depth",
+            "",
+            "## Most recently stocked",
+        ]
+        for e in top:
+            ev = e["events"][0]
+            llms.append(f"- [{e['name']}, {e['towns'][0] if e['towns'] else e['county']}]({BASE}{e['path']}): "
+                        f"{fmt_date(ev['date'])}, {int(ev['qty']):,} {SPECIES.get(ev['species'], (ev['species'].title(),))[0].lower()} ({size_txt(float(ev['size_in']))} in)")
+        llms += ["", "## Source", f"- Official report: {ST['source_report']} ({ST['agency']})",
+                 "- This site is independent and not affiliated with the State of Maine. Check official fishing rules before you go: " + ST["rules_page"]]
+        (OUT_PUB / "llms.txt").write_text("\n".join(llms) + "\n")
 
     path_by_row = {}
     for e in entities.values():
@@ -402,4 +407,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(states.run_all(main, __file__, primary_last=True))  # last: its sitemap lists every state's pages

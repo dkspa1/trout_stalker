@@ -51,6 +51,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scraper"))
 sys.path.insert(0, str(ROOT / "site"))
+from states import S  # noqa: E402
 import seasons  # noqa: E402  the season definitions (Daniel's rule), not the builder's sums
 from events import load_events  # noqa: E402  history with the state's size corrections folded in
 from names import town_name  # noqa: E402  how the report's town names are written on the site
@@ -108,8 +109,8 @@ def foot(cid: str, what: str, rows: list[tuple]):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", default=str(ROOT / "site" / "build"))
-    ap.add_argument("--data", default=str(ROOT / "data"))
-    ap.add_argument("--plan", default=str(ROOT / "site" / "seo" / "pages.json"))
+    ap.add_argument("--data", default=str(S.data))
+    ap.add_argument("--plan", default=str(S.plan))
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     build, data = Path(a.build), Path(a.data)
@@ -347,7 +348,7 @@ def main() -> int:
         check("tiles_match_pages", "FAIL", 'no county or town tiles found (data-check="tile-waters" missing?)')
 
     # ---- Town names cut off by the state's PDF ("SANDWICH ACADEMY G") need a full name in site/town_names.csv
-    towns_geo = ROOT / "data" / "reference" / "towns.geojson"
+    towns_geo = S.ref / "towns.geojson"
     if towns_geo.exists():
         import names as _names
         official = {f["properties"]["TOWN"].upper() for f in json.loads(towns_geo.read_text())["features"] if f["properties"].get("TOWN")}

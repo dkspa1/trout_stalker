@@ -32,6 +32,8 @@ from pathlib import Path
 import pdfplumber
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scraper"))
+from states import S  # noqa: E402
 DATE_LINE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4}) ")
 
 
@@ -67,7 +69,7 @@ def found(row: dict, lines: list[str]) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(ROOT / "data"))
+    ap.add_argument("--data", default=str(S.data))
     ap.add_argument("--sample", type=int, default=None, help="check only N random rows (default: every row)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()

@@ -27,11 +27,13 @@ from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
+from states import S
+
 ROOT = Path(__file__).resolve().parent.parent
-HISTORY = ROOT / "data" / "history" / "stockings.csv"
+HISTORY = S.data / "history" / "stockings.csv"
 # Old report names that are the same water as a page today (renamed, or the old PDF cut the
 # town short). Rows are added only after Daniel approves them.
-RENAMES = ROOT / "scraper" / "overrides" / "history_renames.csv"
+RENAMES = S.overrides / "history_renames.csv"
 SKIP = {("spring", 2020)}
 SEASON_TXT = {"spring": "springs", "fall": "falls"}
 

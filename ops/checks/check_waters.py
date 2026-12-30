@@ -30,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scraper"))
+from states import S  # noqa: E402
 from match_waters import NEAR_KM, OVERRIDES, REF, Towns, distinctive, fnum, lake_radius_km, tokens  # noqa: E402
 
 FAR_KM = 5.0
@@ -255,7 +256,7 @@ def check_river_spread(data: Path, splits_path: Path):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(ROOT / "data"))
+    ap.add_argument("--data", default=str(S.data))
     ap.add_argument("--overrides", default=str(OVERRIDES))
     ap.add_argument("--proposals")
     ap.add_argument("--json", action="store_true")

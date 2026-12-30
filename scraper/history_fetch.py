@@ -25,6 +25,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import states  # noqa: E402,F401  (makes this state's fetch.py and parse.py importable)
 from fetch import HEADERS, HOSTS  # same browser-like headers and maine.gov hostnames as the daily scraper  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent

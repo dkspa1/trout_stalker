@@ -48,7 +48,7 @@
       html = '<p class="muted hs-empty">No stocked water matches “' + esc(raw.trim()) + '”. Try the town name, or <a href="/' + state + '/">browse the full report</a>.</p>';
     } else {
       html = '<ul class="hs-list">' + hits.slice(0, MAX).map(function (h) {
-        var w = h.r.w, e = h.r.last, slug = w[5].split("/").filter(Boolean).pop();
+        var w = h.r.w, e = h.r.last, slug = window.SRPicks.id(w[5]);
         var sp = D.species[e[0]];
         return '<li class="hs-row"><a class="hs-main" href="' + w[5] + '"><span class="hs-name">' + esc(w[0]) + "</span>" +
           '<span class="hs-where">' + esc(w[1]) + ", " + esc(w[2]) + " County</span>" +

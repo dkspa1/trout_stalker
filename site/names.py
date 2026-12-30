@@ -7,6 +7,8 @@ import re
 import unicodedata
 from pathlib import Path
 
+from states import S  # scraper/states.py; callers put scraper/ on the path
+
 ABB = {"P": "Pond", "L": "Lake", "R": "River", "B": "Brook", "S": "Stream", "STR": "Stream", "MTN": "Mountain",
        "MT": "Mount", "LKS": "Lakes", "PDS": "Ponds", "LO": "Lower", "MD": "Middle", "BR": "Branch"}
 QUAL = {"LOWER", "UPPER", "MIDDLE", "LITTLE", "BIG", "GREAT", "EAST", "WEST", "NORTH", "SOUTH", "SMALL"}
@@ -50,7 +52,7 @@ def _town_case(t: str) -> str:
 # maps a full name back, so no address, link or alert tag changes.
 FULL_TOWN: dict[str, str] = {}
 SHORT_TOWN: dict[str, str] = {}
-_csv = Path(__file__).with_name("town_names.csv")
+_csv = S.town_names
 if _csv.exists():
     for _r in csv.DictReader(_csv.open()):
         FULL_TOWN[_r["report_town"].strip().upper()] = _r["full_name"].strip()

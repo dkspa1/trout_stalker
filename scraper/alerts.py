@@ -44,9 +44,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
-SITE = ROOT / "site"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from states import S, config  # noqa: E402
+DATA = S.data
+SITE = ROOT / "site"
 sys.path.insert(0, str(SITE))
 
 from run import event_key  # noqa: E402
@@ -62,7 +63,7 @@ MAX_EMAILS_PER_RUN = 150
 LOOKBACK_DAYS = 21  # only alert on stockings first seen recently
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-CFG = json.loads((SITE / "config.json").read_text())
+CFG = config()
 ST = CFG["state"]
 BASE = CFG["base_url"].rstrip("/")
 
@@ -243,7 +244,7 @@ def compose(items: list[tuple[dict, list[dict]]], run_date: str) -> tuple[str, s
 
 def load_waters() -> dict:
     """(water, town) report row -> water page info."""
-    plan = json.loads((SITE / "seo" / "pages.json").read_text())
+    plan = json.loads(S.plan.read_text())
     out = {}
     for p in plan["pages"]:
         if p["type"] != "water":
@@ -301,7 +302,7 @@ def main() -> int:
         try:
             tids = []
             for info, _ in items:
-                tag = f"water:{info['slug']}"
+                tag = S.water_tag(info['slug'])
                 tid = tag_ids().get(tag)
                 if not tid:
                     tid = api("POST", "/tags", {"name": tag, "color": "#2F7D5B"})["id"]
@@ -327,7 +328,7 @@ def main() -> int:
             return 1
         tids, people = [], None
         for info, _ in items:
-            tag = f"water:{info['slug']}"
+            tag = S.water_tag(info['slug'])
             tid = tag_ids().get(tag)
             if not tid:
                 print(f"Tag {tag} doesn't exist yet: no one has subscribed to this water. Nothing sent.")
@@ -384,7 +385,7 @@ def main() -> int:
     print(f"{len(todo)} waters with new stockings. Live sending: {live}")
     if not live:
         for slug in sorted(todo):
-            print(f"[dry run] new stockings at {info_of[slug]['name']} -> followers of water:{slug}")
+            print(f"[dry run] new stockings at {info_of[slug]['name']} -> followers of {S.water_tag(slug)}")
         append_csv(SENT, SENT_FIELDS, new_rows)  # no_page rows only; the rest send once alerts go live
         return 0
 
@@ -392,7 +393,7 @@ def main() -> int:
     tid_of, follows = {}, defaultdict(set)  # slug -> tag id; subscriber id -> stocked slugs they follow
     try:
         for slug in sorted(todo):
-            tag = f"water:{slug}"
+            tag = S.water_tag(slug)
             tid = tag_ids().get(tag)
             if not tid:
                 continue  # nobody has ever followed it

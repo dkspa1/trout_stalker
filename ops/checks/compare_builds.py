@@ -138,7 +138,7 @@ def site_checks(build: Path, plan: Path) -> dict:
 
 def compare(before: Path, after: Path, plan_before: Path | None, plan_after: Path | None):
     b, a = snapshot(before), snapshot(after)
-    water = re.compile(r"^/maine/(?!towns/|species/)[^/]+/$")
+    water = re.compile(r"^/[a-z-]+/(?!towns/|species/)[^/]+/$")
     gone = sorted(set(b) - set(a))
     new = sorted(set(a) - set(b))
     if gone:
@@ -180,9 +180,11 @@ def compare(before: Path, after: Path, plan_before: Path | None, plan_after: Pat
     if os.environ.get("BUTTONDOWN_API_KEY"):
         sys.path.insert(0, str(ROOT / "scraper"))
         import alerts  # noqa: E402
-        tags = [t.split(":", 1)[1] for t in alerts.tag_ids() if t.startswith("water:")]
-        lost = [t for t in tags if f"/maine/{t}/" in b and f"/maine/{t}/" not in a]
-        already = [t for t in tags if f"/maine/{t}/" not in b]
+        from states import parse_tag  # noqa: E402
+        page_of = {t: "/{1}/{2}/".format(*parse_tag(t)) for t in alerts.tag_ids() if t.startswith("water:") and parse_tag(t)}
+        tags = sorted(page_of)
+        lost = [t for t in tags if page_of[t] in b and page_of[t] not in a]
+        already = [t for t in tags if page_of[t] not in b]
         check("subscribers_kept", "FAIL" if lost else ("WARN" if already else "PASS"),
               f"{len(lost)} alert tags lose their water page" if lost else
               (f"{len(already)} alert tags already had no page before this change" if already

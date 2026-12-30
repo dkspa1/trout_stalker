@@ -3,7 +3,7 @@
 {# Manage my alerts: reached from the private link in every alert email (/manage/#<subscriber id>).
    The page is static; assets/manage.js reads and saves the subscriber's choices through the
    Worker in worker/ (manage_api in site/config.json). #}
-<div class="manage" id="manage" data-api="{{ manage_api }}" data-waters="/{{ state.slug }}/waters.json?v={{ data_v }}"
+<div class="manage" id="manage" data-api="{{ manage_api }}" data-waters="{% for g in state_counties %}/{{ g.slug }}/waters.json?v={{ g.data_v }}{% if not loop.last %} {% endif %}{% endfor %}"
      data-contact="{{ contact_email }}" data-all="{{ copy.water.county_kind_all }}" data-lakes="{{ copy.water.county_kind_lakes }}" data-rivers="{{ copy.water.county_kind_rivers }}">
 <h1>{{ copy.manage.heading }}</h1>
 <p class="lede" id="m-who">{{ copy.manage.loading }}</p>
@@ -30,7 +30,7 @@
 <p class="m-empty note" id="m-counties-empty" hidden>{{ copy.manage.counties_empty }}</p>
 <div class="m-add">
 <label for="m-county-in">{{ copy.manage.add_county }}</label>
-<div class="cp-row"><select id="m-county-in"><option value="">{{ copy.water.county_choose }}</option>{% for c in county_names %}<option value="{{ c | lower | replace(' ', '-') }}">{{ c }} County</option>{% endfor %}</select>
+<div class="cp-row"><select id="m-county-in"><option value="">{{ copy.water.county_choose }}</option>{% for g in state_counties %}{% if state_counties | length > 1 %}<optgroup label="{{ g.name }}">{% endif %}{% for c in g.counties %}<option value="{{ g.prefix }}{{ c | lower | replace(' ', '-') }}">{{ c }} County</option>{% endfor %}{% if state_counties | length > 1 %}</optgroup>{% endif %}{% endfor %}</select>
 <button type="button" class="btn btn-secondary" id="m-county-add">{{ copy.manage.add_button }}</button></div>
 </div>
 </section>

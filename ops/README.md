@@ -52,7 +52,7 @@ Not agents: the scraper, alerts, status email and stocking forecasts (all code);
 - `compare_builds.py`: before any site change goes live, builds main and the working copy from the same data and lists what moved: page addresses (and the alerts tied to them), totals, titles and search text, and any new check failures.
 
 ## Testing the checks
-`python ops/checks/test_checks.py` plants one problem at a time (in a copy of `data/`, a small fixed sample, or a copy of the built site) and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested.
+`python ops/checks/test_checks.py` plants one problem at a time (in a copy of `data/`, a small fixed sample, or a copy of the built site) and confirms the right check catches it. Run it whenever a check changes. A check that has never failed hasn't been tested. `python ops/checks/test_states.py` does the same for multi-state support: run it after touching tags, `states/`, `scraper/states.py` or the build scripts.
 
 ## Adding an agent
 Check script → planted-problem tests → role file → command → one manual run, then read the log → add it to the team chart and `CLAUDE.md` → only then schedule it.

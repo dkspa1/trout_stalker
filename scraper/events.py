@@ -26,7 +26,9 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+from states import S
+
+DATA = S.data
 CORRECTION_FIELDS = ["county", "water", "town", "species", "date", "qty",
                      "old_size_in", "new_size_in", "first_seen_utc", "report_run_date"]
 

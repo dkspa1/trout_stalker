@@ -104,7 +104,7 @@
 
 <aside class="lake-aside">
 <div class="l-alert">
-{{ m.alert_box(copy.water.alert_heading.format(name=w.name), "water:" ~ w.slug, copy.water.alert_note, w.name, w.slug, w.name, county=w.county) }}
+{{ m.alert_box(copy.water.alert_heading.format(name=w.name), "water:" ~ tag_prefix ~ w.slug, copy.water.alert_note, w.name, tag_prefix ~ w.slug, w.name, county=w.county) }}
 </div>
 
 <div class="l-side">
@@ -112,8 +112,8 @@
 <h2>{{ w.about_heading }}</h2>
 {% if w.loc %}
 <svg class="locator" viewBox="0 0 {{ w.loc.w }} 1000" role="img" aria-label="Map of Maine showing {{ w.name }} in {{ w.county }} County">
-<use href="/assets/maine.svg?v={{ asset_v }}#outline" fill="#EAE4D3" stroke="#3A3F3B" stroke-width="3"/>
-<use href="/assets/maine.svg?v={{ asset_v }}#{{ w.loc.county_id }}" fill="#DCD3BC" stroke="#3A3F3B" stroke-width="3"/>
+<use href="/assets/{{ state.slug }}.svg?v={{ asset_v }}#outline" fill="#EAE4D3" stroke="#3A3F3B" stroke-width="3"/>
+<use href="/assets/{{ state.slug }}.svg?v={{ asset_v }}#{{ w.loc.county_id }}" fill="#DCD3BC" stroke="#3A3F3B" stroke-width="3"/>
 <circle cx="{{ w.loc.x }}" cy="{{ w.loc.y }}" r="24" fill="#2E5A7A" stroke="#FFFFFF" stroke-width="7"/>
 </svg>
 {% endif %}

@@ -34,13 +34,15 @@ sys.path.insert(0, str(SITE))
 
 import boat_launches  # noqa: E402
 import seasons  # noqa: E402
+import states  # noqa: E402
+from states import S  # noqa: E402
 from events import load_events  # noqa: E402
 import estimates as EST  # noqa: E402  (next-stocking estimates, scraper/estimates.py)
 import rules_match  # noqa: E402  (IFW special fishing laws matched to water pages)
 import tips as TIPS  # noqa: E402  (fishing tips for "Before you go": site/tips.py + site/tips.yml)
 from names import SPECIES, town_name  # noqa: E402
 
-CFG = json.loads((SITE / "config.json").read_text())
+CFG = states.config()
 ST = CFG["state"]
 COPY = yaml.safe_load((SITE / "copy.yml").read_text())
 SINCE = SINCE_SHORT = ""  # set in main() from the season window
@@ -63,9 +65,7 @@ SPECIES_ORDER = ["BROOK TROUT", "BROWN TROUT", "RAINBOW TROUT", "LAKE TROUT", "L
 SPECIES_COLOR = {"BROOK TROUT": "#2F7D5B", "BROWN TROUT": "#8A5A2B", "RAINBOW TROUT": "#C2410C", "LAKE TROUT": "#4B5D6E",
                  "L.L. SALMON": "#3B6EA8", "SPLAKE": "#7A5BA6", "TIGER TROUT": "#9C7A1E"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-MAINE_FIPS = {"001": "Androscoggin", "003": "Aroostook", "005": "Cumberland", "007": "Franklin", "009": "Hancock",
-              "011": "Kennebec", "013": "Knox", "015": "Lincoln", "017": "Oxford", "019": "Penobscot", "021": "Piscataquis",
-              "023": "Sagadahoc", "025": "Somerset", "027": "Waldo", "029": "Washington", "031": "York"}
+COUNTY_FIPS = S.cfg["county_fips"]  # Census county code -> name
 
 
 def d_short(iso: str) -> str:
@@ -241,7 +241,7 @@ def map_shapes(lakes_xy):
     from shapely.ops import polylabel, unary_union
     from shapely.strtree import STRtree
 
-    gj = json.loads((ROOT / "data" / "reference" / "towns.geojson").read_text())
+    gj = json.loads((S.ref / "towns.geojson").read_text())
     polys = [shape(f["geometry"]).buffer(0) for f in gj["features"]]
     whole = unary_union(polys)
     minx, miny, maxx, maxy = whole.bounds
@@ -256,8 +256,8 @@ def map_shapes(lakes_xy):
     tree = STRtree(polys)
     county = [None] * len(polys)
     votes = [Counter() for _ in polys]
-    for r in csv.DictReader((ROOT / "data" / "reference" / "towns_census.csv").open()):
-        c = MAINE_FIPS.get(r["GEOID"][2:5])
+    for r in csv.DictReader((S.ref / "towns_census.csv").open()):
+        c = COUNTY_FIPS.get(r["GEOID"][2:5])
         p = Point(float(r["INTPTLONG"]), float(r["INTPTLAT"]))
         for i in tree.query(p, predicate="intersects"):
             votes[i][c] += 3
@@ -305,7 +305,7 @@ def map_shapes(lakes_xy):
     from shapely.ops import linemerge
     cg = {c: unary_union(by[c]) for c in by}
     land = unary_union([Polygon(q.exterior) for q in getattr(whole, "geoms", [whole])])
-    ref = ROOT / "data" / "reference" / "counties.geojson"
+    ref = S.ref / "counties.geojson"
     if ref.exists():
         official = {f["properties"]["name"]: shape(f["geometry"]).buffer(0) for f in json.loads(ref.read_text())["features"]}
         names = sorted(official)
@@ -337,12 +337,79 @@ def map_shapes(lakes_xy):
 
 # --------------------------------------------------------------------------- data
 
+def state_counties(s) -> dict:
+    """One live state's counties and data version, for the Manage my alerts page (it covers every state)."""
+    plan = json.loads(s.plan.read_text())
+    return {"slug": s.slug, "name": s.name, "prefix": s.prefix, "data_v": plan["updated"].replace("-", ""),
+            "counties": sorted(p["entity"]["county"] for p in plan["pages"] if p["type"] == "county")}
+
+
+def shared_pages(write) -> None:
+    """Site-wide pages and files, built with the primary state: legal, sign-up, manage, 404, assets, crawler files."""
+    # ---- Privacy policy and terms of use (text lives in site/legal.py)
+    import legal
+    support_item = (f'<li><a href="https://more.ko-fi.com/privacy">Ko-fi</a> handles optional tips if you choose to leave one; we never see your card details.</li>'
+                    if CFG.get("support_url") else "")
+    if CFG.get("feedback_url") or CFG.get("waitlist_url"):
+        support_item += '<li><a href="https://tally.so/help/privacy-policy">Tally</a> collects anything you send through our feedback or waitlist forms, including your email if you give it.</li>'
+
+    contact = CFG.get("contact_email", "")
+    reach = (f'email <a href="mailto:{contact}">{contact}</a> or reply to any email from Stocking Reports' if contact
+             else "reply to any email from Stocking Reports")
+    for path, h1, desc, html in [
+        ("/privacy/", "Privacy policy", "How Stocking Reports handles your email address and data. We collect only what we need to send alerts and never sell it.",
+         legal.PRIVACY.replace("{support_item}", support_item).replace("{manage_item}", legal.MANAGE_ON if CFG.get("manage_api") else legal.MANAGE_OFF).replace("{manage_service}", legal.MANAGE_SERVICE if CFG.get("manage_api") else "")
+         .replace("{map_service}", legal.MAP_SERVICE if CFG.get("map_tiles") else "").replace("{map_item}", legal.MAP_ITEM if CFG.get("map_tiles") else "")
+         .replace("{near_me}", legal.NEAR_ME if CFG.get("map_tiles") else "")
+         .replace("{analytics_service}", legal.ANALYTICS_SERVICE if CFG.get("cf_analytics_token") else "")
+         .replace("{no_ask}", "name, phone number or payment details" if CFG.get("map_tiles") else "name, location, phone number or payment details").replace("{reach}", reach)),
+        ("/terms/", "Terms of use", "Terms for using Stocking Reports, an independent site that republishes Maine IFW stocking data. Always check official sources.",
+         legal.TERMS.replace("{source_report}", ST["source_report"]).replace("{rules_page}", ST["rules_page"]).replace("{reach}", reach)),
+    ]:
+        write(path, "legal.html", page={"title": f"{h1} · {CFG['brand']}", "description": desc, "path": path, "h1": h1, "jsonld": None},
+              nav="", body=html, legal_updated=legal.LEGAL_UPDATED)
+
+    # ---- Pages Buttondown sends people to after signing up and after confirming
+    sp = ST["slug"]
+    for path, h1, body in [
+        ("/check-email/", "Almost done: check your email",
+         '<p class="lede">We just sent you an email from <strong>Stocking Reports</strong>. Open it and click <strong>Confirm</strong> to start your alerts.</p>'
+         '<ul style="font-size:18px;line-height:1.7;margin-top:20px"><li>It can take a minute or two to arrive.</li>'
+         '<li>Not there? Check your spam or promotions folder.</li>'
+         f'<li>Still nothing? Email <a href="mailto:{CFG.get("contact_email", "")}">{CFG.get("contact_email", "")}</a> and we\'ll sort it out.</li></ul>'
+         f'<p style="margin-top:24px"><a class="btn btn-secondary" href="/{sp}/">Back to the {ST["name"]} report</a></p>'),
+        ("/confirmed/", "You're all set",
+         '<p class="lede">Your alerts are on. When the state reports a stocking on a water you picked, we\'ll email you, usually within a day of the report.</p>'
+         '<p style="font-size:18px;margin-top:20px">Want more waters? Tick <strong>Alert me</strong> next to any water and sign up again with the same email. Your new picks are added to the ones you have.</p>'
+         f'<p style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-primary" href="/{sp}/#table">Add more waters</a><a class="btn btn-secondary" href="/{sp}/map/">See the map</a></p>'),
+    ]:
+        write(path, "simple.html", page={"title": f"{h1} · {CFG['brand']}", "description": "", "path": path, "h1": h1, "jsonld": None},
+              nav="", noindex=True, body=body)
+
+    # ---- Manage my alerts (only once the Worker in worker/ is live and manage_api is set)
+    if CFG.get("manage_api"):
+        write("/manage/", "manage.html", no_analytics=True, page={"title": f"Manage my alerts · {CFG['brand']}", "description": "", "path": "/manage/",
+                                               "h1": "Manage my alerts", "jsonld": None}, nav="", noindex=True,
+              state_counties=[state_counties(s) for s in states.live_states()])
+
+    # ---- 404, assets, crawler files, data download, custom domain
+    write("/404.html", "404.html", page={"title": f"Page not found · {CFG['brand']}", "description": "", "path": "/404.html", "jsonld": None},
+          nav="", noindex=True)
+    shutil.copytree(SITE / "assets", OUT / "assets", dirs_exist_ok=True)
+    for f in (SITE / "public").rglob("*"):
+        if f.is_file():
+            dest = OUT / f.relative_to(SITE / "public")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dest)
+    (OUT / "CNAME").write_text(CFG["base_url"].split("//", 1)[1].strip("/") + "\n")
+
+
 def main() -> int:
-    plan = json.loads((SITE / "seo" / "pages.json").read_text())
+    plan = json.loads(S.plan.read_text())
     pages = plan["pages"]
     updated = plan["updated"]
     upd = date.fromisoformat(updated)
-    events = load_events(ROOT / "data")  # size corrections folded in (scraper/events.py)
+    events = load_events(S.data)  # size corrections folded in (scraper/events.py)
     win = seasons.window(upd)
     COPY.update(fill_period(COPY, win))
     global SINCE, SINCE_SHORT
@@ -421,7 +488,7 @@ def main() -> int:
     tips_today = date.fromisoformat(os.environ["TIPS_TODAY"]) if os.environ.get("TIPS_TODAY") else upd
     tip_cards, tip_safety = TIPS.load_cards(), TIPS.load_safety()
     laws_by_name = defaultdict(list)  # every IFW listing by name, any town (unmatched rivers' hatch check)
-    for L in csv.DictReader((ROOT / "data" / "reference" / "special_laws.csv").open()):
+    for L in csv.DictReader((S.ref / "special_laws.csv").open()):
         laws_by_name[rules_match.name_key(L["water"])].append(L["regulation"])
 
     def tips_box(w):
@@ -517,7 +584,7 @@ def main() -> int:
     # When the scraper last checked the state's report (ET), shown on the report page so readers see it's fresh.
     from datetime import datetime as _dt, timezone as _tz
     from zoneinfo import ZoneInfo as _Z
-    _st = ROOT / "data" / "state.json"
+    _st = S.data / "state.json"
     _ck = json.loads(_st.read_text()).get("last_processed_utc") if _st.exists() else None
     if _ck:
         _t = _dt.fromisoformat(_ck.replace("Z", "+00:00")).astimezone(_Z("America/New_York"))
@@ -528,11 +595,11 @@ def main() -> int:
               "updated_long": d_long(updated), "asset_v": asset_v, "data_v": updated.replace("-", ""),
               "species_color": SPECIES_COLOR, "species_name": {c: sp_name(c) for c in sp_codes},
               "window_label": win_label, "since": SINCE, "since_short": SINCE_SHORT, "buttondown": CFG.get("buttondown_username", ""), "support_url": CFG.get("support_url", ""), "feedback_url": CFG.get("feedback_url", ""), "contact_email": CFG.get("contact_email", ""), "cf_analytics_token": CFG.get("cf_analytics_token", ""), "alerts_full": alerts_full, "waitlist_url": CFG.get("waitlist_url", ""), "noindex": False,
-              "county_names": sorted(county_path), "manage_api": CFG.get("manage_api", "")}
+              "county_names": sorted(county_path), "tag_prefix": S.prefix, "manage_api": CFG.get("manage_api", "")}
 
-    if OUT.exists():
+    if S.primary and OUT.exists():  # other states add their pages to the same build
         shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
+    OUT.mkdir(parents=True, exist_ok=True)
 
     def write(path: str, tpl: str, **ctx):
         f = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
@@ -611,7 +678,7 @@ def main() -> int:
 
     # Stockings in the state's current report that are older than our two seasons. They're on their
     # water pages but not in the totals; the note under the Maine table says so (check_site source_tie).
-    cur_path = ROOT / "data" / "stockings_current.csv"
+    cur_path = S.data / "stockings_current.csv"
     old_rows = [r for r in csv.DictReader(cur_path.open()) if seasons.season_of(date.fromisoformat(r["date"])) not in win] if cur_path.exists() else []
     outside = {"n": len(old_rows), "fish": f"{sum(int(r['qty']) for r in old_rows):,}"} if old_rows else None
 
@@ -629,7 +696,8 @@ def main() -> int:
     table_rows = [table_row(w) for w in sorted((w for w in waters if w["win"]),
                                                key=lambda w: (w["win"][0]["date"], w["win_fish"]), reverse=True)]
 
-    write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
+    if S.primary:
+        write("/", "home.html", page=by_path["/"], nav="", new=new, stats=stats, new_heading=new_heading)
     faq_ids = {q: "faq-estimates" for q, _ in faq if q.startswith("How do you estimate")}
     write(f"/{state_slug}/", "state.html", page=state_page, faq=faq, faq_ids=faq_ids, nav="report", coming=coming(limit=8),
           coming_total=len(coming()), off_season=off_season, new=new, new_range=new_range, new_heading=new_heading,
@@ -655,15 +723,15 @@ def main() -> int:
     (OUT / state_slug / "waters.json").write_text(json.dumps(table, separators=(",", ":")))
 
     lakes_xy = []
-    for r in csv.DictReader((ROOT / "data" / "reference" / "lakes_dep.csv").open()):
+    for r in csv.DictReader((S.ref / "lakes_dep.csv").open()):
         c = r["county"].split(",")[0].strip().title()
-        if r["lat"] and c in MAINE_FIPS.values():  # skip border lakes listed as "Oxford, Franklin" etc.
+        if r["lat"] and c in COUNTY_FIPS.values():  # skip border lakes listed as "Oxford, Franklin" etc.
             lakes_xy.append((float(r["lon"]), float(r["lat"]), c))
     shapes, labels, proj = map_shapes(lakes_xy)
     # Shared outline for the small "where it is" map on every lake page.
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     county_id = lambda c: "c-" + c.lower().replace(" ", "-")
-    (OUT / "assets" / "maine.svg").write_text(
+    (OUT / "assets" / f"{S.slug}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {shapes["w"]} 1000"><path id="outline" d="{shapes["outline"]}"/>'
         + "".join(f'<path id="{county_id(c["name"])}" d="{c["d"]}"/>' for c in shapes["counties"]) + "</svg>")
 
@@ -859,61 +927,8 @@ def main() -> int:
              "launches": lw}, separators=(",", ":")))
     write(f"/{state_slug}/map/", "map.html", page=by_path[f"/{state_slug}/map/"], nav="map", map=shapes, map_tiles=map_tiles)
 
-    # ---- Privacy policy and terms of use (text lives in site/legal.py)
-    import legal
-    support_item = (f'<li><a href="https://more.ko-fi.com/privacy">Ko-fi</a> handles optional tips if you choose to leave one; we never see your card details.</li>'
-                    if CFG.get("support_url") else "")
-    if CFG.get("feedback_url") or CFG.get("waitlist_url"):
-        support_item += '<li><a href="https://tally.so/help/privacy-policy">Tally</a> collects anything you send through our feedback or waitlist forms, including your email if you give it.</li>'
-
-    contact = CFG.get("contact_email", "")
-    reach = (f'email <a href="mailto:{contact}">{contact}</a> or reply to any email from Stocking Reports' if contact
-             else "reply to any email from Stocking Reports")
-    for path, h1, desc, html in [
-        ("/privacy/", "Privacy policy", "How Stocking Reports handles your email address and data. We collect only what we need to send alerts and never sell it.",
-         legal.PRIVACY.replace("{support_item}", support_item).replace("{manage_item}", legal.MANAGE_ON if CFG.get("manage_api") else legal.MANAGE_OFF).replace("{manage_service}", legal.MANAGE_SERVICE if CFG.get("manage_api") else "")
-         .replace("{map_service}", legal.MAP_SERVICE if CFG.get("map_tiles") else "").replace("{map_item}", legal.MAP_ITEM if CFG.get("map_tiles") else "")
-         .replace("{near_me}", legal.NEAR_ME if CFG.get("map_tiles") else "")
-         .replace("{analytics_service}", legal.ANALYTICS_SERVICE if CFG.get("cf_analytics_token") else "")
-         .replace("{no_ask}", "name, phone number or payment details" if CFG.get("map_tiles") else "name, location, phone number or payment details").replace("{reach}", reach)),
-        ("/terms/", "Terms of use", "Terms for using Stocking Reports, an independent site that republishes Maine IFW stocking data. Always check official sources.",
-         legal.TERMS.replace("{source_report}", ST["source_report"]).replace("{rules_page}", ST["rules_page"]).replace("{reach}", reach)),
-    ]:
-        write(path, "legal.html", page={"title": f"{h1} · {CFG['brand']}", "description": desc, "path": path, "h1": h1, "jsonld": None},
-              nav="", body=html, legal_updated=legal.LEGAL_UPDATED)
-
-    # ---- Pages Buttondown sends people to after signing up and after confirming
-    sp = state_slug
-    for path, h1, body in [
-        ("/check-email/", "Almost done: check your email",
-         '<p class="lede">We just sent you an email from <strong>Stocking Reports</strong>. Open it and click <strong>Confirm</strong> to start your alerts.</p>'
-         '<ul style="font-size:18px;line-height:1.7;margin-top:20px"><li>It can take a minute or two to arrive.</li>'
-         '<li>Not there? Check your spam or promotions folder.</li>'
-         f'<li>Still nothing? Email <a href="mailto:{CFG.get("contact_email", "")}">{CFG.get("contact_email", "")}</a> and we\'ll sort it out.</li></ul>'
-         f'<p style="margin-top:24px"><a class="btn btn-secondary" href="/{sp}/">Back to the {ST["name"]} report</a></p>'),
-        ("/confirmed/", "You're all set",
-         '<p class="lede">Your alerts are on. When the state reports a stocking on a water you picked, we\'ll email you, usually within a day of the report.</p>'
-         '<p style="font-size:18px;margin-top:20px">Want more waters? Tick <strong>Alert me</strong> next to any water and sign up again with the same email. Your new picks are added to the ones you have.</p>'
-         f'<p style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-primary" href="/{sp}/#table">Add more waters</a><a class="btn btn-secondary" href="/{sp}/map/">See the map</a></p>'),
-    ]:
-        write(path, "simple.html", page={"title": f"{h1} · {CFG['brand']}", "description": "", "path": path, "h1": h1, "jsonld": None},
-              nav="", noindex=True, body=body)
-
-    # ---- Manage my alerts (only once the Worker in worker/ is live and manage_api is set)
-    if CFG.get("manage_api"):
-        write("/manage/", "manage.html", no_analytics=True, page={"title": f"Manage my alerts · {CFG['brand']}", "description": "", "path": "/manage/",
-                                               "h1": "Manage my alerts", "jsonld": None}, nav="", noindex=True)
-
-    # ---- 404, assets, crawler files, data download, custom domain
-    write("/404.html", "404.html", page={"title": f"Page not found · {CFG['brand']}", "description": "", "path": "/404.html", "jsonld": None},
-          nav="", noindex=True)
-    shutil.copytree(SITE / "assets", OUT / "assets", dirs_exist_ok=True)
-    for f in (SITE / "public").rglob("*"):
-        if f.is_file():
-            dest = OUT / f.relative_to(SITE / "public")
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(f, dest)
-    (OUT / "CNAME").write_text(CFG["base_url"].split("//", 1)[1].strip("/") + "\n")
+    if S.primary:  # pages every state shares are built once
+        shared_pages(write)
 
     n = sum(1 for _ in OUT.rglob("index.html"))
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
@@ -922,4 +937,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(states.run_all(main, __file__))

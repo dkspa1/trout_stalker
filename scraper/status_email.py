@@ -20,10 +20,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import alerts  # noqa: E402  (reuses the Buttondown helpers)
+from states import S, config, parse_tag  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
-CFG = json.loads((ROOT / "site" / "config.json").read_text())
+DATA = S.data
+CFG = config()
 
 
 
@@ -47,10 +48,10 @@ def still_open(item: str) -> bool:
         if not f.exists():
             return []
         return [(r["water"].lower(), r["town"].lower()) for r in csv.DictReader(f.open(newline=""))]
-    review = names(ROOT / "data" / "waters_review.csv")
+    review = names(DATA / "waters_review.csv")
     if any(w in low for w, _ in review):
         return True
-    overrides = names(ROOT / "scraper" / "overrides" / "water_matches.csv")
+    overrides = names(S.overrides / "water_matches.csv")
     if any(f"{w}, {t}" in low for w, t in overrides):
         return False
     return True
@@ -106,10 +107,13 @@ def main() -> int:
                 for t in sub.get("tags") or []:
                     name = t if isinstance(t, str) else (t.get("name") or t.get("id"))
                     name = tag_names.get(name, name)
-                    if str(name).startswith("water:"):
-                        follows[str(name)[6:]] += 1
-                    elif str(name).startswith("county:"):
-                        county_follows[str(name).split(":")[1].replace("-", " ").title()] += 1
+                    what, where, what_id, _ = parse_tag(name) or ("", "", "", "")
+                    if where != S.slug:
+                        continue  # not an alert tag, or another state's
+                    if what == "water":
+                        follows[what_id] += 1
+                    else:
+                        county_follows[what_id.replace("-", " ").title()] += 1
             nxt = r.get("next")
             page = nxt.replace(alerts.API, "") if nxt else None
     except Exception as ex:
@@ -173,7 +177,7 @@ def main() -> int:
                          "Ask Claude in the project to run ops/checks/check_site.py and fix what it finds."))
     # Zoomable map file in Cloudflare R2 (ops/checks/check_map.py): reachable, allowed for the site, speed
     map_line = ""
-    if json.loads((ROOT / "site" / "config.json").read_text()).get("map_tiles"):
+    if CFG.get("map_tiles"):
         p = subprocess.run([sys.executable, str(ROOT / "ops" / "checks" / "check_map.py"), "--json"], capture_output=True, text=True)
         try:
             mc = json.loads(p.stdout)["checks"]

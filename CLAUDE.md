@@ -24,6 +24,7 @@ stockingreports.com: Maine fish stocking reports, with a page for every stocked 
 | `data/waters.csv`, `data/waters_review.csv` | Lake matches; uncertain matches for review | Matcher only |
 | `scraper/overrides/` | Daniel's approved decisions: lake matches, old report names, rules matches (`rule_matches.csv`) | Claude, after Daniel's OK |
 | `data/alerts_sent.csv`, `data/county_digests.csv` | What the water alerts and Friday county emails handled | Alerts only |
+| `states/` | One folder per state: settings, report reader (`states/README.md`). `scraper/states.py` picks the state; never hard-code Maine or build alert tags by hand | Claude |
 | `site/copy.yml` | All site wording | Daniel / Claude |
 | `worker/` | Manage my alerts API (Cloudflare Worker; setup in its README) | Claude |
 | `content/` | Social posts; `results.csv` = sign-ups per post (read its rules in `content/README.md` first) | Agents / bot |

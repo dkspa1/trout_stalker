@@ -22,8 +22,10 @@ import sys
 import time
 from pathlib import Path
 
+from states import S
+
 ROOT = Path(__file__).resolve().parent.parent
-REF = ROOT / "data" / "reference"
+REF = S.ref
 OUT = REF / "boat_launches.csv"
 URL = "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MaineStructureGeolibrary/FeatureServer/1/query"
 FIELDS = [
@@ -188,7 +190,7 @@ def describe(L: dict) -> dict:
 if __name__ == "__main__":
     rc = download()
     if rc == 0 and "--report" in sys.argv:
-        pages = json.loads((ROOT / "site" / "seo" / "pages.json").read_text())
+        pages = json.loads(S.plan.read_text())
         pages = pages["pages"] if isinstance(pages, dict) else pages
         ents = [p["entity"] for p in pages if p["type"] == "water"]
         m = match(ents, load())

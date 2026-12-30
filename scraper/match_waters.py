@@ -32,12 +32,13 @@ from pathlib import Path
 
 import seasons
 from events import load_events
+from states import S
 from geo import bbox, km, km_to_polygon
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+DATA = S.data
 REF = DATA / "reference"
-OVERRIDES = Path(__file__).resolve().parent / "overrides" / "water_matches.csv"
+OVERRIDES = S.overrides / "water_matches.csv"
 
 ABBREV = {
     "P": "POND", "PD": "POND", "L": "LAKE", "LK": "LAKE", "LKS": "LAKES",

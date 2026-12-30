@@ -52,6 +52,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import alerts as A  # noqa: E402  (reuses the Buttondown helpers and wording helpers)
 from events import load_events  # noqa: E402
 import estimates as EST  # noqa: E402  (next-stocking estimates)
+from states import county_slug  # noqa: E402
 
 LEDGER = A.DATA / "county_digests.csv"
 LEDGER_FIELDS = ["week", "county", "status", "stockings", "waters", "email_id", "recipients",
@@ -67,12 +68,8 @@ KIND_TXT = {"lakes": "lakes and ponds", "rivers": "rivers and streams"}
 RIVERISH = re.compile(r"\b(R|RIV|RIVER|STR|STREAM|B|BK|BROOK|CANAL)\b\.?$|\b(RIVER|STREAM|BROOK)\b", re.I)
 
 
-def county_slug(name: str) -> str:
-    return name.strip().lower().replace(" ", "-")
-
-
 def tag(county: str, kind: str | None = None) -> str:
-    return f"county:{county_slug(county)}" + (f":{kind}" if kind else "")
+    return A.S.county_tag(county, kind)
 
 
 def iso(dt: datetime) -> str:
@@ -154,7 +151,7 @@ def content(units, by_county: dict, soon: dict | None = None) -> dict:
 def soon_by_county(events: list[dict], today) -> dict:
     """county -> [(water info, estimate)] usually first stocked in the next 2 weeks and not yet
     stocked this season (scraper/estimates.py). Empty if the page plan isn't there."""
-    f = A.SITE / "seo" / "pages.json"
+    f = A.S.plan
     try:  # an estimate problem must never stop the Friday email
         pages = json.loads(f.read_text())["pages"]
         est = EST.for_pages(pages, events, today)

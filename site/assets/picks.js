@@ -34,6 +34,9 @@
   var form = box && box.querySelector("form[data-picks]");
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var has = function (s) { return picks.some(function (p) { return p.s === s; }); };
+  // A water's id in alert tags, from its page address: /maine/x/ -> "x", /vermont/x/ -> "vermont:x".
+  // Maine's have no state in them, because its first subscribers' tags don't (scraper/states.py has the rule).
+  var idOf = function (path) { var p = String(path).split("/").filter(Boolean), s = p.pop(); return (p[0] && p[0] !== "maine" ? p[0] + ":" : "") + s; };
   var plural = function (n, one, many) { return n + " " + (n === 1 ? one : many); };
 
   // On a water's own page that water is included by default, for this page only: it isn't saved
@@ -205,7 +208,7 @@
     }, 0);
   });
 
-  window.SRPicks = { sync: renderButtons };
+  window.SRPicks = { sync: renderButtons, id: idOf };
 
   // Water search inside the alert box: type a water or town, pick a result, and it joins the
   // list like an Alert me tap. Loads the same waters.json the report uses, on first focus.
@@ -217,7 +220,7 @@
     var loadW = function () {
       if (!loading) loading = fetch(wp.dataset.src).then(function (r) { return r.json(); }).then(function (d) {
         rows = d.waters.map(function (w) {
-          return { n: w[0], where: w[1] + ", " + w[2] + " County", s: w[5].split("/").filter(Boolean).pop(),
+          return { n: w[0], where: w[1] + ", " + w[2] + " County", s: idOf(w[5]),
                    name: norm(w[0]), town: norm(w[9] || w[1]), fish: w[7].reduce(function (a, e) { return a + e[2]; }, 0) };
         });
       }).catch(function () { loading = null; });

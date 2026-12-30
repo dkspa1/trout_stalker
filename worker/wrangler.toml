@@ -12,4 +12,5 @@ routes = [
 
 [vars]
 SITE = "https://stockingreports.com"
+STATES = "maine"  # live states, comma-separated, e.g. "maine,vermont" (add one only once its pages are live)
 ALLOWED_ORIGINS = "https://stockingreports.com,https://www.stockingreports.com,https://stockingreports-preview.pages.dev"

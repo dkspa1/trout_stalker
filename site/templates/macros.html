@@ -47,7 +47,7 @@
 </div>{% endif %}
 {# Friday county email: never ticked by default, and not carried to other pages (only waters are).
    Once a county is ticked or added, its chip asks which waters: all, lakes and ponds, or rivers and streams. #}
-{% set cslug = "county:" ~ (county | lower | replace(' ', '-')) %}
+{% set cslug = "county:" ~ tag_prefix ~ (county | lower | replace(' ', '-')) %}
 <div class="county-pick{% if county %} cp-one{% endif %}" data-chip="{{ copy.water.county_chip }}" data-which="{{ copy.water.county_kind_label }}" data-all="{{ copy.water.county_kind_all }}" data-lakes="{{ copy.water.county_kind_lakes }}" data-rivers="{{ copy.water.county_kind_rivers }}">
 {% if county %}
 <button type="button" class="alert-btn cpick on-dark" data-c="{{ cslug }}" data-n="{{ county }} County" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">{{ copy.water.county_toggle.format(county=county) }}</span></button>
@@ -55,7 +55,7 @@
 <p class="note">{{ copy.water.county_lead }}</p>
 <div class="cp-row">
 <label class="sr-only" for="cp-county">County</label>
-<select id="cp-county"><option value="">{{ copy.water.county_choose }}</option>{% for c in county_names %}<option value="county:{{ c | lower | replace(' ', '-') }}">{{ c }} County</option>{% endfor %}</select>
+<select id="cp-county"><option value="">{{ copy.water.county_choose }}</option>{% for c in county_names %}<option value="county:{{ tag_prefix }}{{ c | lower | replace(' ', '-') }}">{{ c }} County</option>{% endfor %}</select>
 <button type="button" class="btn btn-secondary cp-add">{{ copy.water.county_add }}</button>
 </div>
 {% endif %}
@@ -77,7 +77,7 @@
 
 
 {% macro pick_btn(path, name) -%}
-{% set slug = path.strip('/').split('/')[-1] %}
+{% set slug = tag_prefix ~ path.strip('/').split('/')[-1] %}
 {% if buttondown and not alerts_full %}<button type="button" class="alert-btn pick" data-s="{{ slug }}" data-n="{{ name }}" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Alert me</span></button>{% else %}<a class="alert-btn" href="{{ path }}#alert">Alert me</a>{% endif %}
 {%- endmacro %}
 

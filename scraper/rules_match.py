@@ -17,9 +17,11 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from states import S
+
 ROOT = Path(__file__).resolve().parents[1]
-LAWS = ROOT / "data" / "reference" / "special_laws.csv"
-OVERRIDES = ROOT / "scraper" / "overrides" / "rule_matches.csv"
+LAWS = S.ref / "special_laws.csv"
+OVERRIDES = S.overrides / "rule_matches.csv"
 REVIEW = ROOT / "ops" / "review" / "rules_review.csv"
 WORDS = {"P": "POND", "PD": "POND", "L": "LAKE", "LK": "LAKE", "R": "RIVER", "B": "BROOK", "BK": "BROOK", "STR": "STREAM",
          "S": "STREAM", "STRM": "STREAM", "MT": "MOUNTAIN", "MTN": "MOUNTAIN", "N": "NORTH", "SO": "SOUTH", "E": "EAST",
@@ -154,7 +156,7 @@ def rules_lines(reg: str) -> dict:
     return {"lead": lead, "lines": [x for x in parts if x], "codes": sorted(codes)}
 
 
-CODES = ROOT / "data" / "reference" / "special_law_codes.csv"
+CODES = S.ref / "special_law_codes.csv"
 
 
 def code_defs() -> dict:
@@ -168,7 +170,7 @@ def bare_codes(reg: str) -> list[str]:
 
 
 def main() -> int:
-    pages = json.loads((ROOT / "site" / "seo" / "pages.json").read_text())["pages"]
+    pages = json.loads(S.plan.read_text())["pages"]
     found, review = match(pages)
     waters = [p for p in pages if p["type"] == "water"]
     with REVIEW.open("w", newline="") as f:

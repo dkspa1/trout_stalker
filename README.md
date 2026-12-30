@@ -85,7 +85,7 @@ check, so the site updates itself twice a day. The build is not saved in the rep
 - **Wording:** every sentence written by hand lives in `site/copy.yml`. Edit it on
   github.com (pencil icon) and commit; the site rebuilds in a few minutes.
 - **Look:** `site/assets/site.css` (colors, fonts, spacing). Pages: `site/templates/`.
-- **Settings:** `site/config.json` (domain, Buttondown account, sign-up cap, links).
+- **Settings:** `site/config.json` (domain, Buttondown account, sign-up cap, links); each state's own are in `states/<state>/state.json`.
   The repo variable `SITE_LIVE` must stay `true`, or the domain shows the coming-soon page.
 - **Manage my alerts:** a small Cloudflare Worker in `worker/` (see its README).
 - **Zoomable map:** `site/assets/map2.js` (MapLibre) reads a Maine map file (OpenStreetMap, cut by `.github/workflows/map-tiles.yml`) from Cloudflare R2 at maps.stockingreports.com; county lines from the Census (`scraper/counties_ref.py`); aerial photos from USGS. Libraries are served from `site/assets/vendor/`.

@@ -9,8 +9,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "scraper/fetch.py"
-      - "scraper/parse.py"
+      - "scraper/states.py"
+      - "states/maine/**"
       - "scraper/run.py"
       - "scraper/alerts.py"
       - "scraper/county_digest.py"
