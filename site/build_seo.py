@@ -86,7 +86,7 @@ def main() -> int:
     state = json.loads((S.data / "state.json").read_text())
     updated = state["last_run_date"]  # the state's report date: how fresh the data is
     year = date.today().year
-    win = seasons.window()
+    win = seasons.window(date.fromisoformat(updated))  # report date, same as build_site.py (not today: they differ from Jan 1 until the first new report)
     win_label = f"{seasons.label(win[0])} + {seasons.label(win[1])}"
     since = seasons.since(win)
 
