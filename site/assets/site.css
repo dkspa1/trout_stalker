@@ -254,8 +254,12 @@ input::placeholder { color: #75746C; opacity: 1; }
 .near-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line-2); }
 .near-row:first-child { border-top: 0; }
 .near-row a { flex: 1; min-width: 0; }
-.near-row .alert-btn { flex: none; min-width: 110px; }
-#near .pick-all { width: 100%; justify-content: center; min-height: 44px; margin: 6px 0 4px; }
+/* Smaller to look at, but ::after keeps a 44px tap area. */
+.near-row .alert-btn.pick { flex: none; position: relative; min-width: 92px; min-height: 30px; padding: 0 8px; gap: 6px; font-size: 13px; }
+.near-row .alert-btn.pick::after { content: ""; position: absolute; inset: -8px -6px; }
+.near-row .alert-btn.pick .box { width: 14px; height: 14px; }
+.near-row .alert-btn.pick[aria-pressed="true"] .box::after { left: 3px; top: 0; width: 3px; height: 7px; }
+#near .pick-all { width: 100%; justify-content: center; min-height: 40px; margin: 6px 0 4px; }
 .list-rows a > .num { white-space: nowrap; flex-shrink: 0; }  /* the date keeps its line; the water name wraps */
 .bars { display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 1px solid var(--field); margin-top: 18px; }
 .bars .bar { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
