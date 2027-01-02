@@ -144,11 +144,11 @@ tr.detail > td { background: var(--paper); padding-top: 4px; padding-bottom: 16p
 @media (prefers-reduced-motion: reduce) { .chip-new { animation: none; } }
 input::placeholder { color: #75746C; opacity: 1; }
 .alert-box button[type=submit]:disabled { opacity: .55; cursor: not-allowed; }
-.alert-btn.pick, .alert-btn.cpick { cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; gap: 8px; }
-.alert-btn.pick .box, .alert-btn.cpick .box { width: 16px; height: 16px; border: 2px solid currentColor; border-radius: 3px; flex: none; position: relative; }
-.alert-btn.pick[aria-pressed="true"], .alert-btn.cpick[aria-pressed="true"] { background: var(--green); color: #FFFFFF; }
-.alert-btn.pick[aria-pressed="true"] .box, .alert-btn.cpick[aria-pressed="true"] .box { background: #FFFFFF; border-color: #FFFFFF; }
-.alert-btn.pick[aria-pressed="true"] .box::after, .alert-btn.cpick[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 4px; top: 0; width: 4px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.alert-btn.pick, .alert-btn.pick-all, .alert-btn.cpick { cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; gap: 8px; }
+.alert-btn.pick .box, .alert-btn.pick-all .box, .alert-btn.cpick .box { width: 16px; height: 16px; border: 2px solid currentColor; border-radius: 3px; flex: none; position: relative; }
+.alert-btn.pick[aria-pressed="true"], .alert-btn.pick-all[aria-pressed="true"], .alert-btn.cpick[aria-pressed="true"] { background: var(--green); color: #FFFFFF; }
+.alert-btn.pick[aria-pressed="true"] .box, .alert-btn.pick-all[aria-pressed="true"] .box, .alert-btn.cpick[aria-pressed="true"] .box { background: #FFFFFF; border-color: #FFFFFF; }
+.alert-btn.pick[aria-pressed="true"] .box::after, .alert-btn.pick-all[aria-pressed="true"] .box::after, .alert-btn.cpick[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 4px; top: 0; width: 4px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .alert-btn.pick.on-dark, .alert-btn.cpick.on-dark { background: var(--card); color: var(--ink); border-color: var(--field); min-height: 44px; justify-content: flex-start; align-self: flex-start; }
 /* Long water names ("Clark Brook (Magurrewock Stream)") wrap inside the alert box instead of running out of it. */
 .alert-btn.pick.on-dark, .alert-btn.cpick.on-dark { white-space: normal; text-align: left; max-width: 100%; padding-top: 8px; padding-bottom: 8px; }
@@ -251,6 +251,11 @@ input::placeholder { color: #75746C; opacity: 1; }
 .county-links a .n { flex: none; white-space: nowrap; font-weight: 400; font-size: 15px; }
 .list-rows a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line-2); text-decoration: none; color: var(--ink); min-height: 44px; }
 .list-rows a:first-child { border-top: 0; }
+.near-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line-2); }
+.near-row:first-child { border-top: 0; }
+.near-row a { flex: 1; min-width: 0; }
+.near-row .alert-btn { flex: none; min-width: 110px; }
+#near .pick-all { width: 100%; justify-content: center; min-height: 44px; margin: 6px 0 4px; }
 .list-rows a > .num { white-space: nowrap; flex-shrink: 0; }  /* the date keeps its line; the water name wraps */
 .bars { display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 1px solid var(--field); margin-top: 18px; }
 .bars .bar { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }

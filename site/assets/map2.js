@@ -235,16 +235,23 @@ function nearMe() {
     near.forEach(function (x) { b.extend([D.pins[x[1]][15], D.pins[x[1]][16]]); });
     map.fitBounds(b, { padding: 50, maxZoom: 11, duration: 700 });
     box.hidden = false;
-    box.innerHTML = '<h2 style="font-size:18px;margin-bottom:6px">' + esc(COPY.near) + '</h2><div class="list-rows">' + near.map(function (x) {
+    // Each pond has its own Alert me, plus one button for the whole list (data-pick-group: picks.js).
+    var open = document.body.dataset.alerts === "open";
+    box.innerHTML = '<h2 style="font-size:18px;margin-bottom:6px">' + esc(COPY.near) + "</h2>" +
+      (open && near.length > 1 ? '<button type="button" class="alert-btn pick-all" data-off="' + esc(COPY.all.replace("{n}", near.length)) + '" data-on="' + esc(COPY.allOn.replace("{n}", near.length)) + '"></button>' : "") +
+      '<div class="list-rows near-rows">' + near.map(function (x) {
       var p = D.pins[x[1]];
-      return '<a href="' + p[14] + '" data-i="' + x[1] + '"><span><span class="water-link" style="color:var(--green)">' + esc(p[0]) + '</span><span class="sub">' + esc(p[1]) + " · last stocked " + fmt(p[6]).replace(/, \d{4}$/, "") + '</span></span><span class="num">' + (x[0] < 10 ? x[0].toFixed(1) : Math.round(x[0])) + " mi</span></a>";
+      return '<div class="near-row"><a href="' + p[14] + '" data-i="' + x[1] + '"><span><span class="water-link" style="color:var(--green)">' + esc(p[0]) + '</span><span class="sub">' + (x[0] < 10 ? x[0].toFixed(1) : Math.round(x[0])) + "\u00a0mi · " + esc(p[1]) + '</span><span class="sub">Last stocked ' + fmt(p[6]).replace(/, \d{4}$/, "") + "</span></span></a>" +
+        (open ? '<button type="button" class="alert-btn pick" data-s="' + window.SRPicks.id(p[14]) + '" data-n="' + esc(p[0]) + '"></button>' : "") + "</div>";
     }).join("") + '</div><p class="faint" style="font-size:13px;margin:8px 0 0">' + esc(COPY.privacy) + "</p>";
+    if (window.SRPicks) window.SRPicks.sync();
   }, function () {
     btn.disabled = false; box.hidden = false; box.innerHTML = "<p>" + esc(COPY.denied) + "</p>";
   }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
 }
 
-var COPY = { near: tag.dataset.near || "Stocked waters near you", privacy: tag.dataset.nearNote || "", denied: tag.dataset.denied || "" };
+var COPY = { near: tag.dataset.near || "Stocked waters near you", privacy: tag.dataset.nearNote || "", denied: tag.dataset.denied || "",
+  all: tag.dataset.nearAll || "Alert me for all {n}", allOn: tag.dataset.nearAllOn || "All {n} added" };
 
 function start() {
   var protocol = new pmtiles.Protocol();
