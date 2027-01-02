@@ -242,7 +242,7 @@ function nearMe() {
       '<div class="list-rows near-rows">' + near.map(function (x) {
       var p = D.pins[x[1]];
       return '<div class="near-row"><a href="' + p[14] + '" data-i="' + x[1] + '"><span><span class="water-link" style="color:var(--green)">' + esc(p[0]) + '</span><span class="sub">' + (x[0] < 10 ? x[0].toFixed(1) : Math.round(x[0])) + "\u00a0mi · " + esc(p[1]) + '</span><span class="sub">Last stocked ' + fmt(p[6]).replace(/, \d{4}$/, "") + "</span></span></a>" +
-        (open ? '<button type="button" class="alert-btn pick" data-s="' + window.SRPicks.id(p[14]) + '" data-n="' + esc(p[0]) + '"></button>' : "") + "</div>";
+        (open ? '<button type="button" class="alert-btn pick" data-s="' + p[14].split("/").filter(Boolean).pop() + '" data-n="' + esc(p[0]) + '"></button>' : "") + "</div>";
     }).join("") + '</div><p class="faint" style="font-size:13px;margin:8px 0 0">' + esc(COPY.privacy) + "</p>";
     if (window.SRPicks) window.SRPicks.sync();
   }, function () {
