@@ -4,6 +4,7 @@ Plan: the "Social content loop" doc in the claude.ai project. This folder holds 
 
 ## Tracking
 - Every post link carries `?src=<channel>-<mmdd>`: `fb-1207` (Page post), `grp-<group>-1209` (a post written for one group), `fb-page` (the Page's Website button). Lowercase letters, digits and dashes, up to 40 characters.
+- Label a link with the day it starts running. If it starts on another day, add the real start date to `src_dates.csv`. Don't reuse a label the next year.
 - `site/assets/picks.js` remembers the newest `src` for 30 days and adds the tag `src:<value>` to any sign-up.
 - `ops/tools/social_results.py` (Fridays, `social-results.yml`) writes `results.csv`: new confirmed and pending sign-ups per `src`, plus re-sign-ups from people already subscribed. Counts only. **The repo is public, so these numbers are too.**
 - Not in `results.csv`: Reels (their links can't be clicked; judge them on follows from Daniel's weekly Page Insights export), group shares of a Page post (they count as the Page post), and anyone who types the address by hand.
