@@ -10,6 +10,10 @@ signs up again from a newer post gets that post's tag too. We count them separat
 - new: subscribed on or after the post date (attributed to the latest dated src at or before
   their sign-up; an undated src like fb-page only when no dated one fits)
 - resignup: already subscribed more than a day before that post's date
+
+A tag has no year, so a post's date is, in order: its row in content/src_dates.csv (needed when a
+link starts running on a different day than its label says), the date already in results.csv (so it
+doesn't jump forward a year when its month and day come round again), then a guess from the label.
 """
 import csv
 import re
@@ -23,6 +27,7 @@ sys.path.insert(0, str(ROOT / "scraper"))
 import alerts  # noqa: E402  (Buttondown helpers)
 
 OUT = ROOT / "content" / "results.csv"
+STARTS = ROOT / "content" / "src_dates.csv"
 MIN_POSTS, MIN_SIGNUPS, MIN_ROW = 20, 100, 5  # gates from the social plan; see content/README.md
 FIELDS = ["src", "channel", "post_date", "new_confirmed", "new_pending", "resignups", "last_signup", "can_judge"]
 
@@ -42,6 +47,16 @@ def post_date(src: str, today: date) -> date | None:
     return None
 
 
+def known_dates() -> dict[str, date]:
+    """Dates we don't have to guess: last run's, overridden by src_dates.csv."""
+    out = {}
+    for path, col in ((OUT, "post_date"), (STARTS, "start_date")):
+        if path.exists():
+            with path.open(newline="") as f:
+                out.update({r["src"]: date.fromisoformat(r[col]) for r in csv.DictReader(f) if r.get(col)})
+    return out
+
+
 def subscribers(kind: str):
     names = {v: k for k, v in alerts.tag_ids().items()}
     page = "/subscribers?type=" + kind
@@ -59,13 +74,18 @@ def subscribers(kind: str):
 
 def main(today: date | None = None) -> None:
     today = today or datetime.now(timezone.utc).date()
+    known = known_dates()
+
+    def dated_on(src: str) -> date | None:
+        return known.get(src) or post_date(src, today)
+
     rows = defaultdict(lambda: {"new_confirmed": 0, "new_pending": 0, "resignups": 0, "last_signup": ""})
     for kind, col in (("regular", "new_confirmed"), ("unactivated", "new_pending")):
         for created, srcs in subscribers(kind):
             if not srcs or not created:
                 continue
             c = date.fromisoformat(created)
-            dated = {s: post_date(s, today) for s in srcs}
+            dated = {s: dated_on(s) for s in srcs}
             fits = [s for s, d in dated.items() if d and d <= c + timedelta(days=1)]
             undated = [s for s, d in dated.items() if not d]
             chosen = max(fits, key=lambda s: dated[s]) if fits else (sorted(undated)[0] if undated else None)
@@ -77,12 +97,12 @@ def main(today: date | None = None) -> None:
                     rows[s]["resignups"] += 1
                 else:
                     rows[s]  # seen, but attributed elsewhere
-    posts = sum(1 for s in rows if post_date(s, today))
+    posts = sum(1 for s in rows if dated_on(s))
     total = sum(r["new_confirmed"] for r in rows.values())
     early = posts < MIN_POSTS and total < MIN_SIGNUPS
     out = []
     for s, r in rows.items():
-        d = post_date(s, today)
+        d = dated_on(s)
         if early:
             judge = f"no: too early ({posts} tracked posts, {total} sign-ups; need {MIN_POSTS} posts or {MIN_SIGNUPS} sign-ups)"
         elif r["new_confirmed"] < MIN_ROW:
