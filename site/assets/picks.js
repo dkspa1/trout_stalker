@@ -122,6 +122,15 @@
       b.innerHTML = '<span class="box" aria-hidden="true"></span><span class="lbl">' + esc(on ? (b.dataset.on || "Added") : (b.dataset.off || "Alert me")) + '</span><span class="sr-only">: ' + esc(b.dataset.n) + "</span>";
       b.removeAttribute("aria-label");
     });
+    // "Alert me for all 6" (map's Near me list): on when every water in its group is on.
+    document.querySelectorAll("button.pick-all").forEach(function (b) {
+      var on = groupOf(b).every(function (w) { return has(w.s); });
+      b.setAttribute("aria-pressed", on);
+      b.innerHTML = '<span class="box" aria-hidden="true"></span><span class="lbl">' + esc(on ? b.dataset.on : b.dataset.off) + "</span>";
+    });
+  }
+  function groupOf(b) {
+    return [].map.call(b.closest("[data-pick-group]").querySelectorAll("button.pick"), function (x) { return { s: x.dataset.s, n: x.dataset.n }; });
   }
 
   var bar = document.createElement("a");
@@ -177,6 +186,13 @@
     if (b) {
       if (has(b.dataset.s)) picks = picks.filter(function (p) { return p.s !== b.dataset.s; });
       else picks.push({ s: b.dataset.s, n: b.dataset.n });
+      save(picks); all(); return;
+    }
+    var ga = e.target.closest("button.pick-all");
+    if (ga) {
+      var g = groupOf(ga), allOn = g.every(function (w) { return has(w.s); });
+      if (allOn) picks = picks.filter(function (p) { return !g.some(function (w) { return w.s === p.s; }); });
+      else g.forEach(function (w) { if (!has(w.s)) picks.push(w); });
       save(picks); all(); return;
     }
     var rm = e.target.closest("button[data-rm]");
